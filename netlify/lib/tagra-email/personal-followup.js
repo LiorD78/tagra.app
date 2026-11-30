@@ -5,8 +5,8 @@
  */
 const TEXTS = require("./followup-fleet-texty.json");
 
-// Kód jazyka v trial-email.js → klíč v JSONu. sk → cs (Ivan mluví česky i slovensky); co v JSONu není → en.
-const LANG_MAP = { cz: "cs", sk: "cs", gr: "el" };
+// Kód jazyka v trial-email.js → klíč v JSONu; co v JSONu není → en. (sk/cs leady se osobní e-mail neposílá, viz trial-email.js.)
+const LANG_MAP = { cz: "cs", gr: "el" };
 const textLang = (lang) => {
   const k = LANG_MAP[lang] || lang;
   return TEXTS[k] && k !== "_meta" ? k : "en";
