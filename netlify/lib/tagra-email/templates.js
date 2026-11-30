@@ -7,7 +7,6 @@
  * Jazyky, které tu nejsou, dál posílají staré statické šablony z /try/email-preview/.
  */
 const { renderMail } = require("./render.js");
-const { dayTwentyOneParagraph } = require("./personal-followup.js");
 const EN = require("./content-en.json");
 const I18N = {
   order: require("../../../tools/trial-email-i18n/order.json"),
@@ -71,11 +70,7 @@ for (const [lang, [raw, urls]] of Object.entries(RAW)) CONTENT[lang] = build(raw
 function renderTemplate(name) {
   for (const [lang, c] of Object.entries(CONTENT)) {
     for (const [k, m] of Object.entries(c.mails)) {
-      if (k.replace("{lang}", lang) === name) {
-        // E-mail dne 21 (email3, všechny audience): odstavec o prodloužení zkoušky před podpis (issue #478).
-        const mm = k.startsWith("email3-") ? { ...m, outro: [...(m.outro || []), dayTwentyOneParagraph(lang)] } : m;
-        return { html: renderMail(mm, c.common), title: m.title };
-      }
+      if (k.replace("{lang}", lang) === name) return { html: renderMail(m, c.common), title: m.title };
     }
   }
   return null;
