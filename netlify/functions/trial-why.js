@@ -8,7 +8,7 @@
  * (store "trial-leads" z trial-email.js). Systém nákup v shop.tagra.app nezná → posílá se všem fleet;
  * pokud je nastavená kontrola licence (TDT_SUPABASE_URL / TDT_SUPABASE_ANON_KEY / TDT_LICENSE_TOKEN, stejná jako
  * v tdt-trial-email.js) a e-mail má placenou licenci, přeskočí se. Okno 32–35 dní = jeden pokus i při výpadku běhu.
- * Bez slev, prodloužení zkušebky a faktury – texty jsou 1:1 z crew (conversion-126.json).
+ * Texty jsou 1:1 z crew (conversion-126.json), zakázaná témata viz _meta.zakazano tamtéž.
  *
  *   GET ?h=…&l=…&r=…&s=…           klik v e-mailu (HMAC podpis) → Blobs "trial-why" {h, lang, reason, ts}
  *                                   (klíč = hash e-mailu → opakovaný klik přepíše odpověď) → 302 na děkovací stránku jazyka
