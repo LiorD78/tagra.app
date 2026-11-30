@@ -17,19 +17,19 @@
     gtag('set','url_passthrough',false);
   </script>
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX"></script>
 <script>
     gtag('js', new Date());
     gtag('config','G-92253QFBNX');
   </script>
 <!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
 <script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
 (function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
 if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
-for(var k in u){gtag('consent','update',u);break;}}catch(e){}})();
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261123a"></script>
+<script defer src="/assets/js/consent.js?v=20261130a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -166,7 +166,7 @@ for(var k in u){gtag('consent','update',u);break;}}catch(e){}})();
 
 
 
-<script defer="" src="/assets/js/nav.js?v=20261125a"></script><script defer="" src="/assets/js/analytics.js?v=20261123a"></script>
+<script defer="" src="/assets/js/nav.js?v=20261130a"></script><script defer="" src="/assets/js/analytics.js?v=20261123a"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kézi letöltőkulcs vagy távoli letöltés – melyik a jobb?","acceptedAnswer":{"@type":"Answer","text":"Kis flottánál (1–5 jármű), ahol a járművek rendszeresen visszatérnek a telephelyre, a kézi letöltőkulcs a leggazdaságosabb. Nagyobb flottánál vagy nemzetközi fuvarozásnál, ahol a járművek hetekig úton vannak, a távoli letöltés kényelmesebb és kiszámíthatóbb – az adatok automatikusan, ütemezetten érkeznek."}},{"@type":"Question","name":"Kötelező áttérni a távoli tachográf letöltésre?","acceptedAnswer":{"@type":"Answer","text":"Nem. Egyetlen jogszabály sem írja elő a távoli letöltést – a kézi letöltőkulcs továbbra is teljesen megfelelő megoldás. A kötelezettség csak az adatok határidőre történő letöltésére vonatkozik: a járművezetői kártyát legalább 28 naponta, a járműegységet legalább 90 naponta kell letölteni."}},{"@type":"Question","name":"Milyen gyakran kell letölteni a tachográfadatokat?","acceptedAnswer":{"@type":"Answer","text":"Az uniós előírások szerint a járművezetői kártyát (sofőrkártyát) legalább 28 naponta, a jármű tachográfegységét legalább 90 naponta kell letölteni. A letöltés nem törli az adatokat, ezért gyakoribb letöltés is lehetséges és ajánlott."}},{"@type":"Question","name":"A 2026-os kisteherautó-kötelezettség után milyen eszköz kell?","acceptedAnswer":{"@type":"Answer","text":"2026. július 1. óta a nemzetközi fuvarozásban részt vevő 2,5 tonna feletti kisteherautókra is kötelező az intelligens tachográf (Smart G2V2). Mind a DOWNLOAD BOX II S letöltőkulcs, mind a DOWNLOAD BOX REMOTE távoli letöltő teljes mértékben támogatja a G2V2 tachográfokat."}}]}</script>
 <link href="/assets/css/hu.css?v=20261104" rel="stylesheet"/>

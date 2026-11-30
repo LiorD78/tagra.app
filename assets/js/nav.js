@@ -338,19 +338,32 @@
     try { return JSON.parse(sessionStorage.getItem('tagra_landing') || 'null') || {}; } catch (e) { return {}; }
   }
   // Sdílené s kódem rychlého e-mailového formuláře níže — jednotné odeslání leadu.
+  // Basic Consent Mode (#470): gtag.js existuje až po souhlasu s analytikou (window.tmxGaOn, nastavuje inline blok v HTML).
+  // Starý HTML bez tmxLoadGtag = gtag.js běží vždy → bráno jako zapnuto.
+  function gaOn() { return typeof window.tmxLoadGtag !== 'function' || !!window.tmxGaOn; }
+  function sessGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sessSet(k) { try { sessionStorage.setItem(k, '1'); } catch (e) { /* bez guardu */ } }
   window.tagraTrackLead = function (variant, audience, lang, src) {
-    var KEY = 'tagra_lead_tracked_' + variant;
-    try {
-      if (sessionStorage.getItem(KEY)) return;
-      sessionStorage.setItem(KEY, '1');
-    } catch (e) { /* bez guardu */ }
+    var KEY = 'tagra_lead_tracked_' + variant, KEYG = KEY + '_ga';
     var l = landing();
     var ai = 'none';
     try { ai = sessionStorage.getItem('tagra_ai_source') || 'none'; } catch (e) { /* bez ai_source */ }
-    track('generate_lead', {
-      audience: audience || '', page_language: lang || '', src: src || '', ai_source: ai,
-      landing_page: l.p || '', landing_referrer: l.r || '', form_variant: variant
-    });
+    // GA4 generate_lead přesně 1× a vždy, když je souhlas s analytikou — i když byl udělen až po načtení stránky
+    function sendGa() {
+      if (sessGet(KEYG) || !gaOn()) return;
+      sessSet(KEYG);
+      track('generate_lead', {
+        audience: audience || '', page_language: lang || '', src: src || '', ai_source: ai,
+        landing_page: l.p || '', landing_referrer: l.r || '', form_variant: variant
+      });
+    }
+    if (!gaOn()) {
+      document.addEventListener('tmx-consent', function onC(e) {
+        if (e.detail && e.detail.a) { document.removeEventListener('tmx-consent', onC); sendGa(); }
+      });
+    } else sendGa();
+    if (sessGet(KEY)) return;
+    sessSet(KEY);
     clar('event', 'trial_lead');
     if (audience) clar('set', 'audience', audience);
     metaTrack('track', 'Lead', { content_name: audience || '' });

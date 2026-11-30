@@ -1,7 +1,8 @@
 /* TAGRA cookie consent v2 (23. 11. 2026, issue #404 / bal. 85)
  * Banner „Přijmout vše / Pouze nezbytné / Nastavení“ + panel nastavení (Nezbytné / Analytika / Marketing).
- * Consent Mode v2 defaulty (denied) a gtag G-92253QFBNX zůstávají inline v každém HTML;
- * malý inline skript tamtéž při uloženém souhlasu synchronně zavolá gtag('consent','update').
+ * Consent Mode v2 defaulty (denied) a gtag stub zůstávají inline v každém HTML; vlastní gtag.js (G-92253QFBNX)
+ * se od 30. 11. 2026 (#470) načítá až po souhlasu s analytikou = Basic Consent Mode (window.tmxLoadGtag, definováno inline);
+ * malý inline skript tamtéž při uloženém souhlasu synchronně zavolá gtag('consent','update') a gtag.js načte.
  * Úložiště: localStorage 'tmx-consent-v2' = {"a":0|1,"m":0|1,"t":<timestamp>}.
  * Migrace: 'tmx-consent-v1'='granted' → analytika zůstává zapnutá, lišta se ukáže znovu (nový účel marketing).
  * Meta pixel (jediné místo, kde se načítá fbevents.js) se načte jen při m=1.
@@ -73,7 +74,12 @@
     W.fbq('init', PIXEL);
     W.fbq('track', 'PageView');
   }
-  function applyA() { gt('consent', 'update', { analytics_storage: 'granted' }); loadClarity(); }
+  function applyA() {
+    gt('consent', 'update', { analytics_storage: 'granted' });
+    /* Basic Consent Mode (30. 11. 2026, #470): gtag.js se stahuje až teď, po souhlasu s analytikou */
+    if (typeof W.tmxLoadGtag === 'function') W.tmxLoadGtag();
+    loadClarity();
+  }
   function applyM() {
     gt('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     loadMeta();
