@@ -546,6 +546,22 @@ function isCzechLead(data, lang, language) {
   return lang === "cz" || l === "cs" || l === "cz" || String(data.country || "").trim().toUpperCase() === "CZ";
 }
 
+/** Slovenský zákazník = jazyk sk (formulář, URL stránky) NEBO country SK. */
+function isSlovakLead(data, lang, language) {
+  const l = String(language || "").toLowerCase();
+  return lang === "sk" || l === "sk" || String(data.country || "").trim().toUpperCase() === "SK";
+}
+
+/**
+ * TAGRA TRUCKER lead (jeden řidič / jedna karta). Formulář žádné pole "product" nenese, proto:
+ * audience=driver, nebo zmínka "trucker" v product/plan/version/src/source_url/message.
+ */
+function isTruckerLead(data, aud) {
+  if (aud === "driver") return true;
+  return ["product", "plan", "version", "src", "source_url", "message"]
+    .some((k) => /trucker/i.test(String(data[k] == null ? "" : data[k])));
+}
+
 /** Maďarský zákazník = lang hu NEBO country HU. */
 function isHungarianLead(data, lang) {
   return lang === "hu" || String(data.country || "").trim().toUpperCase() === "HU";
@@ -798,10 +814,13 @@ exports.handler = async (event) => {
       }
     }
     // ── OSOBNÍ E-MAIL OD IVANA (+24 h, jen fleet, plain text) ──────────
-    // České leady (původní jazyk cs/cz NEBO země CZ) osobní e-mail nedostávají — online ukázku nabízí Ivan jen cizincům.
-    // Rozhoduje původní jazyk leadu, ne LANG_MAP (sk → cs musí dál fungovat).
-    if (aud === "fleet" && isCzechLead(data, lang, language)) {
-      logInfo(`personal-d1 skipped for ${email} (český lead)`);
+    // Neposílá se: českým (cs/cz/CZ) a slovenským (sk/SK) leadům (rozhoduje původní jazyk/země) ani leadům na TAGRA TRUCKER.
+    const skipPersonal = aud !== "fleet" ? null
+      : isTruckerLead(data, aud) ? "TRUCKER"
+      : isCzechLead(data, lang, language) ? "český lead"
+      : isSlovakLead(data, lang, language) ? "slovenský lead" : null;
+    if (aud === "fleet" && skipPersonal) {
+      logInfo(`personal-d1 skipped for ${email} (${skipPersonal})`);
     } else if (aud === "fleet") {
       const scheduledAt = new Date(now + DAY_MS).toISOString();
       try {
