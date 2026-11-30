@@ -7,6 +7,7 @@
  * Jazyky, které tu nejsou, dál posílají staré statické šablony z /try/email-preview/.
  */
 const { renderMail } = require("./render.js");
+const { augmentMail } = require("./conversion.js");   // balíček 126 (#491): den 0 + den 21 fleet
 const EN = require("./content-en.json");
 const I18N = {
   order: require("../../../tools/trial-email-i18n/order.json"),
@@ -70,7 +71,7 @@ for (const [lang, [raw, urls]] of Object.entries(RAW)) CONTENT[lang] = build(raw
 function renderTemplate(name) {
   for (const [lang, c] of Object.entries(CONTENT)) {
     for (const [k, m] of Object.entries(c.mails)) {
-      if (k.replace("{lang}", lang) === name) return { html: renderMail(m, c.common), title: m.title };
+      if (k.replace("{lang}", lang) === name) return { html: renderMail(augmentMail(name, lang, m), c.common), title: m.title };
     }
   }
   return null;
