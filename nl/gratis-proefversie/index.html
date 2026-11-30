@@ -146,6 +146,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <input data-prefill="lang" name="country" type="hidden" value="NL"/>
 <input name="message" type="hidden" value=""/>
 <input name="language" type="hidden" value="nl"/>
+<!-- 30. 11. 2026 (#485): počet vozidel jen pro audience=fleet (try.js ukáže/skryje a při skrytí vypne pole), product se odvozuje z audience -->
+<label class="form-field" id="field-vehicles" hidden="">
+<span class="form-label">Aantal voertuigen</span>
+<select name="vehicles" disabled=""><option value="">Selecteer</option><option value="1">1</option><option value="2">2</option><option value="3–4">3–4</option><option value="5–6">5–6</option><option value="7–20">7–20</option><option value="21+">meer dan 20</option></select><span class="form-hint">Helpt ons u de juiste licentie aan te bevelen.</span>
+</label>
+<input id="product" name="product" type="hidden" value=""/>
 <input id="source_url" name="source_url" type="hidden" value=""/>
 <input id="src" name="src" type="hidden" value=""/>
 <label class="gdpr-check">
@@ -201,7 +207,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/nl/contact/">Contact</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/nl/privacy/">Privacy &amp; cookies</a></span>
 </div>
 </footer>
-<script defer="" src="/try/try.js?v=20261130a"></script>
+<script defer="" src="/try/try.js?v=20261130b"></script>
 <script>
 /* Předá audience + jazyk poděkovací stránce (nativní POST je jinak zahodí). */
 (function () {
