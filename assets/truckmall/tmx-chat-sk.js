@@ -1,4 +1,5 @@
 try{!function(w,d){
+/* v20261130a (30. 11. 2026): bublina nechyta mys, na objednavce bez bubliny a robot se nad souhrnem schova, jinde uhyba tlacitkum. */
 /* tmx-chat-sk.js – chat Jarabot (robot Trucky) pro truckmall.sk, 21. 11. 2026.
    Kontaktní centrum chat.jarabot.com, účet 118, schránka 776 truckmall.sk → robot TRUCKMALL SK (Jarabot 6550).
    Stejný mávající robot jako na tdt.cz / tagra.app (obrázky z tdt.cz).
@@ -8,6 +9,7 @@ function start(){
 var IMG="https://www.tdt.cz/assets/img/chat/";
 var css="#tdt-chat{position:fixed;right:22px;bottom:22px;z-index:2147482000;display:flex;align-items:flex-end;gap:12px;cursor:pointer;border:0;background:none;padding:0;margin:0;font:inherit;font-family:inherit;transition:bottom .35s ease}"
 +"#tdt-chat .lbl{background:#fff;color:#123a6b;font-weight:600;font-size:15px;line-height:1.25;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 6px 24px rgba(16,42,80,.18);margin-bottom:10px;text-align:left;opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap}"
++"#tdt-chat{pointer-events:none}#tdt-chat .av{pointer-events:auto}#tdt-chat.nolbl .lbl{display:none!important}#tdt-chat.tuck{opacity:0;visibility:hidden}#tdt-chat.tuck .av{pointer-events:none}#tdt-chat{transition:bottom .35s ease,opacity .25s ease,visibility .25s}"
 +"#tdt-chat .lbl small{display:block;font-weight:400;color:#4b5b70;font-size:13px}"
 +"#tdt-chat.peek .lbl,#tdt-chat:hover .lbl,#tdt-chat:focus-visible .lbl{opacity:1;transform:none}"
 +"#tdt-chat .av{position:relative;width:96px;height:82px;flex:0 0 96px;transition:transform .2s ease;filter:drop-shadow(0 6px 14px rgba(16,42,80,.30))}"
@@ -34,13 +36,33 @@ b.innerHTML='<span class="lbl">Potrebujete poradiť?<small>Trucky odpovie hneď<
 +'<img class="g" src="'+IMG+'robot-chat-hlava2.webp" alt="" width="96" height="82">'
 +'<img class="e" src="'+IMG+'robot-chat-mrk2.webp" alt="" width="96" height="82">'
 +'<img class="h" src="'+IMG+'robot-chat-paze.webp" alt="" width="96" height="82"></span>';
+var ORDER=!!d.getElementById("OrderMaster")||/\/(objednat|objednavka|objednavka-krok|kosik)/i.test(location.pathname);
+if(ORDER)b.classList.add("nolbl");
 /* bublina s textem jednou za navstevu po 6,5 s, jen na desktopu, na 8 s */
-try{if(w.matchMedia&&w.matchMedia("(min-width:1024px) and (hover:hover)").matches&&!sessionStorage.getItem("tmxChatPeek")){
+try{if(!ORDER&&w.matchMedia&&w.matchMedia("(min-width:1024px) and (hover:hover)").matches&&!sessionStorage.getItem("tmxChatPeek")){
 setTimeout(function(){if(b.classList.contains("open"))return;b.classList.add("peek");try{sessionStorage.setItem("tmxChatPeek","1")}catch(e){}
 setTimeout(function(){b.classList.remove("peek")},8000)},6500)}}catch(e){}
 b.addEventListener("click",function(){b.classList.remove("peek");try{sessionStorage.setItem("tmxChatPeek","1")}catch(e){}
 if(w.$chatwoot&&w.$chatwoot.toggle)w.$chatwoot.toggle();(w.dataLayer=w.dataLayer||[]).push({event:"chat_open"})});
-d.body.appendChild(b)}
+d.body.appendChild(b);avoid(b,ORDER)}
+/* v20261130a: robot nesmi zakryvat tlacitka (Pokracovat v kosiku, Koupit, okna po vlozeni do kosiku).
+   Kdyz pod robotem lezi tlacitko, robot vyjede nad nej; jinak se vrati dolu.
+   V objednavce (kosik, kroky) se robot nad souhrnem objednavky nebo tlacitkem schova a vrati se, az tam neni. */
+function avoid(b,order){
+var SEL="a.button,button,.button,input[type=submit],input[type=button],[role=button]"+(order?",#OrderMaster dc-con.dcRight":""),raf=0,tm=0;
+function hit(x,y){var els=d.elementsFromPoint?d.elementsFromPoint(x,y):[];for(var i=0;i<els.length;i++){var e=els[i];if(e===b||b.contains(e))continue;
+var t=e.closest?e.closest(SEL):null;if(!t||b.contains(t))return null;var r=t.getBoundingClientRect();
+return(r.height>0&&(order||(r.height<160&&r.width<1000)))?r:null}return null}
+function place(){raf=0;var W=w.innerWidth,H=w.innerHeight,sm=W<=600,base=sm?14:22,aw=sm?83:96,ah=sm?71:82,top=H,
+xs=[W-base-aw+8,W-base-aw/2,W-base-8],ys=[H-base-ah+8,H-base-ah/2,H-base-8];
+for(var i=0;i<3;i++)for(var j=0;j<3;j++){var r=hit(xs[i],ys[j]);if(r&&r.top<top)top=r.top}
+var lift=top<H?Math.round(H-top+10-base):0;if(lift>H*.6)lift=Math.round(H*.6);
+if(order){b.classList.toggle("tuck",top<H);return}
+b.style.bottom=lift>0?(base+lift)+"px":""}
+function q(){if(!raf)raf=(w.requestAnimationFrame||setTimeout)(place)}
+w.addEventListener("scroll",q,{passive:true});w.addEventListener("resize",q);w.addEventListener("load",q);
+try{new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!b.contains(m[i].target)){clearTimeout(tm);tm=setTimeout(function(){q();setTimeout(q,450)},120);return}}}).observe(d.body,{childList:true,subtree:true})}catch(e){}
+q();setTimeout(q,800)}
 function ready(){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",mk);else mk()}
 var BASE_URL="https://chat.jarabot.com";
 var have=w.$chatwoot||w.jarabotSDK||d.querySelector('script[src*="/packs/js/sdk.js"]');
