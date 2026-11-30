@@ -23,6 +23,8 @@
  * 9. (8. 11. 2026, F02) Visible localized error messages under the fields,
  *    the role picker and the consent box; the first error is scrolled to the
  *    middle of the screen (not under the fixed header).
+ * 11. (30. 11. 2026, #485) Select `vehicles` (jen fleet; jinak disabled) a skryté
+ *    `product` (trucker/company/control z audience, ?product= má přednost).
  * 10. (9. 11. 2026) After a valid submit the thank-you URL + audience are
  *    stored in localStorage (tagra_trial_v1, no personal data); nav.js shows
  *    returning visitors a "Download again" box instead of the form.
@@ -81,6 +83,42 @@
   updateCompanyVisibility();
   document.querySelectorAll('input[name="audience"]').forEach((radio) => {
     radio.addEventListener('change', updateCompanyVisibility);
+  });
+
+  // ─── 1c. Počet vozidel (jen fleet) + skryté pole product (30. 11. 2026, #485) ───
+  // vehicles: viditelné a odesílané jen pro audience=fleet; jinak je select
+  // disabled (disabled pole FormData ani nativní POST neodešle).
+  // product: trucker / company / control podle audience; ?product= v URL
+  // (CTA odkazy) má přednost, pokud je platné.
+  const PRODUCT_BY_AUD = { driver: 'trucker', fleet: 'company', enforcement: 'control' };
+  const urlProduct = (new URLSearchParams(window.location.search).get('product') || '').toLowerCase();
+  function updateVehiclesAndProduct() {
+    const checked = document.querySelector('input[name="audience"]:checked');
+    const aud = checked ? checked.value : '';
+    const wrap = document.getElementById('field-vehicles');
+    if (wrap) {
+      const isFleet = aud === 'fleet';
+      wrap.hidden = !isFleet;
+      const sel = wrap.querySelector('select[name="vehicles"]');
+      if (sel) {
+        sel.disabled = !isFleet;
+        if (!isFleet) sel.value = '';
+      }
+      if (!isFleet) {
+        const err = wrap.querySelector('.field-error');
+        if (err) err.remove();
+        wrap.classList.remove('has-error');
+      }
+    }
+    const prod = document.getElementById('product');
+    if (prod) {
+      const valid = ['trucker', 'company', 'control'].indexOf(urlProduct) !== -1;
+      prod.value = valid ? urlProduct : (PRODUCT_BY_AUD[aud] || '');
+    }
+  }
+  updateVehiclesAndProduct();
+  document.querySelectorAll('input[name="audience"]').forEach((radio) => {
+    radio.addEventListener('change', updateVehiclesAndProduct);
   });
 
   // ─── 2. Source URL tracking (for admin notification email) ───
@@ -413,6 +451,8 @@ var tagraGuessCountry = (function () {
   f.appendChild(hidden('company', ''));
   f.appendChild(hidden('message', ''));
   f.appendChild(hidden('country', tagraGuessCountry(lang)));
+  var prodFld = hidden('product', '');
+  f.appendChild(prodFld);
   var srcUrl = hidden('source_url', '');
   var srcFld = hidden('src', '');
   f.appendChild(srcUrl);
@@ -500,6 +540,8 @@ var tagraGuessCountry = (function () {
       (l.p ? ' | landing: ' + l.p + (l.s ? ' src=' + l.s : '') + ' via ' + (l.r || '(direct/internal)') + ' @' + l.t : '') +
       (srcVal ? ' | src: ' + srcVal : '') + ' | method: mobile_send';
     var aud = f.querySelector('input[name="audience"]:checked').value;
+    var urlProd = (new URLSearchParams(location.search).get('product') || '').toLowerCase();
+    prodFld.value = ['trucker', 'company', 'control'].indexOf(urlProd) !== -1 ? urlProd : ({ driver: 'trucker', fleet: 'company', enforcement: 'control' }[aud] || '');
     btn.disabled = true;
     btn.textContent = t.sending;
     fetch('/', {

@@ -388,7 +388,8 @@ function buildLeadSubject({ data, name, aud, lang, prev, count, ignored, ok }) {
   const prefix =
     (ok ? "" : (ignored ? `[chyba: ${ignored}] ` : "[chyba] ")) +
     (isRepeat && !ignored ? `↻ ${count}× ` : "");
-  return `${prefix}TAGRA lead · ${aud} · ${country} · ${name || email || "(bez jména)"}${company ? ` (${company})` : ""}`
+  const vehicles = normalizeVehicles(data.vehicles, aud);
+  return `${prefix}TAGRA lead · ${aud} · ${country}${vehicles ? ` · ${vehicles} vozidel` : ""} · ${name || email || "(bez jména)"}${company ? ` (${company})` : ""}`
     .replace(/[\r\n]+/g, " ");
 }
 
@@ -413,6 +414,8 @@ async function notifyLead(apiKey, { data, name, aud, lang, prev, count, situatio
 
     const extra = [];
     if (isRepeat) extra.push(`<p>Opakovaná registrace (${count}×). První registrace: <b>${escapeHtml(prev.first_at)}</b>, poslední předtím: ${escapeHtml(prev.last_at)}.</p>`);
+    const vehicles = normalizeVehicles(data.vehicles, aud);
+    if (vehicles) extra.push(`<p>Počet vozidel: <b>${escapeHtml(vehicles)}</b></p>`);
     if (!ignored) extra.push(`<p>Zákazník dostal: <b>${escapeHtml(describeSent(situation, aud, result))}</b></p>`);
     else extra.push(`<p>Zákazníkovi nebylo nic odesláno — ${escapeHtml(ignored)}.</p>`);
 
@@ -552,11 +555,31 @@ function isSlovakLead(data, lang, language) {
   return lang === "sk" || l === "sk" || String(data.country || "").trim().toUpperCase() === "SK";
 }
 
+const VALID_PRODUCTS = ["trucker", "company", "control"];
+const VALID_VEHICLES = ["1", "2", "3–4", "5–6", "7–20", "21+"];
+
+/** Platné product z formuláře, jinak "" (pak se použije heuristika). */
+function normalizeProduct(v) {
+  const p = String(v == null ? "" : v).trim().toLowerCase();
+  return VALID_PRODUCTS.includes(p) ? p : "";
+}
+
+/** Počet vozidel jen pro fleet a jen z povolených hodnot (jinak ""). */
+function normalizeVehicles(v, aud) {
+  if (aud !== "fleet") return "";
+  const x = String(v == null ? "" : v).trim().replace(/[-\u2012\u2013\u2014]/g, "–");
+  return VALID_VEHICLES.includes(x) ? x : "";
+}
+
 /**
  * TAGRA TRUCKER lead (jeden řidič / jedna karta). Formulář žádné pole "product" nenese, proto:
  * audience=driver, nebo zmínka "trucker" v product/plan/version/src/source_url/message.
  */
 function isTruckerLead(data, aud) {
+  // 30. 11. 2026 (#485): formulář nese skryté pole product (trucker/company/control) – má přednost.
+  // Heuristika níže zůstává jako záložní (staré stránky v cache, mobilní box bez pole).
+  const prod = normalizeProduct(data && data.product);
+  if (prod) return prod === "trucker";
   if (aud === "driver") return true;
   return ["product", "plan", "version", "src", "source_url", "message"]
     .some((k) => /trucker/i.test(String(data[k] == null ? "" : data[k])));
@@ -858,6 +881,8 @@ exports.handler = async (event) => {
     count,
     audience: aud,
     lang,
+    product: normalizeProduct(data.product) || (prev && prev.product) || "",
+    vehicles: normalizeVehicles(data.vehicles, aud) || (prev && prev.vehicles) || "",
     welcome_ids: [...(prev ? prev.welcome_ids || [] : []), ...(result.welcome ? [result.welcome] : [])],
     audiences: [...new Set([...prevAudiences, ...(sendWelcome ? [aud] : [])])],
     sequenced: [...new Set([...prevSequenced, ...(scheduleSeq ? [aud] : [])])],
