@@ -186,6 +186,8 @@
       lang: doc.documentElement.lang,
       src: box ? box.getAttribute('data-src') : ''
     }, true);
+    // 132/A: „Pošlete tip šéfovi“ – mailto s odkazem na firemní stránku
+    if (a.getAttribute('data-cta') === 'boss') track('send_to_boss', { position: a.getAttribute('data-bridge'), lang: doc.documentElement.lang }, true);
   }, true);
   onReady(function () {
     if (!('IntersectionObserver' in W)) return;
