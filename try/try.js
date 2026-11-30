@@ -516,13 +516,22 @@ var tagraGuessCountry = (function () {
         if (!sessionStorage.getItem(KEY)) {
           sessionStorage.setItem(KEY, '1');
           var ai = sessionStorage.getItem('tagra_ai_source') || 'none';
-          if (typeof window.gtag === 'function') {
+          // Basic Consent Mode (#470): gtag.js existuje až po souhlasu s analytikou; souhlas udělený později se doposílá 1×
+          var gaSent = false;
+          var sendGa = function () {
+            if (gaSent || typeof window.gtag !== 'function') return;
+            if (typeof window.tmxLoadGtag === 'function' && !window.tmxGaOn) return;
+            gaSent = true;
             window.gtag('event', 'generate_lead', {
               audience: aud, page_language: lang, src: srcVal, ai_source: ai,
               landing_page: l.p || '', landing_referrer: l.r || '',
               form_variant: 'mobile-send', method: 'mobile_send'
             });
-          }
+          };
+          sendGa();
+          if (!gaSent) document.addEventListener('tmx-consent', function onC(ev) {
+            if (ev.detail && ev.detail.a) { document.removeEventListener('tmx-consent', onC); sendGa(); }
+          });
           if (typeof window.tmxFbq === 'function') window.tmxFbq('track', 'Lead', { content_name: aud });
           if (typeof window.clarity === 'function') {
             window.clarity('event', 'trial_lead');

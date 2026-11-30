@@ -17,19 +17,19 @@
     gtag('set','url_passthrough',false);
   </script>
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX"></script>
 <script>
     gtag('js', new Date());
     gtag('config','G-92253QFBNX');
   </script>
 <!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
 <script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
 (function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
 if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
-for(var k in u){gtag('consent','update',u);break;}}catch(e){}})();
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261123a"></script>
+<script defer src="/assets/js/consent.js?v=20261130a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <title>Tachograf w busie powyżej 2,5 t: przepisy 2026 i kary | TAGRA</title>
@@ -159,7 +159,7 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
 }
-</script>  <script defer src="/assets/js/nav.js?v=20261125a"></script><script defer src="/assets/js/analytics.js?v=20261123a"></script>
+</script>  <script defer src="/assets/js/nav.js?v=20261130a"></script><script defer src="/assets/js/analytics.js?v=20261123a"></script>
 <noscript><style>.anim-up,.fly-left,.fly-right{opacity:1!important;transform:none!important}</style></noscript><script defer="" src="/assets/js/mobile-bridge.js?v=20261115a"></script>
 </head>
 <body class="art-page">
