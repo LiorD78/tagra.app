@@ -3,6 +3,7 @@
  * Texty: followup-fleet-texty.json (EN master + crew překlady; klíče a_subject, a_body).
  * E-mail A je PLAIN TEXT (žádné HTML, obrázky ani sledovací pixely), aby působil osobně.
  */
+const { safeFirstName } = require("./safe-name.js");
 const TEXTS = require("./followup-fleet-texty.json");
 
 // Kód jazyka v trial-email.js → klíč v JSONu; co v JSONu není → en. (sk/cs leady se osobní e-mail neposílá, viz trial-email.js.)
@@ -38,7 +39,7 @@ const CLOSING = {
 /** @returns {{subject:string, text:string, textLang:string}} */
 function buildPersonalFollowup(lang, fullName) {
   const tl = textLang(lang);
-  const first = String(fullName || "").trim().split(/\s+/)[0] || "";
+  const first = safeFirstName(fullName); // 132/E: jen písmena, max. 30 znaků
   const greeting = GREETING[tl][first ? 0 : 1].replace("{NAME}", first);
   let body = TEXTS[tl].a_body;
   if (!body.startsWith("{first_line_greeting}")) throw new Error(`a_body (${tl}) nezačíná {first_line_greeting}`);

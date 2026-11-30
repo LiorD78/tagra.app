@@ -87,6 +87,7 @@
 
 const { buildPersonalFollowup } = require("../lib/tagra-email/personal-followup.js");
 const { applyLead } = require("../lib/tagra-email/conversion.js");
+const { safeFirstName } = require("../lib/tagra-email/safe-name.js");
 
 const RESEND_API    = "https://api.resend.com/emails";
 const TEMPLATE_BASE = "https://tagra.app/try/email-preview";
@@ -241,8 +242,9 @@ function firstName(fullName) {
  *   "Kedves {NAME}, hogy halad …"       → "Tisztelt Ügyfelünk! Hogy halad …"
  */
 function fillName(html, fullName) {
-  const first = String(fullName || "").trim().split(/\s+/)[0] || "";
-  if (first) return html.replaceAll("{NAME}", first);
+  // 132/E: jméno z veřejného formuláře – jen písmena, max. 30 znaků, HTML-escapované
+  const first = safeFirstName(fullName);
+  if (first) return html.replaceAll("{NAME}", escapeHtml(first));
   return html
     .replace(/Kedves \{NAME\},\s*(\S)/g, (m, c) => "Tisztelt Ügyfelünk! " + c.toUpperCase())
     .replace(/,\s*\{NAME\}/g, "")
@@ -343,6 +345,55 @@ async function getLeadStore(event) {
     logError(`Blobs unavailable: ${e.message}`);
     return null;
   }
+}
+
+// ── RATE LIMIT (132/E, 30. 11. 2026) ────────────────────────────────
+const RL_STORE   = "trial-ratelimit";
+const RL_PER_IP  = 20;   // různých e-mailů za hodinu z jedné IP (Netlify webhook / Make / prohlížeč)
+const RL_GLOBAL  = 60;   // různých e-mailů za hodinu celkem (běžně jednotky za den)
+
+/** @returns {string|null} důvod blokace, nebo null */
+async function rateLimit(event, emailKey) {
+  let store;
+  try {
+    const blobs = require("@netlify/blobs");
+    if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
+    store = blobs.getStore(RL_STORE);
+  } catch (e) { logError(`RL Blobs unavailable: ${e.message}`); return null; }
+  const h = event.headers || {};
+  const ip = String(h["x-nf-client-connection-ip"] || (h["x-forwarded-for"] || "").split(",")[0] || "unknown").trim();
+  const bucket = new Date().toISOString().slice(0, 13); // YYYY-MM-DDTHH
+  const check = async (key, limit) => {
+    try {
+      const cur = (await store.get(key, { type: "json" })) || { emails: [] };
+      if (cur.emails.includes(emailKey)) return false;
+      if (cur.emails.length >= limit) return true;
+      cur.emails.push(emailKey);
+      await store.setJSON(key, cur);
+      return false;
+    } catch (e) { logError(`RL Blobs failed (${key}): ${e.message}`); return false; }
+  };
+  if (await check(`ip-${ip.replace(/[^0-9a-f.:]/gi, "_")}-${bucket}`, RL_PER_IP)) return `IP ${ip} > ${RL_PER_IP}/h`;
+  if (await check(`all-${bucket}`, RL_GLOBAL)) return `celkem > ${RL_GLOBAL}/h`;
+  return null;
+}
+
+/** Jedna notifikace Liborovi za hodinu, když se limit poprvé překročí. */
+const rlNotified = new Set();
+async function notifyRateLimit(apiKey, reason, email, data) {
+  const bucket = new Date().toISOString().slice(0, 13);
+  if (!apiKey || rlNotified.has(bucket)) return;
+  rlNotified.add(bucket);
+  try {
+    await sendViaResend(apiKey, {
+      from: NOTIFY_FROM,
+      to: [process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT],
+      subject: `[chyba] tagra.app trial-email: překročen limit (${reason})`,
+      html: `<p>Funkce trial-email zablokovala odeslání zkušebních e-mailů – podezření na zneužití formuláře.</p>` +
+            `<p>Důvod: <b>${escapeHtml(reason)}</b><br>Poslední zablokovaná adresa: ${escapeHtml(email)}<br>` +
+            `source_url: ${escapeHtml(data.source_url || "")}</p><p>Další blokace v této hodině se už nehlásí.</p>`,
+    }, `trial-rl-${bucket}`);
+  } catch (e) { logError(`RL notify failed: ${e.message}`); }
 }
 
 async function readLead(store, key) {
@@ -735,6 +786,16 @@ exports.handler = async (event) => {
   if (DISPOSABLE_DOMAINS.includes(emailDomain)) {
     logInfo(`Ignored: disposable domain (${emailDomain})`);
     return { statusCode: 200, body: "Ignored: disposable domain" };
+  }
+
+  // 132/E: ochrana proti zneužití (funkce je veřejná – volá ji webhook Netlify Forms
+  // i Make scénář FB Instant Form). Max. RL_PER_IP různých e-mailů za hodinu z jedné IP
+  // a RL_GLOBAL celkem; opakování stejného e-mailu se nepočítá. Chyba Blobs = fail-open.
+  const rl = await rateLimit(event, emailKey);
+  if (rl) {
+    logError(`Ignored: rate limit (${rl})`);
+    await notifyRateLimit(apiKey, rl, email, data);
+    return { statusCode: 200, body: "Ignored: rate limit" };
   }
 
   if (!apiKey) {

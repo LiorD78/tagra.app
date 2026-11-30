@@ -235,7 +235,13 @@
   });
 
   var errs = 0;
+  // 132/E (30. 11. 2026): GA4 js_error za 28 dní = jen cizí šum (rozšíření prohlížeče, most WebView
+  // ve FB/IG prohlížeči, cross-origin „Script error.", prázdná zpráva). Hlásit jen chyby našich skriptů.
+  var NOISE = /^(script error\.?|undefined|null|\[object \w+\])$|runtime\.sendMessage|java object is gone|extension|webkit-masked-url|resizeobserver loop|cancell?ed|aborterror|load failed|failed to fetch|networkerror/i;
   function jsErr(msg, src) {
+    msg = String(msg == null ? '' : msg).trim(); src = String(src || '');
+    if (!msg || NOISE.test(msg)) return;
+    if (src && src !== '(promise)' && !/^https?:\/\/(www\.)?tagra\.app\//.test(src) && src.indexOf('/') !== 0) return;
     if (errs >= 5) return; errs++;
     track('js_error', { message: cut(String(msg), 80), source_file: cut(String(src || '').split('?')[0].split('/').pop(), 60) });
   }
