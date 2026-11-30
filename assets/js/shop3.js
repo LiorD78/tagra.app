@@ -1,4 +1,4 @@
-/* TAGRA Shop layer 3 v1.25 (30. 11. 2026: pokladna – předvyplnění země podle jazyka shopu, country()) | v1.24 (26. 11. 2026: z hlavičky pryč řádky jazyků podpory – hdrLines/hdrWait/openChat/SL_CSS, klíče phone_langs/chat_line; contact_lang zůstává; přepínač jazyků je ve shop2.js v3.5) | v1.23 (25. 11. 2026: 90 RO – SL.ro; child ?v= fleet 16, variant 9, cro 6, dev 6, ai 6) | v1.22 (24. 11. 2026: 89 NL – SL.nl; child ?v= fleet 15, variant 8, cro 5, dev 5, ai 5) | v1.21 (22. 11. 2026: 82 FR – jazyky podpory SL.fr) | v1.20 (22. 11. 2026: 82 FR – child ?v= fleet 13, variant 7, cro 4, dev 4, ai 4) | v1.19 (21. 11. 2026: IT formal address "nella Sua lingua", "E-mail e chat") | v1.18 (21. 11. 2026: 79-3 IT – child ?v= fleet 12, variant 6, cro 3, dev 3, ai 3) | v1.17 (21. 11. 2026: support languages – phone EN/CZ/SK + email/chat in customer's language in header (phone_langs, chat_line opens Jarabot) and on contact page (contact_lang)) | v1.16 (21. 11. 2026: shop-schema.js v3 – sku/url/brand/mpn also found nested in the DOM) | v1.15 (21. 11. 2026: shop-schema.js v2 – shippingRate 0.00, smart card reader as HW) | v1.14 (21. 11. 2026: loads shop-schema.js v1 – Organization JSON-LD on every page, brand/mpn/return policy microdata + category root on product pages) | v1.13 (21. 11. 2026: contact page laid out as cards – sales/support + company details side by side, company table with left-aligned one-line labels, return address as a note, smaller cards for CZ/SK, Hungary, authorities; wider content on that page; empty Shoptet "Discussion" hidden under all info pages) | v1.12 (21. 11. 2026: language switcher – Shoptet's fixed language name "Język polski" shown as "Polski", like the other one-word names Deutsch/English/Magyar/Español) | v1.11 (13. 11. 2026: loads shop-video.js v1 on product pages – DOWNLOAD BOX II S video instead of the still) | v1.10 (10. 11. 2026: loads shop-ai.js v1 – AI assistant in TAGRA III block on the homepage and TAGRA 1/2/4/6/MAX product pages) | v1.9 (9. 11. 2026: loads shop-dev.js v1 on every page – nav: green field only on the current item; Download devices: featured DOWNLOAD BOX II S, comparison, reviews, DKV LIVE callout) | v1.8 (8. 11. 2026: loads shop-cro.js v1 on every page – sticky buy bar, quote, add-to-cart panel, cart note, 404/search; fleet calculator v1.8, switcher v1.2) | v1.7 (7. 11. 2026: version switcher also on TAGRA TRUCKER / TRUCKER 2, fleet calculator v1.5) | v1.6 (7. 11. 2026: animovany robot v paticce) | v1.5 – program screenshots in a MacBook frame (like TRUCKMALL mac-stage) (3. 11. 2026); v1.3 loads the fleet calculator on the homepage; v1.4 loads the version switcher on TAGRA product pages; v1.5 Safari plays the coffee video in the first carousel card (6. 11. 2026) */
+/* TAGRA Shop layer 3 v1.26 (30. 11. 2026: pokladna – předvolba telefonu podle země objednávky / jazyka shopu, phonePrefix()) | v1.25 (30. 11. 2026: pokladna – předvyplnění země podle jazyka shopu, country()) | v1.24 (26. 11. 2026: z hlavičky pryč řádky jazyků podpory – hdrLines/hdrWait/openChat/SL_CSS, klíče phone_langs/chat_line; contact_lang zůstává; přepínač jazyků je ve shop2.js v3.5) | v1.23 (25. 11. 2026: 90 RO – SL.ro; child ?v= fleet 16, variant 9, cro 6, dev 6, ai 6) | v1.22 (24. 11. 2026: 89 NL – SL.nl; child ?v= fleet 15, variant 8, cro 5, dev 5, ai 5) | v1.21 (22. 11. 2026: 82 FR – jazyky podpory SL.fr) | v1.20 (22. 11. 2026: 82 FR – child ?v= fleet 13, variant 7, cro 4, dev 4, ai 4) | v1.19 (21. 11. 2026: IT formal address "nella Sua lingua", "E-mail e chat") | v1.18 (21. 11. 2026: 79-3 IT – child ?v= fleet 12, variant 6, cro 3, dev 3, ai 3) | v1.17 (21. 11. 2026: support languages – phone EN/CZ/SK + email/chat in customer's language in header (phone_langs, chat_line opens Jarabot) and on contact page (contact_lang)) | v1.16 (21. 11. 2026: shop-schema.js v3 – sku/url/brand/mpn also found nested in the DOM) | v1.15 (21. 11. 2026: shop-schema.js v2 – shippingRate 0.00, smart card reader as HW) | v1.14 (21. 11. 2026: loads shop-schema.js v1 – Organization JSON-LD on every page, brand/mpn/return policy microdata + category root on product pages) | v1.13 (21. 11. 2026: contact page laid out as cards – sales/support + company details side by side, company table with left-aligned one-line labels, return address as a note, smaller cards for CZ/SK, Hungary, authorities; wider content on that page; empty Shoptet "Discussion" hidden under all info pages) | v1.12 (21. 11. 2026: language switcher – Shoptet's fixed language name "Język polski" shown as "Polski", like the other one-word names Deutsch/English/Magyar/Español) | v1.11 (13. 11. 2026: loads shop-video.js v1 on product pages – DOWNLOAD BOX II S video instead of the still) | v1.10 (10. 11. 2026: loads shop-ai.js v1 – AI assistant in TAGRA III block on the homepage and TAGRA 1/2/4/6/MAX product pages) | v1.9 (9. 11. 2026: loads shop-dev.js v1 on every page – nav: green field only on the current item; Download devices: featured DOWNLOAD BOX II S, comparison, reviews, DKV LIVE callout) | v1.8 (8. 11. 2026: loads shop-cro.js v1 on every page – sticky buy bar, quote, add-to-cart panel, cart note, 404/search; fleet calculator v1.8, switcher v1.2) | v1.7 (7. 11. 2026: version switcher also on TAGRA TRUCKER / TRUCKER 2, fleet calculator v1.5) | v1.6 (7. 11. 2026: animovany robot v paticce) | v1.5 – program screenshots in a MacBook frame (like TRUCKMALL mac-stage) (3. 11. 2026); v1.3 loads the fleet calculator on the homepage; v1.4 loads the version switcher on TAGRA product pages; v1.5 Safari plays the coffee video in the first carousel card (6. 11. 2026) */
 (function(){
   var l=document.createElement('link');l.rel='stylesheet';l.href='https://tagra.app/assets/css/shop3.css?v=2';document.head.appendChild(l);
   var MB='https://wuswoaicjtuodzmrjwgf.supabase.co/storage/v1/object/public/site/tagra-shop/mac/tagra3-mac-';
@@ -102,6 +102,33 @@
     ss('tgsCtryDone','1');
     s.value=want;s.dispatchEvent(new Event('change',{bubbles:true}));
   }
+  /* v1.26: pokladna, krok „Informacje o Tobie“ – předvolba telefonu (komponenta Shoptetu s vlajkami) podle země objednávky, fallback podle jazyka shopu. Jen když je telefon prázdný a zákazník předvolbu sám neměnil. Používá stejný klik na vlajku jako člověk. */
+  var PH_LANG={pl:'PL',hu:'HU',de:'DE',fr:'FR',it:'IT',es:'ES',nl:'NL',ro:'RO'};
+  function phonePrefix(){
+    if(document.documentElement.__tgsPh)return;
+    var tries=0,iv=setInterval(function(){
+      var sel=document.querySelector('select.js-phone-code'),ph=document.getElementById('phone'),fl=document.querySelector('.country-flags.initialized');
+      if(!sel||!ph){if(++tries>3)clearInterval(iv);return;}
+      if(!fl){if(++tries>25)clearInterval(iv);return;}
+      clearInterval(iv);
+      document.documentElement.__tgsPh=1;
+      var touch=function(e){var t=e.target;if(e.isTrusted&&t&&t.closest&&(t.closest('.country-flags')||t.closest('select.js-phone-code')))ss('tgsPhTouched','1');};
+      document.addEventListener('click',touch,true);document.addEventListener('change',touch,true);
+      if(ss('tgsPhTouched'))return;
+      if((ph.value||'').replace(/\s/g,''))return;
+      var byId={};[].forEach.call(sel.options,function(o){try{var j=JSON.parse(o.value);byId[j.countryId]=j.countryCode;}catch(e){}});
+      var cs=document.getElementById('deliveryCountryId')||document.getElementById('billCountryId');
+      var iso=(cs&&byId[cs.value])||PH_LANG[(document.documentElement.getAttribute('lang')||'en').toLowerCase().split(/[-_]/)[0]];
+      if(!iso)return;
+      var cur=document.querySelector('.country-flag.selected'),cc='';try{cc=JSON.parse(sel.value).countryCode;}catch(e){}
+      if(cc===iso&&cur&&cur.getAttribute('data-rel')===iso)return;
+      var f=document.querySelector('.country-flag[data-rel="'+iso+'"]');
+      if(!f)return;
+      if(!(cur&&cur.getAttribute('data-rel')===iso))f.click();
+      var now='';try{now=JSON.parse(sel.value).countryCode;}catch(e){}
+      if(now!==iso){[].forEach.call(sel.options,function(o){try{if(JSON.parse(o.value).countryCode===iso)sel.value=o.value;}catch(e){}});sel.dispatchEvent(new Event('change',{bubbles:true}));}
+    },400);
+  }
   /* v1.13: info pages – hide Shoptet's empty "Discussion" block; contact page laid out as cards (works in every language, uses the page's own h2/ul/table/p) */
   var CT_CSS='.content-inner.tgs-info>h2,.content-inner.tgs-info>.discussionContainer{display:none!important}'
     +'.content-inner.tgs-ct-wide{max-width:1178px}'
@@ -168,6 +195,6 @@
     else{n=document.createElement('p');if(anchor&&anchor!==tel&&anchor.parentNode)anchor.parentNode.insertBefore(n,anchor.nextSibling);else card.appendChild(n);}
     n.textContent=txt;n.setAttribute('data-tgs-sl','contact_lang');
   }
-  function run(){langs();country();info();contactLang();dev();imgs();gallery();zoom();topsellers();fleet();variant();cro();robot();ai();vid();schema();if(document.body&&document.body.classList.contains('type-index'))vfix();}
+  function run(){langs();country();phonePrefix();info();contactLang();dev();imgs();gallery();zoom();topsellers();fleet();variant();cro();robot();ai();vid();schema();if(document.body&&document.body.classList.contains('type-index'))vfix();}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
