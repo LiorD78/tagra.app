@@ -25,7 +25,7 @@ $m=[regex]::Matches($z,$re)
 if($m.Count -ne 1){'STOP: sekce v zaloze '+$m.Count+'x';exit 1}
 $bez=$z.Remove($m[0].Index,$m[0].Length)
 if((N $bez) -ne (N $cur)){'STOP: aktualni obsah editoru se lisi od zalohy bez sekce (nekdo menil a153) - nic nevkladat';exit 1}
-if((C $cur 'INSTALACE50') -ne 0){'STOP: sekce akce uz v editoru je';exit 1}
+if((C $cur 'data-copy="INSTALACE50"') -ne 0){'STOP: sekce akce uz v editoru je';exit 1}
 $js='<script type="text/javascript">(function(){var s=document.querySelector(''section[aria-label="'+$lbl+'"]'');if(!s)return;var d=new Date("2026-12-01T00:00:00+01:00").getTime();function h(){if(Date.now()>=d){s.style.display="none";return true}return false}if(!h()){var i=setInterval(function(){if(h())clearInterval(i)},60000)}})();</script>'
 $sec=$m[0].Value
 $pos=$sec.LastIndexOf('</section>')+10
