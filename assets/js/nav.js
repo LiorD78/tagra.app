@@ -386,7 +386,12 @@
     // 2. trial_cta_click + trial_download
     document.addEventListener('click', function (e) {
       var t = trialLink(e.target);
-      if (t) track('trial_cta_click', { page_path: location.pathname, cta_target: t.u.pathname, page_type: type });
+      if (t) {
+        var ev = { page_path: location.pathname, cta_target: t.u.pathname, page_type: type };
+        var pos = t.a.getAttribute('data-cta-position'); // top/mid u pilotních CTA v článcích (#471)
+        if (pos) ev.cta_position = pos;
+        track('trial_cta_click', ev);
+      }
       var dl = e.target.closest ? e.target.closest('#downloadBtn, [data-track="trial_download"]') : null;
       if (dl) {
         track('trial_download', { product: /Trucker/i.test(dl.href) ? 'trucker' : (/TAGRA_eu\.zip/i.test(dl.href) ? 'tagra_current' : 'tagra') });
