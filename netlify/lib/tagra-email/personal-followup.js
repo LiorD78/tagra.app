@@ -1,13 +1,12 @@
 /**
- * Osobní e-mail od Ivana 24 h po stažení zkušebky (jen audience=fleet) + odstavec
- * do e-mailu dne 21 (zbývá 9 dní). Issue truckmall-ops#478, 30. 11. 2026.
- * Texty: followup-fleet-texty.json (EN master + crew překlady; klíče a_subject, a_body, b).
+ * Osobní e-mail od Ivana 24 h po stažení zkušebky (jen audience=fleet). Issue truckmall-ops#478, 30. 11. 2026.
+ * Texty: followup-fleet-texty.json (EN master + crew překlady; klíče a_subject, a_body).
  * E-mail A je PLAIN TEXT (žádné HTML, obrázky ani sledovací pixely), aby působil osobně.
  */
 const TEXTS = require("./followup-fleet-texty.json");
 
-// Kód jazyka v trial-email.js → klíč v JSONu. Co v JSONu není (sk) → en.
-const LANG_MAP = { cz: "cs", gr: "el" };
+// Kód jazyka v trial-email.js → klíč v JSONu. sk → cs (Ivan mluví česky i slovensky); co v JSONu není → en.
+const LANG_MAP = { cz: "cs", sk: "cs", gr: "el" };
 const textLang = (lang) => {
   const k = LANG_MAP[lang] || lang;
   return TEXTS[k] && k !== "_meta" ? k : "en";
@@ -48,9 +47,4 @@ function buildPersonalFollowup(lang, fullName) {
   return { subject: TEXTS[tl].a_subject, text: body, textLang: tl };
 }
 
-/** Odstavec B (žádost o prodloužení) pro e-mail dne 21; text daného jazyka, sk → en. */
-function dayTwentyOneParagraph(lang) {
-  return TEXTS[textLang(lang)].b;
-}
-
-module.exports = { buildPersonalFollowup, dayTwentyOneParagraph, textLang };
+module.exports = { buildPersonalFollowup, textLang };
