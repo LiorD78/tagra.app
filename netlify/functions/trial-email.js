@@ -540,6 +540,12 @@ function formatBudapestCs(iso) {
   }).format(date);
 }
 
+/** Český zákazník = jazyk cs/cz (formulář, URL stránky) NEBO country CZ. */
+function isCzechLead(data, lang, language) {
+  const l = String(language || "").toLowerCase();
+  return lang === "cz" || l === "cs" || l === "cz" || String(data.country || "").trim().toUpperCase() === "CZ";
+}
+
 /** Maďarský zákazník = lang hu NEBO country HU. */
 function isHungarianLead(data, lang) {
   return lang === "hu" || String(data.country || "").trim().toUpperCase() === "HU";
@@ -792,7 +798,11 @@ exports.handler = async (event) => {
       }
     }
     // ── OSOBNÍ E-MAIL OD IVANA (+24 h, jen fleet, plain text) ──────────
-    if (aud === "fleet") {
+    // České leady (původní jazyk cs/cz NEBO země CZ) osobní e-mail nedostávají — online ukázku nabízí Ivan jen cizincům.
+    // Rozhoduje původní jazyk leadu, ne LANG_MAP (sk → cs musí dál fungovat).
+    if (aud === "fleet" && isCzechLead(data, lang, language)) {
+      logInfo(`personal-d1 skipped for ${email} (český lead)`);
+    } else if (aud === "fleet") {
       const scheduledAt = new Date(now + DAY_MS).toISOString();
       try {
         const p = buildPersonalFollowup(lang, name);
