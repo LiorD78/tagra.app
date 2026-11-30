@@ -15,6 +15,12 @@
  *               s nabídkou 20min online schůzky — viz personal-followup.js, issue #478.
  *               Všechny jazyky (sk → en); From Ivan Szabó, BCC ivan.szabo@tdt.cz.
  *               Plánuje se v bloku "scheduleSeq" jen jednou na lead+publikum.
+ *   #7  +32 dní   (od 30. 11. 2026, JEN fleet, balíček 126 / issue truckmall-ops#491) „Proč jste nekoupili?“
+ *               – plain-text anketa 2 dny po konci zkušebky. Resend plánuje max. 30 dní dopředu, proto ho
+ *               neplánuje tahle funkce, ale denní trial-why-cron → trial-why?sweep=1 nad stavem leadů v Blobs
+ *               (pole email, fleet_at, why_sent níže).
+ *   Den 0 a den 21 pro fleet (od 30. 11. 2026, #491): šablona nese značky <!--c126:…--> a applyLead()
+ *               dosadí doporučení licence podle pole vehicles (#485) a odkaz na podklady pro schválení nákupu.
  *   (číslování = názvy šablon: email2 D3, email4 D7, email3 D21, email5 D28)
  *   CZ/SK: beze změny jen email2 D3 + email3 D25 ("za 5 dní"); email4/email5
  *   se pro cz/sk neplánují (skipLangs, daysByLang) — rozhodnutí 22. 11. 2026.
@@ -80,6 +86,7 @@
  */
 
 const { buildPersonalFollowup } = require("../lib/tagra-email/personal-followup.js");
+const { applyLead } = require("../lib/tagra-email/conversion.js");
 
 const RESEND_API    = "https://api.resend.com/emails";
 const TEMPLATE_BASE = "https://tagra.app/try/email-preview";
@@ -760,6 +767,9 @@ exports.handler = async (event) => {
                       && (situation === "new" || situation === "new-audience");
 
   const result = { welcome: null, scheduled: [], failed: [] };
+  // #491: doporučení licence (den 0) a ?k= v odkazu na podklady (den 21) podle počtu vozidel
+  const vehiclesNorm = normalizeVehicles(data.vehicles, aud) || (prev && prev.vehicles) || "";
+  const personalize = (html) => fillName(applyLead(html, lang, aud === "fleet" ? vehiclesNorm : ""), name);
 
   // ── KOPIE PRO RUKON (maďarský zákazník, 8. 11. 2026) ────────────────
   // Navíc k zákaznickým mailům; opakování do 60 min se partnerovi nehlásí.
@@ -781,7 +791,7 @@ exports.handler = async (event) => {
         to: [email],
         reply_to: replyTo,
         subject,
-        html: fillName(html, name),
+        html: personalize(html),
         tags: [
           { name: "campaign", value: "trial-signup" },
           { name: "audience", value: aud },
@@ -819,7 +829,7 @@ exports.handler = async (event) => {
           to: [email],
           reply_to: replyTo,
           subject,
-          html: fillName(html, name),
+          html: personalize(html),
           scheduled_at: scheduledAt,
           tags: [
             { name: "campaign", value: step.campaign },
@@ -886,6 +896,11 @@ exports.handler = async (event) => {
     welcome_ids: [...(prev ? prev.welcome_ids || [] : []), ...(result.welcome ? [result.welcome] : [])],
     audiences: [...new Set([...prevAudiences, ...(sendWelcome ? [aud] : [])])],
     sequenced: [...new Set([...prevSequenced, ...(scheduleSeq ? [aud] : [])])],
+    // #491: pro anketu „Proč jste nekoupili?“ (trial-why) – adresa, země a začátek fleet zkušebky
+    email: email.toLowerCase(),
+    country: String(data.country || (prev && prev.country) || "").trim().toUpperCase().slice(0, 8),
+    fleet_at: (prev && prev.fleet_at) || (scheduleSeq && aud === "fleet" ? nowIso : undefined),
+    why_sent: prev ? prev.why_sent : undefined,
   });
 
   // ── INTERNÍ NOTIFIKACE — max. 1 na lead, nikdy obě varianty ──────────

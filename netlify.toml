@@ -69,3 +69,8 @@
 # Sezónní hero video: každých 10 min zkontroluje tagra.app, tdt.cz a tdt.sk a po změně období spustí build hook (env HERO_HOOK_*)
 [functions."hero-season-check"]
   schedule = "*/10 * * * *"
+
+# Anketa „Proč jste nekoupili?“ (balíček 126, #491): denně 07:23 UTC fleet leadům 2 dny po konci zkušebky,
+# v pondělí navíc týdenní souhrn odpovědí (Libor + kopie Ivanovi). Logika v trial-why.js.
+[functions."trial-why-cron"]
+  schedule = "23 7 * * *"
