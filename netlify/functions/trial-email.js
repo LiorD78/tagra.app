@@ -11,6 +11,10 @@
  *   #3  +7 dní    (email4, od 22. 11. 2026) doporučení licence – ceny shopu, 1. rok v ceně
  *   #4  +21 dní   (email3) "zkušební verze končí za 9 dní"
  *   #5  +28 dní   (email5) "zbývají 2 dny"
+ *   #1b +24 h     (od 30. 11. 2026, JEN audience=fleet) osobní plain-text e-mail od Ivana
+ *               s nabídkou 20min online schůzky — viz personal-followup.js, issue #478.
+ *               Všechny jazyky (sk → en); From Ivan Szabó, BCC ivan.szabo@tdt.cz.
+ *               Plánuje se v bloku "scheduleSeq" jen jednou na lead+publikum.
  *   (číslování = názvy šablon: email2 D3, email4 D7, email3 D21, email5 D28)
  *   CZ/SK: beze změny jen email2 D3 + email3 D25 ("za 5 dní"); email4/email5
  *   se pro cz/sk neplánují (skipLangs, daysByLang) — rozhodnutí 22. 11. 2026.
@@ -75,6 +79,8 @@
  * (Dřív, od 13. 10. 2026, tu chodily jen chyby.)
  */
 
+const { buildPersonalFollowup } = require("../lib/tagra-email/personal-followup.js");
+
 const RESEND_API    = "https://api.resend.com/emails";
 const TEMPLATE_BASE = "https://tagra.app/try/email-preview";
 
@@ -94,6 +100,11 @@ const FOLLOWUP_SCHEDULE = [
   { mail: "email3", days: 21, campaign: "trial-followup-3",   idPrefix: "trial3", daysByLang: { cz: 25, sk: 25 } },
   { mail: "email5", days: 28, campaign: "trial-followup-d28", idPrefix: "trial5", skipLangs: ["cz", "sk"] },
 ];
+
+// Osobní e-mail od Ivana (+24 h, fleet). BCC, ať Ivan vidí, komu odešel.
+const PERSONAL_FROM     = "Ivan Szabó <sales@tagra.app>";
+const PERSONAL_REPLY_TO = ["sales@tagra.app", "ivan.szabo@tdt.cz"];
+const PERSONAL_BCC      = ["ivan.szabo@tdt.cz"];
 
 // Publika, kterým sekvence běží. Enforcement úmyslně chybí — viz hlavička.
 const SEQUENCE_AUDIENCES = ["fleet", "driver"];
@@ -778,6 +789,32 @@ exports.handler = async (event) => {
         // Jeden neúspěšný krok nesmí shodit další ani uvítací mail.
         result.failed.push(step.mail);
         logError(`${step.mail} scheduling failed for ${email}: ${e.message}`);
+      }
+    }
+    // ── OSOBNÍ E-MAIL OD IVANA (+24 h, jen fleet, plain text) ──────────
+    if (aud === "fleet") {
+      const scheduledAt = new Date(now + DAY_MS).toISOString();
+      try {
+        const p = buildPersonalFollowup(lang, name);
+        const sent = await sendViaResend(apiKey, {
+          from: PERSONAL_FROM,
+          to: [email],
+          reply_to: PERSONAL_REPLY_TO,
+          bcc: PERSONAL_BCC,
+          subject: p.subject,
+          text: p.text,
+          scheduled_at: scheduledAt,
+          tags: [
+            { name: "campaign", value: "trial-personal-d1" },
+            { name: "audience", value: aud },
+            { name: "language", value: lang },
+          ],
+        }, `trial6-${emailKey}-${lang}-${aud}`);
+        result.scheduled.push({ mail: "personal-d1", at: scheduledAt, id: sent.id });
+        logInfo(`personal-d1 scheduled for ${email} at ${scheduledAt} (id=${sent.id}, text=${p.textLang})`);
+      } catch (e) {
+        result.failed.push("personal-d1");
+        logError(`personal-d1 scheduling failed for ${email}: ${e.message}`);
       }
     }
   } else if (sendWelcome) {
