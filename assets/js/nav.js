@@ -257,7 +257,9 @@
       try {
         var aud = f.querySelector('input[name="audience"]');
         var lng = f.querySelector('input[name="language"]');
-        if (window.tagraTrackLead) window.tagraTrackLead('quick-mail', aud ? aud.value : '', lng ? lng.value : '', srcVal);
+        // most v článku (details.br-mail): method=bridge (#470, 1. 12. 2026); ostatní rychlé formuláře beze změny
+        var viaBridge = f.closest && f.closest('details.br-mail') ? 'bridge' : '';
+        if (window.tagraTrackLead) window.tagraTrackLead('quick-mail', aud ? aud.value : '', lng ? lng.value : '', srcVal, viaBridge);
       } catch (x) { /* měření nesmí hlásit chybu odeslání */ }
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -343,7 +345,8 @@
   function gaOn() { return typeof window.tmxLoadGtag !== 'function' || !!window.tmxGaOn; }
   function sessGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sessSet(k) { try { sessionStorage.setItem(k, '1'); } catch (e) { /* bez guardu */ } }
-  window.tagraTrackLead = function (variant, audience, lang, src) {
+  // method (volitelné): bridge = details.br-mail v článku, mobile_bridge = mobile-bridge.js (send-link); bez něj parametry beze změny
+  window.tagraTrackLead = function (variant, audience, lang, src, method) {
     var KEY = 'tagra_lead_tracked_' + variant, KEYG = KEY + '_ga';
     var l = landing();
     var ai = 'none';
@@ -352,10 +355,12 @@
     function sendGa() {
       if (sessGet(KEYG) || !gaOn()) return;
       sessSet(KEYG);
-      track('generate_lead', {
+      var p = {
         audience: audience || '', page_language: lang || '', src: src || '', ai_source: ai,
         landing_page: l.p || '', landing_referrer: l.r || '', form_variant: variant
-      });
+      };
+      if (method) p.method = method;
+      track('generate_lead', p);
     }
     if (!gaOn()) {
       document.addEventListener('tmx-consent', function onC(e) {
