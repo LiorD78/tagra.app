@@ -47,7 +47,9 @@ function recoHtml(lang, vehicles) {
   const c = L(lang);
   if (!c) return "";
   const t = tierForVehicles(vehicles);
-  if (t) return esc(fill(c.t.day0_reco, { vehicles: String(vehicles).replace(/[-‒—]/g, "–"), name: t.name, price: money(c, t.price) }));
+  // 126a: 1 vozidlo → jednotné číslo (day0_reco_one), jinak day0_reco
+  const one = String(vehicles == null ? "" : vehicles).trim() === "1";
+  if (t) return esc(fill(one && c.t.day0_reco_one ? c.t.day0_reco_one : c.t.day0_reco, { vehicles: String(vehicles).replace(/[-‒—]/g, "–"), name: t.name, price: money(c, t.price) }));
   // věta je v tmavě modré kartě → světlý odkaz jako onNavy() v render.js
   const a = `<a href="${esc(c.selector_url)}" style="color:#8cc3ff;">${esc(c.selector_url.replace(/^https:\/\//, ""))}</a>`;
   return esc(c.t.day0_reco_fallback).replace("{link}", a);
