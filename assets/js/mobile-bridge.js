@@ -3,7 +3,7 @@
    A) „Pošlete si odkaz do PC": e-mail → /.netlify/functions/send-link (po první sekci a na konci článku).
    B) TRUCKER box (data-tr="1" na <script>): tlačítko do shopu, měření shop_click s cta_position=mobile_trucker
       zajišťuje analytics.js přes data-cta.
-   GA4: mobile_bridge_view (jednou), mobile_bridge_submit (po úspěchu). Jen gtag – Consent Mode v2 se respektuje,
+   GA4: mobile_bridge_view (jednou), mobile_bridge_submit + generate_lead method=mobile_bridge (po úspěchu, od 1. 12. 2026). Jen gtag – Consent Mode v2 se respektuje,
    bez souhlasu gtag nic neodešle. Žádné cookies, e-mail se do GA nikdy neposílá.
    Texty doslova z brain/fronta/2026-11-15-42-mobil-i18n.json. */
 (function () {
@@ -187,6 +187,8 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         box.classList.add('is-done'); msg.textContent = t.mb_ok;
         ev('mobile_bridge_submit', { page_language: lang, page_path: location.pathname, position: pos });
+        // send-link zakládá lead (notifikace + HU kopie pro Rukon) → i GA4 generate_lead, 1× za session, jen se souhlasem (nav.js, #470)
+        try { if (W.tagraTrackLead) W.tagraTrackLead('mobile-bridge', '', lang, location.pathname, 'mobile_bridge'); } catch (x) {}
       }).catch(function () { btn.disabled = false; msg.textContent = t.mb_err; });
     });
     if (io) io.observe(box);
