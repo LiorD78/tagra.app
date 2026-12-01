@@ -732,8 +732,10 @@ exports.isHungarianLead = isHungarianLead;
 // TRIAL_AUTH_MODE: "enforce" = neověřené volání → 401; cokoli jiného = jen log
 // (bezpečné nasazení: nejdřív log, ověřit oba zdroje, pak enforce).
 function verifyCaller(event) {
-  // Netlify Lambda režim má limit 4 KB na všechny env proměnné → JWS secret sdílený s tdt-trial-email.
-  const jwsSecret = process.env.TRIAL_WEBHOOK_SECRET || process.env.TDT_WEBHOOK_SECRET;
+  // Netlify Lambda režim má limit 4 KB na všechny env proměnné → jeden klíč TRIAL_MAKE_KEY slouží
+  // i jako JWS secret webhooku tagra-trial (zkouší se i TRIAL_WEBHOOK_SECRET a TDT_WEBHOOK_SECRET).
+  const jwsSecrets = [process.env.TRIAL_WEBHOOK_SECRET, process.env.TRIAL_MAKE_KEY, process.env.TDT_WEBHOOK_SECRET].filter(Boolean);
+  const jwsSecret = jwsSecrets[0];
   const makeKey   = process.env.TRIAL_MAKE_KEY;
   const h = {};
   for (const [k, v] of Object.entries(event.headers || {})) h[k.toLowerCase()] = v;
@@ -746,15 +748,17 @@ function verifyCaller(event) {
   }
   const sig = h["x-webhook-signature"];
   if (jwsSecret && sig) {
-    try {
-      const claims = jwt.verify(sig, jwsSecret, { issuer: "netlify", algorithms: ["HS256"] });
-      const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64") : Buffer.from(event.body || "", "utf8");
-      const hash = crypto.createHash("sha256").update(raw).digest("hex");
-      if (claims.sha256 !== hash) return { ok: false, why: "nesouhlasí sha256 těla" };
-      return { ok: true, via: "netlify-forms" };
-    } catch (e) {
-      return { ok: false, why: `neplatný podpis: ${e.message}` };
+    let lastErr = "";
+    for (const secret of jwsSecrets) {
+      try {
+        const claims = jwt.verify(sig, secret, { issuer: "netlify", algorithms: ["HS256"] });
+        const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64") : Buffer.from(event.body || "", "utf8");
+        const hash = crypto.createHash("sha256").update(raw).digest("hex");
+        if (claims.sha256 !== hash) return { ok: false, why: "nesouhlasí sha256 těla" };
+        return { ok: true, via: "netlify-forms" };
+      } catch (e) { lastErr = e.message; }
     }
+    return { ok: false, why: `neplatný podpis: ${lastErr}` };
   }
   return { ok: false, why: "chybí podpis i klíč" };
 }
@@ -774,7 +778,7 @@ async function recordAuth(event, auth) {
 exports.handler = async (event) => {
   if (event.httpMethod === "GET" && (event.queryStringParameters || {}).auth === "status") {
     const out = { mode: process.env.TRIAL_AUTH_MODE || "log",
-      configured: { netlify_forms_jws: !!(process.env.TRIAL_WEBHOOK_SECRET || process.env.TDT_WEBHOOK_SECRET), make_key: !!process.env.TRIAL_MAKE_KEY } };
+      configured: { netlify_forms_jws: !!(process.env.TRIAL_WEBHOOK_SECRET || process.env.TRIAL_MAKE_KEY || process.env.TDT_WEBHOOK_SECRET), make_key: !!process.env.TRIAL_MAKE_KEY } };
     try {
       const blobs = require("@netlify/blobs");
       if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
