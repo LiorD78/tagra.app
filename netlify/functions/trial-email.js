@@ -87,6 +87,8 @@
 
 const { buildPersonalFollowup } = require("../lib/tagra-email/personal-followup.js");
 const { applyLead } = require("../lib/tagra-email/conversion.js");
+const crypto = require("crypto");
+const jwt = require("jsonwebtoken");
 const { safeFirstName } = require("../lib/tagra-email/safe-name.js");
 
 const RESEND_API    = "https://api.resend.com/emails";
@@ -722,9 +724,53 @@ exports.buildRukonTrialEmail = buildRukonTrialEmail;
 exports.buildLeadSubject = buildLeadSubject;
 exports.isHungarianLead = isHungarianLead;
 
+// ── OVĚŘENÍ VOLAJÍCÍHO (132/E, 1. 12. 2026) ────────────────────────────
+// Funkci smí spustit jen (a) webhook Netlify Forms podepsaný JWS (hlavička
+// X-Webhook-Signature, HS256, secret TRIAL_WEBHOOK_SECRET = „JWS secret token“
+// v nastavení outgoing webhooku), nebo (b) Make scénář 8898195 (FB Instant Form)
+// s hlavičkou X-Tagra-Key = TRIAL_MAKE_KEY. Hodnoty jen v Netlify env, nikdy v repu.
+// TRIAL_AUTH_MODE: "enforce" = neověřené volání → 401; cokoli jiného = jen log
+// (bezpečné nasazení: nejdřív log, ověřit oba zdroje, pak enforce).
+function verifyCaller(event) {
+  const jwsSecret = process.env.TRIAL_WEBHOOK_SECRET;
+  const makeKey   = process.env.TRIAL_MAKE_KEY;
+  const h = {};
+  for (const [k, v] of Object.entries(event.headers || {})) h[k.toLowerCase()] = v;
+  if (!jwsSecret && !makeKey) return { ok: false, why: "ověření nenastaveno (chybí TRIAL_WEBHOOK_SECRET i TRIAL_MAKE_KEY)" };
+  const key = h["x-tagra-key"];
+  if (makeKey && key) {
+    const a = Buffer.from(String(key)), b = Buffer.from(makeKey);
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) return { ok: true, via: "make" };
+    return { ok: false, why: "neplatný X-Tagra-Key" };
+  }
+  const sig = h["x-webhook-signature"];
+  if (jwsSecret && sig) {
+    try {
+      const claims = jwt.verify(sig, jwsSecret, { issuer: "netlify", algorithms: ["HS256"] });
+      const raw = event.isBase64Encoded ? Buffer.from(event.body || "", "base64") : Buffer.from(event.body || "", "utf8");
+      const hash = crypto.createHash("sha256").update(raw).digest("hex");
+      if (claims.sha256 !== hash) return { ok: false, why: "nesouhlasí sha256 těla" };
+      return { ok: true, via: "netlify-forms" };
+    } catch (e) {
+      return { ok: false, why: `neplatný podpis: ${e.message}` };
+    }
+  }
+  return { ok: false, why: "chybí podpis i klíč" };
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
+  }
+
+  const auth = verifyCaller(event);
+  if (auth.ok) {
+    logInfo(`auth ok (${auth.via})`);
+  } else if (process.env.TRIAL_AUTH_MODE === "enforce") {
+    logError(`auth REJECTED: ${auth.why}`);
+    return { statusCode: 401, body: "Unauthorized" };
+  } else {
+    logError(`auth WOULD REJECT (mode=${process.env.TRIAL_AUTH_MODE || "log"}): ${auth.why}`);
   }
 
   let payload;
