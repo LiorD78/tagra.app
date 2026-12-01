@@ -758,12 +758,36 @@ function verifyCaller(event) {
   return { ok: false, why: "chybí podpis i klíč" };
 }
 
+// Poslední výsledek ověření podle zdroje (Blobs "trial-auth"), bez tajných hodnot.
+// GET ?auth=status ukáže časy posledního ok / odmítnutí – kontrola před TRIAL_AUTH_MODE=enforce.
+async function recordAuth(event, auth) {
+  try {
+    const blobs = require("@netlify/blobs");
+    if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
+    const st = blobs.getStore("trial-auth");
+    const key = auth.ok ? `ok-${auth.via}` : "reject";
+    await st.setJSON(key, { at: new Date().toISOString(), why: auth.ok ? undefined : auth.why });
+  } catch (e) { logError(`auth status not saved: ${e.message}`); }
+}
+
 exports.handler = async (event) => {
+  if (event.httpMethod === "GET" && (event.queryStringParameters || {}).auth === "status") {
+    const out = { mode: process.env.TRIAL_AUTH_MODE || "log",
+      configured: { netlify_forms_jws: !!process.env.TRIAL_WEBHOOK_SECRET, make_key: !!process.env.TRIAL_MAKE_KEY } };
+    try {
+      const blobs = require("@netlify/blobs");
+      if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
+      const st = blobs.getStore("trial-auth");
+      for (const k of ["ok-netlify-forms", "ok-make", "reject"]) out[k] = await st.get(k, { type: "json" });
+    } catch (e) { out.error = e.message; }
+    return { statusCode: 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(out) };
+  }
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
   const auth = verifyCaller(event);
+  await recordAuth(event, auth);
   if (auth.ok) {
     logInfo(`auth ok (${auth.via})`);
   } else if (process.env.TRIAL_AUTH_MODE === "enforce") {
