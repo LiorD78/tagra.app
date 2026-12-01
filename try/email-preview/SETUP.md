@@ -49,13 +49,13 @@ In Netlify dashboard for `tagra-eu`:
 - Event: **New form submission**
 - Form: **tagra-trial**
 - URL: `https://tagra.app/.netlify/functions/trial-email`
-- **JWS secret token:** same value as env `TRIAL_WEBHOOK_SECRET` (since 1 Dec 2026, package 132/E)
+- **JWS secret token:** same value as env `TDT_WEBHOOK_SECRET` (shared with tdt-trial-email; Lambda mode limits all env vars to 4 KB, so no extra var) – since 1 Dec 2026, package 132/E
 - Save
 
 ### Step 5b. Caller verification (132/E, 1 Dec 2026)
 
 `trial-email` accepts only (a) the Netlify Forms webhook signed with JWS (`X-Webhook-Signature`,
-secret `TRIAL_WEBHOOK_SECRET`) or (b) the Make scenario 8898195 (FB Instant Form) sending header
+secret `TRIAL_WEBHOOK_SECRET`, falls back to `TDT_WEBHOOK_SECRET`) or (b) the Make scenario 8898195 (FB Instant Form) sending header
 `X-Tagra-Key` = `TRIAL_MAKE_KEY`. Values live only in Netlify env (functions, production) and in
 the Make HTTP module, never in the repo. `TRIAL_AUTH_MODE=enforce` rejects unverified calls with 401;
 any other value only logs `auth WOULD REJECT`. Switch to `enforce` after both sources log `auth ok`.

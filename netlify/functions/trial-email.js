@@ -732,7 +732,8 @@ exports.isHungarianLead = isHungarianLead;
 // TRIAL_AUTH_MODE: "enforce" = neověřené volání → 401; cokoli jiného = jen log
 // (bezpečné nasazení: nejdřív log, ověřit oba zdroje, pak enforce).
 function verifyCaller(event) {
-  const jwsSecret = process.env.TRIAL_WEBHOOK_SECRET;
+  // Netlify Lambda režim má limit 4 KB na všechny env proměnné → JWS secret sdílený s tdt-trial-email.
+  const jwsSecret = process.env.TRIAL_WEBHOOK_SECRET || process.env.TDT_WEBHOOK_SECRET;
   const makeKey   = process.env.TRIAL_MAKE_KEY;
   const h = {};
   for (const [k, v] of Object.entries(event.headers || {})) h[k.toLowerCase()] = v;
@@ -773,7 +774,7 @@ async function recordAuth(event, auth) {
 exports.handler = async (event) => {
   if (event.httpMethod === "GET" && (event.queryStringParameters || {}).auth === "status") {
     const out = { mode: process.env.TRIAL_AUTH_MODE || "log",
-      configured: { netlify_forms_jws: !!process.env.TRIAL_WEBHOOK_SECRET, make_key: !!process.env.TRIAL_MAKE_KEY } };
+      configured: { netlify_forms_jws: !!(process.env.TRIAL_WEBHOOK_SECRET || process.env.TDT_WEBHOOK_SECRET), make_key: !!process.env.TRIAL_MAKE_KEY } };
     try {
       const blobs = require("@netlify/blobs");
       if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
