@@ -403,12 +403,26 @@
         clar('event', 'trial_download');
         metaTrack('trackCustom', 'TrialDownload');
         if (window.tagraDownloadNote) window.tagraDownloadNote(dl);
+        /* 3. 12. 2026: počítadlo stažení na serveru (/dl/, bez cookies a bez identifikátoru) —
+           GA4 vidí jen návštěvníky se souhlasem (~40 %), tohle vidí všechny kliky. */
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/dl/?beacon=1&m=web&l=' +
+              encodeURIComponent((document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase()) +
+              '&p=' + (/TAGRA_eu\.zip/i.test(dl.href) ? 'eu' : 'iii'));
+          }
+        } catch (eB) { /* počítadlo nesmí rozbít stažení */ }
       }
     });
 
     // 3. thanks stránka hlavního formuláře (inline skript stránky už proběhl)
     var dlBtn = document.getElementById('downloadBtn');
     var qs = new URLSearchParams(location.search);
+    /* 3. 12. 2026: příchod z e-mailu na telefonu (/dl/ sem přesměruje místo stahování ZIPu) —
+       rovnou ukázat poznámku, že TAGRA běží na Windows. setTimeout: tagraDownloadNote vzniká níž. */
+    if (dlBtn && qs.get('from') === 'email' && !/Windows/i.test(navigator.userAgent || '')) {
+      setTimeout(function () { if (window.tagraDownloadNote) window.tagraDownloadNote(dlBtn); }, 0);
+    }
     /* again=1: návrat přes box „Už máte zkušební verzi“ (trialMemory) — není to nový lead (9. 11. 2026) */
     if (dlBtn && !window.tagraThanksRedirect && qs.get('again') !== '1') {  /* tagraThanksRedirect: /try/thanks/ právě přesměrovává na lokální poděkování */
       var enf = document.getElementById('thanksEnforcement');

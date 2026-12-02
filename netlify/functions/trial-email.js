@@ -286,6 +286,21 @@ function normalizeEmailForKey(email) {
   return String(email || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "-");
 }
 
+// ── MĚŘENÝ ODKAZ KE STAŽENÍ (3. 12. 2026) ─────────────────────────────
+// E-maily vedly rovnou na ZIP na tdt.cz, takže po formuláři nebylo vidět, kdo si program stáhl.
+// Odkaz teď jde přes https://tagra.app/dl/ (netlify/functions/dl.js): zapíše klik a přesměruje
+// (počítač → ZIP, telefon → děkovací stránka). V URL není e-mail, jen pseudonymní klíč (HMAC).
+function dlKeyFor(email) {
+  const secret = process.env.TRIAL_MAKE_KEY || process.env.TDT_WEBHOOK_SECRET || "tagra-dl";
+  return crypto.createHmac("sha256", secret).update(String(email || "").trim().toLowerCase()).digest("hex").slice(0, 20);
+}
+const DL_LINK_RE = /https:\/\/www\.tdt\.cz\/download\/TAGRA_(III|eu)\.zip/g;
+function trackDownloadLinks(html, { key, mail, lang, aud }) {
+  const m = String(mail || "x").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "x";
+  return String(html).replace(DL_LINK_RE, (all, which) =>
+    `https://tagra.app/dl/?k=${key}&amp;m=${m}&amp;l=${lang}&amp;a=${aud}&amp;p=${which === "III" ? "iii" : "eu"}`);
+}
+
 /**
  * Rozhoduje první výskyt jazykového segmentu zleva v source_url.
  * Viz LANG_URL_SEGMENTS výše. Bez shody vrací null (fallback na "en").
@@ -905,7 +920,10 @@ exports.handler = async (event) => {
   const result = { welcome: null, scheduled: [], failed: [] };
   // #491: doporučení licence (den 0) a ?k= v odkazu na podklady (den 21) podle počtu vozidel
   const vehiclesNorm = normalizeVehicles(data.vehicles, aud) || (prev && prev.vehicles) || "";
-  const personalize = (html) => fillName(applyLead(html, lang, aud === "fleet" ? vehiclesNorm : ""), name);
+  const dlKey = dlKeyFor(email);
+  const personalize = (html, mailTag) => trackDownloadLinks(
+    fillName(applyLead(html, lang, aud === "fleet" ? vehiclesNorm : ""), name),
+    { key: dlKey, mail: mailTag, lang, aud });
 
   // ── KOPIE PRO RUKON (maďarský zákazník, 8. 11. 2026) ────────────────
   // Navíc k zákaznickým mailům; opakování do 60 min se partnerovi nehlásí.
@@ -927,7 +945,7 @@ exports.handler = async (event) => {
         to: [email],
         reply_to: replyTo,
         subject,
-        html: personalize(html),
+        html: personalize(html, "1"),
         tags: [
           { name: "campaign", value: "trial-signup" },
           { name: "audience", value: aud },
@@ -965,7 +983,7 @@ exports.handler = async (event) => {
           to: [email],
           reply_to: replyTo,
           subject,
-          html: personalize(html),
+          html: personalize(html, step.mail),
           scheduled_at: scheduledAt,
           tags: [
             { name: "campaign", value: step.campaign },
@@ -1037,6 +1055,7 @@ exports.handler = async (event) => {
     country: String(data.country || (prev && prev.country) || "").trim().toUpperCase().slice(0, 8),
     fleet_at: (prev && prev.fleet_at) || (scheduleSeq && aud === "fleet" ? nowIso : undefined),
     why_sent: prev ? prev.why_sent : undefined,
+    dl_key: dlKey,   // 3. 12. 2026: spojení zájemce s kliky na /dl/ (jen pseudonymní klíč)
   });
 
   // ── INTERNÍ NOTIFIKACE — max. 1 na lead, nikdy obě varianty ──────────
