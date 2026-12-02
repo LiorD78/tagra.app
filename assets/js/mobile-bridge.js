@@ -130,6 +130,21 @@
     es: 'https://shop.tagra.app/es/tagra-trucker/', it: 'https://shop.tagra.app/it/tagra-trucker/', fr: 'https://shop.tagra.app/fr/tagra-trucker/', nl: 'https://shop.tagra.app/nl/tagra-trucker/', ro: 'https://shop.tagra.app/ro/tagra-trucker/' };
   var shopHref = SHOP[lang] || SHOP.en;
   var shopNote = SHOP[lang] ? '' : ' (EN)';
+  /* 3. 12. 2026: fakta do TRUCKER boxu – doslova převzaté crew překlady, žádný nový text:
+     p = cena (e-mail zkušebky email4-driver, krok 1), d = doprava (e-mail fleet, box o zařízeních),
+     w = druhá věta mb_title (TAGRA běží na Windows – ať si nikdo nekoupí program, který nemá kde spustit). */
+  var TF = {
+    en: {"p":"€49 excl. VAT, first year and a USB card reader included","d":"Delivery to all EU countries is free.","w":"TAGRA runs on a Windows PC."},
+    de: {"p":"49 € zzgl. MwSt., erstes Jahr und USB-Kartenleser inklusive","d":"Die Lieferung in alle EU-Länder ist kostenlos.","w":"TAGRA läuft auf einem Windows-PC."},
+    pl: {"p":"49 € netto, pierwszy rok i czytnik kart USB w cenie","d":"Dostawa do wszystkich krajów UE jest bezpłatna.","w":"TAGRA działa na komputerze z Windows."},
+    hu: {"p":"49 € + ÁFA, az első évvel és egy USB-s kártyaolvasóval együtt","d":"A kiszállítás az EU minden országába ingyenes.","w":"A TAGRA Windows PC-n fut."},
+    el: {"p":"49 € χωρίς ΦΠΑ, με το πρώτο έτος και μια συσκευή ανάγνωσης καρτών USB να περιλαμβάνονται","d":"Η παράδοση σε όλες τις χώρες της ΕΕ είναι δωρεάν.","w":"Το TAGRA λειτουργεί σε υπολογιστή με Windows."},
+    it: {"p":"49 € IVA esclusa, primo anno e lettore di carte USB inclusi","d":"La consegna è gratuita in tutti i paesi dell’UE.","w":"TAGRA funziona su PC Windows."},
+    fr: {"p":"49 € HT, première année et lecteur de cartes USB inclus","d":"La livraison est gratuite dans tous les pays de l’UE.","w":"TAGRA fonctionne sur PC Windows."},
+    nl: {"p":"€ 49 excl. btw, inclusief het eerste jaar en een USB-kaartlezer","d":"Levering in alle EU-landen is gratis.","w":"TAGRA werkt op een Windows-pc."},
+    ro: {"p":"49 € fără TVA, primul an și un cititor de carduri USB incluse","d":"Livrarea este gratuită în toate țările UE.","w":"TAGRA rulează pe un PC cu Windows."}
+  };
+  var tf = TX[lang] ? TF[lang] : TF.en;
   var main = D.getElementById('main-content');
   if (!main) return;
 
@@ -195,11 +210,21 @@
     return box;
   }
 
-  function trucker() {
-    var box = el('aside', { 'class': 'mb mb-tr', 'data-cta': 'mobile_trucker', 'aria-label': t.tr_title });
+  var viewedT = false;
+  var ioT = ('IntersectionObserver' in W) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting && !viewedT) { viewedT = true; ev('mobile_trucker_view', { page_language: lang, page_path: location.pathname }); ioT.disconnect(); }
+    });
+  }, { threshold: 0.5 }) : null;
+
+  function trucker(pos) {
+    var box = el('aside', { 'class': 'mb mb-tr', 'data-cta': 'mobile_trucker', 'data-mb': pos || 'end', 'aria-label': t.tr_title });
     box.appendChild(el('h3', {}, t.tr_title));
     box.appendChild(el('p', {}, t.tr_text));
+    if (tf) box.appendChild(el('p', { style: 'font-weight:600;color:#0b2c4a' }, tf.p + '. ' + tf.d));
     box.appendChild(el('a', { 'class': 'mb-btn', href: shopHref, rel: 'noopener' }, t.tr_btn + shopNote));
+    if (tf) box.appendChild(el('p', { 'class': 'mb-note', style: 'margin-top:10px' }, tf.w));
+    if (ioT) ioT.observe(box);
     return box;
   }
 
@@ -222,7 +247,11 @@
     if (D.querySelector('.mb-bridge')) return;
     var first = sections[0], last = sections[sections.length - 1];
     var wrapFirst = el('div', { 'class': 'container art-body' });
-    wrapFirst.appendChild(bridge('first'));
+    /* 3. 12. 2026 (board 3/3): na stránkách pro řidiče (data-tr="1") je první mobilní výzva nákup
+       TRUCKER + čtečka v shopu – na telefonu jde koupit hned, Windows program stáhnout nejde.
+       „Pošlete si odkaz do PC" zůstává na konci článku. Dřív: most první (94 zobrazení → 1 odeslání
+       za 28 dní), TRUCKER až na konci. Stránky bez data-tr beze změny. */
+    wrapFirst.appendChild(wantTrucker ? trucker('first') : bridge('first'));
     var holderFirst = el('section', { 'class': 'band' }); holderFirst.appendChild(wrapFirst);
     place(first, holderFirst, false);
     var holderEnd = el('section', { 'class': 'band' });
