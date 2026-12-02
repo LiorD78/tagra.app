@@ -85,21 +85,15 @@ async function bump(store, key, fn) {
 const inc = (o, k) => { o[k] = (o[k] || 0) + 1; return o; };
 
 async function record(event, hit) {
+  if (hit.m === "test") return;   // zkušební volání při ověřování nasazení se nepočítá
   const store = getStore(event, STORE);
   if (!store) return;
   const now = new Date().toISOString();
   const day = now.slice(0, 10);
-  const jobs = [
-    bump(store, `d/${day}`, (d) => {
-      d.n = (d.n || 0) + 1;
-      if (hit.human) d.h = (d.h || 0) + 1;
-      d.dev = inc(d.dev || {}, hit.dev);
-      d.m = inc(d.m || {}, hit.m || "x");
-      d.l = inc(d.l || {}, hit.l || "x");
-      if (hit.a) d.a = inc(d.a || {}, hit.a);
-      return d;
-    }),
-  ];
+  // Deník kliků: jeden záznam = jeden klíč, údaje jsou přímo v názvu klíče. Žádné čtení a přepis
+  // počítadla, takže se nic neztratí ani při souběhu a zpožděné konzistenci Blobs (ověřeno 3. 12.).
+  const logKey = `h/${day}/${now.slice(11, 19).replace(/:/g, "")}_${hit.dev}_${hit.human ? "h" : "b"}_${hit.m || "x"}_${hit.l || "x"}_${hit.a || "x"}_${(hit.k || "none").slice(0, 8)}_${Math.random().toString(36).slice(2, 6)}`;
+  const jobs = [store.setJSON(logKey, 1)];
   if (hit.k) {
     jobs.push(bump(store, `k/${hit.k}`, (r) => {
       r.first = r.first || now;
@@ -148,11 +142,21 @@ async function readMany(store, keys, size = 25) {
 async function stats(event) {
   const store = getStore(event, STORE);
   if (!store) return json(200, { ok: false, why: "blobs unavailable" });
-  const dayKeys = (await listKeys(store, "d/")).sort().slice(-120);
+  const cutoff = new Date(Date.now() - 120 * 86400000).toISOString().slice(0, 10);
   const days = {};
-  for (const [k, v] of await readMany(store, dayKeys)) if (v) days[k.slice(2)] = v;
-  const leadKeys = await listKeys(store, "k/");
-  return json(200, { ok: true, at: new Date().toISOString(), tracked_leads_with_click: leadKeys.length, days });
+  const leadsAny = new Set(), leadsHuman = new Set();
+  for (const key of await listKeys(store, "h/")) {
+    const [, day, rest] = key.split("/");
+    if (!day || !rest || day < cutoff) continue;
+    const [, dev, hb, m, l, a, k8] = rest.split("_");
+    const d = (days[day] = days[day] || { n: 0, h: 0, dev: {}, m: {}, l: {}, a: {} });
+    d.n += 1;
+    if (hb === "h") d.h += 1;
+    inc(d.dev, dev); inc(d.m, m); inc(d.l, l); inc(d.a, a);
+    if (k8 && k8 !== "none") { leadsAny.add(k8); if (hb === "h") leadsHuman.add(k8); }
+  }
+  const sorted = Object.fromEntries(Object.keys(days).sort().map((k) => [k, days[k]]));
+  return json(200, { ok: true, at: new Date().toISOString(), leads_with_click: leadsAny.size, leads_with_human_click: leadsHuman.size, days: sorted });
 }
 
 async function funnel(event, daysBack) {
