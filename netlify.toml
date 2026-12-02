@@ -10,6 +10,19 @@
   # Trial-email function runs after form submission webhook.
   # Bumped runtime to nodejs20 for native fetch() support.
 
+# Měřený odkaz ke stažení zkušební verze (3. 12. 2026) – netlify/functions/dl.js
+[[redirects]]
+  from = "/dl"
+  to = "/.netlify/functions/dl"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/dl/*"
+  to = "/.netlify/functions/dl"
+  status = 200
+  force = true
+
 # Logo pro HTML e-maily tdt.cz/tdt.sk (PNG z funkce email-logo)
 [[redirects]]
   from = "/assets/img/logo-tdt-email-white.png"
