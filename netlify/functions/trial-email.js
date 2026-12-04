@@ -1056,6 +1056,8 @@ exports.handler = async (event) => {
     fleet_at: (prev && prev.fleet_at) || (scheduleSeq && aud === "fleet" ? nowIso : undefined),
     why_sent: prev ? prev.why_sent : undefined,
     dl_key: dlKey,   // 3. 12. 2026: spojení zájemce s kliky na /dl/ (jen pseudonymní klíč)
+    // 4. 12. 2026: náhodný klíč z formuláře (try.js) – spojení se stažením na děkovací stránce
+    lt: (/^[a-f0-9]{16}$/.test(String(data.lt || "")) ? String(data.lt) : "") || (prev && prev.lt) || undefined,
   });
 
   // ── INTERNÍ NOTIFIKACE — max. 1 na lead, nikdy obě varianty ──────────
