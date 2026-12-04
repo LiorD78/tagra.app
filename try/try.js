@@ -256,6 +256,22 @@
       return;
     }
 
+    // 4b. (4. 12. 2026) Náhodný klíč zájemce „lt“ – spojí zájemce s kliknutím na stažení
+    //     na děkovací stránce (nav.js ho přidá do počítadla /dl/). Žádný e-mail ani jméno.
+    let leadToken = '';
+    try {
+      const ltEl = form.querySelector('input[name="lt"]');
+      if (ltEl) {
+        if (!/^[a-f0-9]{16}$/.test(ltEl.value || '')) {
+          const b = new Uint8Array(8);
+          (window.crypto || window.msCrypto).getRandomValues(b);
+          ltEl.value = Array.prototype.map.call(b, (x) => ('0' + x.toString(16)).slice(-2)).join('');
+        }
+        leadToken = ltEl.value;
+        sessionStorage.setItem('tagra_lt', leadToken);
+      }
+    } catch (x) { /* bez klíče: stažení se počítá jen souhrnně */ }
+
     // 5. Store audience + language for thanks page
     const chosenAudience = form.querySelector('input[name="audience"]:checked')?.value || 'fleet';
     const language = form.querySelector('input[name="language"]')?.value || 'en';
@@ -295,7 +311,8 @@
       localStorage.setItem('tagra_trial_v1', JSON.stringify({
         t: Date.now(),
         u: form.getAttribute('action') || '/try/thanks/',
-        a: chosenAudience
+        a: chosenAudience,
+        k: leadToken
       }));
     } catch (x) { /* private mode / storage blocked — no memory, form works */ }
 

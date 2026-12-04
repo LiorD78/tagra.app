@@ -1,3 +1,10 @@
+/* 4. 12. 2026: klíč zájemce z formuláře (try.js) → spojení kliknutí na stažení se zájemcem. */
+function leadTokenParam() {
+  var t = '';
+  try { t = sessionStorage.getItem('tagra_lt') || ''; } catch (e) { /* nic */ }
+  if (!t) { try { t = (JSON.parse(localStorage.getItem('tagra_trial_v1') || 'null') || {}).k || ''; } catch (e) { /* nic */ } }
+  return /^[a-f0-9]{16}$/.test(t) ? '&t=' + t : '';
+}
 /* TAGRA shared nav behavior — loaded site-wide alongside nav.css.
    Currently handles: click-outside-to-close on the <details class="nav-lang"> dropdown. */
 (function() {
@@ -409,7 +416,7 @@
           if (navigator.sendBeacon) {
             navigator.sendBeacon('/dl/?beacon=1&m=web&l=' +
               encodeURIComponent((document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase()) +
-              '&p=' + (/TAGRA_eu\.zip/i.test(dl.href) ? 'eu' : 'iii'));
+              '&p=' + (/TAGRA_eu\.zip/i.test(dl.href) ? 'eu' : 'iii') + leadTokenParam());
           }
         } catch (eB) { /* počítadlo nesmí rozbít stažení */ }
       }

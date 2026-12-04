@@ -15,6 +15,8 @@
  *        počítadlo kliknutí na tlačítko stažení na webu (bez klíče, bez cookies) → 204.
  *   GET  /dl/?stats=1    souhrn po dnech (jen počty).
  *   GET  /dl/?funnel=1   zájemci za posledních N dní (default 45) × kdo klikl na stažení (jen počty).
+ *        Od 4. 12. 2026 i kliknutí na děkovací stránce: formulář nese náhodný klíč lt (try.js),
+ *        beacon ho pošle jako t, zájemce ho má v záznamu (trial-email.js).
  *
  * Soukromí: klíč k = prvních 20 hex znaků HMAC-SHA256 e-mailu (počítá trial-email.js), e-mail se
  * do URL ani do tohoto úložiště nedostane. Souhrny vracejí jen počty.
@@ -92,10 +94,11 @@ async function record(event, hit) {
   const day = now.slice(0, 10);
   // Deník kliků: jeden záznam = jeden klíč, údaje jsou přímo v názvu klíče. Žádné čtení a přepis
   // počítadla, takže se nic neztratí ani při souběhu a zpožděné konzistenci Blobs (ověřeno 3. 12.).
-  const logKey = `h/${day}/${now.slice(11, 19).replace(/:/g, "")}_${hit.dev}_${hit.human ? "h" : "b"}_${hit.m || "x"}_${hit.l || "x"}_${hit.a || "x"}_${(hit.k || "none").slice(0, 8)}_${Math.random().toString(36).slice(2, 6)}`;
+  const logKey = `h/${day}/${now.slice(11, 19).replace(/:/g, "")}_${hit.dev}_${hit.human ? "h" : "b"}_${hit.m || "x"}_${hit.l || "x"}_${hit.a || "x"}_${(hit.k || hit.t || "none").slice(0, 8)}_${Math.random().toString(36).slice(2, 6)}`;
   const jobs = [store.setJSON(logKey, 1)];
-  if (hit.k) {
-    jobs.push(bump(store, `k/${hit.k}`, (r) => {
+  const ids = [hit.k ? `k/${hit.k}` : "", hit.t ? `t/${hit.t}` : ""].filter(Boolean);
+  for (const id of ids) {
+    jobs.push(bump(store, id, (r) => {
       r.first = r.first || now;
       r.last = now;
       r.n = (r.n || 0) + 1;
@@ -169,12 +172,24 @@ async function funnel(event, daysBack) {
     clicked: 0, clicked_human: 0, clicked_only_mobile: 0, by_audience: {}, by_lang: {}, by_week: {} };
   const recs = (await readMany(leads, keys)).map(([, v]) => v).filter((v) => v && v.first_at && Date.parse(v.first_at) >= cutoff);
   out.leads_total = recs.length;
-  const tracked = recs.filter((r) => r.dl_key);
+  const tracked = recs.filter((r) => r.dl_key || r.lt);
   out.leads_tracked = tracked.length;
-  const clicks = new Map(await readMany(dl, tracked.map((r) => `k/${r.dl_key}`)));
+  out.leads_untracked = recs.length - tracked.length;   // zájemci před 3. 12. 2026 – stažení u nich vidět nejde
+  out.clicked_email = 0; out.clicked_web = 0;
+  const idsOf = (r) => [r.dl_key ? `k/${r.dl_key}` : "", r.lt ? `t/${r.lt}` : ""].filter(Boolean);
+  const clicks = new Map(await readMany(dl, tracked.flatMap(idsOf)));
+  const merge = (r) => {
+    const em = r.dl_key ? clicks.get(`k/${r.dl_key}`) : null, wb = r.lt ? clicks.get(`t/${r.lt}`) : null;
+    if (em) out.clicked_email += 1;
+    if (wb) out.clicked_web += 1;
+    if (!em && !wb) return null;
+    const dev = {};
+    for (const c of [em, wb]) for (const [d, n] of Object.entries((c && c.dev) || {})) dev[d] = (dev[d] || 0) + n;
+    return { h: ((em && em.h) || 0) + ((wb && wb.h) || 0), dev };
+  };
   const cell = (o, k) => (o[k] = o[k] || { leads: 0, clicked: 0, clicked_human: 0 });
   for (const r of tracked) {
-    const c = clicks.get(`k/${r.dl_key}`);
+    const c = merge(r);
     const week = new Date(Date.parse(r.first_at) - ((new Date(r.first_at).getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
     const cells = [cell(out.by_audience, r.audience || "x"), cell(out.by_lang, r.lang || "x"), cell(out.by_week, week)];
     for (const x of cells) x.leads += 1;
@@ -202,6 +217,7 @@ exports.handler = async (event) => {
   const l = pick(q.l, /^[a-z]{2}$/, 2);
   const hit = {
     k: pick(q.k, /^[a-f0-9]{8,40}$/, 40),
+    t: pick(q.t, /^[a-f0-9]{16}$/, 16),   // 4. 12. 2026: klíč zájemce z formuláře (děkovací stránka)
     m: pick(q.m, /^[a-z0-9-]{1,16}$/, 16),
     l,
     a: pick(q.a, /^(fleet|driver|enforcement)$/, 12),
@@ -210,7 +226,7 @@ exports.handler = async (event) => {
   };
 
   if (q.beacon === "1") {
-    hit.k = "";
+    hit.k = "";   // t (klíč zájemce z formuláře) zůstává
     hit.m = "web";
     hit.human = true;
     try { await record(event, hit); } catch (e) { console.log(`[dl] beacon failed: ${e.message}`); }
