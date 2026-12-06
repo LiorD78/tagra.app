@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TAGRA Control – Software para autoridades de control</title>
+<meta content="Software de análisis de datos del tacógrafo para controles en carretera y controles en las instalaciones de las empresas, utilizado por la Policía, Aduanas, Inspecciones de Trabajo y Ministerios de Transporte." name="description"/>
+<meta content="#0b2c4a" name="theme-color"/>
+<link href="/manifest.json" rel="manifest"/>
+<link href="https://tagra.app/es/autoridades-de-control/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="TAGRA Control – Software para autoridades de control" property="og:title"/>
+<meta content="Software profesional de análisis de datos del tacógrafo para controles en carretera y controles en las instalaciones de las empresas. Utilizado por la Policía, Aduanas e Inspecciones de Trabajo de toda Europa Central." property="og:description"/>
+<meta content="https://tagra.app/assets/img/tagra-control-screenshot.webp" property="og:image"/>
+<meta content="TAGRA Control – Interfaz de análisis de tacógrafos digitales para autoridades de control" property="og:image:alt"/>
+<meta content="https://tagra.app/es/autoridades-de-control/" property="og:url"/>
+<meta content="TAGRA" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="TAGRA Control – Software para autoridades de control" name="twitter:title"/>
+<meta content="Software profesional de análisis de datos de tacógrafo para controles en carretera y controles en las instalaciones de las empresas." name="twitter:description"/>
+<meta content="https://tagra.app/assets/img/tagra-control-screenshot.webp" name="twitter:image"/>
+<meta content="TAGRA Control – Interfaz de análisis de tacógrafos digitales para autoridades de control" name="twitter:image:alt"/>
+<link href="/assets/img/favicon.ico" rel="icon"/>
+<style>
+    /* ── Enforcement-specific overrides ── */
+    .enf-hero { background: linear-gradient(180deg,#e8e8ed 0%,#f5f5f7 52%,#ffffff 100%); padding: calc(var(--nav-h, 64px) + 80px) 0 60px; text-align: center; }
+    .enf-hero
+    .enf-hero p.lead { font-size: 20px; color: #515154; max-width: 640px; margin: 0 auto 32px; line-height: 1.55; }
+    .enf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    
+    .btn-cta:hover { background: var(--green-brand); transform: scale(1.02); color: #fff !important; }
+    .btn-cta.btn-blue { background: var(--blue-mid); }
+    .btn-cta.btn-blue:hover { background: var(--blue-dark); }
+
+    /* bento grid */
+    
+    .bc { background:#fff; border-radius: 20px; padding: 32px; border: 1px solid rgba(0,0,0,.08); position: relative; overflow: hidden; }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    .bc.darkfill .bc-title, .bc.darkfill .bc-text, .bc.darkfill p, .bc.darkfill li { color: rgba(255,255,255,.88) !important; }
+    .bc.darkfill .bc-label { color: rgba(255,255,255,.55) !important; }
+    @media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } .bc.s7, .bc.s8, .bc.s12 { grid-column: span 2; } .bc.s4, .bc.s5, .bc.s6 { grid-column: span 1; } }
+    @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .bc { grid-column: span 1 !important; } }
+    .bc-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green-brand); margin-bottom: 6px; display: block; }
+    
+    
+    .bignum { font-size: 110px; font-weight: 800; line-height: 1; color: rgba(19,74,142,.06); position: absolute; bottom: -16px; right: 16px; pointer-events: none; letter-spacing: -.04em; }
+
+    /* ref cards (who uses) */
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 14px; margin-top: 32px; }
+    .ref-card { background: #fff; border-radius: 20px; border: 1.5px solid rgba(0,0,0,.08); padding: 26px 20px; display: flex; flex-direction: column; gap: 4px; position: relative; overflow: hidden; transition: transform .18s, box-shadow .18s, border-color .18s; }
+    .ref-card::before { content: ''; position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .05; pointer-events: none; }
+    .ref-card > * { position: relative; z-index: 1; }
+    .ref-card--cz::before { background-image: url('https://flagcdn.com/w320/cz.png'); }
+    .ref-card--sk::before { background-image: url('https://flagcdn.com/w320/sk.png'); }
+    .ref-card--hu::before { background-image: url('https://flagcdn.com/w320/hu.png'); }
+    .ref-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(19,74,142,.10); border-color: rgba(19,74,142,.3); }
+    .ref-flag { font-size: 28px; line-height: 1; margin-bottom: 4px; }
+    .ref-country { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+    .ref-name { font-size: 17px; font-weight: 800; color: #0b0b0c; line-height: 1.3; }
+    .ref-note { font-size: 14px; color: #515154; margin-top: 4px; line-height: 1.4; }
+
+    /* feats list */
+    
+    
+    
+    .fck::after { content: ''; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center/contain; }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+    .step-card { background: #fff; border-radius: 20px; padding: 28px 24px; border: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column; }
+    .step-card .step-header { min-height: 100px; }
+    /* steps: obrázky stejného formátu + subgrid → čísla, nadpisy, obrázky i texty všech karet na jedné výšce */
+    .step-card .tmx-media-frame { aspect-ratio: 16/9; }
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 769px) {
+        .steps { row-gap: 0; }
+        .step-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+        .step-card .step-header { min-height: 0; }
+      }
+    }
+    .snum { font-size: 44px; font-weight: 800; color: rgba(19,74,142,.15); line-height: 1; margin-bottom: 8px; display: block; letter-spacing: -.02em; }
+    .stit { font-size: 20px; font-weight: 800; color: #0b0b0c; margin-bottom: 8px; display: block; }
+
+    /* reports grid */
+    .reports-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 14px; margin-top: 28px; }
+    .report-item { background: #fff; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); padding: 20px 22px; display: flex; align-items: flex-start; gap: 14px; }
+    .report-icon { font-size: 32px; font-weight: 800; color: rgba(19,74,142,.18); line-height: 1.1; padding-top: 2px; flex-shrink: 0; width: 36px; text-align: center; }
+    .report-label { font-size: 16px; font-weight: 700; color: #0b0b0c; line-height: 1.3; margin-bottom: 4px; display: block; }
+    .report-desc { font-size: 15px; color: #515154; line-height: 1.4; }
+
+    /* legislation table */
+    .leg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    @media (max-width: 600px) { .leg-grid { grid-template-columns: 1fr; } }
+    .leg-item { display: flex; align-items: center; gap: 10px; background: rgba(19,74,142,.04); border-radius: 10px; padding: 12px 16px; font-size: 16px; font-weight: 600; color: #0b2c4a; }
+    .leg-item::before { content: '✓'; font-size: 15px; font-weight: 800; color: var(--green-brand); flex-shrink: 0; }
+
+    /* device card */
+    .device-card { background: linear-gradient(135deg,#eaf3f8 0%,#f5f9fd 100%); border-radius: 20px; border: 1px solid rgba(31,95,166,.12); padding: 36px; display: flex; gap: 36px; align-items: center; margin-top: 32px; }
+    @media (max-width: 768px) { .device-card { flex-direction: column; gap: 24px; } }
+    .device-img { width: 180px; flex-shrink: 0; border-radius: 12px; overflow: hidden; }
+    .device-img img { width: 100%; height: auto; display: block; object-fit: contain; }
+    .device-specs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .dspec { display: flex; gap: 10px; font-size: 16px; }
+    .dspec-k { color: #515154; min-width: 120px; flex-shrink: 0; }
+    .dspec-v { font-weight: 600; color: #0b0b0c; }
+
+    /* training list */
+    .training-list { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
+    .training-list li { padding-left: 20px; position: relative; font-size: 17px; color: #1d1d1f; line-height: 1.5; }
+    .training-list li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,#0b2c4a 0%,#134a8e 100%); }
+
+    /* callout green */
+    .callout-green { background: linear-gradient(90deg,#74A81A 0%,#6E9B12 55%,#638719 100%); border-radius: 20px; padding: 48px 40px; position: relative; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.06); margin-top: 40px; }
+    .callout-green h2 { background: linear-gradient(90deg,#052037 0%,#0b2c4a 55%,#0e3a73 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom:0.08em;}
+    .callout-green p, .callout-green li { color: #0b0b0c !important; font-size: 17px; }
+    .callout-green a { color: #052037 !important; font-weight: 600; }
+    .callout-green a:hover { text-decoration: underline; text-decoration-color: rgba(0,0,0,.35); }
+    .cg-bg { font-size: 200px; font-weight: 900; position: absolute; right: -20px; bottom: -40px; color: rgba(255,255,255,.12); line-height: 1; pointer-events: none; }
+    @media (max-width: 600px) { .cg-bg { font-size: 80px; right: -10px; bottom: -20px; } .callout-green { padding: 36px 24px; } }
+
+    /* media frame */
+    .tmx-media-frame { border-radius: 20px; overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(#fff,#000); }
+    .tmx-media-frame img { width: 100%; display: block; object-fit: cover; }
+    /* Hero image is already 16:9 (1080x608) so let it set its own aspect ratio. */
+    .enf-hero .tmx-media-frame img { height: auto; }
+
+    /* faq */
+    
+    
+    .faq-block summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; font-weight: 700; font-size: 18px; line-height: 1.4; position: relative; color: #0b0b0c; }
+    
+    .faq-block summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 300; color: var(--green-brand); }
+    
+    
+
+    /* anim */
+    .anim-up { opacity: 0; transform: translateY(28px); transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1); }
+    .fly-left { opacity: 0; transform: translateX(-50px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .fly-right { opacity: 0; transform: translateX(50px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .anim-up.on, .fly-left.on, .fly-right.on { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .anim-up, .fly-left, .fly-right { transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+    /* section spacing */
+    .section { padding: 80px 0; }
+    .section--gray { background: #f5f5f7; }
+    .section--blue { background: #eaf3f8; }
+    @media (max-width: 768px) { .section { padding: 52px 0; } }
+    .section-label {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green-brand, #6E9B12);
+      margin-bottom: 12px; display: block;
+    }
+    .section-h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    @media (max-width: 768px) {
+      .section-h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    }
+    .section-intro { font-size: 18px; color: #515154; max-width: 680px; line-height: 1.6; margin-bottom: 8px; }
+    
+    
+    @media (max-width: 900px) { .g2 { grid-template-columns: 1fr; gap: 36px; } }
+  </style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://tagra.app/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Para autoridades de control",
+      "item": "https://tagra.app/es/autoridades-de-control/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://tagra.app/es/autoridades-de-control/",
+  "name": "Para autoridades de control",
+  "isPartOf": {
+    "@id": "https://tagra.app/#website"
+  },
+  "about": {
+    "@id": "https://tagra.app/#organization"
+  },
+  "inLanguage": "es"
+}</script>
+<link href="/assets/css/main.css" rel="stylesheet"/>
+<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/enforcement/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/kontrollbehoerden/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/organy-kontrolne/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/organi-di-controllo/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/autoridades-de-control/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/hatosagoknak/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/eleghos/" hreflang="el" rel="alternate"/><link href="https://tagra.app/enforcement/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div aria-hidden="true" id="scroll-progress"></div>
+<!-- ═══ NAVIGATION ═══════════════════════════════════════════════ -->
+<nav aria-label="Navegación principal" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA Control – Inicio" class="nav-logo" href="/es/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/><span class="nav-logo-variant">Control</span></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/es/empresas/">Para empresas</a></li>
+<li><a href="/es/conductores/">Para conductores</a></li>
+<li><a aria-current="page" href="/es/autoridades-de-control/">Control</a></li>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – compra licencias y dispositivos" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/es/">Tienda</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/es/prueba-gratis/?audience=enforcement">Pruébalo gratis durante 30 días</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: ES">ES</summary>
+<div class="nav-lang-menu" role="menu"><a href="/enforcement/" hreflang="en">English</a><a href="/de/kontrollbehoerden/" hreflang="de">Deutsch</a><a href="/pl/organy-kontrolne/" hreflang="pl">Polski</a><a href="/nl/artikelen/" hreflang="nl">Nederlands</a><a href="/fr/articles/" hreflang="fr">Français</a><a href="/it/organi-di-controllo/" hreflang="it">Italiano</a><a aria-current="page" class="active" href="/es/autoridades-de-control/" hreflang="es">Español</a><a href="/hu/hatosagoknak/" hreflang="hu">Magyar</a><a href="/ro/articole/" hreflang="ro">Română</a><a href="/el/eleghos/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/es/prueba-gratis/?audience=enforcement">Pruébalo gratis</a>
+<button aria-expanded="false" aria-label="Abrir o cerrar el menú" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<!-- HERO -->
+<section class="enf-hero" id="main-content">
+<div class="container">
+<div class="eyebrow anim-up">TAGRA · Para autoridades de control</div>
+<h1>Análisis del tacógrafo en carretera en minutos, no en horas</h1>
+<p class="lead">Profesional <strong>programa de análisis de datos del tacógrafo</strong> para el análisis rápido de tacógrafos digitales en controles en carretera y controles en las instalaciones de las empresas.</p>
+<div class="enf-btn-row anim-up">
+<a class="btn-cta" href="/es/prueba-gratis/?audience=enforcement">Solicitar acceso a la demo</a>
+<a class="btn-cta btn-blue" href="/es/contacto/?topic=training">Contactar para solicitar formación</a>
+</div>
+<p class="anim-up" style="font-size:15px;color:var(--text2);margin-bottom:0;transition-delay:.2s">Windows · Demo previa solicitud · Utilizado por autoridades de la República Checa, Eslovaquia y Hungría</p>
+<div class="tmx-media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);">
+<picture style="display:contents"><source sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" srcset="/.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=400&amp;fm=avif&amp;q=80 400w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=800&amp;fm=avif&amp;q=80 800w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=1080&amp;fm=avif&amp;q=80 1080w" type="image/avif"/><source sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" srcset="/.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=400&amp;fm=webp&amp;q=80 400w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=800&amp;fm=webp&amp;q=80 800w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=1080&amp;fm=webp&amp;q=80 1080w" type="image/webp"/><img alt="TAGRA Control – Interfaz de análisis de tacógrafos digitales para autoridades de control" height="608" src="/assets/img/tagra-control-screenshot.webp?v=2026-05-13c" width="1080"/></picture>
+</div>
+</div>
+</section>
+<!-- KEY METRICS BENTO -->
+<section class="section">
+<div class="container">
+<div class="bento">
+<div class="bc bluefill s4 anim-up" style="transition-delay:0s">
+<span class="bc-label">Rapidez</span>
+<div class="bc-title">Resultados en segundos</div>
+<p class="bc-text" style="margin-top:8px;">Tarjeta de conductor o tacógrafo → <strong>análisis de datos del tacógrafo digital</strong> con informe de infracciones en segundos. Sin procesamiento en el servidor ni esperas.</p>
+<div class="bignum">01</div>
+</div>
+<div class="bc bluefill s4 anim-up" style="transition-delay:0.1s">
+<span class="bc-label">Legislación</span>
+<div class="bc-title">Tiempos de conducción y descanso de la UE + AETR</div>
+<p class="bc-text" style="margin-top:8px;">Plenamente actualizado: Reglamento 561/2006, 2020/1054, AETR, 478/2000 y 462/2007. Se actualiza con cada cambio legislativo.</p>
+<div class="bignum">02</div>
+</div>
+<div class="bc bluefill s4 anim-up" style="transition-delay:0.2s">
+<span class="bc-label">Tacógrafos</span>
+<div class="bc-title">Todas las generaciones</div>
+<p class="bc-text" style="margin-top:8px;">Tacógrafos digitales G1 e inteligentes G2V2. Todos los formatos en una sola herramienta: .DDD, .C1B, .V1B, ESM.</p>
+<div class="bignum">03</div>
+</div>
+<div class="bc darkfill s6 fly-left">
+<span class="bc-label" style="color:rgba(255,255,255,.55);">Desarrollo conjunto</span>
+<div class="bc-title">Con las autoridades de control</div>
+<p class="bc-text" style="margin-top:8px;color:rgba(255,255,255,.82);">Las funciones se desarrollan en colaboración directa con inspectores sobre el terreno. El software se ajusta a la práctica real de las inspecciones.</p>
+</div>
+<div class="bc greenfill s6 fly-right">
+<span class="bc-label">Informes</span>
+<div class="bc-title">Formularios listos para las inspecciones</div>
+<p class="bc-text" style="margin-top:8px;">Documentación preparada para controles en carretera y controles en las instalaciones de las empresas: idéntica a la que las empresas de transporte presentan a las autoridades.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- WHO USES -->
+<section class="section section--gray">
+<div class="container anim-up">
+<span class="section-label">Probado en la práctica</span>
+<h2 class="section-h2">Quién utiliza TAGRA Control</h2>
+<p class="section-intro">TAGRA Control es <strong>programa de análisis de datos del tacógrafo</strong> utilizado por autoridades de control de la República Checa, Eslovaquia y Hungría. El software se actualiza continuamente a partir de las aportaciones de los inspectores sobre el terreno.</p>
+<p class="section-intro enf-record" style="font-size:15px;margin-top:10px">Registro público: los contratos entre Truck Data Technology y los organismos públicos checos se publican en el Registro de Contratos checo: 75 contratos desde 2016, incluidos contratos con direcciones regionales de policía, el Ministerio del Interior y la Oficina Estatal de Inspección de Trabajo. <a href="https://www.hlidacstatu.cz/subjekt/RegistrSmluv/27381269" hreflang="cs" rel="noopener" target="_blank">Consultar el registro público (en checo)</a></p>
+<div class="ref-grid">
+<div class="ref-card ref-card--cz">
+<div class="ref-country">República Checa</div>
+<div class="ref-name">Policía checa</div>
+<div class="ref-note">Controles en carretera en toda la República Checa</div>
+</div>
+<div class="ref-card ref-card--cz">
+<div class="ref-country">República Checa</div>
+<div class="ref-name">Administración de Aduanas checa</div>
+<div class="ref-note">Inspecciones fronterizas y sobre el terreno</div>
+</div>
+<div class="ref-card ref-card--cz">
+<div class="ref-country">República Checa</div>
+<div class="ref-name">Ministerio de Transporte de la República Checa</div>
+<div class="ref-note">Control administrativo y metodológico</div>
+</div>
+<div class="ref-card ref-card--cz">
+<div class="ref-country">República Checa</div>
+<div class="ref-name">Inspección Estatal de Trabajo</div>
+<div class="ref-note">Inspecciones del tiempo de trabajo en las empresas</div>
+</div>
+<div class="ref-card ref-card--cz">
+<div class="ref-country">República Checa</div>
+<div class="ref-name">Autoridades regionales y municipios con competencias ampliadas (ORP)</div>
+<div class="ref-note">Municipios con competencias ampliadas en toda la República Checa</div>
+</div>
+<div class="ref-card ref-card--sk">
+<div class="ref-country">República Eslovaca</div>
+<div class="ref-name">Inspecciones de Trabajo de la RS</div>
+<div class="ref-note">Controles en carretera y en las instalaciones de las empresas en Eslovaquia</div>
+</div>
+<div class="ref-card ref-card--hu">
+<div class="ref-country">Hungría</div>
+<div class="ref-name">8 oficinas de distrito</div>
+<div class="ref-note">Controles en carretera y en las instalaciones de las empresas de transporte</div>
+</div>
+</div>
+<div class="commitment-callout" style="margin:36px 0 0;padding:32px 36px;background:#fff;border-radius:16px;border-left:4px solid var(--green-brand);font-size:17px;color:#515154;line-height:1.65;">
+<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-brand);margin-bottom:10px;">Nuestro compromiso</div>
+<p style="margin:0;color:#1d1d1f;">TAGRA Control se adapta continuamente a partir de la experiencia práctica de los inspectores sobre el terreno, para lograr un proceso de inspección lo más eficiente posible. Cada cambio legislativo de la UE y de los Estados miembros se incorpora al software en cada versión.</p>
+</div>
+</div>
+</section>
+<!-- WHAT IT DETECTS -->
+<section class="section">
+<div class="container">
+<div class="g2 anim-up">
+<div class="fly-left">
+<span class="section-label">Análisis de infracciones</span>
+<h2 class="section-h2">Qué detecta TAGRA Control de inmediato</h2>
+<p style="font-size:17px;color:#515154;line-height:1.6;margin-bottom:20px;">El software realiza <strong>análisis de datos del tacógrafo digital</strong> en cada segmento temporal de la tarjeta de conductor o del tacógrafo y señala inequívocamente las infracciones de la normativa aplicable sobre <strong>tiempos de conducción y descanso</strong> vigente.</p>
+<div class="feats">
+<div class="fi"><div class="fck"></div><span>Superación de los tiempos de conducción diarios y semanales según la normativa de la UE sobre tiempos de conducción y descanso (Reglamento 561/2006)</span></div>
+<div class="fi"><div class="fck"></div><span>Reducción de la pausa obligatoria de seguridad</span></div>
+<div class="fi"><div class="fck"></div><span>Período de descanso diario y semanal insuficiente</span></div>
+<div class="fi"><div class="fck"></div><span>Conducción sin tarjeta de conductor insertada</span></div>
+<div class="fi"><div class="fck"></div><span>Manipulación del tacógrafo (registros inusuales)</span></div>
+<div class="fi"><div class="fck"></div><span>Comprobaciones de ciclos de 14 días y horas extra acumuladas</span></div>
+<div class="fi"><div class="fck"></div><span>Posición GPS de los tacógrafos inteligentes G2V2</span></div>
+</div>
+</div>
+<div class="fly-right">
+<span class="section-label" style="display:block;margin-bottom:12px;">Legislación aplicable</span>
+<div class="leg-grid">
+<div class="leg-item">Reglamento (CE) 561/2006</div>
+<div class="leg-item">Reglamento (UE) 2020/1054</div>
+<div class="leg-item">AETR (internacional)</div>
+<div class="leg-item">Reglamento 478/2000</div>
+<div class="leg-item">Reglamento 462/2007 (SK)</div>
+<div class="leg-item">Reglamento 3821/1985</div>
+<div class="leg-item">Ley 589/2006 Sb. (CZ)</div>
+<div class="leg-item">Código del Trabajo 262/2006 (CZ)</div>
+</div>
+<p style="margin-top:16px;font-size:15px;color:#515154;line-height:1.55;">El software se actualiza continuamente con cada cambio en la legislación de la UE y nacional.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- REPORTS -->
+<section class="section section--blue">
+<div class="container anim-up">
+<span class="section-label">Listo para la práctica</span>
+<h2 class="section-h2">Informes y formularios para el control</h2>
+<p class="section-intro">TAGRA Control incluye todos los documentos y formularios necesarios para los controles en carretera y en las instalaciones de las empresas, listos para su uso inmediato.</p>
+<div class="reports-grid">
+<div class="report-item">
+<div class="report-icon">1</div>
+<div><span class="report-label">Informe de infracciones del conductor</span><span class="report-desc">Resumen cronológico de todas las infracciones con la hora exacta y el tipo de infracción.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">2</div>
+<div><span class="report-label">Informe de tiempos de conducción y descanso</span><span class="report-desc">Ciclos diarios, semanales y de 14 días conforme al Reglamento (CE) 561/2006.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">3</div>
+<div><span class="report-label">Informe de tiempo de trabajo</span><span class="report-desc">Tiempo de trabajo, incluidos el trabajo nocturno, las horas extra y las guardias.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">4</div>
+<div><span class="report-label">Informe de utilización del vehículo</span><span class="report-desc">Resumen de trayectos, paradas y actividades vinculados a la tarjeta de conductor.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">5</div>
+<div><span class="report-label">Posición GPS (G2V2)</span><span class="report-desc">Ubicación del vehículo a partir de los registros del tacógrafo inteligente de segunda generación.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">6</div>
+<div><span class="report-label">Resumen de la inspección en las instalaciones de la empresa</span><span class="report-desc">Resumen completo del período seleccionado para la inspección en las instalaciones de la empresa.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">7</div>
+<div><span class="report-label">Resumen de conducción sin tarjeta</span><span class="report-desc">Identifica los tramos en los que el conductor condujo sin una tarjeta de conductor insertada.</span></div>
+</div>
+<div class="report-item">
+<div class="report-icon">8</div>
+<div><span class="report-label">Exportación para procedimientos</span><span class="report-desc">Impresión y exportación electrónica para procedimientos administrativos y sancionadores.</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ROADSIDE STEPS -->
+<section class="section">
+<div class="container anim-up">
+<span class="section-label">Procedimiento de inspección</span>
+<h2 class="section-h2">Control en carretera en tres pasos</h2>
+<div class="steps">
+<div class="step-card fly-left">
+<div class="step-header"><span class="snum">01</span>
+<span class="stit">Cargue los datos de la tarjeta o del tacógrafo</span></div><div class="tmx-media-frame" style="margin:12px 0;background:#f5f5f7;">
+<img alt="DOWNLOAD BOX II S – lector de tarjetas para autoridades de control" height="1172" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/Download%20Box%20IIS_produkt2.webp" style="width:100%;height:100%;object-fit:contain;object-position:center;padding:14px;box-sizing:border-box;" width="1875"/>
+</div>
+<p style="font-size:16px;color:#515154;line-height:1.55;">Inserte la tarjeta de conductor en DOWNLOAD BOX II S o conecte el dispositivo al puerto de descarga de datos del tacógrafo. La <strong>descarga de datos de la tarjeta de conductor</strong> solo tarda unos segundos.</p>
+</div>
+<div class="step-card anim-up">
+<div class="step-header"><span class="snum">02</span>
+<span class="stit">Análisis instantáneo en TAGRA Control</span></div><div class="tmx-media-frame" style="margin:12px 0;">
+<picture style="display:contents"><source sizes="(min-width: 1024px) 320px, 100vw" srcset="/.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=400&amp;fm=avif&amp;q=80 400w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=800&amp;fm=avif&amp;q=80 800w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=1080&amp;fm=avif&amp;q=80 1080w" type="image/avif"/><source sizes="(min-width: 1024px) 320px, 100vw" srcset="/.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=400&amp;fm=webp&amp;q=80 400w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=800&amp;fm=webp&amp;q=80 800w, /.netlify/images?url=/assets/img/tagra-control-screenshot.webp&amp;w=1080&amp;fm=webp&amp;q=80 1080w" type="image/webp"/><img alt="Interfaz de TAGRA Control – análisis de tacógrafos digitales e informe de infracciones al instante" height="300" loading="lazy" src="/assets/img/tagra-control-screenshot.webp" width="400"/></picture>
+</div>
+<p style="font-size:16px;color:#515154;line-height:1.55;">El programa evalúa automáticamente todos los registros y destaca cada infracción con su hora exacta, tipo y duración.</p>
+</div>
+<div class="step-card fly-right">
+<div class="step-header"><span class="snum">03</span>
+<span class="stit">Acta de control en carretera</span></div><div class="tmx-media-frame" style="margin:12px 0;">
+<img alt="Formulario de control en carretera – documento generado por TAGRA Control listo para las actuaciones de control" height="300" loading="lazy" src="/assets/img/road-check-form-tagra.webp" width="400"/>
+</div>
+<p style="font-size:16px;color:#515154;line-height:1.55;">Informe de infracciones listo para imprimir o exportar electrónicamente. Preparado para procedimientos administrativos y sancionadores.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- DEVICE -->
+<section class="section section--gray">
+<div class="container anim-up">
+<span class="section-label">Hardware recomendado</span>
+<h2 class="section-h2">DOWNLOAD BOX II S</h2>
+<div class="device-card">
+<div class="device-img">
+<img alt="DOWNLOAD BOX II S – lector de tarjetas para autoridades de control" height="180" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/Download%20Box%20IIS_produkt2.webp" width="180"/>
+</div>
+<div>
+<p style="font-size:17px;color:#515154;line-height:1.6;margin-bottom:16px;">Lector de tarjetas de conductor y llave de descarga compactos para tacógrafos digitales. Fabricado en la República Checa, totalmente compatible con todos los tacógrafos digitales y tacógrafos inteligentes G2V2.</p>
+<div class="device-specs">
+<div class="dspec"><span class="dspec-k">Compatibilidad</span><span class="dspec-v">Todos los tacógrafos digitales + G2V2</span></div>
+<div class="dspec"><span class="dspec-k">Tarjeta de conductor</span><span class="dspec-v">Mediante lector integrado</span></div>
+<div class="dspec"><span class="dspec-k">Conexión</span><span class="dspec-v">USB al portátil</span></div>
+<div class="dspec"><span class="dspec-k">Fabricante</span><span class="dspec-v">Truck Data Technology, CZ</span></div>
+</div>
+<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/es/download-box-ii-s/" hreflang="en">Comprar en la tienda</a></div>
+</div>
+</div>
+</div>
+</section>
+<!-- TRAINING -->
+<section class="section">
+<div class="container">
+<div class="g2 top anim-up">
+<div class="fly-left">
+<span class="section-label">Formación</span>
+<h2 class="section-h2">Formación para autoridades de control</h2>
+<p style="font-size:17px;color:#515154;line-height:1.6;margin-bottom:16px;">Truck Data Technology, s.r.o. ofrece formación profesional sobre el manejo de TAGRA Control directamente a las autoridades de control. La formación se adapta a las necesidades y los procedimientos de trabajo de cada organización.</p>
+<ul class="training-list">
+<li>Manejo del software: carga de datos de tarjetas de conductor y tacógrafos</li>
+<li>Interpretación de resultados: cómo leer los informes de infracciones</li>
+<li>Contexto legislativo: UE 561/2006, AETR, normativa nacional</li>
+<li>Exportaciones y actas: preparación de documentos para procedimientos</li>
+<li>Formación en inglés: disponible para autoridades de control internacionales</li>
+</ul>
+<p style="margin-top:20px;font-size:16px;color:#515154;">Contacto para formación: <strong><a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">Correo electrónico:</a></strong></p>
+</div>
+<div class="fly-right">
+<div class="callout-green">
+<div class="cg-bg">TDT</div>
+<h2 style="font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:14px;display:inline-block;">¿Le interesa TAGRA Control?</h2>
+<p style="margin-bottom:8px;"><strong>TAGRA Control: 749 € sin IVA</strong> — el primer año de actualizaciones y soporte está incluido; a partir del segundo año, la cuota anual de licencia es de 149 € sin IVA.</p>
+<p style="margin-bottom:8px;">Estaremos encantados de preparar una propuesta y organizar formación para su equipo.</p>
+<p>Contacte con nosotros los días laborables de 8:00 a 16:00. Respondemos en inglés.</p>
+<p style="margin-top:20px;"><strong>Teléfono:</strong> <a href="/es/autoridades-de-control/">tagra.app/enforcement</a></p>
+<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+<a class="btn" href="mailto:sales@tagra.app" style="background:#fff;color:#0b2c4a;padding:12px 24px;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none;">Enviar un correo electrónico</a>
+<a class="btn" href="tel:+420739005345" style="background:rgba(255,255,255,.2);color:#fff;padding:12px 24px;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);">Llamar</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="section section--gray">
+<div class="container anim-up">
+<span class="section-label">Manuales</span>
+<h2 class="section-h2">Preguntas frecuentes para autoridades de control</h2>
+<div class="faq-block" style="margin-top:28px;max-width:820px;">
+<details>
+<summary>¿Qué tipos de tacógrafos admite TAGRA Control?</summary>
+<p class="faq-a">TAGRA Control realiza <strong>análisis de datos del tacógrafo digital</strong> de los registros de tacógrafos de primera generación (G1) y tacógrafos inteligentes de segunda generación (G2V2). Formatos de archivo compatibles: .DDD, .C1B, .V1B y ESM.</p>
+</details>
+<details>
+<summary>¿Qué revela el análisis de la tarjeta de conductor?</summary>
+<p class="faq-a">Tras la <strong>descarga de datos de la tarjeta de conductor</strong>, el software evalúa los <strong>tiempos de conducción y descanso</strong>, las pausas, los períodos de descanso y la conducción sin tarjeta. Cada infracción se muestra con la fecha, la hora y la duración exactas. En el caso de las tarjetas G2V2, también están disponibles las coordenadas GPS del registro del tacógrafo.</p>
+</details>
+<details>
+<summary>¿Cuánto tarda el análisis en un control en carretera?</summary>
+<p class="faq-a">La carga de los datos de una tarjeta de conductor mediante DOWNLOAD BOX II S suele tardar entre 10 y 60 segundos, según la cantidad de datos de la tarjeta. El análisis y la visualización del informe de infracciones son inmediatos tras la carga de los datos.</p>
+</details>
+<details>
+<summary>¿Se puede utilizar TAGRA Control sin conexión a internet?</summary>
+<p class="faq-a">Sí. TAGRA Control funciona íntegramente sin conexión a internet. Solo se requiere conexión a internet para instalar las actualizaciones del software. La actividad de control y el análisis de datos funcionan sin conexión a la red.</p>
+</details>
+<details>
+<summary>¿En qué dispositivos funciona TAGRA Control?</summary>
+<p class="faq-a">El software funciona en Windows 7 SP1 y versiones posteriores (Windows 8.1, 10, 11, tanto de 32 como de 64 bits). Es apto para ordenadores portátiles y de sobremesa. Los requisitos mínimos de hardware son bajos.</p>
+</details>
+<details>
+<summary>¿Se ofrece formación en inglés para autoridades de control internacionales?</summary>
+<p class="faq-a">Sí. Truck Data Technology ofrece formación en inglés para autoridades de control internacionales e instituciones colaboradoras. Contacte con nosotros en sales@tagra.app para acordar las condiciones y las fechas.</p>
+</details>
+<details>
+<summary>¿Cómo se garantiza la actualización normativa?</summary>
+<p class="faq-a">El software se actualiza continuamente con cada cambio en la legislación pertinente de la UE y nacional. Las actualizaciones están disponibles para todos los titulares de una licencia vigente. El propio programa avisa cuando hay una actualización disponible.</p>
+</details>
+</div>
+</div>
+</section>
+<!-- MANUFACTURER -->
+<section class="section">
+<div class="container anim-up">
+<div style="max-width:600px;">
+<span class="section-label">Desarrollador y fabricante</span>
+<h2 class="section-h2">Prestador de servicios</h2>
+<p style="font-size:17px;color:#515154;line-height:1.6;margin-bottom:20px;">Fabricante checo de software y hardware para la gestión de datos de tacógrafos con más de 20 años de experiencia. Directamente del fabricante, sin intermediarios.</p>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:16px;">
+<div><span style="color:#515154;min-width:80px;display:inline-block;">Ubicación</span> <strong>República Checa</strong></div>
+<div><span style="color:#515154;min-width:80px;display:inline-block;">Teléfono</span> <a href="tel:+420739005345" style="color:#134a8e;font-weight:600;">+420 739 005 345</a></div>
+<div><span style="color:#515154;min-width:80px;display:inline-block;">Correo electrónico</span> <a href="mailto:sales@tagra.app" style="color:#134a8e;font-weight:600;">Correo electrónico:</a></div>
+<div><span style="color:#515154;min-width:80px;display:inline-block;">Web</span> <a href="https://www.tdt.cz" rel="noopener" style="color:#134a8e;font-weight:600;" target="_blank">www.tdt.cz</a></div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Programa profesional de análisis de tacógrafos. Descarga de datos de tarjetas de conductor, análisis de tacógrafos digitales, tiempos de conducción y descanso de la UE (Reglamento 561/2006 y AETR). Desarrollado por Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Producto</h2>
+<ul>
+<li><a href="/es/empresas/">Para empresas de transporte</a></li>
+<li><a href="/es/conductores/">Para conductores profesionales</a></li>
+<li><a href="/es/autoridades-de-control/">Para autoridades de control</a></li>
+<li><a href="/es/como-funciona/">Cómo funciona</a></li>
+<li><a href="/es/para-quien/">Para quién</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="https://shop.tagra.app/es/" hreflang="en">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Recursos</h2>
+<ul>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/articles/digital-tachograph-symbols/">Símbolos del tacógrafo</a></li>
+<li><a href="/integrations/dkv-live/">Símbolos del tacógrafo</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Empresa</h2>
+<ul>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a aria-current="page" class="active" href="/es/" hreflang="en">ES</a></li><li><a href="/es/" hreflang="de">English</a></li><li><a href="/es/" hreflang="pl">Deutsch</a></li><li><a href="/es/" hreflang="nl">Polski</a></li><li><a href="/es/" hreflang="fr">Nederlands</a></li><li><a href="/es/" hreflang="it">Français</a></li><li><a href="/es/" hreflang="es">Italiano</a></li><li><a href="/es/" hreflang="el">Español</a></li><li><a href="/es/" hreflang="hu">Ελληνικά</a></li><li><a href="/es/" hreflang="ro">Español</a></li><li><a href="https://www.tdt.cz/tagra-control" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/tagra-control" hreflang="sk" rel="noopener" target="_blank">Čeština</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. Todos los derechos reservados.</span>
+<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">Aviso legal</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
+</div>
+</footer>
+<script>
+(function() {
+  /* scroll progress */
+  var bar = document.getElementById('scroll-progress');
+  if (bar) {
+    window.addEventListener('scroll', function() {
+      var top = document.documentElement.scrollTop || document.body.scrollTop;
+      var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      bar.style.width = (top / h * 100) + '%';
+    }, { passive: true });
+  }
+  /* mobile nav */
+  var toggle = document.getElementById('nav-toggle');
+  var links = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  }
+  /* intersection observer */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
+  }
+})();
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TAGRA Control – Software de análisis de tacógrafos para autoridades de control",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows",
+  "description": "Software profesional de análisis de tacógrafos para el análisis de tacógrafos digitales en controles en carretera y en las instalaciones de las empresas de transporte. Realiza la descarga de la tarjeta de conductor y evalúa las infracciones de los tiempos de conducción y descanso de la UE conforme a los Reglamentos 561/2006 y 2020/1054 y al AETR. Utilizado por la Policía checa, la Administración de Aduanas checa, el Ministerio de Transporte checo, las Inspecciones de Trabajo eslovacas y 8 oficinas de distrito en Hungría.",
+  "url": "https://tagra.app/es/autoridades-de-control/",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://tagra.app/#organization",
+    "name": "Prestador de servicios",
+    "url": "https://www.tdt.cz",
+    "telephone": "+420739005345",
+    "email": "sales@tagra.app"
+  },
+  "offers": {
+    "@type": "Offer",
+    "@id": "https://tagra.app/es/autoridades-de-control/#offer",
+    "priceCurrency": "EUR",
+    "price": "749",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tagra.app/es/autoridades-de-control/",
+    "description": "Precio de compra sin IVA. El primer año de actualizaciones y soporte está incluido; a partir del segundo año, la cuota anual de licencia es de 149 € sin IVA.",
+    "seller": {
+      "@type": "Organization",
+      "@id": "https://tagra.app/#organization",
+      "name": "Prestador de servicios",
+      "url": "https://www.tdt.cz"
+    }
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué tipos de tacógrafos admite TAGRA Control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TAGRA Control realiza análisis de tacógrafos digitales de los registros de tacógrafos de primera generación (G1) y tacógrafos inteligentes de segunda generación (G2V2). Formatos de archivo compatibles: .DDD, .C1B, .V1B y ESM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué revela el análisis de la tarjeta de conductor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tras la descarga de la tarjeta de conductor, el software evalúa los tiempos de conducción y descanso, las pausas, los períodos de descanso y la conducción sin tarjeta. Cada infracción se muestra con la fecha, la hora y la duración exactas. En el caso de las tarjetas G2V2, también están disponibles las coordenadas GPS del registro del tacógrafo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda el análisis en un control en carretera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La carga de los datos de una tarjeta de conductor mediante DOWNLOAD BOX II S suele tardar entre 10 y 60 segundos, según la cantidad de datos de la tarjeta. El análisis y la visualización del informe de infracciones son inmediatos tras la carga de los datos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede utilizar TAGRA Control sin conexión a internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. TAGRA Control funciona íntegramente sin conexión a internet. Solo se requiere conexión a internet para instalar las actualizaciones del software. La actividad de control y el análisis de datos funcionan sin conexión a la red."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿En qué dispositivos funciona TAGRA Control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El software funciona en Windows 7 SP1 y versiones posteriores (Windows 8.1, 10, 11, tanto de 32 como de 64 bits). Es apto para ordenadores portátiles y de sobremesa. Los requisitos mínimos de hardware son bajos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se ofrece formación en inglés para autoridades de control internacionales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Truck Data Technology ofrece formación en inglés para autoridades de control internacionales e instituciones colaboradoras. Contacte con nosotros en sales@tagra.app para acordar las condiciones y las fechas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se garantiza la actualización normativa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El software se actualiza continuamente con cada cambio en la legislación pertinente de la UE y nacional. Las actualizaciones están disponibles para todos los titulares de una licencia vigente. El propio programa avisa cuando hay una actualización disponible."
+      }
+    }
+  ]
+}</script>
+</body>
+</html>
