@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tacógrafo digital: descargar, analizar y archivar datos</title>
+<meta content="Descarga y análisis de datos del tacógrafo para empresas de transporte: tiempos de conducción, archivo conforme a la ley, plazos, herramientas e instrucciones paso a paso." name="description"/>
+<link href="https://tagra.app/es/articulos/descargar-evaluar-archivar-datos-tacografo/" rel="canonical"/>
+<meta content="Tacógrafo digital: cómo descargar, analizar y archivar los datos correctamente" property="og:title"/><meta content="Descarga y análisis de datos del tacógrafo para empresas de transporte: tiempos de conducción, archivo conforme a la ley, plazos, herramientas e instrucciones paso a paso." property="og:description"/>
+<meta content="https://tagra.app/assets/img/hero-poster.jpg" property="og:image"/>
+<meta content="https://tagra.app/es/articulos/descargar-evaluar-archivar-datos-tacografo/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    a{color:var(--blue-mid);text-decoration:none;}
+    a:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:.18em;}
+    img{max-width:100%;height:auto;display:block;}
+    p+p{margin-top:14px;}
+    ul,ol{padding-left:22px;}
+    li{margin:6px 0;line-height:1.65;}
+    li::marker{color:var(--blue-mid);}
+    strong{font-weight:700;color:var(--text-strong);}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+.nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+    .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
+    .nav-links a:hover{background:var(--bg-apple);color:var(--blue-mid);}
+    .nav-links .nav-cta a{background:var(--green-cta);color:#fff!important;border-radius:99px;padding:8px 18px;font-weight:600;}
+    .nav-links .nav-cta a:hover{background:var(--green-brand);text-decoration:none;}
+    .nav-lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;}
+    .nav-lang a{padding:5px 8px;border-radius:6px;color:var(--text2);text-decoration:none;transition:background .15s;}
+    .nav-lang a:hover,.nav-lang a.active{background:var(--bg-apple);color:var(--blue-mid);}
+    .nav-lang span{color:var(--border);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+    .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;}
+    @media(max-width:900px){.nav-links{display:none;}.nav-toggle{display:block;}.nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:2px;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px 20px;}}
+    .art-hero{background:linear-gradient(180deg,var(--bg-apple) 0%,#fff 100%);padding:calc(var(--nav-h,64px) + 28px) 0 44px;}
+    .art-wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+    .breadcrumb{font-size:14px;color:var(--text2);margin-bottom:18px;}
+    .breadcrumb a{color:var(--text2);text-decoration:none;}
+    .breadcrumb a:hover{color:var(--blue-mid);}
+    .breadcrumb span{margin:0 5px;color:var(--border);}
+    .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-brand);margin-bottom:10px;}
+    .art-title{font-size:38px;line-height:1.15;font-weight:800;margin-bottom:16px;letter-spacing:-.02em;padding-bottom:0.08em;color:var(--blue-dark);}
+    .art-title .grad{background:var(--heading-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+    @media(max-width:700px){.art-title{font-size:26px;}}
+    .art-meta{font-size:15px;color:var(--text2);padding-bottom:24px;border-bottom:1px solid var(--border);display:flex;gap:20px;flex-wrap:wrap;}
+    .art-body{padding:44px 0 60px;}
+    .art-body h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    .art-body h3{font-size:20px;font-weight:700;color:var(--text-strong);margin:28px 0 10px;}
+    .art-body p{margin-bottom:18px;}
+    .art-body ul,.art-body ol{margin-bottom:20px;}
+    .deadline-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;}
+    @media(max-width:580px){.deadline-grid{grid-template-columns:1fr;}}
+    .deadline-box{background:var(--bg-apple);border-radius:var(--radius);padding:28px;text-align:center;}
+    .deadline-num{font-size:54px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--blue-dark),var(--blue-mid));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+    .deadline-lbl{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);}
+    .deadline-desc{font-size:15px;color:var(--text2);margin-top:10px;line-height:1.5;}
+    .steps-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0;}
+    @media(max-width:720px){.steps-grid{grid-template-columns:1fr;}}
+    .step-card{background:var(--bg-gray);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.04);}
+    .step-num{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-cta);margin-bottom:8px;}
+    .step-title{font-size:17px;font-weight:800;color:var(--text-strong);margin-bottom:6px;line-height:1.35;}
+    .step-desc{font-size:15px;color:var(--text2);line-height:1.5;}
+    
+    .callout--blue{background:var(--bg-apple);border-left:4px solid var(--blue-mid);}
+    
+    .callout-title{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--blue-mid);margin-bottom:8px;}
+    .callout--green .callout-title{color:var(--green-brand);}
+    .faq-item{border-top:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:1px solid var(--border);}
+    .faq-item summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;line-height:1.4;padding-right:32px;position:relative;color:var(--text-strong);}
+    .faq-item summary::-webkit-details-marker{display:none;}
+    .faq-item summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:26px;font-weight:300;color:var(--green-cta);}
+    .faq-item[open] summary::after{content:"−";}
+    
+    .cta-box{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:var(--radius);padding:40px 36px;margin:44px 0;text-align:center;}
+    .cta-box h3{font-size:24px;font-weight:800;color:#fff;margin-bottom:12px;}
+    .cta-box p{color:rgba(255,255,255,.8);font-size:17px;margin-bottom:24px;}
+    
+    .btn:hover{background:var(--green-brand);transform:scale(1.02);}
+    .related{border-top:1px solid var(--border);padding-top:36px;margin-top:36px;}
+    .related-title{font-size:20px;font-weight:800;color:var(--text-strong);margin-bottom:18px;}
+    .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    @media(max-width:580px){.related-grid{grid-template-columns:1fr;}}
+    .related-card{display:block;padding:20px;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none!important;transition:border-color .15s,transform .15s;}
+    .related-card:hover{border-color:var(--blue-mid);transform:translateY(-2px);}
+    .related-card-eye{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue-mid);margin-bottom:6px;}
+    .related-card-title{font-size:16px;font-weight:700;color:var(--text-strong);line-height:1.4;}
+  </style>
+<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tacógrafo digital: cómo descargar, analizar y archivar los datos correctamente",
+  "description": "Descarga y análisis de datos del tacógrafo para empresas de transporte: tiempos de conducción, archivo conforme a la ley, plazos, herramientas e instrucciones paso a paso.",
+  "image": "https://tagra.app/assets/img/hero-poster.jpg",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://tagra.app/#organization",
+    "name": "Prestador de servicios",
+    "url": "https://www.tdt.cz"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://tagra.app/#organization",
+    "name": "Prestador de servicios",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tagra.app/assets/img/logo-light.svg"
+    }
+  },
+  "datePublished": "2025-11-01T09:00:00+02:00",
+  "dateModified": "2026-04-15T09:00:00+02:00",
+  "inLanguage": "es",
+  "mainEntityOfPage": "https://tagra.app/es/articulos/descargar-evaluar-archivar-datos-tacografo/",
+  "articleSection": "Base de conocimientos para transportistas",
+  "wordCount": 745
+}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TAGRA",
+      "item": "https://tagra.app/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Artículos",
+      "item": "https://tagra.app/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Guía completa",
+      "item": "https://tagra.app/es/articulos/descargar-evaluar-archivar-datos-tacografo/"
+    }
+  ]
+}</script><style id="BAND-FIX">.band .art-body{padding:0;max-width:var(--maxw)}.band .art-body>.eyebrow{margin-bottom:6px}.band .art-body>h2.h2-grad{margin-bottom:18px}.bento--hero{margin-top:26px}.hero-card p{margin:0}</style><noscript><style>.anim-up,.fly-left,.fly-right{opacity:1!important;transform:none!important}</style></noscript><script defer="" src="/assets/js/mobile-bridge.js?v=20261201a"></script>
+<link href="https://tagra.app/articles/how-to-download-evaluate-archive-tachograph-data/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/ratgeber/tachographendaten-auslesen-auswerten/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/poradnik/pobieranie-analiza-danych-tachografu/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/articoli/scarico-dati-tachigrafo/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/articulos/descargar-evaluar-archivar-datos-tacografo/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/cikkek/tachograf-adatok-letoltese-kiertekelese/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/arthra/lipsi-analysi-dedomenon-tachografou/" hreflang="el" rel="alternate"/><link href="https://tagra.app/articles/how-to-download-evaluate-archive-tachograph-data/" hreflang="x-default" rel="alternate"/></head>
+<body class="art-page">
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div aria-hidden="true" id="scroll-progress"></div>
+<nav aria-label="Navegación principal" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA – Inicio" class="nav-logo" href="/es/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/es/empresas/">Para empresas</a></li>
+<li><a href="/es/conductores/">Para conductores</a></li>
+<li><a href="/es/autoridades-de-control/">Control</a></li>
+<li><a aria-current="page" href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – compra licencias y dispositivos" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/es/">Tienda</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/es/prueba-gratis/?audience=fleet">Pruébalo gratis durante 30 días</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: ES">ES</summary>
+<div class="nav-lang-menu" role="menu"><a href="/articles/how-to-download-evaluate-archive-tachograph-data/" hreflang="en">English</a><a href="/de/ratgeber/tachographendaten-auslesen-auswerten/" hreflang="de">Deutsch</a><a href="/pl/poradnik/pobieranie-analiza-danych-tachografu/" hreflang="pl">Polski</a><a href="/nl/artikelen/" hreflang="nl">Nederlands</a><a href="/fr/articles/" hreflang="fr">Français</a><a href="/it/articoli/scarico-dati-tachigrafo/" hreflang="it">Italiano</a><a aria-current="page" class="active" href="/es/articulos/descargar-evaluar-archivar-datos-tacografo/" hreflang="es">Español</a><a href="/hu/cikkek/tachograf-adatok-letoltese-kiertekelese/" hreflang="hu">Magyar</a><a href="/ro/articole/" hreflang="ro">Română</a><a href="/el/arthra/lipsi-analysi-dedomenon-tachografou/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/es/prueba-gratis/?audience=fleet">Pruébalo gratis</a>
+<button aria-expanded="false" aria-label="Abrir o cerrar el menú" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<header class="art-hero">
+<div class="art-wrap">
+<nav aria-label="Ruta de navegación" class="breadcrumb"><a href="/es/">TAGRA</a><span>›</span><a href="/es/articulos/">Artículos</a><span>›</span><span>Guía completa</span></nav>
+<div class="eyebrow anim-up">Guía completa</div>
+<h1 class="art-title"><span class="grad">Tacógrafo digital: cómo descargar, analizar y archivar los datos correctamente</span></h1>
+<div class="art-meta"><span>Truck Data Technology</span><span>Actualizado en abril de 2026</span><span>8 min de lectura</span></div><p class="hero-lede anim-up">Si tienes un camión, un autobús — o, desde julio de 2026, una furgoneta de más de 2,5 t en transporte internacional — el tacógrafo digital es una parte esencial de tu vida laboral. Tanto si conduces tú como si gestionas una flota, hay varias obligaciones que debes cumplir correctamente.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">días — tarjeta de conductor</div><div class="big">28</div><p>Los datos de la tarjeta de conductor deben descargarse al menos cada 28 días. TAGRA te avisa antes de que venzan los plazos.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">días — unidad intravehicular</div><div class="big">90</div><p>Los datos de la unidad intravehicular deben descargarse al menos cada 90 días. Después, todos los datos deben archivarse durante un mínimo de 1 año.</p></div><div class="hero-card"><div class="eyebrow">Mínimo legal</div><div class="big">12 meses</div><p>Plazo mínimo de conservación exigido por ley.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Recomendado</div><div class="big">2–5 años</div><p>conviene tenerlo todo disponible para las inspecciones retrospectivas.</p></div></div>
+</div>
+</header>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Obligaciones periódicas</div><h2 class="h2-grad anim-up">Qué debes hacer periódicamente</h2><p>Descargar, analizar correctamente y archivar los datos te aporta:</p>
+<ul>
+<li><strong>tranquilidad durante las inspecciones,</strong></li>
+<li><strong>protección para tu negocio,</strong></li>
+<li>y, sobre todo, <strong>ahorro de tiempo y preocupaciones.</strong></li>
+<li>En los casos más graves durante un <strong>control en carretera</strong> — como la manipulación del tacógrafo o la falsificación deliberada — se puede imponer un depósito de garantía de hasta <strong>€8,000</strong> en el acto.</li>
+</ul><div class="doc-bento"><div class="doc-card anim-up"><div class="num">01</div><h3>Descarga los datos del tacógrafo</h3><p>Al menos cada 90 días.</p></div><div class="doc-card anim-up"><div class="num">02</div><h3>Descargar los datos de la tarjeta de conductor</h3><p>Al menos cada 28 días.</p></div><div class="doc-card anim-up"><div class="num">03</div><h3>Analizar los datos</h3><p>Comprueba que los tiempos de conducción, las pausas y los períodos de descanso cumplan la ley.</p></div><div class="doc-card anim-up"><div class="num">04</div><h3>Archivar los datos</h3><p>Durante al menos 1 año (recomendamos entre 3 y 5 años).</p></div><div class="doc-card anim-up"><div class="num">05</div><h3>Mantén el tacógrafo calibrado</h3><p>El calibrado periódico en un taller autorizado es obligatorio.</p></div></div></div></section><section class="band band--blue"><div class="container art-body"><div class="eyebrow anim-up">Plazos legales</div><h2 class="h2-grad anim-up">Plazos legales que debes cumplir</h2><div class="twocol"><div class="info-card anim-up"><div class="badge">días — tarjeta de conductor</div><h3>28</h3><p>Los datos de la tarjeta de conductor deben descargarse al menos cada 28 días. TAGRA te avisa antes de que venzan los plazos.</p></div><div class="info-card anim-up"><div class="badge">días — unidad intravehicular</div><h3>90</h3><p>Los datos de la unidad intravehicular deben descargarse al menos cada 90 días. Después, todos los datos deben archivarse durante un mínimo de 1 año.</p></div></div><div class="callout callout--green anim-up">
+<div class="callout-title">Consejo de TRUCKMALL</div>
+<p style="margin:0">Aunque la ley solo exige archivar los datos durante 1 año, recomendamos conservarlos durante al menos 3 años — para cubrirte ante posibles disputas posteriores.</p>
+</div></div></section><section class="band band--gray"><div class="container art-body"><div class="eyebrow anim-up">Error habitual</div><h2 class="h2-grad anim-up">Por qué no basta con descargar los datos</h2>
+<p>Muchos transportistas creen que basta con descargar los datos. No es así. La ley te exige también <strong>analizar periódicamente</strong> los datos — comprobando los tiempos de conducción, las pausas y los períodos de descanso — y <strong>archivar</strong> la información. Los inspectores comprueban que se hayan analizado, no solo que existan archivos descargados.</p>
+</div></section><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Procedimiento práctico</div><h2 class="h2-grad anim-up">Cómo cumplir la normativa en la práctica</h2><div class="steps"><div class="step anim-up"><div class="snum">Paso 1 — Descargar</div><h3>Dispositivo para descargar datos</h3><p>Utiliza el <strong>Download Box II S</strong> para descargar manualmente los datos del tacógrafo del vehículo y de las tarjetas de conductor.</p></div><div class="step anim-up"><div class="snum">Paso 2 — Analizar</div><h3>Programa de análisis</h3><p><strong>TAGRA</strong> muestra las infracciones, los tiempos de conducción y los períodos de descanso con unos pocos clics. Informes aceptados por los inspectores.</p></div><div class="step anim-up"><div class="snum">Paso 3 — Archivar</div><h3>Archivado</h3><p>TAGRA lo archiva todo automáticamente — <strong>de forma segura y siempre accesible</strong> para cualquier inspección.</p></div></div><p>¿No sabes qué solución es la adecuada para ti? <a href="/es/contacto/">Contacta con nosotros</a> — estaremos encantados de asesorarte.</p></div></section><section class="band band--gray"><div class="container art-body"><div class="eyebrow anim-up">Archivado</div><h2 class="h2-grad anim-up">Archivado: ley y práctica</h2>
+<ul>
+<li>Mínimo legal: <strong>12 meses.</strong></li>
+<li>Recomendado: <strong>2–5 años</strong> — merece la pena tenerlo todo disponible para inspecciones retrospectivas.</li>
+</ul>
+<div class="callout callout--blue anim-up">
+<div class="callout-title">Fuentes legales</div>
+<ul style="margin:0">
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006R0561" rel="noopener" target="_blank">Reglamento (CE) n.º 561/2006</a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010R0581" rel="noopener" target="_blank">Reglamento (UE) n.º 581/2010 de la Comisión</a></li>
+</ul>
+</div>
+</div></section><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Equipamiento</div><h2 class="h2-grad anim-up">Tacógrafos inteligentes G2V2</h2>
+<p>Desde 2023, todos los vehículos nuevos deben estar equipados con tacógrafos inteligentes de 2.ª generación (G2V2). <strong>Todos los dispositivos Download Box actuales y el programa TAGRA son totalmente compatibles con los tacógrafos G2V2.</strong></p>
+</div></section><section class="band band--blue"><div class="container art-body"><div class="eyebrow anim-up">En vigor desde julio de 2026</div><h2 class="h2-grad anim-up">Desde julio de 2026: furgonetas en el transporte internacional</h2><div class="warning-box warning-box--urgent anim-up"><div class="badge">Ya en vigor</div><p class="warning-box__title">Desde el 1 de julio de 2026, la obligación también se aplica a las furgonetas de más de 2,5 t</p><p>Un importante cambio legislativo afecta ahora a los transportistas con vehículos más pequeños. Desde el <strong>1 de julio de 2026</strong>, la obligación de utilizar un tacógrafo también se aplica a <strong>furgonetas y conjuntos de vehículos con una masa máxima autorizada superior a 2,5 t</strong> cuando se utilizan para el transporte internacional por cuenta ajena o para el cabotaje. TAGRA está totalmente preparado para esta obligación. <a href="/es/articulos/tacografo-furgonetas-obligacion-julio-2026/">Lee la guía completa →</a></p>
+<p id="tagra-fleet-note">Si la misma avería se repite en varios vehículos, <a href="/es/empresas/">programa de análisis de datos del tacógrafo</a> la muestra para toda la flota en un solo lugar.</p></div><div class="cta-box">
+<h3>Prueba TAGRA gratis durante 30 días</h3>
+<p>Descarga y utiliza el programa completo con tus datos reales. Sin tarjeta de crédito.</p>
+<a class="btn" href="/es/prueba-gratis/?audience=fleet" rel="noopener" target="_blank">Descarga la versión de prueba</a>
+<!-- shop-cta:start --><p class="shop-cta-link" style="font-size:14px;margin:2px 0 0;color:rgba(255,255,255,.88);"><a data-cta="article_end" href="https://shop.tagra.app/es/software-device-bundles/" rel="noopener" style="color:#fff;text-decoration:underline;">Ver packs en TAGRA Shop →</a></p><!-- shop-cta:end --></div></div></section><section class="band band--gray"><div class="container art-body"><div class="eyebrow anim-up">Preguntas y respuestas</div><h2 class="h2-grad anim-up">Preguntas frecuentes</h2>
+<details class="faq-item"><summary>¿Con qué frecuencia deben descargarse los datos del tacógrafo y de la tarjeta de conductor?</summary>
+<div class="faq-answer"><p>Los datos de la tarjeta de conductor, al menos cada <strong>28 días</strong>, los datos de la unidad intravehicular, al menos cada <strong>90 días</strong>. Recomendamos descargar los datos con mayor frecuencia — por ejemplo, cada 10 y 30 días — para mantener un margen de seguridad.</p></div>
+</details>
+<details class="faq-item"><summary>¿Basta con descargar los datos o también tengo que analizarlos?</summary>
+<div class="faq-answer"><p>No basta con descargar los datos. La ley exige analizarlos periódicamente — comprobando los tiempos de conducción, las pausas y los períodos de descanso. Sin un análisis, no puedes detectar las infracciones y te arriesgas a una multa. TAGRA se encarga de ello automáticamente.</p></div>
+</details>
+<details class="faq-item"><summary>¿Qué necesito para descargar los datos del tacógrafo?</summary>
+<div class="faq-answer"><p>Un dispositivo de descarga (como el Download Box II S), una tarjeta de empresa insertada en el tacógrafo y el programa TAGRA para analizar y archivar los datos.</p></div>
+</details>
+<details class="faq-item"><summary>¿Durante cuánto tiempo hay que archivar los datos del tacógrafo?</summary>
+<div class="faq-answer"><p>Al menos <strong>1 año</strong> por ley. Recomendamos entre 3 y 5 años. TAGRA archiva los datos automáticamente.</p></div>
+</details>
+<details class="faq-item"><summary>¿El equipo es compatible con los tacógrafos inteligentes G2V2?</summary>
+<div class="faq-answer"><p>Sí. Todos los dispositivos Download Box actuales y TAGRA son totalmente compatibles con los tacógrafos inteligentes de 2.ª generación (G2V2).</p></div>
+</details>
+<!-- shop-cta:start --><div class="cta-box" data-cta="article_shopbox">
+<h3>Todo para descargar y analizar datos</h3>
+<p>El programa TAGRA y la llave de descarga DOWNLOAD BOX II S en un solo paquete – más económico que comprarlos por separado.</p>
+<a class="cta-btn" href="https://shop.tagra.app/es/software-device-bundles/" rel="noopener">Ver paquetes en TAGRA Shop</a>
+<p style="font-size:14px;margin:2px 0 0;color:rgba(255,255,255,.88);"><a href="/es/prueba-gratis/?audience=fleet&amp;src=article-shopbox" style="color:#fff;text-decoration:underline;">Prueba TAGRA gratis durante 30 días →</a></p>
+</div><!-- shop-cta:end --><div class="related">
+<div class="related-title">Artículos relacionados</div>
+<div class="related-grid">
+<a class="related-card anim-up" href="/es/articulos/tacografo-furgonetas-obligacion-julio-2026/">
+<div class="related-card-eye">Nueva legislación</div>
+<h3 class="card-title">Tacógrafos para furgonetas: obligación en vigor desde julio de 2026</h3>
+</a>
+<a class="related-card anim-up" href="/es/articulos/quien-debe-evaluar-datos-tacografo-2026/">
+<div class="related-card-eye">Vista general</div>
+<h3 class="card-title">Quién debe analizar los datos del tacógrafo a partir de 2026</h3>
+</a>
+</div>
+</div>
+</div></section></main>
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Programa profesional de análisis de tacógrafos. Descarga de datos de tarjetas de conductor, análisis de tacógrafos digitales, tiempos de conducción y descanso de la UE y Directiva 2002/15/CE sobre el tiempo de trabajo. Desarrollado por Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Producto</h2>
+<ul>
+<li><a href="/es/empresas/">Para empresas de transporte</a></li>
+<li><a href="/es/conductores/">Para conductores profesionales</a></li>
+<li><a href="/es/autoridades-de-control/">Para autoridades de control</a></li>
+<li><a href="/es/como-funciona/">Cómo funciona</a></li>
+<li><a href="/es/para-quien/">Para quién</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="https://shop.tagra.app/es/" hreflang="en">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Recursos</h2>
+<ul>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/articles/digital-tachograph-symbols/">Símbolos del tacógrafo</a></li>
+<li><a href="/integrations/dkv-live/">Símbolos del tacógrafo</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Empresa</h2>
+<ul>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a aria-current="page" class="active" href="/es/" hreflang="en">ES</a></li><li><a href="/es/" hreflang="de">English</a></li><li><a href="/es/" hreflang="pl">Deutsch</a></li><li><a href="/es/" hreflang="nl">Polski</a></li><li><a href="/es/" hreflang="fr">Nederlands</a></li><li><a href="/es/" hreflang="it">Français</a></li><li><a href="/es/" hreflang="es">Italiano</a></li><li><a href="/es/" hreflang="el">Español</a></li><li><a href="/es/" hreflang="hu">Ελληνικά</a></li><li><a href="/es/" hreflang="ro">Español</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Čeština</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. Todos los derechos reservados.</span>
+<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">Aviso legal</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
+</div>
+</footer>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+/* INTERSECTION OBSERVER – ANIMATIONS */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { io.observe(el); });
+} else {
+  document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Con qué frecuencia deben descargarse los datos del tacógrafo y de la tarjeta de conductor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los datos de la tarjeta de conductor, al menos cada 28 días, y los datos de la unidad intravehicular, al menos cada 90 días. Recomendamos descargarlos con mayor frecuencia — por ejemplo, cada 10 y 30 días — para mantener un margen de seguridad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Basta con descargar los datos o también tengo que analizarlos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No basta con descargar los datos. La ley exige analizarlos periódicamente — comprobando los tiempos de conducción, las pausas y los períodos de descanso. Sin un análisis, no puedes detectar las infracciones y te arriesgas a una multa. TAGRA se encarga de ello automáticamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué necesito para descargar los datos del tacógrafo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un dispositivo de descarga (como el Download Box II S), una tarjeta de empresa insertada en el tacógrafo y el programa TAGRA para analizar y archivar los datos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Durante cuánto tiempo hay que archivar los datos del tacógrafo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Al menos 1 año por ley. Recomendamos entre 3 y 5 años. TAGRA archiva los datos automáticamente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El equipo es compatible con los tacógrafos inteligentes G2V2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Todos los dispositivos Download Box actuales y TAGRA son totalmente compatibles con los tacógrafos inteligentes de 2.ª generación (G2V2)."
+      }
+    }
+  ]
+}</script>
+</body>
+</html>
