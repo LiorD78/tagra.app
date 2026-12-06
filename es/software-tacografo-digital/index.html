@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Software para tacógrafo digital | TAGRA</title>
+<meta content="Software para tacógrafo digital para Windows 10/11. Analiza los tiempos de conducción y descanso, archiva archivos .DDD y prueba TAGRA gratis durante 30 días. Sin tarjeta de crédito." name="description"/>
+<meta content="#0b2c4a" name="theme-color"/>
+<link href="/manifest.json" rel="manifest"/>
+<link href="https://tagra.app/es/software-tacografo-digital/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="TAGRA" property="og:site_name"/>
+<meta content="Software para tacógrafo digital | TAGRA" property="og:title"/>
+<meta content="Software para tacógrafo digital para Windows 10/11. Analiza los tiempos de conducción y descanso, archiva archivos .DDD y prueba TAGRA gratis durante 30 días. Sin tarjeta de crédito." property="og:description"/>
+<meta content="https://tagra.app/es/software-tacografo-digital/" property="og:url"/>
+<meta content="https://tagra.app/assets/img/shop/tagra3-mac-evaluation-1600.webp" property="og:image"/>
+<meta content="TAGRA III – software para tacógrafo digital para Windows" property="og:image:alt"/>
+<meta content="https://tagra.app/assets/img/shop/tagra3-mac-evaluation-1600.webp" name="twitter:image"/>
+<meta content="TAGRA III – software para tacógrafo digital para Windows" name="twitter:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Software para tacógrafo digital | TAGRA" name="twitter:title"/>
+<meta content="Software para tacógrafo digital para Windows 10/11. Analiza los tiempos de conducción y descanso, archiva archivos .DDD y prueba TAGRA gratis durante 30 días. Sin tarjeta de crédito." name="twitter:description"/>
+<style>
+    /* ─── TOKENS ────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    a { color: var(--green-brand); text-decoration: none; }
+    a:hover { color: var(--green-cta); text-decoration: underline; text-underline-offset: .18em; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    p + p { margin-top: 12px; }
+    p:empty { display: none; }
+
+    /* ─── SCROLL PROGRESS ───────────────────────────────────────────── */
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--green-brand), var(--blue-light)); width: 0%; z-index: 9999; pointer-events: none; transition: width .1s ease-out; }
+
+    /* ─── NAV ───────────────────────────────────────────────────────── */
+.nav-inner { margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links li a { font-size: 15px; font-weight: 500; color: var(--text); padding: 8px 12px; border-radius: 8px; transition: background .15s, color .15s; text-decoration: none; }
+    .nav-links li a:hover { background: var(--bg-apple-solid); color: var(--blue-mid); }
+    .nav-links .nav-cta a { background: var(--green-cta); color: #fff !important; border-radius: 99px; padding: 8px 18px; font-weight: 600; }
+    .nav-links .nav-cta a:hover { background: var(--green-brand); text-decoration: none; }
+    .nav-lang { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
+    .nav-lang a { padding: 5px 8px; border-radius: 6px; color: var(--text2); text-decoration: none; transition: background .15s; }
+    .nav-lang a:hover, .nav-lang a.active { background: var(--bg-apple-solid); color: var(--blue-mid); }
+    .nav-lang span { color: var(--border); }
+    .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-mobile-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; transition: .3s; }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; position: absolute; top: var(--nav-h); left: 0; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 24px 20px; }
+    }
+
+    /* ─── LAYOUT ────────────────────────────────────────────────────── */
+    
+    
+    
+    
+    .band--green { background: var(--green-bg); }
+    @media (max-width: 768px) { .band { padding: 50px 0; } }
+    /* ─── TYPOGRAPHY ────────────────────────────────────────────────── */
+    h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    @media (max-width: 768px) { h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    } }
+    h2
+    @media (max-width: 768px) { h2 }
+    .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green-brand); margin-bottom: 12px; }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────────── */
+    
+    .btn-cta:hover { background: var(--green-brand); transform: scale(1.02); color: #fff !important; }
+    
+
+    /* ─── BENTO ─────────────────────────────────────────────────────── */
+    
+    .bc { background: #fff; border-radius: var(--radius); padding: 32px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    
+    
+    
+    
+    
+    
+    @media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } .bc.s7, .bc.s5 { grid-column: span 2; } .bc.s4, .bc.s6 { grid-column: span 1; } }
+    @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .bc { grid-column: span 1 !important; } }
+    
+    
+    .bignum { font-size: 110px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: rgba(19,74,142,.06); position: absolute; bottom: -16px; right: 16px; pointer-events: none; }
+
+    /* ─── 2-COL ─────────────────────────────────────────────────────── */
+    
+    
+    @media (max-width: 900px) { .g2 { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ─── FEATURES ──────────────────────────────────────────────────── */
+    
+    
+    
+
+    /* ─── REVIEWS ───────────────────────────────────────────────────── */
+    .rev-rail-wrap { overflow: hidden; margin-top: 24px; mask-image: linear-gradient(to right, transparent 0%,black 6%,black 94%,transparent 100%); }
+    
+    .rev-rail::-webkit-scrollbar { display: none; }
+    .rev-rail:active { cursor: grabbing; }
+    
+    
+    
+    
+
+    /* ─── MEDIA ─────────────────────────────────────────────────────── */
+    .media-frame { width: 100%; border-radius: var(--radius); overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(#fff,#000); }
+    .media-frame img, .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── MAC STAGE ─────────────────────────────────────────────────── */
+    .mac-stage { position: relative; width: 100%; line-height: 0; }
+    .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); will-change: transform; }
+    .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
+
+    /* ─── NOTE BOX ──────────────────────────────────────────────────── */
+    .note-box { position: relative; background: linear-gradient(180deg,var(--green-bg) 0%,#fff 100%); border: 2px solid var(--green-brand); border-radius: var(--radius); padding: 36px 28px 28px; margin-top: 40px; box-shadow: 0 10px 26px rgba(110,155,18,.08); }
+    .note-badge { position: absolute; top: -16px; left: 24px; background: var(--green-brand); color: #fff; font-size: 14px; font-weight: 800; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; box-shadow: 0 6px 14px rgba(110,155,18,.22); }
+    .note-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin: 10px 0 12px; color: var(--text-strong); }
+    .note-box p { font-size: 17px; line-height: 1.6; color: var(--text2); margin-bottom: 12px; }
+
+    /* ─── 3-STEP ────────────────────────────────────────────────────── */
+    
+    @media (max-width: 860px) { .three-col { grid-template-columns: 1fr; } }
+    @media (min-width: 600px) and (max-width: 860px) { .three-col { grid-template-columns: 1fr 1fr; } }
+
+    /* ─── FAQ ───────────────────────────────────────────────────────── */
+    
+    
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; font-weight: 800; font-size: 18px; line-height: 1.4; position: relative; color: var(--text-strong); }
+    
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 300; color: var(--green-brand); }
+    
+    
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────── */
+    .anim-up { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .fly-left { opacity: 0; transform: translateX(-80px); transition: opacity 2.8s cubic-bezier(.16,1,.3,1), transform 2.8s cubic-bezier(.16,1,.3,1); }
+    .fly-right { opacity: 0; transform: translateX(80px); transition: opacity 2.8s cubic-bezier(.16,1,.3,1), transform 2.8s cubic-bezier(.16,1,.3,1); }
+    .anim-up.on, .fly-left.on, .fly-right.on { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .anim-up, .fly-left, .fly-right { transition: none !important; opacity: 1 !important; transform: none !important; } }
+  </style>
+<style>
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.lp-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.lp-card h3{font-size:19px;font-weight:800;margin:0 0 10px;color:var(--text-strong)}
+.lp-card p{margin:0;color:var(--text2);line-height:1.55}
+.lp-price{font-size:26px;font-weight:800;margin:6px 0 10px;color:var(--text-strong)}
+.lp-list{margin:20px 0 0;padding-left:22px;line-height:1.7;font-size:18px}
+.lp-img{display:block;margin:40px auto 0;max-width:100%;height:auto;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.lp-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://tagra.app/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software para tacógrafo digital para conductores y flotas",
+      "item": "https://tagra.app/es/software-tacografo-digital/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Es TAGRA un software para tacógrafo gratuito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TAGRA III ofrece una prueba gratuita de 30 días con todas las funciones y sin necesidad de tarjeta de crédito. Tras la prueba, necesitas una licencia de pago para seguir usándolo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué lector de tarjetas necesito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Necesitas un lector USB de tarjetas de conductor para leer tu tarjeta de conductor con TAGRA. Al comprar una licencia de TAGRA TRUCKER, se incluye gratis un lector USB de tarjetas de conductor, con envío gratuito a todos los países de la UE."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Lee TAGRA archivos .DDD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. TAGRA lee archivos de tarjeta de conductor en formato .DDD desde un lector USB de tarjetas de conductor y también permite trabajar con archivos de la unidad intravehicular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Funciona TAGRA en Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo es compatible con Windows 10 y Windows 11. TAGRA III no dispone de una versión nativa para Mac con soporte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Con qué frecuencia debo descargar los datos de mi tarjeta de conductor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los datos de la tarjeta de conductor deben descargarse al menos cada 28 días según el Reglamento (UE) n.º 581/2010. Los datos descargados deben conservarse y estar disponibles para las inspecciones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre una tarjeta de empresa y una tarjeta de conductor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La tarjeta de conductor almacena los datos de actividad del tacógrafo de cada conductor y se lee con un lector de tarjetas de conductor. La tarjeta de empresa se utiliza al descargar la memoria de datos de la unidad intravehicular con un dispositivo como DOWNLOAD BOX II S; no sustituye a la tarjeta de conductor."
+      }
+    }
+  ]
+}</script>
+<link href="/assets/css/core-sel.bundle.css?v=20261130a" rel="stylesheet"/>
+<link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><link href="https://tagra.app/digital-tachograph-software/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/fahrerkarte-auslesen-software/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/program-do-odczytu-karty-kierowcy/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/nl/tachograaf-uitlezen/" hreflang="nl" rel="alternate"/><link href="https://tagra.app/fr/logiciel-analyse-tachygraphe/" hreflang="fr" rel="alternate"/><link href="https://tagra.app/it/software-analisi-tachigrafo/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/software-tacografo-digital/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/digitalis-tachograf-szoftver/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/ro/software-tahograf-digital/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/el/logismiko-psifiakou-tachografou/" hreflang="el" rel="alternate"/><link href="https://tagra.app/digital-tachograph-software/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div aria-hidden="true" id="scroll-progress"></div>
+<!-- ═══ NAVIGATION ════════════════════════════════════════════════════ -->
+<nav aria-label="Navegación principal" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA Trucker – Inicio" class="nav-logo" href="/es/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/><span class="nav-logo-variant">Trucker</span></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/es/empresas/">Para empresas</a></li>
+<li><a aria-current="page" href="/es/conductores/">Para conductores</a></li>
+<li><a href="/es/autoridades-de-control/">Control</a></li>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – compra licencias y dispositivos" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/es/">Tienda</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/es/prueba-gratis/?audience=driver">Pruébalo gratis durante 30 días</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: ES">ES</summary>
+<div class="nav-lang-menu" role="menu"><a href="/digital-tachograph-software/" hreflang="en">English</a><a href="/de/fahrerkarte-auslesen-software/" hreflang="de">Deutsch</a><a href="/pl/program-do-odczytu-karty-kierowcy/" hreflang="pl">Polski</a><a href="/nl/tachograaf-uitlezen/" hreflang="nl">Nederlands</a><a href="/fr/logiciel-analyse-tachygraphe/" hreflang="fr">Français</a><a href="/it/software-analisi-tachigrafo/" hreflang="it">Italiano</a><a aria-current="page" class="active" href="/es/software-tacografo-digital/" hreflang="es">Español</a><a href="/hu/digitalis-tachograf-szoftver/" hreflang="hu">Magyar</a><a href="/ro/software-tahograf-digital/" hreflang="ro">Română</a><a href="/el/logismiko-psifiakou-tachografou/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/es/prueba-gratis/?audience=driver">Pruébalo gratis</a>
+<button aria-expanded="false" aria-label="Abrir o cerrar el menú" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<!-- ═══ HERO ═════════════════════════════════════════════════════════ -->
+<section aria-label="Software para tacógrafo digital para conductores y flotas" class="band band--hero band--hero--green" id="main-content">
+<div class="container">
+<h1 class="anim-up" style="transition-delay:.05s">Software para tacógrafo digital para conductores y flotas</h1>
+<p class="lead anim-up" style="transition-delay:.1s">Lee archivos del tacógrafo, comprueba los tiempos de conducción y descanso y mantén tus registros listos para una inspección con TAGRA III para Windows 10/11. Desarrollado por Truck Data Technology, s.r.o., en Praga desde 2005, TAGRA ofrece licencias para conductores individuales y flotas de empresa.</p>
+<div class="lp-cta-row anim-up" style="transition-delay:.15s">
+<a class="btn-cta" data-bridge="lp" data-cta="buy" data-pos="hero" href="https://shop.tagra.app/es/tagra-trucker/" rel="noopener">Compra TAGRA TRUCKER + lector USB gratis</a>
+<a class="btn-outline" href="/es/prueba-gratis/?src=lp-digital-tachograph-software" rel="noopener">Pruébalo gratis durante 30 días</a>
+</div>
+<img alt="TAGRA III – software para tacógrafo digital para Windows" class="lp-img anim-up" fetchpriority="high" sizes="(max-width:1180px) 100vw, 1100px" src="/assets/img/shop/tagra3-mac-evaluation-1600.webp" srcset="/assets/img/shop/tagra3-mac-evaluation-800.webp 800w, /assets/img/shop/tagra3-mac-evaluation-1600.webp 1600w" width="1600"/>
+</div>
+</section>
+<section aria-label="¿Qué necesitas para empezar?" class="band">
+<div class="container">
+<div class="eyebrow anim-up">Requisitos</div>
+<h2 class="anim-up">¿Qué necesitas para empezar?</h2>
+<ul class="lp-list anim-up">
+<li>Para tarjetas de conductor: un PC con Windows 10/11, TAGRA y un lector USB de tarjetas de conductor.</li>
+<li>Para descargar datos de la unidad intravehicular: una tarjeta de empresa y un dispositivo de descarga como DOWNLOAD BOX II S.</li>
+</ul>
+</div>
+</section>
+<section aria-label="De los archivos del tacógrafo a informes claros" class="band band--gray">
+<div class="container">
+<div class="eyebrow anim-up">Cómo funciona</div>
+<h2 class="anim-up">De los archivos del tacógrafo a informes claros</h2>
+<div class="lp-grid">
+<div class="lp-card anim-up"><h3>1. Inicia tu prueba gratuita</h3><p>Instala TAGRA III en Windows 10/11 y explora todas sus funciones gratis durante 30 días, sin tarjeta de crédito.</p></div>
+<div class="lp-card anim-up"><h3>2. Lee tus archivos de tacógrafo</h3><p>Usa un lector USB de tarjetas de conductor para leer los datos de la tarjeta de conductor o importa archivos descargados de la unidad intravehicular.</p></div>
+<div class="lp-card anim-up"><h3>3. Analiza y archiva</h3><p>Revisa las infracciones, crea informes de actividad y de tiempo de trabajo y archiva tus archivos de forma segura.</p></div>
+</div>
+</div>
+</section>
+<section aria-label="Software de análisis de tacógrafo para el trabajo diario" class="band">
+<div class="container">
+<div class="eyebrow anim-up">Funciones</div>
+<h2 class="anim-up">Software de análisis de tacógrafo para el trabajo diario</h2>
+<div class="lp-grid">
+<div class="lp-card anim-up"><h3>Archivos de tarjeta de conductor y de unidad intravehicular</h3><p>Usa TAGRA como programa de lectura de tarjetas de conductor para leer archivos .DDD desde un lector USB de tarjetas de conductor y trabajar con archivos de la unidad intravehicular en el mismo programa.</p></div>
+<div class="lp-card anim-up"><h3>Análisis de tiempos de conducción y descanso</h3><p>Evalúa las infracciones de los tiempos de conducción, las pausas y los periodos de descanso según el Reglamento (CE) n.º 561/2006 y el AETR.</p></div>
+<div class="lp-card anim-up"><h3>Archivo seguro de datos</h3><p>Guarda todos tus archivos de tacógrafo en un archivo seguro para que los registros estén disponibles para las inspecciones.</p></div>
+<div class="lp-card anim-up"><h3>Informes para conductores y empresas</h3><p>Crea informes de actividad y de tiempo de trabajo, con informes de dietas para conductores también disponibles.</p></div>
+<div class="lp-card anim-up"><h3>Asistente de IA integrado</h3><p>Haz preguntas sobre TAGRA, los tiempos de conducción y descanso y la normativa sobre tacógrafos en el idioma del programa. No se envían datos personales de los conductores al asistente, pero las respuestas de la IA pueden contener errores. Si necesitas más ayuda, contacta con el soporte por correo electrónico o chat en tu idioma, o por teléfono en inglés, checo o eslovaco.</p></div>
+</div>
+</div>
+</section>
+<section aria-label="Descarga los datos de la unidad intravehicular con tu tarjeta de empresa" class="band band--gray">
+<div class="container">
+<div class="eyebrow anim-up">Para flotas</div>
+<h2 class="anim-up">Descarga los datos de la unidad intravehicular con tu tarjeta de empresa</h2>
+<p class="anim-up" style="max-width:860px;font-size:18px;line-height:1.6">Para descargar los datos del tacógrafo de la memoria de datos de la unidad intravehicular, usa DOWNLOAD BOX II S con tu tarjeta de empresa. El paquete TAGRA 1 + DOWNLOAD BOX II S combina el dispositivo de descarga con el programa para tacógrafo para un vehículo por 399 € sin IVA. Para flotas más grandes, elige TAGRA 2, 4, 6 o MAX según el número de vehículos.</p>
+<div style="margin-top:24px"><a class="btn-cta" data-bridge="lp" data-cta="fleet" data-pos="fleet" href="https://shop.tagra.app/es/tagra-software/" rel="noopener">Elige una licencia o un paquete para flotas</a></div>
+</div>
+</section>
+<section aria-label="Elige tu licencia de TAGRA" class="band" id="pricing">
+<div class="container">
+<div class="eyebrow anim-up">Precios</div>
+<h2 class="anim-up">Elige tu licencia de TAGRA</h2>
+<div class="lp-grid">
+<div class="lp-card anim-up"><h3><a data-bridge="lp" data-cta="price" data-pos="price1" href="https://shop.tagra.app/es/tagra-trucker/" rel="noopener">TAGRA TRUCKER</a></h3><div class="lp-price">49 € sin IVA</div><p>Para un conductor. Primer año incluido; después, 19 €/año sin IVA. La licencia adquirida incluye gratis un lector USB de tarjetas de conductor, con envío gratuito a todos los países de la UE.</p></div>
+<div class="lp-card anim-up"><h3><a data-bridge="lp" data-cta="price" data-pos="price2" href="https://shop.tagra.app/es/tagra-1/" rel="noopener">TAGRA 1</a></h3><div class="lp-price">149 € sin IVA</div><p>Para un vehículo. Primer año incluido; después, 79 €/año sin IVA.</p></div>
+<div class="lp-card anim-up"><h3><a data-bridge="lp" data-cta="price" data-pos="price3" href="https://shop.tagra.app/es/tagra-1-download-box-ii-s/" rel="noopener">TAGRA 1 + DOWNLOAD BOX II S</a></h3><div class="lp-price">399 € sin IVA</div><p>TAGRA 1 para un vehículo más un dispositivo para descargar la memoria de datos de la unidad intravehicular con la tarjeta de empresa. TAGRA 1 incluye el primer año; después, cuesta 79 €/año sin IVA.</p></div>
+<div class="lp-card anim-up"><h3><a data-bridge="lp" data-cta="price" data-pos="price4" href="https://shop.tagra.app/es/tagra-max/" rel="noopener">TAGRA MAX</a></h3><div class="lp-price">749 € sin IVA</div><p>Para un número ilimitado de vehículos. Primer año incluido; después, 149 €/año sin IVA.</p></div>
+</div>
+</div>
+</section>
+<section aria-label="Conoce tus obligaciones de descarga de datos del tacógrafo" class="band band--gray">
+<div class="container">
+<div class="eyebrow anim-up">Plazos legales</div>
+<h2 class="anim-up">Conoce tus obligaciones de descarga de datos del tacógrafo</h2>
+<p class="anim-up" style="max-width:860px;font-size:18px;line-height:1.6">Según el Reglamento (UE) n.º 581/2010, los datos de la tarjeta de conductor deben descargarse al menos cada 28 días y los de la unidad intravehicular, al menos cada 90 días. Conserva los datos disponibles para las inspecciones. Desde el 1 de julio de 2026, los tacógrafos también son obligatorios en las furgonetas de más de 2,5 t utilizadas en el transporte internacional de mercancías y cabotaje.</p>
+</div>
+</section>
+<section aria-label="Preguntas sobre el software para tacógrafo TAGRA" class="band band--blue">
+<div class="container">
+<div class="eyebrow anim-up">Manuales</div>
+<h2 class="anim-up">Preguntas sobre el software para tacógrafo TAGRA</h2>
+<div class="faq anim-up" style="transition-delay:.05s">
+<details>
+<summary>¿Es TAGRA un software para tacógrafo gratuito?</summary>
+<div class="faq-a">TAGRA III ofrece una prueba gratuita de 30 días con todas las funciones y sin necesidad de tarjeta de crédito. Tras la prueba, necesitas una licencia de pago para seguir usándolo.</div>
+</details>
+<details>
+<summary>¿Qué lector de tarjetas necesito?</summary>
+<div class="faq-a">Necesitas un lector USB de tarjetas de conductor para leer tu tarjeta de conductor con TAGRA. Al comprar una licencia de TAGRA TRUCKER, se incluye gratis un lector USB de tarjetas de conductor, con envío gratuito a todos los países de la UE.</div>
+</details>
+<details>
+<summary>¿Lee TAGRA archivos .DDD?</summary>
+<div class="faq-a">Sí. TAGRA lee archivos de tarjeta de conductor en formato .DDD desde un lector USB de tarjetas de conductor y también permite trabajar con archivos de la unidad intravehicular.</div>
+</details>
+<details>
+<summary>¿Funciona TAGRA en Mac?</summary>
+<div class="faq-a">Solo es compatible con Windows 10 y Windows 11. TAGRA III no dispone de una versión nativa para Mac con soporte.</div>
+</details>
+<details>
+<summary>¿Con qué frecuencia debo descargar los datos de mi tarjeta de conductor?</summary>
+<div class="faq-a">Los datos de la tarjeta de conductor deben descargarse al menos cada 28 días según el Reglamento (UE) n.º 581/2010. Los datos descargados deben conservarse y estar disponibles para las inspecciones.</div>
+</details>
+<details>
+<summary>¿Qué diferencia hay entre una tarjeta de empresa y una tarjeta de conductor?</summary>
+<div class="faq-a">La tarjeta de conductor almacena los datos de actividad del tacógrafo de cada conductor y se lee con un lector de tarjetas de conductor. La tarjeta de empresa se utiliza al descargar la memoria de datos de la unidad intravehicular con un dispositivo como DOWNLOAD BOX II S; no sustituye a la tarjeta de conductor.</div>
+</details>
+</div>
+</div>
+</section>
+<section aria-label="Empieza con TAGRA" class="band">
+<div class="container" style="text-align:center">
+<h2 class="anim-up">Empieza con TAGRA</h2>
+<p class="anim-up" style="max-width:760px;margin:0 auto;font-size:18px;line-height:1.6">Prueba todas las funciones de TAGRA III gratis durante 30 días o compra TAGRA TRUCKER con un lector USB gratuito y envío gratuito a todos los países de la UE.</p>
+<div class="lp-cta-row">
+<a class="btn-cta" data-bridge="lp" data-cta="buy" data-pos="final" href="https://shop.tagra.app/es/tagra-trucker/" rel="noopener">Compra TAGRA TRUCKER + lector USB gratis</a>
+<a class="btn-outline" href="/es/prueba-gratis/?src=lp-digital-tachograph-software" rel="noopener">Pruébalo gratis durante 30 días</a>
+</div>
+</div>
+</section>
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Programa profesional de análisis de tacógrafos. Descarga de datos de tarjetas de conductor, análisis de tacógrafos digitales, tiempos de conducción y descanso de la UE y Directiva 2002/15/CE sobre el tiempo de trabajo. Desarrollado por Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Producto</h2>
+<ul>
+<li><a href="/es/empresas/">Para empresas de transporte</a></li>
+<li><a href="/es/conductores/">Para conductores profesionales</a></li>
+<li><a href="/es/autoridades-de-control/">Para autoridades de control</a></li>
+<li><a href="/es/como-funciona/">Cómo funciona</a></li>
+<li><a href="/es/para-quien/">Para quién</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="https://shop.tagra.app/es/" hreflang="en">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Recursos</h2>
+<ul>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/manuals/">Manuales</a></li>
+<li><a href="/articles/digital-tachograph-symbols/">Símbolos del tacógrafo</a></li>
+<li><a href="/integrations/dkv-live/">Símbolos del tacógrafo</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Empresa</h2>
+<ul>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a aria-current="page" class="active" href="/es/" hreflang="en">ES</a></li><li><a href="/es/" hreflang="de">English</a></li><li><a href="/es/" hreflang="pl">Deutsch</a></li><li><a href="/es/" hreflang="nl">Polski</a></li><li><a href="/es/" hreflang="fr">Nederlands</a></li><li><a href="/es/" hreflang="it">Français</a></li><li><a href="/es/" hreflang="es">Italiano</a></li><li><a href="/es/" hreflang="el">Español</a></li><li><a href="/es/" hreflang="hu">Ελληνικά</a></li><li><a href="/es/" hreflang="ro">Español</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Čeština</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. Todos los derechos reservados.</span>
+<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">Aviso legal</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
+</div>
+</footer>
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  /* SCROLL PROGRESS */
+  var bar = document.getElementById('scroll-progress');
+  if (bar) {
+    window.addEventListener('scroll', function() {
+      var top = document.documentElement.scrollTop || document.body.scrollTop;
+      var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      bar.style.width = (top / h * 100) + '%';
+    }, { passive: true });
+  }
+  /* MOBILE NAV */
+  var toggle = document.getElementById('nav-toggle');
+  var links = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  }
+  /* ANIMATIONS */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
+  }
+  /* REVIEWS SLIDER */
+  var rail = document.getElementById('rev-rail');
+  if (rail) {
+    rail.innerHTML += rail.innerHTML + rail.innerHTML;
+    var speed = 0.9, busy = false, pos = 0, isDown = false, startX, startScroll, resumeTimer;
+    function tick() { if (!busy) { pos += speed; if (pos >= 1) { rail.scrollLeft += Math.floor(pos); pos -= Math.floor(pos); } if (rail.scrollLeft >= rail.scrollWidth / 3) rail.scrollLeft = 0; } requestAnimationFrame(tick); }
+    function pause() { busy = true; clearTimeout(resumeTimer); }
+    function resume() { resumeTimer = setTimeout(function() { busy = false; }, 2000); }
+    rail.addEventListener('mousedown', function(e) { isDown = true; pause(); startX = e.pageX - rail.offsetLeft; startScroll = rail.scrollLeft; });
+    rail.addEventListener('mouseleave', function() { isDown = false; resume(); });
+    rail.addEventListener('mouseup', function() { isDown = false; resume(); });
+    rail.addEventListener('mousemove', function(e) { if (!isDown) return; e.preventDefault(); rail.scrollLeft = startScroll - (e.pageX - rail.offsetLeft - startX) * 1.5; });
+    rail.addEventListener('touchstart', pause, { passive: true });
+    rail.addEventListener('touchend', resume, { passive: true });
+    tick();
+  }
+  /* MAC STAGE ZOOM */
+  var macImg = document.getElementById('mac-img');
+  if (macImg) {
+    var ticking = false;
+    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
+    function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    setTimeout(zoom, 150);
+  }
+  /* HERO VIDEO */
+  var heroVid = document.getElementById('hero-vid');
+  if (heroVid && 'IntersectionObserver' in window) {
+    var hvObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { heroVid.play().catch(function(){}); } else { heroVid.pause(); } });
+    }, { threshold: 0.1 });
+    hvObs.observe(heroVid);
+    document.addEventListener('touchstart', function() { if (heroVid.paused) heroVid.play().catch(function(){}); }, { once: true, passive: true });
+  }
+})();
+</script>
+</body>
+</html>
