@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manuales – Guías de instalación y licencias | TAGRA</title>
+<meta content="Manuales paso a paso para la instalación, activación y gestión de licencias del programa de tacógrafo TAGRA — con capturas de pantalla completas de cada paso." name="description"/>
+<meta content="#0b2c4a" name="theme-color"/>
+<link href="/manifest.json" rel="manifest"/>
+<link href="https://tagra.app/es/manuales/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="TAGRA" property="og:site_name"/>
+<meta content="Manuales – Guías de instalación y licencias | TAGRA" property="og:title"/><meta content="Manuales paso a paso para la instalación, activación y gestión de licencias del programa de tacógrafo TAGRA — con capturas de pantalla completas de cada paso." property="og:description"/>
+<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/es/manuales/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    a{color:var(--green-brand);text-decoration:none;}
+    a:hover{color:var(--green-cta);text-decoration:underline;text-underline-offset:.18em;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;transition:width .1s ease-out;}
+    .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+    .nav-links li a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;transition:background .15s;text-decoration:none;}
+    .nav-links li a:hover{background:var(--bg-apple-solid);color:var(--blue-mid);}
+    .nav-links .nav-cta a{background:var(--green-cta);color:#fff!important;border-radius:99px;padding:8px 18px;font-weight:600;}
+    .nav-links .nav-cta a:hover{background:var(--green-brand);text-decoration:none;}
+    .nav-lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;}
+    .nav-lang a{padding:5px 8px;border-radius:6px;color:var(--text2);text-decoration:none;transition:background .15s;}
+    .nav-lang a:hover,.nav-lang a.active{background:var(--bg-apple-solid);color:var(--blue-mid);}
+    .nav-lang span{color:var(--border);}
+    .nav-mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+    .nav-mobile-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;}
+    @media(max-width:900px){.nav-links{display:none;}.nav-mobile-toggle{display:block;}.nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:2px;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px 20px;}}
+    @media(max-width:768px){.band{padding:50px 0;}}
+    .eyebrow{font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-brand);margin-bottom:12px;}
+    .article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:8px;}
+    .article-card{display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none!important;transition:transform .2s,box-shadow .2s,border-color .2s;background:#fff;}
+    .article-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08);border-color:rgba(19,74,142,.3);}
+    .article-card-body{padding:28px;display:flex;flex-direction:column;flex:1;}
+    .article-card-eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-mid);margin-bottom:10px;}
+    .article-card-title{font-size:20px;font-weight:800;line-height:1.3;color:var(--text-strong);margin-bottom:12px;}
+    .article-card-desc{font-size:16px;line-height:1.6;color:var(--text2);margin-bottom:20px;flex:1;}
+    .article-card-meta{font-size:14px;color:var(--text2);display:flex;gap:16px;}
+    .article-card-cta{display:inline-flex;margin-top:16px;font-size:15px;font-weight:700;color:var(--blue-mid);align-items:center;gap:4px;}
+    .article-card:hover .article-card-cta{color:var(--blue-dark);}
+    .article-card-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;}
+    .tag--guide{background:rgba(19,74,142,.1);color:var(--blue-mid);}
+  </style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://tagra.app/#organization",
+  "name": "Prestador de servicios",
+  "alternateName": "TDT",
+  "url": "https://www.tdt.cz",
+  "logo": "https://tagra.app/assets/img/logo-light.svg?v=20260513zh",
+  "sameAs": [
+    "https://www.tdt.cz"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+420-739-005-345",
+    "email": "sales@tagra.app",
+    "contactType": "sales",
+    "availableLanguage": [
+      "English",
+      "Czech",
+      "Slovak"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://tagra.app/es/manuales/",
+  "name": "Manuales – Guías de instalación y licencias",
+  "description": "Manuales paso a paso para la instalación, activación y gestión de licencias del programa de tacógrafo TAGRA — con capturas de pantalla completas de cada paso.",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@id": "https://tagra.app/#website"
+  },
+  "publisher": {
+    "@id": "https://tagra.app/#organization"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://tagra.app/es/manuales/instalacion-tagra/",
+        "name": "Instalar TAGRA"
+      }
+    ]
+  }
+}</script>
+<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<div aria-hidden="true" id="scroll-progress"></div>
+<nav aria-label="Navegación principal" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA – Inicio" class="nav-logo" href="/es/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/es/empresas/">Para empresas</a></li>
+<li><a href="/es/conductores/">Para conductores</a></li>
+<li><a href="/es/autoridades-de-control/">Control</a></li>
+<li><a href="/es/articulos/">Artículos</a></li>
+<li><a aria-current="page" href="/es/manuales/">Manuales</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – compra licencias y dispositivos" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/es/">Tienda</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/es/prueba-gratis/?audience=fleet">Pruébalo gratis durante 30 días</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: ES">ES</summary>
+<div class="nav-lang-menu" role="menu"><a href="/manuals/" hreflang="en">English</a><a href="/de/anleitungen/" hreflang="de">Deutsch</a><a href="/pl/instrukcje/" hreflang="pl">Polski</a><a href="/nl/artikelen/" hreflang="nl">Nederlands</a><a href="/fr/articles/" hreflang="fr">Français</a><a href="/it/manuali/" hreflang="it">Italiano</a><a aria-current="page" class="active" href="/es/manuales/" hreflang="es">Español</a><a href="/hu/kezikonyvek/" hreflang="hu">Magyar</a><a href="/ro/articole/" hreflang="ro">Română</a><a href="/el/egcheiridia/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/es/prueba-gratis/?audience=fleet">Pruébalo gratis</a>
+<button aria-expanded="false" aria-label="Abrir o cerrar el menú" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<section class="band band--hero" id="main-content" style="text-align:left">
+<div class="container">
+<div class="eyebrow">Soporte</div>
+<h1 style="text-align:left">Manuales</h1>
+<p style="font-size:19px;color:var(--text2);max-width:680px;margin:12px 0 0">Guías paso a paso para la instalación, activación y gestión de licencias de TAGRA — cada paso ilustrado con capturas de pantalla reales.</p>
+<p style="font-size:16px;color:var(--text2);max-width:680px;margin:14px 0 0">Dirigidas a administradores de TI, gestores de flota y conductores particulares que configuran TAGRA por primera vez. Vamos añadiendo más manuales a medida que evoluciona el producto — si te has atascado con algo que aún no hemos cubierto, nuestro <a href="/es/contacto/">equipo de soporte técnico</a> estará encantado de ayudarte directamente.</p>
+</div>
+</section>
+<section class="band">
+<div class="container">
+<div class="article-grid">
+<a class="article-card" href="/es/manuales/instalacion-tagra/">
+<div class="article-card-body">
+<span class="article-card-tag tag--guide">Guía de instalación</span>
+<div class="article-card-eyebrow">Versión 3.6.1</div>
+<h2 class="sr-only">Soporte</h2><h3 class="card-title">Instalar TAGRA</h3>
+<p class="article-card-desc">Todos los pasos, desde la descarga hasta el primer inicio de sesión: instalación de Firebird y Desktop Runtime, instalación del propio TAGRA, activación de prueba o licencia completa y configuración de la base de datos.</p>
+<div class="article-card-meta"><span>24 pasos</span><span>~15 min</span></div>
+<span class="article-card-cta">Lee el manual →</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<section class="band" data-faq-added="1">
+<div class="container" style="max-width:860px">
+<div class="faq-group anim-up">
+<div class="faq-group-title">Preguntas frecuentes sobre la instalación</div>
+<div class="faq">
+<details>
+<summary>¿En qué versiones de Windows funciona TAGRA?</summary>
+<div class="faq-a">TAGRA funciona en Windows 10 y Windows 11. Es una aplicación de escritorio: se instala en el ordenador, no en un navegador, y funciona sin conexión una vez instalada.</div>
+</details>
+<details>
+<summary>¿Por qué tengo que instalar Firebird y Desktop Runtime?</summary>
+<div class="faq-a">Firebird es la base de datos que almacena los datos de tu tacógrafo en tu propio ordenador, y Microsoft Desktop Runtime es el componente que permite ejecutar la aplicación. Ambos se instalan automáticamente como parte de la instalación de TAGRA: no tienes que descargarlos por separado. Si ya los tienes en el equipo, el instalador omite ese paso.</div>
+</details>
+<details>
+<summary>¿Puedo instalar TAGRA en más de un ordenador?</summary>
+<div class="faq-a">Sí. La licencia permite instalarlo en varios ordenadores de una misma empresa. La base de datos se puede compartir a través de la red local, de modo que varias personas trabajen con los mismos datos en lugar de mantener copias separadas.</div>
+</details>
+<details>
+<summary>¿Dónde encuentro mi clave de licencia?</summary>
+<div class="faq-a">La clave se emite tras la compra y se introduce directamente en el menú de licencia del programa. Durante la prueba de 30 días no necesitas ninguna clave: el programa completo funciona sin restricciones.</div>
+</details>
+<details>
+<summary>¿La instalación de TAGRA requiere derechos de administrador?</summary>
+<div class="faq-a">Sí. La instalación escribe en Program Files y registra el servicio de base de datos, por lo que la cuenta que realiza la instalación necesita derechos de administrador en el ordenador. El uso diario posterior no los requiere.</div>
+</details>
+<details>
+<summary>Me he atascado durante la instalación: ¿quién puede ayudarme?</summary>
+<div class="faq-a">Nuestro equipo de soporte técnico te ayuda directamente. Escribe a helpdesk@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas.</div>
+</details>
+</div>
+</div>
+</div>
+</section>
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Programa profesional de análisis de tacógrafos. Descarga de datos de tarjetas de conductor, análisis de tacógrafos digitales, tiempos de conducción y descanso de la UE (Reglamento 561/2006 y AETR). Desarrollado por Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Producto</h2>
+<ul>
+<li><a href="/es/empresas/">Para empresas de transporte</a></li>
+<li><a href="/es/conductores/">Para conductores profesionales</a></li>
+<li><a href="/es/autoridades-de-control/">Para autoridades de control</a></li>
+<li><a href="/es/como-funciona/">Cómo funciona</a></li>
+<li><a href="/es/para-quien/">Para quién</a></li>
+<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
+<li><a href="https://shop.tagra.app/es/" hreflang="en">FAQ</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Recursos</h2>
+<ul>
+<li><a href="/es/articulos/">Artículos</a></li>
+<li><a href="/es/manuales/">Manuales</a></li>
+<li><a href="/articles/digital-tachograph-symbols/">Símbolos del tacógrafo</a></li>
+<li><a href="/es/integraciones/dkv-live/">Símbolos del tacógrafo</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Empresa</h2>
+<ul>
+<li><a href="/es/contacto/">Contacto</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a aria-current="page" class="active" href="/es/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/pl/" hreflang="pl">Polski</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/it/" hreflang="it">Italiano</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/el/" hreflang="el">Ελληνικά</a></li><li><a href="/hu/" hreflang="hu">Magyar</a></li><li><a href="/ro/" hreflang="ro">Română</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Čeština</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. Todos los derechos reservados.</span>
+<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">Aviso legal</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
+</div>
+</footer>
+<script>
+(function(){
+  var bar=document.getElementById('scroll-progress');
+  if(bar){window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});}
+  var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');
+  if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open);});}
+})();
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿En qué versiones de Windows funciona TAGRA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TAGRA funciona en Windows 10 y Windows 11. Es una aplicación de escritorio: se instala en el ordenador, no en un navegador, y funciona sin conexión una vez instalada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué tengo que instalar Firebird y Desktop Runtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Firebird es la base de datos que almacena los datos de tu tacógrafo en tu propio ordenador, y Microsoft Desktop Runtime es el componente que permite ejecutar la aplicación. Ambos se instalan automáticamente como parte de la instalación de TAGRA: no tienes que descargarlos por separado. Si ya los tienes en el equipo, el instalador omite ese paso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo instalar TAGRA en más de un ordenador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La licencia permite instalarlo en varios ordenadores de una misma empresa. La base de datos se puede compartir a través de la red local, de modo que varias personas trabajen con los mismos datos en lugar de mantener copias separadas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde encuentro mi clave de licencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La clave se emite tras la compra y se introduce directamente en el menú de licencia del programa. Durante la prueba de 30 días no necesitas ninguna clave: el programa completo funciona sin restricciones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La instalación de TAGRA requiere derechos de administrador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La instalación escribe en Program Files y registra el servicio de base de datos, por lo que la cuenta que realiza la instalación necesita derechos de administrador en el ordenador. El uso diario posterior no los requiere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Me he atascado durante la instalación: ¿quién puede ayudarme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nuestro equipo de soporte técnico te ayuda directamente. Escribe a helpdesk@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas."
+      }
+    }
+  ]
+}</script>
+</body>
+</html>
