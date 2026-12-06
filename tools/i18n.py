@@ -33,6 +33,10 @@ LANGS = {
     'el': {'code': 'el', 'label': 'EL', 'native': 'Ελληνικά',  'locale': 'el_GR'},
     'hu': {'code': 'hu', 'label': 'HU', 'native': 'Magyar',    'locale': 'hu_HU'},
     'es': {'code': 'es', 'label': 'ES', 'native': 'Español', 'locale': 'es_ES'},
+    'fr': {'code': 'fr', 'label': 'FR', 'native': 'Français',  'locale': 'fr_FR'},
+    'it': {'code': 'it', 'label': 'IT', 'native': 'Italiano',  'locale': 'it_IT'},
+    'ro': {'code': 'ro', 'label': 'RO', 'native': 'Română',    'locale': 'ro_RO'},
+    'nl': {'code': 'nl', 'label': 'NL', 'native': 'Nederlands', 'locale': 'nl_NL'},
 }
 EXTERNAL_LANGS = [('cs', 'Čeština', 'https://www.tdt.cz/'),
                   ('sk', 'Slovenčina', 'https://www.tdt.sk/')]
@@ -359,6 +363,9 @@ def cmd_apply(page_id, lang):
 
 def load_dict(lang):
     d = {}
+    h = os.path.join(I18N, f'_harvest.{lang}.json')
+    if os.path.exists(h):
+        d.update(json.load(open(h, encoding='utf-8')))
     p = os.path.join(I18N, f'_common.{lang}.json')
     if os.path.exists(p):
         d.update(json.load(open(p, encoding='utf-8')))

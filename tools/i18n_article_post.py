@@ -1,45 +1,27 @@
 #!/usr/bin/env python3
 """
-Dočištění lokalizovaného článku po `i18n.py apply` (věci, které pipeline nepřekládá):
-  - data-err / data-ok / data-try formuláře „pošli mi odkaz na PC“,
-  - odkaz /legal-notice/ → lokální impressum,
-  - shop.tagra.app → jazyková verze e-shopu,
-  - interní odkazy /articles/X/ → jazyková verze podle hreflang EN stránky (pokud existuje),
-  - sdílecí mailto: / wa.me odkazy (text v jazyce + lokální URL),
-  - tip pro šéfa (mailto boss_tip) převzatý ze sesterské stránky.
+Dočištění lokalizovaného článku po `i18n.py apply` (věci, které pipeline nepřekládá).
+Vzor se bere ze SESTERSKÉ stránky ve stejném jazyce (stejná šablona článku), takže
+texty formuláře, tip pro šéfa, sdílecí texty i jazyk e-shopu jsou konzistentní s webem.
 
-  python3 tools/i18n_article_post.py <page_id> <lang> <name> <sibling_dir>
-    name = krátký název chyby v jazyce (do sdíleného textu)
+  - data-err / data-ok / data-try formuláře „pošli mi odkaz na PC“ (ze sestry),
+  - interní EN odkazy (/legal-notice/, /try/, /fleet/, /articles/…) → jazyková verze podle hreflang EN stránky,
+  - shop.tagra.app → jazyková verze e-shopu, pokud ji sestra používá (řečtina ne),
+  - sdílecí mailto: / wa.me (text sestry, vyměněný nadpis, URL a src),
+  - tip pro šéfa (mailto boss_tip) ze sestry.
+
+  python3 tools/i18n_article_post.py <page_id> <lang> <sibling_dir>
 """
 import json, os, re, sys
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUGMAP = json.load(open(os.path.join(ROOT, 'i18n', 'slugmap.json'), encoding='utf-8'))
 
-L = {
-    'de': {'legal': '/de/impressum/', 'try': '/de/testen/', 'fleet': 'https://tagra.app/de/fuhrpark/',
-           'err': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder nutzen Sie das',
-           'ok': 'Erledigt! Prüfen Sie Ihren Posteingang und öffnen Sie die E-Mail am PC, um TAGRA herunterzuladen.',
-           'a': 'Hallo, mein Tachograph zeigt ‚{n}‘. Bedeutung und Vorgehen: {u} — Lösung für die ganze Flotte: {f}',
-           'a_subj': 'Tachograph: {n}',
-           'b': 'Hallo, mein Tachograph zeigt diese Meldung: {h}. Details und Vorgehen: {u}'},
-    'pl': {'legal': '/pl/informacje-prawne/', 'try': '/pl/wyprobuj/', 'fleet': 'https://tagra.app/pl/dla-przewoznikow/',
-           'err': 'Coś poszło nie tak. Proszę spróbować ponownie lub skorzystać z',
-           'ok': 'Gotowe! Proszę sprawdzić skrzynkę i otworzyć e-mail na komputerze, aby pobrać TAGRA.',
-           'a': 'Cześć, mój tachograf pokazuje „{n}”. Co to znaczy i co zrobić: {u} — Rozwiązanie dla całej floty: {f}',
-           'a_subj': 'Tachograf – {n}',
-           'b': 'Cześć, mój tachograf pokazuje ten komunikat: {h}. Szczegóły i co zrobić: {u}'},
-}
-
-
-def q(s):
-    return quote(s, safe='')
-
 
 def alt_of_en(en_path, lang):
-    f = os.path.join(ROOT, en_path.strip('/'), 'index.html')
+    f = os.path.join(ROOT, en_path.strip('/'), 'index.html') if en_path.strip('/') else os.path.join(ROOT, 'index.html')
     if not os.path.exists(f):
         return None
     m = re.search(r'<link href="https://tagra\.app(/[^"]*)" hreflang="%s" rel="alternate"' % lang,
@@ -47,55 +29,72 @@ def alt_of_en(en_path, lang):
     return m.group(1) if m else None
 
 
-def main(pid, lang, name, sibling):
-    c = L[lang]
+def load(path):
+    return BeautifulSoup(open(os.path.join(ROOT, path.strip('/'), 'index.html'), encoding='utf-8').read(), 'lxml')
+
+
+def main(pid, lang, sibling):
     path = SLUGMAP[pid][lang]
     f = os.path.join(ROOT, path, 'index.html')
-    doc = BeautifulSoup(open(f, encoding='utf-8').read(), 'lxml')
+    doc = load(path)
+    sib = load(sibling)
     url = f'https://tagra.app/{path}/'
+    sib_url = f'https://tagra.app/{sibling.strip("/")}/'
     h1 = doc.find('h1').get_text(' ', strip=True)
-    sib = BeautifulSoup(open(os.path.join(ROOT, sibling, 'index.html'), encoding='utf-8').read(), 'lxml')
+    sib_h1 = sib.find('h1').get_text(' ', strip=True)
     boss = next((a['href'] for a in sib.find_all('a', href=True) if 'boss_tip' in a['href']), None)
+    sib_wa = next((unquote(a['href'].split('text=', 1)[1]) for a in sib.find_all('a', href=True)
+                   if a['href'].startswith('https://wa.me/') and 'share-' in a['href']), None)
+    sib_mail = next((a['href'] for a in sib.find_all('a', href=True)
+                     if a['href'].startswith('mailto:') and 'share-' in a['href'] and 'boss_tip' not in a['href']), None)
+    shop_pref = f'https://shop.tagra.app/{lang}/' if any(
+        a['href'].startswith(f'https://shop.tagra.app/{lang}/') for a in sib.find_all('a', href=True)) else None
 
-    for el in doc.find_all(attrs={'data-err': True}):
-        el['data-err'] = c['err']
-    for el in doc.find_all(attrs={'data-ok': True}):
-        el['data-ok'] = c['ok']
+    def swap(txt, src):
+        txt = txt.replace(sib_h1, h1).replace(sib_url, url)
+        return re.sub(r'share-[a-z0-9-]+', src, txt)
+
+    for attr in ('data-err', 'data-ok'):
+        v = next((t[attr] for t in sib.find_all(attrs={attr: True})), None)
+        if v:
+            for el in doc.find_all(attrs={attr: True}):
+                el[attr] = v
+    tr = alt_of_en('/try/', lang)
     for el in doc.find_all(attrs={'data-try': True}):
-        el['data-try'] = re.sub(r'^/try/', c['try'], el['data-try'])
+        if tr:
+            el['data-try'] = re.sub(r'^/try/', tr, el['data-try'])
 
     n = 0
     for a in doc.find_all('a', href=True):
+        if a.find_parent(class_='nav-lang-menu'):
+            continue
         h = a['href']
-        if h == '/legal-notice/':
-            a['href'] = c['legal']
-        elif h.startswith('https://shop.tagra.app/') and not h.startswith(f'https://shop.tagra.app/{lang}/'):
-            a['href'] = h.replace('https://shop.tagra.app/', f'https://shop.tagra.app/{lang}/', 1)
-        elif h.startswith('/articles/') and h.rstrip('/') != '/articles':
-            loc = alt_of_en(h.split('?')[0].split('#')[0], lang)
+        if h.startswith('/') and not re.match(r'^/(%s)/' % lang, h):
+            body = h.split('?')[0].split('#')[0]
+            loc = alt_of_en(body, lang)
             if loc:
-                a['href'] = loc
+                a['href'] = loc + h[len(body):]
+        elif h.startswith('https://shop.tagra.app/') and shop_pref and not h.startswith(shop_pref):
+            a['href'] = h.replace('https://shop.tagra.app/', shop_pref, 1)
         elif h.startswith('mailto:') and 'boss_tip' in h:
             if boss:
                 a['href'] = boss
-        elif (h.startswith('mailto:') or h.startswith('https://wa.me/')) and 'share-' in h:
-            src = re.search(r'src%3D(share-[a-z0-9-]+)', h).group(1)
-            u = f'{url}?src={src}'
-            if 'Fix%20it%20for%20the%20whole%20fleet' in h:
-                body = c['a'].format(n=name, u=u, f=f"{c['fleet']}?src={src}")
-                subj = c['a_subj'].format(n=name)
+        elif (h.startswith('mailto:') or h.startswith('https://wa.me/')) and 'share-' in h and sib_wa:
+            src = re.search(r'(share-[a-z0-9-]+)', unquote(h)).group(1)
+            body = swap(sib_wa, src)
+            if h.startswith('mailto:'):
+                subj = unquote(re.search(r'subject=([^&]*)', sib_mail).group(1)) if sib_mail else h1
+                subj = swap(subj, src)
+                a['href'] = f'mailto:?subject={quote(subj, safe="")}&body={quote(body, safe="")}'
             else:
-                body = c['b'].format(h=h1, u=u)
-                subj = h1
-            a['href'] = (f'mailto:?subject={q(subj)}&body={q(body)}' if h.startswith('mailto:')
-                         else f'https://wa.me/?text={q(body)}')
+                a['href'] = f'https://wa.me/?text={quote(body, safe="")}'
             n += 1
     out = str(doc)
     if not out.lower().startswith('<!doctype'):
         out = '<!DOCTYPE html>\n' + out
     open(f, 'w', encoding='utf-8').write(out)
-    print(f'  ✅ post {lang}: /{path}/  sdílecích odkazů {n}, boss_tip {"ano" if boss else "NE"}')
+    print(f'  ✅ post {lang}: /{path}/  sdílecích {n}, boss_tip {"ano" if boss else "NE"}, shop {shop_pref or "EN"}')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:4])
