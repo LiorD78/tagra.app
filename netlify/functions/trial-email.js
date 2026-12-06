@@ -153,7 +153,7 @@ const SUBJECTS = {
     enforcement: "Vielen Dank für Ihr Interesse an TAGRA Control",
   },
   pl: {
-    fleet:       "Wersja próbna TAGRA jest gotowa — link do pobrania w środku",
+    fleet:       "TAGRA na Windows: otwórz ten e-mail na komputerze i pobierz wersję próbną",
     driver:      "Wersja próbna TAGRA TRUCKER jest gotowa — link w środku",
     enforcement: "Dziękujemy za zainteresowanie TAGRA Control",
   },
