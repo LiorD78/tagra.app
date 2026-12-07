@@ -27,13 +27,13 @@ for(const mem of Object.values(C)){if(mem.length<2)continue;const full={};
 if(errs.length){console.error(errs.join('\n'));process.exit(1);}
 console.log((check?'[check] ':'')+'souborů:',changed,'· doplněno hreflang:',added);
 
-// ── 2. sitemap.xml: doplnit xhtml:link podle HTML (jen tagra.app URL, nic se nemaže) ──
+// ── 2. sitemap.xml: doplnit xhtml:link podle HTML (tagra.app URL + cizí URL, které už sitemap jinde obsahuje; nic se nemaže) ──
 {
   const sp=path.join(root,'sitemap.xml');let s=fs.readFileSync(sp,'utf8');let sAdded=0;
   const html={};for(const f of walk(root,[])){const rel='/'+path.relative(root,f).split(path.sep).join('/').replace(/index\.html$/,'');const hl=parse(fs.readFileSync(f,'utf8'));if(hl.length)html['https://tagra.app'+rel]=hl;}
   s=s.replace(/<url>([\s\S]*?)<\/url>/g,(blk,inner)=>{const loc=(inner.match(/<loc>([^<]+)<\/loc>/)||[])[1];const hl=html[loc];if(!hl||!/xhtml:link/.test(inner))return blk;
     const have=new Set([...inner.matchAll(/hreflang="([^"]+)"/g)].map(m=>m[1]));
-    const miss=hl.filter(x=>!have.has(x.l)&&x.href.startsWith('https://tagra.app')).sort((a,b)=>ORD.indexOf(a.l)-ORD.indexOf(b.l));if(!miss.length)return blk;
+    const miss=hl.filter(x=>!have.has(x.l)&&(x.href.startsWith('https://tagra.app')||s.includes('href="'+x.href+'"'))).sort((a,b)=>ORD.indexOf(a.l)-ORD.indexOf(b.l));if(!miss.length)return blk;
     const xd=inner.match(/\n(\s*)<xhtml:link rel="alternate" hreflang="x-default"[^>]*\/>/);const ind=(inner.match(/\n(\s*)<xhtml:link/)||[,'    '])[1];
     const lines=miss.map(x=>'\n'+ind+'<xhtml:link rel="alternate" hreflang="'+x.l+'" href="'+x.href+'"/>').join('');sAdded+=miss.length;
     const out=xd?inner.replace(xd[0],lines+xd[0]):inner.replace(/(<xhtml:link[^>]*\/>)(?![\s\S]*<xhtml:link)/,'$1'+lines);return '<url>'+out+'</url>';});
