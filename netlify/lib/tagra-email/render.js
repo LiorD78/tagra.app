@@ -132,9 +132,9 @@ function card(b, iconArg) {
 
 // Loga plateb na shop.tagra.app (Libor 7. 12. 2026): bílé verze na tmavě modré kartě, PNG
 // (Gmail/Outlook SVG nezobrazí). Zdroj: assets/img/pay/*.svg, PNG výška 48 px = 24 px @2x.
-const PAY = [["visa", "Visa", 72], ["mastercard", "Mastercard", 39], ["applepay", "Apple Pay", 38], ["googlepay", "Google Pay", 59]];
+const PAY = [["visa", "Visa", 72], ["mastercard", "Mastercard", 39], ["applepay-white-v2", "Apple Pay", 50, 32], ["googlepay", "Google Pay", 59]];
 function payLogos() {
-  const td = PAY.map(([n, alt, w], i) => `<td valign="middle" style="padding:0 ${i < PAY.length - 1 ? "18px" : "0"} 0 0;"><img src="https://tagra.app/assets/img/pay/email/${n}-white.png" width="${w}" height="24" alt="${alt}" style="display:block;width:${w}px;height:24px;border:0;" /></td>`).join("");
+  const td = PAY.map(([n, alt, w, h = 24], i) => `<td valign="middle" style="padding:0 ${i < PAY.length - 1 ? "18px" : "0"} 0 0;"><img src="https://tagra.app/assets/img/pay/email/${n.includes("-") ? n : n + "-white"}.png" width="${w}" height="${h}" alt="${alt}" style="display:block;width:${w}px;height:${h}px;border:0;" /></td>`).join("");
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0;"><tr>${td}</tr></table>`;
 }
 
