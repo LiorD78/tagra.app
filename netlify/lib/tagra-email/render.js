@@ -124,10 +124,18 @@ function card(b, iconArg) {
     ${icon ? `<td width="72" valign="top" class="ico" style="padding:20px 0 20px 20px;"><img src="${icon}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border:0;" /></td>` : ""}
     <td valign="top" style="padding:20px 22px 20px ${icon ? "8px" : "22px"};">
       <p class="t-onnavy" style="margin:0 0 6px;font-family:${FONT};font-size:14px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#a8d14a;">${b.eyebrow}</p>
-      ${body}
+      ${body}${b.pay ? payLogos() : ""}
     </td>
   </tr>
 </table>`;
+}
+
+// Loga plateb na shop.tagra.app (Libor 7. 12. 2026): bílé verze na tmavě modré kartě, PNG
+// (Gmail/Outlook SVG nezobrazí). Zdroj: assets/img/pay/*.svg, PNG výška 48 px = 24 px @2x.
+const PAY = [["visa", "Visa", 72], ["mastercard", "Mastercard", 39], ["applepay", "Apple Pay", 38], ["googlepay", "Google Pay", 59]];
+function payLogos() {
+  const td = PAY.map(([n, alt, w], i) => `<td valign="middle" style="padding:0 ${i < PAY.length - 1 ? "18px" : "0"} 0 0;"><img src="https://tagra.app/assets/img/pay/email/${n}-white.png" width="${w}" height="24" alt="${alt}" style="display:block;width:${w}px;height:24px;border:0;" /></td>`).join("");
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0 0;"><tr>${td}</tr></table>`;
 }
 
 function person(p) {
