@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="unsafe-url">
+<title>Añadiendo al carrito – TAGRA</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+.sp{width:44px;height:44px;border-radius:50%;border:4px solid rgba(19,74,142,.15);border-top-color:#6E9B12;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+p{font-size:18px;font-weight:600;margin:0}
+button,a.b{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;border-radius:99px;padding:14px 28px;background:linear-gradient(135deg,#6E9B12 0%,#5a7f0f 100%);cursor:pointer;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<div class="sp" aria-hidden="true"></div>
+<p>Añadiendo al carrito…</p>
+<form id="f" method="post" action="https://shop.tagra.app/action/Cart/addCartItem/">
+<input type="hidden" name="priceId" id="pid" value="">
+<input type="hidden" name="amount" value="1">
+<noscript><a class="b" href="https://shop.tagra.app/es/carrito/">Ir al carrito</a></noscript>
+</form>
+<a class="b" id="go" href="https://shop.tagra.app/es/carrito/" hidden>Ir al carrito</a>
+</main>
+<script>
+(function(){
+  /* povolené položky (priceId ze shop.tagra.app; licence TAGRA 1/2/4/6/MAX, sety s DOWNLOAD BOX II S, zařízení) */
+  var OK={48:1,51:1,54:1,57:1,60:1,75:1,78:1,81:1,84:1,87:1,63:1,69:1,100:1,103:1,106:1,109:1,94:1,97:1};
+  var p=(location.search.match(/[?&]p=(\d+)/)||[])[1], go=document.getElementById('go');
+  function fallback(){go.hidden=false;}
+  if(!p||!OK[p]){location.replace(go.href);return;}
+  /* ochrana proti dvojímu vložení (tlačítko Zpět / obnovení stránky) */
+  var k='tg-cart-'+p,t=0;try{t=+sessionStorage.getItem(k)||0;}catch(e){}
+  if(Date.now()-t<120000){location.replace(go.href);return;}
+  try{sessionStorage.setItem(k,String(Date.now()));}catch(e){}
+  document.getElementById('pid').value=p;
+  document.getElementById('f').submit();
+  setTimeout(fallback,6000);
+  window.addEventListener('pageshow',function(e){if(e.persisted)location.replace(go.href);});
+})();
+</script>
+</body>
+</html>
