@@ -1239,6 +1239,14 @@ img[width][height]:not([style*="height"]) { height: auto; }
   box-shadow: 0 10px 26px rgba(110,155,18,.10);
 }
 @media (max-width: 768px) { .path-split { grid-template-columns: 1fr; gap: 18px; } }
+/* 10. 12. 2026 (Libor): dvě CTA vedle sebe vždy ve stejné výšce – karty sdílejí řádky mřížky (subgrid): nadpis, text, CTA, poznámka */
+@supports (grid-template-rows: subgrid) {
+  .path-split { row-gap: 0; }
+  .path-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
+  .path-card .btn-cta { justify-self: start; align-self: start; }
+  .path-card .path-note { margin-top: -4px; }
+}
+@media (max-width: 768px) { .path-split { row-gap: 18px; } }
 
 /* Sources list */
 .sources-list {
