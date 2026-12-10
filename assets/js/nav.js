@@ -792,7 +792,7 @@ function leadTokenParam() {
       '<h2 id="tgc-h">' + tx[0] + '</h2>' +
       '<button type="button" class="tgc-o" data-i="0">' + SVG_A + '<span><b>USB-A</b><small>' + tx[1] + '</small></span></button>' +
       '<button type="button" class="tgc-o" data-i="1">' + SVG_C + '<span><b>USB-C</b><small>' + tx[2] + '</small></span></button>' +
-      '<p class="tgc-n">' + tx[3] + '</p></div>';
+      '<p class="tgc-n">' + tx[3].replace(/USB-([AC])/g, 'USB\u2011$1') + '</p></div>';
     function close() { ov.remove(); document.removeEventListener('keydown', key); try { prev && prev.focus(); } catch (x) {} }
     function key(e) { if (e.key === 'Escape') close(); }
     ov.addEventListener('click', function (e) {
