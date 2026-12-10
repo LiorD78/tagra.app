@@ -734,30 +734,82 @@ function leadTokenParam() {
   window.addEventListener('orientationchange', later);
 })();
 
-/* Rovnou do košíku (10. 12. 2026, Libor: „o krok míň“). Tlačítka k licencím TAGRA a k zařízením bez variant vedou
-   přes pomocnou stránku /<cesta košíku>/?p=<priceId> (tools/cart-helper.mjs), která produkt vloží do košíku
-   shop.tagra.app a otevře košík ve stejném jazyce. TRUCKER / TRUCKER 2 / čtečka mají varianty konektoru (USB-A/USB-C),
-   ty dál vedou na stránku produktu, kde si zákazník konektor vybere. Odkazy v textu (ne tlačítka) se nemění. */
+/* Rovnou do košíku (10. 12. 2026, Libor: „o krok míň“). Tlačítka k licencím TAGRA a k zařízením vedou přes pomocnou
+   stránku /<cesta košíku>/?p=<priceId> (tools/cart-helper.mjs), která produkt vloží do košíku shop.tagra.app a otevře
+   košík ve stejném jazyce. TRUCKER / TRUCKER 2 / čtečka mají variantu konektoru: nejdřív malá volba USB-A / USB-C
+   (Libor 10. 12. 2026), pak rovnou do košíku. Odkazy v textu (ne tlačítka) se nemění. */
 (function () {
   var PID = { 'tagra-1': 48, 'tagra-2': 51, 'tagra-4': 54, 'tagra-6': 57, 'tagra-max': 60,
     'tagra-1-download-box-ii-s': 75, 'tagra-2-download-box-ii-s': 78, 'tagra-4-download-box-ii-s': 81,
-    'tagra-6-download-box-ii-s': 84, 'tagra-max-download-box-ii-s': 87, 'download-box-ii-s': 63, 'download-station': 69 };
-  var CART = { '': '/cart/', de: '/de/warenkorb/', el: '/el/kalathi/', es: '/es/carrito/', fr: '/fr/panier/',
+    'tagra-6-download-box-ii-s': 84, 'tagra-max-download-box-ii-s': 87, 'download-box-ii-s': 63, 'download-station': 69,
+    'tagra-trucker': [100, 103], 'tagra-trucker-2': [106, 109], 'smart-card-reader': [94, 97] };
+  var CART = { '': '/cart/', en: '/cart/', de: '/de/warenkorb/', el: '/el/kalathi/', es: '/es/carrito/', fr: '/fr/panier/',
     hu: '/hu/kosar/', it: '/it/carrello/', nl: '/nl/winkelwagen/', pl: '/pl/koszyk/', ro: '/ro/cos-de-cumparaturi/' };
+  var TX = {
+    en: ['Which USB port does your computer have?', 'Classic rectangular port', 'Small oval port (newer laptops)', 'Not sure? Most Windows computers have USB-A.'],
+    de: ['Welchen USB-Anschluss hat Ihr Computer?', 'Klassischer, rechteckiger Anschluss', 'Kleiner, ovaler Anschluss (neuere Laptops)', 'Nicht sicher? Die meisten Windows-Computer haben USB-A.'],
+    el: ['Τι θύρα USB έχει ο υπολογιστής σας;', 'Κλασική ορθογώνια θύρα', 'Μικρή οβάλ θύρα (νεότερα λάπτοπ)', 'Δεν είστε σίγουροι; Οι περισσότεροι υπολογιστές Windows έχουν USB-A.'],
+    es: ['¿Qué puerto USB tiene tu ordenador?', 'Puerto rectangular clásico', 'Puerto ovalado pequeño (portátiles más nuevos)', '¿No estás seguro? La mayoría de los ordenadores Windows tienen USB-A.'],
+    fr: ['Quel port USB a votre ordinateur ?', 'Port rectangulaire classique', 'Petit port ovale (PC portables récents)', 'Un doute ? La plupart des ordinateurs Windows ont un port USB-A.'],
+    hu: ['Milyen USB-csatlakozó van a számítógépén?', 'Hagyományos, téglalap alakú csatlakozó', 'Kicsi, ovális csatlakozó (újabb laptopok)', 'Nem biztos benne? A legtöbb Windows számítógépen USB-A van.'],
+    it: ['Che porta USB ha il tuo computer?', 'Porta rettangolare classica', 'Porta ovale piccola (portatili più recenti)', 'Non sei sicuro? La maggior parte dei computer Windows ha la USB-A.'],
+    nl: ['Welke USB-poort heeft je computer?', 'Klassieke rechthoekige poort', 'Kleine ovale poort (nieuwere laptops)', 'Twijfel je? De meeste Windows-computers hebben USB-A.'],
+    pl: ['Jakie gniazdo USB ma Twój komputer?', 'Klasyczne, prostokątne gniazdo', 'Małe, owalne gniazdo (nowsze laptopy)', 'Nie masz pewności? Większość komputerów z Windows ma USB-A.'],
+    ro: ['Ce port USB are calculatorul tău?', 'Port dreptunghiular clasic', 'Port oval mic (laptopuri mai noi)', 'Nu ești sigur? Majoritatea calculatoarelor cu Windows au USB-A.']
+  };
+  var pageLang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   var RE = /^https:\/\/shop\.tagra\.app\/(?:([a-z]{2})\/)?([a-z0-9-]+)\/?(?:[?#].*)?$/;
   function target(a) {
     if (!a || !a.href || a.classList.contains('tsel__o')) return null;
     if (!/(^|\s|-|_)(btn|cta)/.test(a.className || '')) return null;
-    var m = a.href.match(RE); if (!m) return null;
-    var id = PID[m[2]], cart = CART[m[1] || '']; if (!id || !cart) return null;
-    return { url: cart + '?p=' + id, key: m[2] };
+    var m = a.href.match(RE), lang, slug;
+    if (m) { lang = m[1] || ''; slug = m[2]; }
+    else if (/\/go\/tagra-trucker-2\/?$/.test(a.getAttribute('href') || '')) { lang = pageLang === 'en' ? '' : pageLang; slug = 'tagra-trucker-2'; }
+    else return null;
+    var id = PID[slug], cart = CART[lang]; if (!id || !cart) return null;
+    return { id: id, cart: cart, key: slug, lang: lang || 'en' };
+  }
+  function go(t, id) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'add_to_cart', { currency: 'EUR', items: [{ item_id: t.key, item_variant: String(id) }], page_path: location.pathname, transport_type: 'beacon' }); } catch (x) {}
+    location.href = t.cart + '?p=' + id;
+  }
+  var css = '.tgc-ov{position:fixed;inset:0;z-index:2147483647;background:rgba(11,44,74,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}' +
+    '@media(min-width:640px){.tgc-ov{align-items:center}}' +
+    '.tgc{background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 60%,#eef5f9 100%);color:#0b2c4a;border-radius:20px;max-width:440px;width:100%;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(11,44,74,.35);font-family:inherit;position:relative}' +
+    '.tgc h2{font-size:19px;line-height:1.3;margin:0 34px 16px 0;font-weight:800;color:#0b2c4a;text-transform:none;background:none;-webkit-text-fill-color:currentColor}' +
+    '.tgc-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#0b2c4a;font-size:20px;line-height:34px;cursor:pointer}' +
+    '.tgc-o{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1.5px solid #c9d8e6;border-radius:14px;padding:14px;margin:0 0 10px;cursor:pointer;font:inherit;color:#0b2c4a}' +
+    '.tgc-o:hover,.tgc-o:focus{border-color:#6E9B12;box-shadow:0 0 0 3px rgba(110,155,18,.18);outline:0}' +
+    '.tgc-o svg{flex:0 0 54px;height:34px}.tgc-o b{display:block;font-size:17px}.tgc-o small{display:block;font-size:14px;color:#4a5a6a;margin-top:2px}' +
+    '.tgc-n{font-size:13px;color:#4a5a6a;margin:6px 2px 0}';
+  var SVG_A = '<svg viewBox="0 0 54 34" aria-hidden="true"><rect x="3" y="7" width="48" height="20" rx="2.5" fill="#fff" stroke="#134a8e" stroke-width="2.5"/><rect x="9" y="12" width="36" height="6" rx="1" fill="#134a8e"/></svg>';
+  var SVG_C = '<svg viewBox="0 0 54 34" aria-hidden="true"><rect x="10" y="10" width="34" height="14" rx="7" fill="#fff" stroke="#134a8e" stroke-width="2.5"/><rect x="16" y="15.5" width="22" height="3" rx="1.5" fill="#134a8e"/></svg>';
+  function chooser(t) {
+    var tx = TX[t.lang] || TX[pageLang] || TX.en, prev = document.activeElement;
+    if (!document.getElementById('tgc-css')) { var st = document.createElement('style'); st.id = 'tgc-css'; st.textContent = css; document.head.appendChild(st); }
+    var ov = document.createElement('div'); ov.className = 'tgc-ov';
+    ov.innerHTML = '<div class="tgc" role="dialog" aria-modal="true" aria-labelledby="tgc-h"><button type="button" class="tgc-x" aria-label="×">×</button>' +
+      '<h2 id="tgc-h">' + tx[0] + '</h2>' +
+      '<button type="button" class="tgc-o" data-i="0">' + SVG_A + '<span><b>USB-A</b><small>' + tx[1] + '</small></span></button>' +
+      '<button type="button" class="tgc-o" data-i="1">' + SVG_C + '<span><b>USB-C</b><small>' + tx[2] + '</small></span></button>' +
+      '<p class="tgc-n">' + tx[3] + '</p></div>';
+    function close() { ov.remove(); document.removeEventListener('keydown', key); try { prev && prev.focus(); } catch (x) {} }
+    function key(e) { if (e.key === 'Escape') close(); }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.closest('.tgc-x')) { close(); return; }
+      var o = e.target.closest('.tgc-o'); if (!o) return;
+      go(t, t.id[+o.getAttribute('data-i')]);
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(ov);
+    try { ov.querySelector('.tgc-o').focus(); } catch (x) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'connector_choice_view', { item_id: t.key, page_path: location.pathname }); } catch (x) {}
   }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a'); var t = target(a); if (!t) return;
     e.preventDefault();
-    try { if (typeof window.gtag === 'function') window.gtag('event', 'add_to_cart', { currency: 'EUR', items: [{ item_id: t.key }], page_path: location.pathname, transport_type: 'beacon' }); } catch (x) {}
-    location.href = t.url;
+    if (Array.isArray(t.id)) chooser(t); else go(t, t.id);
   });
 })();
 
