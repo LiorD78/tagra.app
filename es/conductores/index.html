@@ -685,7 +685,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
   var macImg = document.getElementById('mac-img');
   if (macImg) {
     var ticking = false;
-    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
+    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var mx = Math.min(window.innerWidth < 768 ? 1.2 : 1.38, (document.documentElement.clientWidth * 0.97) / (macImg.offsetWidth || 1)); var s = 1 + eased * (Math.max(1, mx) - 1); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
     function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
