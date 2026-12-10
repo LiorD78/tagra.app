@@ -733,3 +733,30 @@ function leadTokenParam() {
   window.addEventListener('resize', later, { passive: true });
   window.addEventListener('orientationchange', later);
 })();
+
+/* Rovnou do košíku (10. 12. 2026, Libor: „o krok míň“). Tlačítka k licencím TAGRA a k zařízením bez variant vedou
+   přes pomocnou stránku /<cesta košíku>/?p=<priceId> (tools/cart-helper.mjs), která produkt vloží do košíku
+   shop.tagra.app a otevře košík ve stejném jazyce. TRUCKER / TRUCKER 2 / čtečka mají varianty konektoru (USB-A/USB-C),
+   ty dál vedou na stránku produktu, kde si zákazník konektor vybere. Odkazy v textu (ne tlačítka) se nemění. */
+(function () {
+  var PID = { 'tagra-1': 48, 'tagra-2': 51, 'tagra-4': 54, 'tagra-6': 57, 'tagra-max': 60,
+    'tagra-1-download-box-ii-s': 75, 'tagra-2-download-box-ii-s': 78, 'tagra-4-download-box-ii-s': 81,
+    'tagra-6-download-box-ii-s': 84, 'tagra-max-download-box-ii-s': 87, 'download-box-ii-s': 63, 'download-station': 69 };
+  var CART = { '': '/cart/', de: '/de/warenkorb/', el: '/el/kalathi/', es: '/es/carrito/', fr: '/fr/panier/',
+    hu: '/hu/kosar/', it: '/it/carrello/', nl: '/nl/winkelwagen/', pl: '/pl/koszyk/', ro: '/ro/cos-de-cumparaturi/' };
+  var RE = /^https:\/\/shop\.tagra\.app\/(?:([a-z]{2})\/)?([a-z0-9-]+)\/?(?:[?#].*)?$/;
+  function target(a) {
+    if (!a || !a.href || a.classList.contains('tsel__o')) return null;
+    if (!/(^|\s|-|_)(btn|cta)/.test(a.className || '')) return null;
+    var m = a.href.match(RE); if (!m) return null;
+    var id = PID[m[2]], cart = CART[m[1] || '']; if (!id || !cart) return null;
+    return { url: cart + '?p=' + id, key: m[2] };
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a'); var t = target(a); if (!t) return;
+    e.preventDefault();
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'add_to_cart', { currency: 'EUR', items: [{ item_id: t.key }], page_path: location.pathname, transport_type: 'beacon' }); } catch (x) {}
+    location.href = t.url;
+  });
+})();
