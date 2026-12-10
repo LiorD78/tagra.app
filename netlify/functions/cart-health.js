@@ -14,7 +14,7 @@
  *        nevyvolá planý poplach). Nejvýš 1 e-mail za 3 h.
  *   GET  /cart-health/?stats=1   počty po dnech (14 dní) + poslední plánovaná kontrola.
  *   GET  /cart-health/?check=1   kontrola hned, jen výsledek (bez e-mailu).
- *   Plánované spuštění (netlify.toml, každou hodinu): zkontroluje, že CSP na /cart/ a /pl/koszyk/ povoluje
+ *   Plánované spuštění (cart-health-cron.js, každou hodinu – plánovanou funkci nejde volat přes URL): zkontroluje, že CSP na /cart/ a /pl/koszyk/ povoluje
  *        form-action https://shop.tagra.app a že košík shop.tagra.app odpovídá. Když ne → e-mail.
  *
  * Soukromí: žádné cookies, žádné e-maily ani IP – jen počty podle dne, produktu a jazyka.
@@ -107,11 +107,6 @@ exports.handler = async (event) => {
   const q = (event && event.queryStringParameters) || {};
   const method = (event && event.httpMethod) || "";
 
-  // plánované spuštění (Netlify posílá POST s next_run v těle, bez parametrů)
-  let scheduled = false;
-  try { scheduled = !q.ev && !q.stats && !!(event && event.body && JSON.parse(event.body).next_run); } catch (e) {}
-  if (scheduled) { const problems = await selfCheck(store, true); return json(200, { ok: !problems.length, problems }); }
-
   if (q.stats) {
     if (!store) return json(200, { ok: false, why: "blobs unavailable" });
     const out = {};
@@ -147,3 +142,6 @@ exports.handler = async (event) => {
 
   return json(400, { ok: false });
 };
+
+exports.selfCheck = selfCheck;
+exports.getStore = getStore;
