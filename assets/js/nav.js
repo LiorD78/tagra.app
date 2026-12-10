@@ -809,8 +809,32 @@ function leadTokenParam() {
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a'); var t = target(a); if (!t) return;
     e.preventDefault();
-    if (Array.isArray(t.id)) chooser(t); else go(t, t.id);
+    if (Array.isArray(t.id)) {
+      var box = a.closest('.tsel--driver');
+      if (box && box.getAttribute('data-usb') !== null) go(t, t.id[+box.getAttribute('data-usb')]); else chooser(t);
+    } else go(t, t.id);
   });
+  /* Výběr konektoru přímo ve výběru TRUCKER (UX audit kolo 2: přepínač u tlačítka místo dialogu; výchozí USB-A). */
+  function usbChips() {
+    var tx = TX[pageLang] || TX.en;
+    [].forEach.call(document.querySelectorAll('.tsel--driver .tsel__acts'), function (acts) {
+      var box = acts.closest('.tsel--driver'); if (!box || box.querySelector('.tsel-usb')) return;
+      box.setAttribute('data-usb', '0');
+      var w = document.createElement('div'); w.className = 'tsel-usb'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', tx[0]);
+      ['USB-A', 'USB-C'].forEach(function (lab, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.title = i ? tx[2] : tx[1];
+        b.setAttribute('aria-pressed', i ? 'false' : 'true');
+        b.addEventListener('click', function () {
+          box.setAttribute('data-usb', String(i));
+          [].forEach.call(w.children, function (c, j) { c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        });
+        w.appendChild(b);
+      });
+      var n = document.createElement('p'); n.className = 'tsel-usb-n'; n.textContent = tx[3].replace(/USB-([AC])/g, 'USB\u2011$1');
+      acts.parentNode.insertBefore(w, acts); acts.parentNode.insertBefore(n, acts);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', usbChips); else usbChips();
 })();
 
 /* Zkrácení dlouhých bloků na mobilu (UX audit crew 10. 12. 2026): ukáže prvních N položek + tlačítko „Zobrazit více“.
