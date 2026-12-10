@@ -26,7 +26,7 @@
     if(!('requestAnimationFrame' in window))return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     [].forEach.call(document.querySelectorAll('#description img, .tgs-p img'),function(i){
-      if(/trucker-3-ntb/i.test(i.getAttribute('src')||'')){i.src='https://tagra.app/assets/img/ntb/tagra3-notebooky-en-2400.webp';i.srcset='https://tagra.app/assets/img/ntb/tagra3-notebooky-en-1600.webp 1600w, https://tagra.app/assets/img/ntb/tagra3-notebooky-en-2400.webp 2400w';i.sizes='100vw';i.width=2400;i.height=1197;i.alt=i.alt||'TAGRA III';}
+      if(/trucker-3-ntb/i.test(i.getAttribute('src')||'')){i.src='https://tagra.app/assets/img/ntb/tagra3-notebooky-en-v2-2400.webp';i.srcset='https://tagra.app/assets/img/ntb/tagra3-notebooky-en-v2-1600.webp 1600w, https://tagra.app/assets/img/ntb/tagra3-notebooky-en-v2-2400.webp 2400w';i.sizes='100vw';i.width=2400;i.height=1197;i.alt=i.alt||'TAGRA III';}
       if(/ntb/i.test(i.getAttribute('src')||'')&&!i.closest('.tgs-mac-stage')){var w=document.createElement('div');w.className='tgs-mac-stage tgs-mac-stage--wide';i.parentNode.insertBefore(w,i);w.appendChild(i);}
     });
     var st=[].slice.call(document.querySelectorAll('.tgs-mac-stage img'));if(!st.length)return;
