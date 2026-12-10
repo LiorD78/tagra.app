@@ -2618,3 +2618,7 @@ a.tsel__o:focus-visible{outline:3px solid rgba(19,74,142,.35);outline-offset:2px
 .tsel__pay-l li::marker{color:var(--blue-mid,#134a8e)}
 .tsel__col{margin:0!important;font-size:14px;line-height:1.4;font-weight:700}
 .tsel__col-a{color:var(--blue-mid,#134a8e)!important;text-decoration:underline!important;text-underline-offset:.16em}
+
+/* 10. 12. 2026 (Libor): název firmy se nesmí dělit („TECHNOL-OGY“). Bez dělení slov, na telefonu menší písmo, aby se „TECHNOLOGY,“ vešlo na řádek. */
+h2.co-name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 520px) { h2.co-name { font-size: min(36px, 9vw) !important; } }
