@@ -726,6 +726,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <link href="/assets/css/core-sel.bundle.css?v=20261130a" rel="stylesheet"/>
 <script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/>
+<style id="tg-picker-tabs">@media (max-width:900px){.picker .split>.split-card{flex:0 0 clamp(250px,74vw,320px)!important}
+.picker .split{mask-image:linear-gradient(to right,#000 0,#000 86%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,transparent 100%)!important}
+.picker-dots.is-tabs{justify-content:flex-start;gap:8px;margin:2px 0 16px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.picker-dots.is-tabs::-webkit-scrollbar{display:none}
+.picker-dots.is-tabs .picker-dot{width:auto;height:auto;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid #c9d8e6;color:#0b2c4a;font-weight:700;font-size:13px;line-height:1.1;white-space:nowrap;box-shadow:0 2px 8px rgba(11,44,74,.06)}
+.picker-dots.is-tabs .picker-dot.is-active{width:auto;background:#0b2c4a;border-color:#0b2c4a;color:#fff}
+.picker-dots.is-tabs .picker-dot .n{display:inline-block;margin-right:6px;opacity:.6;font-weight:800}}</style>
 </head>
 <body class="home-fullbleed">
 <a class="skip-link" href="#main-content">Μετάβαση στο περιεχόμενο</a>
@@ -1384,5 +1391,6 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 
 })();
 </script>
+<script>(function(){var r=document.getElementById("picker-rail"),d=document.querySelector(".picker-dots");if(!r||!d)return;var c=r.querySelectorAll(".split-card");d.querySelectorAll(".picker-dot").forEach(function(b,i){var l=c[i]&&c[i].querySelector(".card-label");if(l){b.innerHTML='<span class="n">'+(i+1)+'</span>'+l.textContent.trim();b.setAttribute("aria-label",l.textContent.trim())}});d.classList.add("is-tabs");r.parentNode.insertBefore(d,r)})();</script>
 </body>
 </html>
