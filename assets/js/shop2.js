@@ -1,4 +1,4 @@
-/* TAGRA Shop layer 2 v3.5 (26. 11. 2026: hlavička jen e-mail + telefon bez popisků, b_help pryč; přepínač jazyků z hreflang, desktop i mobil; shop2.css ?v=3) | v3.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral; PL login z hlavičky Shoptetu, USP odkazy tagra.app/pl/ a /pl/how-to-buy/) | v3.3 (9. 11. 2026: HU dictionary – crew GPT + Gemini, USP texts = shop.hu.js; on HU the login link comes from the Shoptet header, USP links go to tagra.app/hu/ and /hu/how-to-buy/) | v3.2 (8. 11. 2026: texts by <html lang> – EN default with unchanged output, DE dictionary: crew GPT + Gemini, USP texts = shop.de.js) | v3.1 (8. 11. 2026: carousel titles follow the licence-first slide order in shop.js v6.1) | v3.0 – formoline header, star reviews (TRUCKMALL loop), 3D USP, compact detail (2. 11. 2026) */
+/* TAGRA Shop layer 2 v3.6 (10. 12. 2026: přepínač jazyků + Ελληνικά (chyběla) + Čeština/Slovenčina → truckmall.cz/.sk na stejný produkt) | v3.5 (26. 11. 2026: hlavička jen e-mail + telefon bez popisků, b_help pryč; přepínač jazyků z hreflang, desktop i mobil; shop2.css ?v=3) | v3.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral; PL login z hlavičky Shoptetu, USP odkazy tagra.app/pl/ a /pl/how-to-buy/) | v3.3 (9. 11. 2026: HU dictionary – crew GPT + Gemini, USP texts = shop.hu.js; on HU the login link comes from the Shoptet header, USP links go to tagra.app/hu/ and /hu/how-to-buy/) | v3.2 (8. 11. 2026: texts by <html lang> – EN default with unchanged output, DE dictionary: crew GPT + Gemini, USP texts = shop.de.js) | v3.1 (8. 11. 2026: carousel titles follow the licence-first slide order in shop.js v6.1) | v3.0 – formoline header, star reviews (TRUCKMALL loop), 3D USP, compact detail (2. 11. 2026) */
 (function(){
   var PHONE='+420 739 005 345';
   /* i18n: EN strings stay inline (EN = default, byte-identical output); other shop languages override by key */
@@ -13,7 +13,17 @@
   var l=document.createElement('link');l.rel='stylesheet';l.onload=l.onerror=ld;l.href='https://tagra.app/assets/css/shop2.css?v=5';document.head.appendChild(l);
   var l2=document.createElement('link');l2.rel='stylesheet';l2.onload=l2.onerror=ld;l2.href='https://tagra.app/assets/css/shop2b.css?v=2';document.head.appendChild(l2);
   /* v3.5 (26. 11. 2026): hlavička = fotka + e-mail + telefon (bez popisků); přepínač jazyků (hreflang) i na mobilu */
-  var LNAME={en:'English',de:'Deutsch',es:'Español',fr:'Français',hu:'Magyar',it:'Italiano',nl:'Nederlands',pl:'Polski',ro:'Română'};
+  var LNAME={en:'English',de:'Deutsch',es:'Español',fr:'Français',hu:'Magyar',it:'Italiano',nl:'Nederlands',pl:'Polski',ro:'Română',el:'Ελληνικά'};
+  /* v3.6 (10. 12. 2026, Libor): Čeština / Slovenčina v přepínači → český a slovenský e-shop TDT (truckmall.cz/.sk), na stejný produkt; jinak program TAGRA c5720 */
+  var XNAME={cs:'Čeština',sk:'Slovenčina'};
+  var TMPID={'tagra-trucker':212497,'tagra-trucker-2':393179,'smart-card-reader':185402,'download-box-ii-s':230206,'tagra-1':212499,'tagra-2':212496,'tagra-4':212495,'tagra-6':212494,'tagra-max':212493};
+  var TMU={cz:{212497:'tagra-trucker-vyhodnoceni-karty-ridice-ctecka-zdarma',393179:'tagra-trucker-2',185402:'ctecka-cipovych-karet',230206:'download-box-ii-s-stahovaci-klic-pro-tachografy',212499:'tagra-1-vyhodnoceni-dat-z-tachografu',212496:'tagra-2-vyhodnoceni-dat-z-tachografu',212495:'tagra-4-vyhodnoceni-dat-z-tachografu',212494:'tagra-6-vyhodnoceni-dat-z-tachografu',212493:'tagra-max-vyhodnoceni-dat-z-tachografu',c:'program-pro-vyhodnocovani-dat-z-tachografu-c5720'},
+           sk:{212497:'tagra-trucker-vyhodnocovanie-karty-vodica-citacka-zadarmo',393179:'tagra-trucker-2',185402:'citacka-cipovych-kariet',230206:'download-box-ii-s-stahovaci-kluc-pre-tachografy',212499:'program-na-vyhodnocovanie-dat-z-tachografov-tagra-1',212496:'program-pre-vyhodnocovanie-dat-z-tachografov-tagra-2',212495:'program-na-vyhodnocovanie-dat-z-tachografov-tagra-4',212494:'program-pre-vyhodnocovanie-dat-z-tachografov-tagra-6',212493:'program-pre-vyhodnocovanie-dat-z-tachografov-tagra-max',c:'program-tagra-na-vyhodnocovanie-tachografov-c5720'}};
+  function tmUrl(d){
+    var seg=location.pathname.split('/').filter(Boolean);if(seg.length&&LNAME[seg[0]])seg.shift();
+    var id=TMPID[seg[0]||''],u=TMU[d];
+    return 'https://www.truckmall.'+d+'/'+(id?u[id]+'-p'+id:u.c)+'/';
+  }
   var MAIL='sales@tagra.app';
   function langList(){
     var seen={},out=[];
@@ -24,6 +34,7 @@
     });
     if(!out.length){Object.keys(LNAME).forEach(function(c){out.push({c:c,h:c==='en'?'/':'/'+c+'/'});});}
     else if(!seen[LG]&&LNAME[LG])out.push({c:LG,h:location.pathname});
+    out.push({c:'cs',h:tmUrl('cz'),x:1});out.push({c:'sk',h:tmUrl('sk'),x:1});
     return out;
   }
   function switcher(nb){
@@ -35,7 +46,7 @@
     b.setAttribute('aria-label',LNAME[cur]);b.textContent=cur.toUpperCase();
     var m=document.createElement('div');m.className='tgs-lang__menu';m.hidden=true;
     list.forEach(function(it){
-      var a=document.createElement('a');a.href=it.h;a.setAttribute('hreflang',it.c);a.setAttribute('lang',it.c);a.textContent=LNAME[it.c];
+      var a=document.createElement('a');a.href=it.h;a.setAttribute('hreflang',it.c);a.setAttribute('lang',it.c);a.textContent=LNAME[it.c]||XNAME[it.c];if(it.x){a.target='_blank';a.rel='noopener';a.className='tgs-lang__ext';}
       if(it.c===cur){a.className='is-active';a.setAttribute('aria-current','true');}
       a.addEventListener('click',function(){try{(window.dataLayer=window.dataLayer||[]).push({event:'lang_switch',lang:it.c});}catch(e){}});
       m.appendChild(a);
