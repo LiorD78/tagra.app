@@ -1299,15 +1299,20 @@ window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].for
     if (done) return; done = true;
     var ss = v.querySelectorAll('source[data-src]');
     for (var i = 0; i < ss.length; i++) { ss[i].src = ss[i].getAttribute('data-src'); ss[i].removeAttribute('data-src'); }
-    v.preload = 'auto'; v.addEventListener('canplay', ready, { once: true });
+    v.preload = 'auto'; v.addEventListener('canplay', ready, { once: true }); v.addEventListener('playing', ready, { once: true }); v.addEventListener('loadeddata', ready, { once: true });
     try { v.load(); } catch (e) {}
+    /* 10. 12. 2026: iOS Safari někdy nevyšle canplay, dokud se nezavolá play() → hned požádat o přehrání */
+    play(); setTimeout(function () { if (v.readyState >= 2 && !v.classList.contains('is-active')) ready(); else play(); }, 1500);
   }
   if (mob) {
     var evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
     var go = function () { for (var i = 0; i < evs.length; i++) window.removeEventListener(evs[i], go); attach(); };
     for (var i = 0; i < evs.length; i++) window.addEventListener(evs[i], go, { passive: true }); /* bubble phase: page scroll only, not carousels */
     /* tg-autoload (10. 12. 2026): Libor – video má jet hned; po načtení stránky připojit i bez interakce */
-    if (document.readyState === 'complete') setTimeout(go, 300); else window.addEventListener('load', function () { setTimeout(go, 300); }, { once: true });
+    /* 10. 12. 2026: nečekat na 'load' (na mobilu přijde pozdě, chat/obrázky) – připojit hned po prvním vykreslení */
+    var soon = function () { requestAnimationFrame(function () { setTimeout(go, 50); }); };
+    if (document.readyState !== 'loading') soon(); else document.addEventListener('DOMContentLoaded', soon, { once: true });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) play(); });
   } else attach();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(es) { inView = es[0].isIntersecting; if (inView) play(); else { try { v.pause(); } catch (e) {} } }, { threshold: 0.05 }).observe(hero);
