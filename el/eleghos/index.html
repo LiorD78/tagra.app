@@ -298,7 +298,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 <p class="anim-up" style="font-size:15px;color:var(--text2);margin-bottom:0;transition-delay:.2s">Windows · Επίδειξη κατόπιν αιτήματος · Χρησιμοποιείται από αρχές σε Τσεχία, Σλοβακία και Ουγγαρία</p>
 <div class="tmx-media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);">
-<video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-kontrola-en-poster.webp?v=d" aria-label="TAGRA Control – διεπαφή ελέγχου ψηφιακών ταχογράφων για ελεγκτικές αρχές" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-kontrola-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-kontrola-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.loop=true;v.muted=true;v.setAttribute("muted","");var inV=true,last=-1,still=0,fails=0;function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV)go()},{threshold:.15}).observe(v);setInterval(function(){if(!inV||document.hidden||v.readyState<2)return;if(v.paused){go();return}var t=v.currentTime;if(t===last){if(++still>=2){still=0;fails++;try{if(fails>2){fails=0;v.load()}else v.currentTime=t+0.04}catch(e){}go()}}else{still=0;fails=0}last=t},1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})(document.currentScript.previousElementSibling)</script>
+<video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-kontrola-en-poster.webp?v=d" aria-label="TAGRA Control – διεπαφή ελέγχου ψηφιακών ταχογράφων για ελεγκτικές αρχές" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-kontrola-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-kontrola-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script>
 </div>
 </div>
 </section>
