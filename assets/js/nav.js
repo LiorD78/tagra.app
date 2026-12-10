@@ -768,7 +768,7 @@ function leadTokenParam() {
     es: ['Mostrar más', 'Mostrar menos'], fr: ['Afficher plus', 'Afficher moins'], hu: ['Több megjelenítése', 'Kevesebb megjelenítése'],
     it: ['Mostra altro', 'Mostra meno'], nl: ['Meer tonen', 'Minder tonen'], pl: ['Pokaż więcej', 'Pokaż mniej'], ro: ['Afișează mai multe', 'Afișează mai puține'],
     cs: ['Zobrazit více', 'Zobrazit méně'], sk: ['Zobraziť viac', 'Zobraziť menej'] };
-  var RULES = [['#tagra-iii .t3-grid', 4], ['.bento', 3], ['.note-box', 3]];
+  var RULES = [['#tagra-iii .t3-grid', 4], ['.bento', 3], ['.note-box', 3], ['.ref-grid', 2], ['.reports-grid', 3], ['.t3ai__feats', 2]];
   var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
   function run() {
