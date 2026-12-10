@@ -166,6 +166,27 @@
     [].forEach.call(document.querySelectorAll('a[href="#description"]'),function(a){a.addEventListener('click',open);});
     if(location.hash&&location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));if(tg&&box.contains(tg))open();}
   }
-  function run(){header();reviews();benefits();compact();}
+  /* v3.7 (10. 12. 2026): variant swatches USB-A / USB-C – our connector icon + visible caption instead of two identical product photos */
+  function usb(){
+    var ls=document.querySelectorAll('#simple-variants label.advanced-parameter');if(!ls.length)return;
+    var n=0;
+    [].forEach.call(ls,function(l){
+      if(l.getAttribute('data-tgs-usb'))return;
+      var v=l.querySelector('.parameter-value'),m=v&&/USB-?([AC])(?![A-Za-z])/i.exec(v.textContent);if(!m)return;
+      var k=m[1].toLowerCase(),t='USB-'+m[1].toUpperCase(),img=l.querySelector('img');
+      if(img){img.removeAttribute('data-src');img.removeAttribute('srcset');img.src='https://tagra.app/assets/truckmall/ico/ico-usb-'+k+'-v1-200.png';img.alt=t;}
+      var c=document.createElement('span');c.className='tgs-usb-cap';c.textContent=t;l.appendChild(c);
+      l.setAttribute('data-tgs-usb',k);n++;
+    });
+    if(n&&!document.getElementById('tgs-usb-css')){
+      var st=document.createElement('style');st.id='tgs-usb-css';
+      st.textContent='#simple-variants label[data-tgs-usb]{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:76px;margin:0 10px 6px 0;vertical-align:top;cursor:pointer}'+
+        '#simple-variants label[data-tgs-usb] img{object-fit:contain;background:#eaf3f8}'+
+        '#simple-variants .tgs-usb-cap{display:block;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.1;color:#1d3f73;letter-spacing:.02em}'+
+        '#simple-variants label[data-tgs-usb]:has(input:checked) .tgs-usb-cap{color:#5a8a1f}';
+      document.head.appendChild(st);
+    }
+  }
+  function run(){header();reviews();benefits();compact();usb();}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
 })();
