@@ -129,3 +129,16 @@ html.tgs-hd body #header .navigation-buttons>.tgs-lang:hover{background:none!imp
 /* 2026-11-26: přepínač jazyků nad obsahem, bílé pozadí fotky produktu */
 html.tgs-hd body #header{position:relative;z-index:1000}
 html body .p-detail .p-image{background:#fff}
+
+/* --- 10. 12. 2026: calmer buy box on product detail (Libor: too crowded, CTA too big, overlapping quantity) --- */
+body .p-detail .availability-value{font-size:14px!important;line-height:1.3!important;padding:7px 14px!important;margin:0 0 0 6px!important;vertical-align:middle}
+body .p-detail .availability-value *{font-size:inherit!important;line-height:inherit!important}
+body .p-detail .tgs-fsbadge{vertical-align:middle}
+body .p-detail .detail-parameters{margin:20px 0 26px!important}
+body .p-detail .detail-parameters th{vertical-align:middle!important;padding-right:20px!important;font-weight:600}
+body .p-detail .add-to-cart{gap:16px!important;margin:0 0 8px!important;align-items:center!important}
+body .p-detail .add-to-cart .quantity{flex:0 0 auto!important;height:48px}
+body .p-detail .add-to-cart-button{flex:0 1 auto!important;min-width:220px;height:48px;display:inline-flex!important;align-items:center;justify-content:center;font-size:16px!important;padding:0 32px!important;box-shadow:0 3px 10px rgba(110,155,18,.22),0 1px 0 rgba(255,255,255,.25) inset!important}
+body .p-detail .add-to-cart-button:hover{box-shadow:0 5px 14px rgba(110,155,18,.32),0 1px 0 rgba(255,255,255,.3) inset!important}
+body.type-detail .p-detail .add-to-cart::after{margin-top:6px!important}
+@media (max-width:767px){body .p-detail .add-to-cart-button{flex:1 1 auto!important;min-width:0}}
