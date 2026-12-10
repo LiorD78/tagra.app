@@ -386,3 +386,7 @@ p.lead {
    ale jakmile šířku přebije CSS, musí se výška dopočítat — jinak se obrázek
    roztáhne. Platí pro obrázky, které nemají výšku určenou vlastním pravidlem. */
 img[width][height]:not([style*="height"]) { height: auto; }
+
+/* 10. 12. 2026 (Libor): název firmy se nesmí dělit („TECHNOL-OGY“). Bez dělení slov, na telefonu menší písmo, aby se „TECHNOLOGY,“ vešlo na řádek. */
+h2.co-name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 520px) { h2.co-name { font-size: min(36px, 9vw) !important; } }

@@ -2545,3 +2545,7 @@ a.nav-contact .nav-contact__ph{width:55px;height:60px;flex:0 0 55px;align-self:f
 /* 132/A (30. 11. 2026): „Pošlete tip šéfovi“ v boxech pro řidiče */
 .br-box .br-boss { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.82); }
 .br-box .br-boss a { color: #fff; text-decoration: underline; font-weight: 600; }
+
+/* 10. 12. 2026 (Libor): název firmy se nesmí dělit („TECHNOL-OGY“). Bez dělení slov, na telefonu menší písmo, aby se „TECHNOLOGY,“ vešlo na řádek. */
+h2.co-name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 520px) { h2.co-name { font-size: min(36px, 9vw) !important; } }
