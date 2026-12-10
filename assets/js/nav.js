@@ -710,3 +710,26 @@ function leadTokenParam() {
   });
   update();
 })();
+
+/* fitHeadings (10. 12. 2026, Libor: slova v nadpisech se nedělí). Když se nejdelší slovo nadpisu nevejde do šířky
+   (typicky dlouhá německá/řecká slova ve verzálkách na telefonu), zmenší se písmo nadpisu po krocích, dokud se nevejde. */
+(function () {
+  var SEL = 'h1, h2, h3, .hero-h2, .hero-card .big';
+  function fit() {
+    var hs = document.querySelectorAll(SEL);
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i];
+      if (h.closest('nav, footer, header, .sr-only') || h.classList.contains('sr-only') || h.clientWidth < 120) continue;
+      h.style.fontSize = '';
+      var cw = h.clientWidth, fs0 = parseFloat(getComputedStyle(h).fontSize), fs = fs0, n = 0;
+      while (h.scrollWidth > cw + 1 && fs > Math.max(16, fs0 * 0.55) && n < 40) { fs = fs * 0.95; h.style.fontSize = fs.toFixed(1) + 'px'; n++; }
+    }
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(fit, 120); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', later, { passive: true });
+  window.addEventListener('orientationchange', later);
+})();

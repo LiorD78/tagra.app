@@ -162,7 +162,7 @@ h1, h2.hero-h2, .hero-h2 {
    slov (lang je na každé stránce správně) + nouzové zalomení kdekoli. */
 @media (max-width: 420px) {
   h1, h2.hero-h2, .hero-h2 { font-size: clamp(28px, 8.5vw, 42px); }
-  h1, h2 { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+  h1, h2 { overflow-wrap: normal; -webkit-hyphens: manual; hyphens: manual; }
 }
 /* Safety: never apply section-heading styling to h1/h2 in the nav or footer.
    Bez tohoto dědí patičkové nadpisy modrý přechodový text určený pro obsahové
@@ -1946,7 +1946,7 @@ img[width][height]:not([style*="height"]) { height: auto; }
 }
 @media (max-width: 420px) {
   .hero-card { padding: 20px; }
-  .hero-card .big { font-size: clamp(28px, 8.5vw, 44px); -webkit-hyphens: auto; hyphens: auto; }
+  .hero-card .big { font-size: clamp(28px, 8.5vw, 44px); -webkit-hyphens: manual; hyphens: manual; }
   .btn-cta { max-width: 100%; min-width: 0; flex-shrink: 1 !important; white-space: normal; }
 }
 @media (max-width: 720px) {
@@ -2549,3 +2549,7 @@ a.nav-contact .nav-contact__ph{width:55px;height:60px;flex:0 0 55px;align-self:f
 /* 10. 12. 2026 (Libor): název firmy se nesmí dělit („TECHNOL-OGY“). Bez dělení slov, na telefonu menší písmo, aby se „TECHNOLOGY,“ vešlo na řádek. */
 h2.co-name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; word-break: normal; }
 @media (max-width: 520px) { h2.co-name { font-size: min(36px, 9vw) !important; } }
+
+/* 10. 12. 2026 (Libor): slova v nadpisech se NIKDY nedělí (žádné „ANALY-SIS“, „INSPEC-TION“). Dlouhé slovo, které se
+   nevejde, zmenší písmo nadpisu (nav.js, fitHeadings) – ne dělení ani zalomení uprostřed slova. */
+h1, h2, h3, .hero-h2, .hero-card .big, .eyebrow { -webkit-hyphens: manual !important; hyphens: manual !important; overflow-wrap: normal !important; word-break: normal !important; }
