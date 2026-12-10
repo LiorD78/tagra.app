@@ -1244,6 +1244,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     var evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
     var go = function () { for (var i = 0; i < evs.length; i++) window.removeEventListener(evs[i], go); attach(); };
     for (var i = 0; i < evs.length; i++) window.addEventListener(evs[i], go, { passive: true }); /* bubble phase: page scroll only, not carousels */
+    /* tg-autoload (10. 12. 2026): Libor – video má jet hned; po načtení stránky připojit i bez interakce */
+    if (document.readyState === 'complete') setTimeout(go, 300); else window.addEventListener('load', function () { setTimeout(go, 300); }, { once: true });
   } else attach();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(es) { inView = es[0].isIntersecting; if (inView) play(); else { try { v.pause(); } catch (e) {} } }, { threshold: 0.05 }).observe(hero);
