@@ -18,6 +18,16 @@
   force = true
 
 [[redirects]]
+  from = "/cart-health"
+  to = "/.netlify/functions/cart-health"
+  status = 200
+
+[[redirects]]
+  from = "/cart-health/*"
+  to = "/.netlify/functions/cart-health"
+  status = 200
+
+[[redirects]]
   from = "/dl/*"
   to = "/.netlify/functions/dl"
   status = 200
@@ -87,3 +97,7 @@
 # v pondělí navíc týdenní souhrn odpovědí (Libor + kopie Ivanovi). Logika v trial-why.js.
 [functions."trial-why-cron"]
   schedule = "23 7 * * *"
+
+# Hlídání tlačítek „Do košíku“ (11. 12. 2026): každou hodinu CSP form-action + dostupnost košíku shopu, při chybě e-mail
+[functions."cart-health"]
+  schedule = "41 * * * *"

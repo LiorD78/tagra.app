@@ -31,17 +31,28 @@ button,a.b{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;borde
 (function(){
   /* povolené položky (priceId ze shop.tagra.app; licence TAGRA 1/2/4/6/MAX, sety s DOWNLOAD BOX II S, zařízení) */
   var OK={48:1,51:1,54:1,57:1,60:1,75:1,78:1,81:1,84:1,87:1,63:1,69:1,100:1,103:1,106:1,109:1,94:1,97:1};
-  var p=(location.search.match(/[?&]p=(\d+)/)||[])[1], go=document.getElementById('go');
-  function fallback(){go.hidden=false;}
+  var p=(location.search.match(/[?&]p=(\d+)/)||[])[1], go=document.getElementById('go'), f=document.getElementById('f'), L='nl';
+  /* hlídání košíku (11. 12. 2026): start / timeout / csp → /cart-health/ (počty, při výpadku e-mail) */
+  function ping(ev){try{var u='/cart-health/?ev='+ev+'&p='+(p||'')+'&l='+L;if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true});}catch(e){}}
+  /* Zpět z košíku nesmí vracet do košíku (uvěznění) → o krok dál zpět; bez historie do košíku */
+  function back(){if(history.length>1)history.back();else location.replace(go.href);}
   if(!p||!OK[p]){location.replace(go.href);return;}
-  /* ochrana proti dvojímu vložení (tlačítko Zpět / obnovení stránky) */
+  var nt='';try{var ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];nt=ne&&ne.type||'';}catch(e){}
+  if(nt==='back_forward'){back();return;}
+  /* obnovení pomocné stránky = předchozí pokus se nedostal do shopu (při úspěchu by tu zákazník už nebyl) → zkusit znovu */
+  /* dvojí klepnutí na tlačítko = dvě načtení během pár sekund → podruhé už nevkládat; starší prohlížeče bez typu
+     navigace (nt prázdné) chráníme po celou návštěvu, aby návrat Zpět nevložil produkt podruhé */
   var k='tg-cart-'+p,t=0;try{t=+sessionStorage.getItem(k)||0;}catch(e){}
-  if(Date.now()-t<120000){location.replace(go.href);return;}
+  if(nt!=='reload'&&Date.now()-t<(nt?10000:1800000)){location.replace(go.href);return;}
   try{sessionStorage.setItem(k,String(Date.now()));}catch(e){}
   document.getElementById('pid').value=p;
-  document.getElementById('f').submit();
-  setTimeout(fallback,6000);
-  window.addEventListener('pageshow',function(e){if(e.persisted)location.replace(go.href);});
+  /* zablokování politikou CSP prohlížeč hlásí hned (výpadek 10.–11. 12. 2026) */
+  document.addEventListener('securitypolicyviolation',function(e){if(/form-action/.test(e.violatedDirective||e.effectiveDirective||'')){ping('csp');go.hidden=false;}});
+  ping('start');
+  f.submit();
+  /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
+  setTimeout(function(){ping('timeout');go.hidden=false;},6000);
+  window.addEventListener('pageshow',function(e){if(e.persisted)back();});
 })();
 </script>
 </body>
