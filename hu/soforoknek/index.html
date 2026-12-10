@@ -167,6 +167,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── MAC STAGE ─────────────────────────────────────────────────── */
     .mac-stage { position: relative; width: 100%; line-height: 0; }
     .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); will-change: transform; }
+@media (max-width: 767px) { .mac-stage img { filter: none; backface-visibility: hidden; } }
     .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
 
     /* ─── NOTE BOX ──────────────────────────────────────────────────── */
@@ -686,12 +687,15 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
   /* MAC STAGE ZOOM */
   var macImg = document.getElementById('mac-img');
   if (macImg) {
-    var ticking = false;
-    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var mx = Math.min(window.innerWidth < 768 ? 1.2 : 1.38, (document.documentElement.clientWidth * 0.97) / (macImg.offsetWidth || 1)); var s = 1 + eased * (Math.max(1, mx) - 1); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
-    function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    setTimeout(zoom, 150);
+    /* 10. 12. 2026: plynulé zvětšení i na iPhonu – cíl podle scrollu, vykreslení s dojezdem; na mobilu rozsah od 0,82 */
+    var mCur = -1, mTgt = 1, mRaf = 0;
+    function mTarget() { var r = macImg.getBoundingClientRect(); var vh = window.innerHeight; var dist = Math.abs(vh / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (vh * 0.7)); var e = Math.sin(prog * Math.PI / 2); var mob = window.innerWidth < 768; var mx = Math.min(mob ? 1.12 : 1.38, (document.documentElement.clientWidth * 0.98) / (macImg.offsetWidth || 1)); var mn = mob ? 0.82 : 1; return mn + e * (Math.max(mn, mx) - mn); }
+    function mFrame() { mTgt = mTarget(); if (mCur < 0) mCur = mTgt; mCur += (mTgt - mCur) * 0.2; if (Math.abs(mTgt - mCur) < 0.0008) mCur = mTgt; macImg.style.transform = 'translate3d(0,0,0) scale(' + mCur.toFixed(4) + ')'; mRaf = (mCur !== mTgt) ? requestAnimationFrame(mFrame) : 0; }
+    function mKick() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
+    window.addEventListener('scroll', mKick, { passive: true });
+    window.addEventListener('touchmove', mKick, { passive: true });
+    window.addEventListener('resize', mKick, { passive: true });
+    setTimeout(mKick, 150);
   }
   /* HERO VIDEO */
   var heroVid = document.getElementById('hero-vid');
