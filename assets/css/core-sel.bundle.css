@@ -2626,3 +2626,28 @@ h2.co-name { -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; wo
 /* 10. 12. 2026 (Libor): slova v nadpisech se NIKDY nedělí (žádné „ANALY-SIS“, „INSPEC-TION“). Dlouhé slovo, které se
    nevejde, zmenší písmo nadpisu (nav.js, fitHeadings) – ne dělení ani zalomení uprostřed slova. */
 h1, h2, h3, .hero-h2, .hero-card .big, .eyebrow { -webkit-hyphens: manual !important; hyphens: manual !important; overflow-wrap: normal !important; word-break: normal !important; }
+
+/* ── UX audit crew 10. 12. 2026 (Libor: „nasaď úplně všechno“) ─────────────────────────────
+   Na mobilu: jedna lepivá vrstva (horní Shop/Try lišta zůstává, spodní sticky „Try free“ pryč),
+   role na homepage všechny tři naráz (žádný karusel), na fleet ceník jen přes výběr verze (tabulka až od tabletu). */
+@media (max-width: 900px) {
+  .sticky-cta { display: none !important; }
+}
+@media (max-width: 767px) {
+  .picker #picker-rail { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; scroll-snap-type: none !important; padding: 0 !important; }
+  .picker #picker-rail > .split-card { flex: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; padding: 18px 20px !important; }
+  .picker .split-card .card-desc, .picker .split-card .card-list, .picker .split-card .card-note { display: none !important; }
+  .picker .picker-dots { display: none !important; }
+  #tagra-pricing .price-table-wrap { display: none; }
+  .ux-dkv .g2 > div:nth-child(2) { display: none; }  /* podrobnosti DKV jsou na /integrations/dkv-live/ */
+  .ux-more > .ux-hid { display: none !important; }
+  .ux-more-btn { display: block; margin: 16px auto 0; font: inherit; font-size: 15px; font-weight: 700; color: #134a8e; background: #fff; border: 1.5px solid #c9d8e6; border-radius: 99px; padding: 11px 22px; cursor: pointer; box-shadow: 0 2px 8px rgba(11,44,74,.06); }
+}
+@media (min-width: 768px) { .ux-more-btn { display: none !important; } }
+
+/* Kontrolní orgány (10. 12. 2026): mobilní tlačítko = žádost o demo, ne zkušební verze; Shop se na těchto stránkách neukazuje. */
+@media (max-width: 700px) {
+  .nav-cta-mobile.nav-cta-mobile--demo::after { content: "Demo" !important; }
+  html[lang="hu"] .nav-cta-mobile.nav-cta-mobile--demo::after { content: "Demó" !important; }
+  html[lang="fr"] .nav-cta-mobile.nav-cta-mobile--demo::after { content: "Démo" !important; }
+}
