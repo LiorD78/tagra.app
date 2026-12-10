@@ -2583,3 +2583,17 @@ h1, h2, h3, .hero-h2, .hero-card .big, .eyebrow { -webkit-hyphens: manual !impor
   html[lang="hu"] .nav-cta-mobile.nav-cta-mobile--demo::after { content: "Demó" !important; }
   html[lang="fr"] .nav-cta-mobile.nav-cta-mobile--demo::after { content: "Démo" !important; }
 }
+
+/* ── UX audit crew – kolo 2 (10. 12. 2026) ── */
+.split-card .card-price { display: block; margin: 10px 0 12px; font-size: 15px; font-weight: 700; color: #134a8e; }
+.enf-tlink { display: inline-block; margin-left: 14px; font-weight: 600; color: #134a8e; text-decoration: underline; text-underline-offset: 3px; }
+.tsel-usb { grid-column: 1 / -1; display: flex; gap: 8px; margin: 10px 0 6px; }
+.tsel-usb button { flex: 1; font: inherit; font-size: 14px; font-weight: 700; padding: 9px 10px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.45); background: transparent; color: #fff; cursor: pointer; }
+.tsel-usb button[aria-pressed="true"] { background: #fff; color: #0b2c4a; border-color: #fff; }
+.tsel-usb-n { grid-column: 1 / -1; margin: 0 0 2px; font-size: 12.5px; opacity: .85; }
+@media (max-width: 767px) {
+  .ux-kf { display: none !important; }
+  #tagra-pricing .tsel { display: none !important; }        /* fleet: výběr verze je v hero, dole jen podmínky + trial */
+  .tsel-home .tsel--driver { display: none !important; }    /* homepage: řidič jde přes kartu role (cena na kartě) */   /* shrnutí „in brief“ pro AI vyhledávače zůstává v HTML (desktop zobrazen) */
+  .enf-tlink { display: block; margin: 14px 0 0; }
+}
