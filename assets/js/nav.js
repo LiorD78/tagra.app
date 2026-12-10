@@ -760,7 +760,7 @@ function leadTokenParam() {
   var pageLang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   var RE = /^https:\/\/shop\.tagra\.app\/(?:([a-z]{2})\/)?([a-z0-9-]+)\/?(?:[?#].*)?$/;
   function target(a) {
-    if (!a || !a.href || a.classList.contains('tsel__o')) return null;
+    if (!a || !a.href || a.classList.contains('tsel__o') || a.hasAttribute('data-nocart')) return null; /* data-nocart: informační tlačítka („Zobrazit nabídku“) vedou na stránku produktu */
     if (!/(^|\s|-|_)(btn|cta)/.test(a.className || '')) return null;
     var m = a.href.match(RE), lang, slug;
     if (m) { lang = m[1] || ''; slug = m[2]; }
