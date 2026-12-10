@@ -24,3 +24,10 @@ img.tgs-mac-th{object-fit:contain!important;background:#fff}
 .tgs-car__dots button::after{content:"";position:absolute;inset:-9px -3px}
 .tgs-fc__scale span{cursor:pointer}
 @media (hover:hover){.tgs-fc__scale span:not(.is-on):hover{background:#dcecf6;border-color:rgba(19,74,142,.3)}}
+
+/* v3 (10. 12. 2026): dva notebooky (obrázek *ntb*) – zoom při scrollu přes celou šířku okna jako TRUCKMALL / tdt.cz; místo pro plnou velikost je rezervované, nic nepřekrývá */
+html.tgs-macs-zoom,html.tgs-macs-zoom body{overflow-x:clip}
+.tgs-mac-stage.tgs-mac-stage--wide{width:min(96vw,1640px)!important;max-width:none!important;margin:28px 0 18px calc(50% - min(48vw,820px))!important}
+.tgs-mac-stage--wide img.tgs-mac,.tgs-mac-stage--wide img{display:block;width:100%!important;max-width:none!important;height:auto!important;transform:scale(.72);transform-origin:center center;will-change:transform;transition:none}
+@media (max-width:767px){.tgs-mac-stage--wide img.tgs-mac,.tgs-mac-stage--wide img{transform:scale(.88)}}
+html.tgs-macs-zoom .tgs-p.tgs-clamp{overflow-x:visible!important;overflow-y:clip!important}
