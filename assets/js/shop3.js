@@ -1,6 +1,6 @@
-/* TAGRA Shop layer 3 v1.27 (7. 12. 2026: 201 EL – SL.el, CTRY el 67/GR; child ?v= fleet 17, variant 10, cro 7, dev 7, ai 7) | v1.26 (30. 11. 2026: pokladna – předvolba telefonu podle země objednávky / jazyka shopu, phonePrefix()) | v1.25 (30. 11. 2026: pokladna – předvyplnění země podle jazyka shopu, country()) | v1.24 (26. 11. 2026: z hlavičky pryč řádky jazyků podpory – hdrLines/hdrWait/openChat/SL_CSS, klíče phone_langs/chat_line; contact_lang zůstává; přepínač jazyků je ve shop2.js v3.5) | v1.23 (25. 11. 2026: 90 RO – SL.ro; child ?v= fleet 16, variant 9, cro 6, dev 6, ai 6) | v1.22 (24. 11. 2026: 89 NL – SL.nl; child ?v= fleet 15, variant 8, cro 5, dev 5, ai 5) | v1.21 (22. 11. 2026: 82 FR – jazyky podpory SL.fr) | v1.20 (22. 11. 2026: 82 FR – child ?v= fleet 13, variant 7, cro 4, dev 4, ai 4) | v1.19 (21. 11. 2026: IT formal address "nella Sua lingua", "E-mail e chat") | v1.18 (21. 11. 2026: 79-3 IT – child ?v= fleet 12, variant 6, cro 3, dev 3, ai 3) | v1.17 (21. 11. 2026: support languages – phone EN/CZ/SK + email/chat in customer's language in header (phone_langs, chat_line opens Jarabot) and on contact page (contact_lang)) | v1.16 (21. 11. 2026: shop-schema.js v3 – sku/url/brand/mpn also found nested in the DOM) | v1.15 (21. 11. 2026: shop-schema.js v2 – shippingRate 0.00, smart card reader as HW) | v1.14 (21. 11. 2026: loads shop-schema.js v1 – Organization JSON-LD on every page, brand/mpn/return policy microdata + category root on product pages) | v1.13 (21. 11. 2026: contact page laid out as cards – sales/support + company details side by side, company table with left-aligned one-line labels, return address as a note, smaller cards for CZ/SK, Hungary, authorities; wider content on that page; empty Shoptet "Discussion" hidden under all info pages) | v1.12 (21. 11. 2026: language switcher – Shoptet's fixed language name "Język polski" shown as "Polski", like the other one-word names Deutsch/English/Magyar/Español) | v1.11 (13. 11. 2026: loads shop-video.js v1 on product pages – DOWNLOAD BOX II S video instead of the still) | v1.10 (10. 11. 2026: loads shop-ai.js v1 – AI assistant in TAGRA III block on the homepage and TAGRA 1/2/4/6/MAX product pages) | v1.9 (9. 11. 2026: loads shop-dev.js v1 on every page – nav: green field only on the current item; Download devices: featured DOWNLOAD BOX II S, comparison, reviews, DKV LIVE callout) | v1.8 (8. 11. 2026: loads shop-cro.js v1 on every page – sticky buy bar, quote, add-to-cart panel, cart note, 404/search; fleet calculator v1.8, switcher v1.2) | v1.7 (7. 11. 2026: version switcher also on TAGRA TRUCKER / TRUCKER 2, fleet calculator v1.5) | v1.6 (7. 11. 2026: animovany robot v paticce) | v1.5 – program screenshots in a MacBook frame (like TRUCKMALL mac-stage) (3. 11. 2026); v1.3 loads the fleet calculator on the homepage; v1.4 loads the version switcher on TAGRA product pages; v1.5 Safari plays the coffee video in the first carousel card (6. 11. 2026) */
+/* TAGRA Shop layer 3 v1.28 (10. 12. 2026: dva notebooky (ntb) – zoom při scrollu přes celou šířku okna jako TRUCKMALL / tdt.cz; shop3.css ?v=3) | v1.27 (7. 12. 2026: 201 EL – SL.el, CTRY el 67/GR; child ?v= fleet 17, variant 10, cro 7, dev 7, ai 7) | v1.26 (30. 11. 2026: pokladna – předvolba telefonu podle země objednávky / jazyka shopu, phonePrefix()) | v1.25 (30. 11. 2026: pokladna – předvyplnění země podle jazyka shopu, country()) | v1.24 (26. 11. 2026: z hlavičky pryč řádky jazyků podpory – hdrLines/hdrWait/openChat/SL_CSS, klíče phone_langs/chat_line; contact_lang zůstává; přepínač jazyků je ve shop2.js v3.5) | v1.23 (25. 11. 2026: 90 RO – SL.ro; child ?v= fleet 16, variant 9, cro 6, dev 6, ai 6) | v1.22 (24. 11. 2026: 89 NL – SL.nl; child ?v= fleet 15, variant 8, cro 5, dev 5, ai 5) | v1.21 (22. 11. 2026: 82 FR – jazyky podpory SL.fr) | v1.20 (22. 11. 2026: 82 FR – child ?v= fleet 13, variant 7, cro 4, dev 4, ai 4) | v1.19 (21. 11. 2026: IT formal address "nella Sua lingua", "E-mail e chat") | v1.18 (21. 11. 2026: 79-3 IT – child ?v= fleet 12, variant 6, cro 3, dev 3, ai 3) | v1.17 (21. 11. 2026: support languages – phone EN/CZ/SK + email/chat in customer's language in header (phone_langs, chat_line opens Jarabot) and on contact page (contact_lang)) | v1.16 (21. 11. 2026: shop-schema.js v3 – sku/url/brand/mpn also found nested in the DOM) | v1.15 (21. 11. 2026: shop-schema.js v2 – shippingRate 0.00, smart card reader as HW) | v1.14 (21. 11. 2026: loads shop-schema.js v1 – Organization JSON-LD on every page, brand/mpn/return policy microdata + category root on product pages) | v1.13 (21. 11. 2026: contact page laid out as cards – sales/support + company details side by side, company table with left-aligned one-line labels, return address as a note, smaller cards for CZ/SK, Hungary, authorities; wider content on that page; empty Shoptet "Discussion" hidden under all info pages) | v1.12 (21. 11. 2026: language switcher – Shoptet's fixed language name "Język polski" shown as "Polski", like the other one-word names Deutsch/English/Magyar/Español) | v1.11 (13. 11. 2026: loads shop-video.js v1 on product pages – DOWNLOAD BOX II S video instead of the still) | v1.10 (10. 11. 2026: loads shop-ai.js v1 – AI assistant in TAGRA III block on the homepage and TAGRA 1/2/4/6/MAX product pages) | v1.9 (9. 11. 2026: loads shop-dev.js v1 on every page – nav: green field only on the current item; Download devices: featured DOWNLOAD BOX II S, comparison, reviews, DKV LIVE callout) | v1.8 (8. 11. 2026: loads shop-cro.js v1 on every page – sticky buy bar, quote, add-to-cart panel, cart note, 404/search; fleet calculator v1.8, switcher v1.2) | v1.7 (7. 11. 2026: version switcher also on TAGRA TRUCKER / TRUCKER 2, fleet calculator v1.5) | v1.6 (7. 11. 2026: animovany robot v paticce) | v1.5 – program screenshots in a MacBook frame (like TRUCKMALL mac-stage) (3. 11. 2026); v1.3 loads the fleet calculator on the homepage; v1.4 loads the version switcher on TAGRA product pages; v1.5 Safari plays the coffee video in the first carousel card (6. 11. 2026) */
 (function(){
-  var l=document.createElement('link');l.rel='stylesheet';l.href='https://tagra.app/assets/css/shop3.css?v=2';document.head.appendChild(l);
+  var l=document.createElement('link');l.rel='stylesheet';l.href='https://tagra.app/assets/css/shop3.css?v=3';document.head.appendChild(l);
   var MB='https://wuswoaicjtuodzmrjwgf.supabase.co/storage/v1/object/public/site/tagra-shop/mac/tagra3-mac-';
   var RX=/tagra3-(driver-evaluation|company-report|work-report|infringements|evaluation|overview|driver)\b/;
   function name(u){u=u||'';if(/tagra-mac4-vyhodnoceni/.test(u))return 'evaluation';var m=u.match(RX);return m?m[1]:null;}
@@ -11,7 +11,7 @@
       var n=name(i.getAttribute('src'));if(!n)return;
       i.src=src(n,1600);i.srcset=src(n,800)+' 800w, '+src(n,1600)+' 1600w';i.sizes='(max-width: 767px) 100vw, 900px';
       i.width=1600;i.height=1407;i.classList.add('tgs-mac');
-      var p=i.parentElement;if(p&&p.classList.contains('tgs-sec--hero')){var w=document.createElement('div');w.className='tgs-mac-stage';p.insertBefore(w,i);w.appendChild(i);}
+      var p=i.parentElement;if(p&&p.classList.contains('tgs-sec--hero')){var w=document.createElement('div');w.className='tgs-mac-stage'+(/ntb/i.test(i.getAttribute('src')||'')?' tgs-mac-stage--wide':'');p.insertBefore(w,i);w.appendChild(i);}
     });
   }
   function gallery(){
@@ -21,13 +21,28 @@
       var i=a.querySelector('img');if(i){i.src=src(n,a.classList.contains('p-thumbnail')?800:1600);i.removeAttribute('srcset');i.classList.add('tgs-mac-th');}
     });
   }
+  /* zoom: dva notebooky (obrázek *ntb*) přes celou šířku okna jako TRUCKMALL / tdt.cz – mimo střed okna 72 % (mobil 88 %), uprostřed 100 % (Libor 10. 12. 2026); ostatní hero obrázky jemně 1–1,08 */
   function zoom(){
-    var st=document.querySelector('.tgs-mac-stage img');if(!st||!('requestAnimationFrame' in window))return;
+    if(!('requestAnimationFrame' in window))return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    [].forEach.call(document.querySelectorAll('#description img, .tgs-p img'),function(i){
+      if(/ntb/i.test(i.getAttribute('src')||'')&&!i.closest('.tgs-mac-stage')){var w=document.createElement('div');w.className='tgs-mac-stage tgs-mac-stage--wide';i.parentNode.insertBefore(w,i);w.appendChild(i);}
+    });
+    var st=[].slice.call(document.querySelectorAll('.tgs-mac-stage img'));if(!st.length)return;
+    if(document.querySelector('.tgs-mac-stage--wide'))document.documentElement.classList.add('tgs-macs-zoom');
     var tick=false;
-    function upd(){var r=st.getBoundingClientRect(),h=innerHeight,c=r.top+r.height/2,d=Math.abs(h/2-c),p=1-d/(h*0.65);if(p<0)p=0;var e=Math.sin(p*Math.PI/2),mx=innerWidth<768?1.04:1.08;st.style.transform='scale('+(1+e*(mx-1)).toFixed(3)+')';tick=false;}
+    function upd(){
+      var h=innerHeight,mob=document.documentElement.clientWidth<768;
+      st.forEach(function(im){
+        var r=im.getBoundingClientRect();if(!r.height)return;
+        var d=Math.abs(h/2-(r.top+r.height/2)),p=1-d/(h*0.65);if(p<0)p=0;var e=Math.sin(p*Math.PI/2),s;
+        if(im.parentNode.classList.contains('tgs-mac-stage--wide')){var mn=mob?0.88:0.72;s=mn+e*(1-mn);}else{s=1+e*((mob?1.04:1.08)-1);}
+        im.style.transform='scale('+s.toFixed(3)+')';
+      });
+      tick=false;
+    }
     addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
-    addEventListener('resize',upd,{passive:true});setTimeout(upd,150);
+    addEventListener('resize',upd,{passive:true});addEventListener('load',upd);setTimeout(upd,150);upd();
   }
   function topsellers(){
     var t=document.getElementById('productsTop');if(!t||!/download-devices/.test(location.pathname))return;
