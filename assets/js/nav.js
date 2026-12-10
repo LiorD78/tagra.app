@@ -501,7 +501,7 @@ function leadTokenParam() {
   (function navShopMobile() {
     var inner = document.querySelector('.site-nav .nav-inner');
     var src = document.querySelector('.site-nav .nav-shop-li a');
-    if (!inner || !src || inner.querySelector('.nav-shop-mobile')) return;
+    if (!inner || !src || inner.querySelector('.nav-shop-mobile') || src.style.display === 'none') return;   /* kontrolní orgány: bez Shopu (UX audit 10. 12. 2026) */
     var a = document.createElement('a');
     a.className = 'nav-shop-mobile';
     a.href = src.href;
@@ -759,4 +759,38 @@ function leadTokenParam() {
     try { if (typeof window.gtag === 'function') window.gtag('event', 'add_to_cart', { currency: 'EUR', items: [{ item_id: t.key }], page_path: location.pathname, transport_type: 'beacon' }); } catch (x) {}
     location.href = t.url;
   });
+})();
+
+/* Zkrácení dlouhých bloků na mobilu (UX audit crew 10. 12. 2026): ukáže prvních N položek + tlačítko „Zobrazit více“.
+   Obsah zůstává v HTML (SEO, desktop beze změny). */
+(function () {
+  var T = { en: ['Show more', 'Show less'], de: ['Mehr anzeigen', 'Weniger anzeigen'], el: ['Εμφάνιση περισσότερων', 'Εμφάνιση λιγότερων'],
+    es: ['Mostrar más', 'Mostrar menos'], fr: ['Afficher plus', 'Afficher moins'], hu: ['Több megjelenítése', 'Kevesebb megjelenítése'],
+    it: ['Mostra altro', 'Mostra meno'], nl: ['Meer tonen', 'Minder tonen'], pl: ['Pokaż więcej', 'Pokaż mniej'], ro: ['Afișează mai multe', 'Afișează mai puține'],
+    cs: ['Zobrazit více', 'Zobrazit méně'], sk: ['Zobraziť viac', 'Zobraziť menej'] };
+  var RULES = [['#tagra-iii .t3-grid', 4], ['.bento', 3], ['.note-box', 3]];
+  var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+  var t = T[lang] || T.en;
+  function run() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
+    RULES.forEach(function (r) {
+      [].forEach.call(document.querySelectorAll(r[0]), function (box) {
+        if (box.classList.contains('ux-more')) return;
+        var kids = [].filter.call(box.children, function (c) { return c.tagName !== 'SCRIPT' && c.tagName !== 'STYLE'; });
+        if (kids.length <= r[1] + 1) return;
+        box.classList.add('ux-more');
+        kids.slice(r[1]).forEach(function (c) { c.classList.add('ux-hid'); });
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ux-more-btn'; b.textContent = t[0] + ' (' + (kids.length - r[1]) + ')';
+        b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          kids.slice(r[1]).forEach(function (c) { c.classList.toggle('ux-hid', !open); });
+          b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? t[1] : t[0] + ' (' + (kids.length - r[1]) + ')';
+          if (open) kids.slice(r[1]).forEach(function (c) { c.classList.add('on'); });
+        });
+        box.parentNode.insertBefore(b, box.nextSibling);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
