@@ -48,6 +48,9 @@ button,a.b{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;borde
   document.getElementById('pid').value=p;
   /* zablokování politikou CSP prohlížeč hlásí hned (výpadek 10.–11. 12. 2026) */
   document.addEventListener('securitypolicyviolation',function(e){if(/form-action/.test(e.violatedDirective||e.effectiveDirective||'')){ping('csp');go.hidden=false;}});
+  /* 11. 12. 2026: bez Refereru (in-app prohlížeče FB/IG) Shoptet po přidání přesměruje na úvodní stránku shopu;
+     cookie pro celou doménu tagra.app řekne shop.js, do kterého košíku zákazníka poslat (2 min) */
+  try{document.cookie='tg_cart='+encodeURIComponent(location.pathname)+';domain=.tagra.app;path=/;max-age=120;secure;samesite=lax';}catch(e){}
   ping('start');
   f.submit();
   /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
