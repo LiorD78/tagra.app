@@ -18,7 +18,7 @@
     if(!isHP()||document.querySelector('.tgs-car'))return;
     var S=[
       {v:[TM+'Comp_2.webm',TM+'Comp_2.mp4'],p:TM+'bannery%20HP/01b-vyhodnoceni-dat.webp',e:'TAGRA Programm',t:'Finden Sie Verstöße, bevor die Behörden es tun.',c:'Nach Fuhrparkgröße wählen',h:'#tgs-pricing'},
-      {v:[TA+'video/hero-720.mp4'],p:TA+'img/hero-poster.jpg',e:'30 Tage kostenlos testen',t:'TAGRA kostenlos testen. Ohne Kreditkarte, ohne Verpflichtung.',c:'Kostenlose Testversion starten',h:'https://tagra.app/try/'},
+      {v:[TA+'video/hero-720.mp4'],p:TA+'img/hero-poster.jpg',e:'30 Tage kostenlos testen',t:'TAGRA kostenlos testen. Ohne Kreditkarte, ohne Verpflichtung.',c:'Kostenlose Testversion starten',h:'https://tagra.app/de/testen/'},
       {v:[TM+'terminy-hero.webm',TM+'terminy-hero.mp4'],p:TM+'DBII_kabina.webp',e:'Transporter über 2,5 t',t:'Grenzüberschreitender Verkehr mit Transportern: Fahrtenschreiberpflicht ab Juli 2026.',c:'Bundles – 49 € sparen',h:'/de/software-device-bundles/'},
       {v:[TM+'DBIIS-kancelar.webm',TM+'DBIIS-office2.mp4'],p:TM+'Download_Box_II_S_kafe.webp',e:'DOWNLOAD BOX II S',t:'Daten in Sekunden herunterladen. Bei einem Kaffee auswerten.',c:'Download-Geräte im Shop ansehen',h:'/de/download-devices/'}
     ];
@@ -76,9 +76,9 @@
 
   function usp(){
     if(!isHP()||document.querySelector('.tgs-usp'))return;
-    var U=[['usp-truck-eshop-3d','Offizieller TAGRA Shop','Direkt vom Hersteller.','https://tagra.app/'],
-           ['usp-21-let-3d','21 Jahre Erfahrung','Wir kennen uns aus. Wir beraten. Wir finden Lösungen.','https://tagra.app/'],
-           ['usp-jednicka-palec-3d','Nr. 1 in Tschechien','Im Einsatz bei Polizei und Zoll.','https://tagra.app/'],
+    var U=[['usp-truck-eshop-3d','Offizieller TAGRA Shop','Direkt vom Hersteller.','https://tagra.app/de/'],
+           ['usp-21-let-3d','21 Jahre Erfahrung','Wir kennen uns aus. Wir beraten. Wir finden Lösungen.','https://tagra.app/de/'],
+           ['usp-jednicka-palec-3d','Nr. 1 in Tschechien','Im Einsatz bei Polizei und Zoll.','https://tagra.app/de/'],
            ['','0 % MwSt. für EU-Unternehmen','Reverse-Charge mit gültiger USt-IdNr.','/de/how-to-buy/']];
     var d=document.createElement('div');d.className='tgs-usp';d.setAttribute('aria-label','Warum im TAGRA Shop kaufen');
     d.innerHTML=U.map(function(u){
@@ -151,7 +151,7 @@
       '<details class="tgs-3y"><summary>Lizenzkosten über 3 Jahre vergleichen</summary><div class="tgs-3y__wrap"><table><thead><tr><th>Lizenz</th><th>Kauf</th><th>Jahr 2</th><th>Jahr 3</th><th>Gesamt über 3 Jahre</th></tr></thead><tbody>'+
       [['TAGRA TRUCKER',49,19]].concat(L.map(function(x){return [x[1],x[6],x[7]];})).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+eur(r[1])+'</td><td>'+eur(r[2])+'</td><td>'+eur(r[2])+'</td><td><b>'+eur(r[1]+2*r[2])+'</b></td></tr>';}).join('')+
       '</tbody></table><p>Aktuelle Preise, zzgl. MwSt. und Hardware. Der Kaufpreis enthält das erste Jahr; im 2. und 3. Jahr fallen jährliche Lizenzgebühren an.</p></div></details>'+
-      existing()+'<div class="tgs-trial"><div><p class="tgs-trial__h">Möchten Sie TAGRA zuerst testen?</p><p class="tgs-trial__p">Testen Sie TAGRA 30 Tage kostenlos mit dem vollen Funktionsumfang von TAGRA MAX. Keine Kreditkarte erforderlich.</p></div><div class="tgs-trial__cta"><a class="tgs-pill" href="https://tagra.app/try/?audience=fleet&src=shop" target="_blank" rel="noopener">30 Tage kostenlos testen</a><span>Keine Kreditkarte. Windows-Installationsprogramm.</span></div></div>';
+      existing()+'<div class="tgs-trial"><div><p class="tgs-trial__h">Möchten Sie TAGRA zuerst testen?</p><p class="tgs-trial__p">Testen Sie TAGRA 30 Tage kostenlos mit dem vollen Funktionsumfang von TAGRA MAX. Keine Kreditkarte erforderlich.</p></div><div class="tgs-trial__cta"><a class="tgs-pill" href="https://tagra.app/de/testen/?audience=fleet&src=shop" target="_blank" rel="noopener">30 Tage kostenlos testen</a><span>Keine Kreditkarte. Windows-Installationsprogramm.</span></div></div>';
     t.parentNode.insertBefore(s,t);
     s.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tgs-ev]');if(a)ga(a.getAttribute('data-tgs-ev'),{tgs_from:'existing',tgs_target:a.getAttribute('data-tgs-t')||''});});
     var inp=s.querySelector('#tgs-veh'),out=s.querySelector('.tgs-finder__out'),tiers=[].slice.call(s.querySelectorAll('.tgs-tier'));
