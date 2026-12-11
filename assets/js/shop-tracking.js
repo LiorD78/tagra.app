@@ -88,6 +88,45 @@
     }
   } catch (e) {}
 
+  /* ---------- 4) Hardware se posílá přepravcem, licence e-mailem (Libor 11. 12. 2026) ----------
+     Košík s fyzickým zbožím (váha > 0: čtečka, TAGRA TRUCKER / TRUCKER 2 s čtečkou, zařízení) nesmí nabídnout
+     „Electronic delivery (TAGRA licence)“ (shippingId 90) – Shoptet ji u TRUCKER/čtečky dokonce předvybral.
+     Tady: skrýt volbu 90, vybrat „Parcel delivery“ (96) a zobrazit vysvětlení v jazyce stránky (crew GPT+Gemini).
+     Trvalá oprava = v Shoptetu u produktů 45, 93, 90 zapnout Logistika → Atypická doprava (jako DOWNLOAD BOX II S). */
+  try {
+    var SM = {"cs":{"a":"Čtečku karet vám doručí přepravní společnost. Licenci programu TAGRA dostanete e-mailem.","b":"Zboží vám doručí přepravní společnost."},"en":{"a":"The card reader will be delivered by a carrier. You will receive the TAGRA program licence by email.","b":"Your order will be delivered by a carrier."},"de":{"a":"Das Kartenlesegerät wird Ihnen per Versanddienstleister zugestellt. Die Lizenz für das Programm TAGRA erhalten Sie per E-Mail.","b":"Die Ware wird Ihnen per Versanddienstleister zugestellt."},"el":{"a":"Η συσκευή ανάγνωσης καρτών θα σας παραδοθεί από μεταφορική εταιρεία. Θα λάβετε την άδεια χρήσης του προγράμματος TAGRA μέσω email.","b":"Τα προϊόντα θα σας παραδοθούν από μεταφορική εταιρεία."},"es":{"a":"Una empresa de transporte te entregará el lector de tarjetas. Recibirás la licencia del programa TAGRA por correo electrónico.","b":"Una empresa de transporte te entregará los productos."},"fr":{"a":"Le lecteur de cartes vous sera livré par un transporteur. Vous recevrez la licence du programme TAGRA par e-mail.","b":"Les articles vous seront livrés par un transporteur."},"hu":{"a":"A kártyaolvasót egy fuvarozó cég kézbesíti Önnek. A TAGRA program licencét e-mailben kapja meg.","b":"Az árut egy fuvarozó cég kézbesíti Önnek."},"it":{"a":"Il lettore di carte sarà consegnato tramite corriere. Riceverà la licenza del programma TAGRA via e-mail.","b":"La merce sarà consegnata tramite corriere."},"nl":{"a":"De kaartlezer wordt geleverd door een vervoerder. U ontvangt de licentie voor het programma TAGRA per e-mail.","b":"De bestelling wordt geleverd door een vervoerder."},"pl":{"a":"Czytnik kart zostanie dostarczony przez firmę kurierską. Licencję na program TAGRA otrzymają Państwo e-mailem.","b":"Towar dostarczy Państwu firma transportowa."},"ro":{"a":"Cititorul de carduri vă va fi livrat de o firmă de transport. Veți primi licența programului TAGRA prin e-mail.","b":"Produsele vă vor fi livrate de o firmă de transport."}};
+    var sml = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var smt = SM[sml] || SM.en;
+    var dli = null;
+    (w.dataLayer || []).forEach(function (x) { if (x && x.shoptet) dli = x.shoptet; });
+    var items = dli && dli.cartInfo && dli.cartInfo.cartItems || [];
+    var phys = items.some(function (it) { return +it.weight > 0; });
+    var lic = items.some(function (it) { return /TAGRA/i.test(it.name || ''); });
+    if (dli && phys && (dli.pageType === 'billingAndShipping' || dli.pageType === 'cart')) {
+      var msg = lic ? smt.a : smt.b;
+      var note = d.createElement('p');
+      note.className = 'tgs-ship-note';
+      note.setAttribute('role', 'note');
+      note.style.cssText = 'margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eaf3f8;color:#123a6b;font-weight:600;line-height:1.4';
+      note.textContent = '\u{1F69A} ' + msg;
+      if (dli.pageType === 'billingAndShipping') {
+        var e90 = d.getElementById('shipping-90'), r96 = d.getElementById('shippingId-96');
+        if (e90 && r96) {
+          var r90 = d.getElementById('shippingId-90');
+          e90.style.display = 'none';
+          if (r90) r90.disabled = true;
+          if (!r96.checked) { r96.checked = true; try { r96.click(); } catch (e) {} r96.dispatchEvent(new Event('change', { bubbles: true })); }
+        }
+        var box = d.querySelector('.co-delivery-method');
+        var h = box && box.querySelector('h2');
+        if (h && !d.querySelector('.tgs-ship-note')) h.parentNode.insertBefore(note, h.nextSibling);
+      } else {
+        var anchor = d.querySelector('.cart-summary, .summary-wrapper, .next-step');
+        if (anchor && !d.querySelector('.tgs-ship-note')) anchor.parentNode.insertBefore(note, anchor);
+      }
+    }
+  } catch (e) {}
+
   /* ---------- 2) Jarabot chat ---------- */
   var JB_URL = 'https://chat.jarabot.com';
   var JB_TOKEN = 'jyUtceUtsv6pWeAch7c33bkJ';
