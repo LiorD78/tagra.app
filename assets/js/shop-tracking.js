@@ -5,7 +5,9 @@
    obrázky z tdt.cz) s textem v jazyce stránky; klik otevře Jarabot ($chatwoot.toggle).
    (HTML kódy v Shoptetu mají limit 8 192 znaků, proto externí soubor.)
    GA4 se NEvkládá sem – běží přes nativní propojení Shoptetu (G-92253QFBNX, cross-domain tagra.app).
-   1) Microsoft Clarity – projekt „TAGRA Shop“ z89q96s7bd, jen po souhlasu s analytickými cookies.
+   1) Microsoft Clarity – od 11. 12. 2026 STEJNÝ projekt jako tagra.app (wt18054m0r), aby byla vidět celá cesta
+      tagra.app → shop.tagra.app v jedné relaci (Clarity cookies jsou na .tagra.app); dřív samostatný „TAGRA Shop“ z89q96s7bd
+      (historie do 11. 12. zůstává tam). Stránky shopu mají v Clarity tag site=shop. Jen po souhlasu s analytickými cookies.
       Po načtení se posílá consentv2: bez něj Clarity v EHP nepoužívá cookies
       a každé zobrazení stránky počítá jako nového uživatele.
    2) Jarabot – schránka „TAGRA Shop“ (#938), jazyk podle <html lang>.
@@ -31,7 +33,7 @@
   } catch (e) {}
 
   /* ---------- 1) Clarity (consent-gated) ---------- */
-  var CLARITY_ID = 'z89q96s7bd';
+  var CLARITY_ID = 'wt18054m0r';
   function loadClarity() {
     if (w.__tgsClarity) return;
     w.__tgsClarity = 1;
@@ -42,6 +44,7 @@
     })(w, d, 'clarity', 'script', CLARITY_ID);
     /* Volá se jen po souhlasu s analytikou; reklamní úložiště zůstává zakázané. */
     w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    try { w.clarity('set', 'site', 'shop'); } catch (e) {}
   }
   function analyticsAllowed() {
     try {

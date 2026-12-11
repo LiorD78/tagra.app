@@ -60,6 +60,9 @@
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(W, doc, 'clarity', 'script', CL);
+    /* 11. 12. 2026: volá se jen po souhlasu s analytikou → consentv2, jinak Clarity v EHP nepoužije cookies
+       a nespojí relaci tagra.app → shop.tagra.app (shop je od 11. 12. ve stejném projektu, tag site=shop). */
+    try { W.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); W.clarity('set', 'site', 'web'); } catch (e) {}
   }
   function loadMeta() {
     if (W.__tmxM) return; W.__tmxM = 1;
