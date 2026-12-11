@@ -10,7 +10,10 @@
       var t=pl==='en'?key:(CL[key][pl]||null);if(t&&t!==a.pathname)a.href='https://tagra.app'+t+a.search+a.hash;}catch(e){}}
     function all(){var as=document.querySelectorAll('a[href*="tagra.app"]');for(var i=0;i<as.length;i++)fix(as[i]);}
     document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;fix(a);},true);
-    document.addEventListener('DOMContentLoaded',all);addEventListener('load',function(){all();setTimeout(all,1500);setTimeout(all,4000);});
+    document.addEventListener('DOMContentLoaded',function(){all();try{var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].addedNodes;for(var j=0;j<n.length;j++){var x=n[j];if(x.nodeType!==1)continue;if(x.tagName==='A')fix(x);else if(x.querySelectorAll){var as=x.querySelectorAll('a[href*="tagra.app"]');for(var q=0;q<as.length;q++)fix(as[q]);}}}});mo.observe(document.body,{childList:true,subtree:true});}catch(e){}});
+    addEventListener('load',all);
+    document.addEventListener('contextmenu',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;fix(a);},true);
+    document.addEventListener('mousedown',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;fix(a);},true);
   })();}catch(e){}
   /* 11. 12. 2026: „Do košíku“ z tagra.app – když prohlížeč (in-app FB/IG) nepošle Referer, Shoptet po přidání skončí na úvodní stránce.
      Pomocná stránka nastaví cookie tg_cart=<cesta košíku> na .tagra.app; tady ji spotřebujeme a z úvodní stránky přesměrujeme do košíku. */
