@@ -65,6 +65,29 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bindConsent);
   else bindConsent();
 
+  /* ---------- 3) Lišta cookies v jazyce stránky (11. 12. 2026, audit cesty zákazníka) ----------
+     Shoptet má text lišty pro EL/ES/FR/IT/NL/PL/RO jen anglicky a odkaz „More information“ vede na EN
+     zásady. Překlad crew (GPT + Gemini). Až se texty doplní v Shoptetu (Nastavení → Cookies), je to no-op
+     pro jazyky, kde text už anglický není. */
+  try {
+    var CK = {"de":{"h":"Cookie-Einwilligung"},"hu":{"h":"Hozzájárulás a sütik használatához"},"el":{"h":"Συγκατάθεση για τη χρήση cookies","b":"Χρησιμοποιούμε cookies για να εξατομικεύουμε το περιεχόμενο και τις διαφημίσεις, να παρέχουμε λειτουργίες μέσων κοινωνικής δικτύωσης και να αναλύουμε την επισκεψιμότητά μας. Μπορείτε να αποδεχτείτε όλα τα cookies, να απορρίψετε τα μη απαραίτητα ή να επιλέξετε στις ρυθμίσεις.","m":"Περισσότερες πληροφορίες"},"es":{"h":"Consentimiento de cookies","b":"Utilizamos cookies para personalizar el contenido y los anuncios, ofrecer funciones de redes sociales y analizar nuestro tráfico. Puedes aceptar todas las cookies, rechazar las no esenciales o elegir en la configuración.","m":"Más información"},"fr":{"h":"Consentement aux cookies","b":"Nous utilisons des cookies pour personnaliser le contenu et les publicités, proposer des fonctionnalités de réseaux sociaux et analyser notre trafic. Vous pouvez accepter tous les cookies, refuser ceux qui ne sont pas essentiels ou faire votre choix dans les paramètres.","m":"Plus d’informations"},"it":{"h":"Consenso all’uso dei cookie","b":"Utilizziamo i cookie per personalizzare contenuti e annunci, offrire funzionalità dei social media e analizzare il nostro traffico. È possibile accettare tutti i cookie, rifiutare quelli non essenziali o scegliere nelle impostazioni.","m":"Maggiori informazioni"},"nl":{"h":"Toestemming voor cookies","b":"We gebruiken cookies om content en advertenties te personaliseren, functies voor sociale media aan te bieden en ons verkeer te analyseren. U kunt alle cookies accepteren, niet-essentiële cookies weigeren of uw voorkeuren instellen via de instellingen.","m":"Meer informatie"},"pl":{"h":"Zgoda na pliki cookie","b":"Używamy plików cookie, aby personalizować treści i reklamy, udostępniać funkcje mediów społecznościowych i analizować ruch w naszej witrynie. Mogą Państwo zaakceptować wszystkie pliki cookie, odrzucić te, które nie są niezbędne, lub dokonać wyboru w ustawieniach.","m":"Więcej informacji"},"ro":{"h":"Consimțământ pentru cookie-uri","b":"Folosim cookie-uri pentru a personaliza conținutul și reclamele, a oferi funcții de rețele sociale și a analiza traficul pe site. Puteți accepta toate cookie-urile, le puteți respinge pe cele neesențiale sau vă puteți alege preferințele din setări.","m":"Mai multe informații"}};
+    var ckl = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var ck = CK[ckl];
+    var bar = d.querySelector('.js-siteCookies');
+    if (ck && bar) {
+      var hh = bar.querySelector('#siteCookiesHeading');
+      if (hh && ck.h) hh.textContent = ck.h;
+      var tp = bar.querySelector('.siteCookies__text p');
+      if (tp && ck.b && /^We use cookies/.test(tp.textContent.trim())) {
+        tp.textContent = ck.b + ' ';
+        var la = d.createElement('a');
+        la.href = 'https://shop.tagra.app/' + ckl + '/privacy-policy/';
+        la.textContent = ck.m;
+        tp.appendChild(la); tp.appendChild(d.createTextNode('.'));
+      }
+    }
+  } catch (e) {}
+
   /* ---------- 2) Jarabot chat ---------- */
   var JB_URL = 'https://chat.jarabot.com';
   var JB_TOKEN = 'jyUtceUtsv6pWeAch7c33bkJ';
