@@ -2,7 +2,11 @@
 (function(){
   /* 11. 12. 2026: „Do košíku“ z tagra.app – když prohlížeč (in-app FB/IG) nepošle Referer, Shoptet po přidání skončí na úvodní stránce.
      Pomocná stránka nastaví cookie tg_cart=<cesta košíku> na .tagra.app; tady ji spotřebujeme a z úvodní stránky přesměrujeme do košíku. */
-  try{var tgc=document.cookie.match(/(?:^|;\s*)tg_cart=([^;]+)/);if(tgc){document.cookie='tg_cart=;domain=.tagra.app;path=/;max-age=0;secure;samesite=lax';var tgp=decodeURIComponent(tgc[1]);if(/^\/([a-z]{2}\/)?[a-z-]+\/$/.test(tgp)&&/^\/([a-z]{2}\/)?$/.test(location.pathname)&&location.pathname!==tgp){location.replace(tgp);return;}}}catch(e){}
+  /* + GA4 „tgs_direct_cart“ po příchodu do košíku (Shoptet add_to_cart se při přímém vložení nespustí – měření efektu). */
+  try{var tgc=document.cookie.match(/(?:^|;\s*)tg_cart=([^;]+)/);if(tgc){var tgp=decodeURIComponent(tgc[1]),tgok=/^\/([a-z]{2}\/)?[a-z-]+\/$/.test(tgp);
+    if(tgok&&/^\/([a-z]{2}\/)?$/.test(location.pathname)&&location.pathname!==tgp){location.replace(tgp);return;}
+    document.cookie='tg_cart=;domain=.tagra.app;path=/;max-age=0;secure;samesite=lax';
+    if(tgok&&location.pathname===tgp){addEventListener('load',function(){setTimeout(function(){try{if(typeof window.gtag==='function')window.gtag('event','tgs_direct_cart',{send_to:'GA4',cart_path:tgp,transport_type:'beacon'});}catch(e){}},800);});}}}catch(e){}
   /* 79-7 (21. 11. 2026): preload hero obrázku (tagra.app, WebP 400–1600 w) co nejdřív – jen na úvodní stránce; stejný srcset/sizes jako <img> v hero() */
   try{if(/^\/([a-z]{2}\/)?$/.test(location.pathname)&&!document.querySelector('link[data-tgs-pre]')){var pl=document.createElement('link'),PB='https://tagra.app/assets/img/shop/tagra3-mac-evaluation-';pl.rel='preload';pl.as='image';pl.href=PB+'1600.webp';pl.setAttribute('imagesrcset',PB+'400.webp 400w, '+PB+'560.webp 560w, '+PB+'800.webp 800w, '+PB+'1600.webp 1600w');pl.setAttribute('imagesizes','(max-width: 767px) 92vw, 620px');pl.setAttribute('fetchpriority','high');pl.setAttribute('data-tgs-pre','1');document.head.appendChild(pl);}}catch(e){}
   if(/^de/i.test(document.documentElement.lang||'')){var ds=document.createElement('script'),cs=document.currentScript;ds.src=cs&&cs.src?cs.src.replace(/shop\.js(?=[?#]|$)/,'shop.de.js'):'https://tagra.app/assets/js/shop.de.js';document.head.appendChild(ds);return;}
