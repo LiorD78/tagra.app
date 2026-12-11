@@ -2669,3 +2669,19 @@ h1, h2, h3, .hero-h2, .hero-card .big, .eyebrow { -webkit-hyphens: manual !impor
   .tsel-home .tsel--driver { display: none !important; }    /* homepage: řidič jde přes kartu role (cena na kartě) */   /* shrnutí „in brief“ pro AI vyhledávače zůstává v HTML (desktop zobrazen) */
   .enf-tlink { display: block; margin: 14px 0 0; }
 }
+
+/* Dotyková plocha mobilního CTA min. 44 px (WCAG 2.5.5) – pilulka vizuálně beze změny,
+   průhledný okraj 6 px zvětší místo pro prst, záporný margin drží rozložení (audit 11. 12. 2026: výška 32 px). */
+@media (min-width: 621px) and (max-width: 1280px) {
+  .nav-cta-mobile { border: 6px solid transparent; background-clip: padding-box; margin: -6px 0; }
+}
+/* Pod 620 px jsou Shop a CTA ve 44px modré liště jako 32px pilulky – plocha pro prst
+   přes celou výšku lišty (pseudo-prvek ::before, text CTA je v ::after). */
+@media (max-width: 620px) {
+  .site-nav:has(.nav-shop-li, .nav-cta-mobile) .nav-cta-mobile,
+  .site-nav:has(.nav-shop-li, .nav-cta-mobile) .nav-shop-mobile { position: relative; overflow: visible; }
+  .site-nav:has(.nav-shop-li, .nav-cta-mobile) .nav-cta-mobile::before,
+  .site-nav:has(.nav-shop-li, .nav-cta-mobile) .nav-shop-mobile::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px;
+  }
+}
