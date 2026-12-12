@@ -127,6 +127,48 @@
     }
   } catch (e) {}
 
+  /* ---------- 5) Společný souhlas s cookies web ↔ shop (Libor 12. 12. 2026) ----------
+     Cookie 'tmx_cc' na .tagra.app = "a1m0t<ms>" (zapisuje i consent.js na tagra.app).
+     - Kdo už se rozhodl na tagra.app (jen vše / nic), toho se shop znovu neptá: klikneme za něj stejnou volbu v liště Shoptetu.
+     - Volba v liště Shoptetu (CookiesConsent: analytics / personalisation) se zapíše do tmx_cc → platí i na tagra.app.
+     - Smíšená volba (jen analytika) → lišta zůstane, zákazník volí sám. */
+  try {
+    var BOTH = {"en":"Your choice applies to both the website tagra.app and the online shop shop.tagra.app.","cs":"Vaše volba platí pro web tagra.app i pro e-shop shop.tagra.app.","sk":"Vaša voľba platí pre web tagra.app aj pre e-shop shop.tagra.app.","de":"Ihre Auswahl gilt sowohl für die Website tagra.app als auch für den Onlineshop shop.tagra.app.","el":"Η επιλογή σας ισχύει τόσο για τον ιστότοπο tagra.app όσο και για το ηλεκτρονικό κατάστημα shop.tagra.app.","es":"Su elección se aplica tanto al sitio web tagra.app como a la tienda online shop.tagra.app.","fr":"Votre choix s’applique à la fois au site tagra.app et à la boutique en ligne shop.tagra.app.","hu":"Az Ön választása a tagra.app weboldalra és a shop.tagra.app webáruházra egyaránt érvényes.","it":"La scelta si applica sia al sito web tagra.app sia al negozio online shop.tagra.app.","nl":"Uw keuze geldt voor zowel de website tagra.app als de webshop shop.tagra.app.","pl":"Dokonany wybór obowiązuje zarówno w witrynie tagra.app, jak i w sklepie internetowym shop.tagra.app.","ro":"Opțiunea dumneavoastră se aplică atât site-ului tagra.app, cât și magazinului online shop.tagra.app."};
+    var ccl = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var getCk = function (n) { var m = d.cookie.match(new RegExp('(?:^|;\\s*)' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; };
+    var brw = function (a, m) { d.cookie = 'tmx_cc=a' + a + 'm' + m + 't' + Date.now() + ';domain=.tagra.app;path=/;max-age=15552000;secure;samesite=lax'; };
+    var sync = function () {
+      var sc = getCk('CookiesConsent'); if (!sc) return false;
+      var cons = ''; try { cons = JSON.parse(sc).consent || ''; } catch (e) { cons = sc; }
+      var val = 'a' + (/analytics/.test(cons) ? 1 : 0) + 'm' + (/personalisation|marketing/.test(cons) ? 1 : 0);
+      var last = null; try { last = w.localStorage.getItem('tmx_shop_cc'); } catch (e) {}
+      if (val !== last) { brw(val.charAt(1), val.charAt(3)); try { w.localStorage.setItem('tmx_shop_cc', val); } catch (e) {} }
+      return true;
+    };
+    var cbar = d.querySelector('.js-siteCookies');
+    var cp = cbar && cbar.querySelector('.siteCookies__text p');
+    if (cp && BOTH[ccl] && cp.textContent.indexOf('shop.tagra.app') < 0) {
+      var lk = cp.querySelector('a');
+      var sp = d.createTextNode(BOTH[ccl] + ' ');
+      if (lk) cp.insertBefore(sp, lk); else cp.appendChild(d.createTextNode(' ' + BOTH[ccl]));
+    }
+    if (!sync()) {
+      var br = (getCk('tmx_cc') || '').match(/^a([01])m([01])t\d+/);
+      if (br && cbar && br[1] === br[2]) {
+        var pick = function () {
+          var btn = cbar.querySelector('.js-cookiesConsentSubmit[value="' + (br[1] === '1' ? 'all' : 'reject') + '"]');
+          if (btn && !getCk('CookiesConsent')) btn.click();
+        };
+        if (d.readyState === 'complete') setTimeout(pick, 0); else w.addEventListener('load', function () { setTimeout(pick, 0); });
+      }
+      // po vlastní volbě zákazníka v liště přenést na tagra.app
+      d.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('.js-cookiesConsentSubmit, .js-cookiesSettingsSubmit, [data-testid="buttonCookiesSettingsSave"]') : null;
+        if (t) setTimeout(sync, 800);
+      }, true);
+    }
+  } catch (e) {}
+
   /* ---------- 2) Jarabot chat ---------- */
   var JB_URL = 'https://chat.jarabot.com';
   var JB_TOKEN = 'jyUtceUtsv6pWeAch7c33bkJ';
