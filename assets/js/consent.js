@@ -26,6 +26,7 @@
   ro:{"t":"Folosim cookie-uri pentru analiză (Google Analytics, Microsoft Clarity, Jarabot) și, cu consimțământul dumneavoastră, pentru publicitate (Meta, Google Ads), pentru a măsura și îmbunătăți eficiența reclamelor noastre. Aceste cookie-uri se încarcă numai cu consimțământul dumneavoastră.","a":"Acceptă tot","r":"Doar cele necesare","s":"Setări","p":"Confidențialitate și cookie-uri","st":"Setări cookie-uri","nn":"Necesare","nd":"Necesare pentru funcționarea site-ului. Mereu active.","an":"Analiză","ad":"Ne ajută să înțelegem cum este utilizat site-ul (Google Analytics, Microsoft Clarity, Jarabot).","mn":"Marketing","md":"Măsoară rezultatele reclamelor noastre și afișează reclame relevante (Meta Pixel, Google Ads).","sv":"Salvează opțiunile","on":"Mereu active"},
   es:{"t":"Utilizamos cookies de análisis (Google Analytics, Microsoft Clarity, Jarabot) y, con su consentimiento, de publicidad (Meta, Google Ads) para medir y mejorar la eficacia de nuestros anuncios. Estas cookies solo se cargan con su consentimiento.","a":"Aceptar todas","r":"Solo necesarias","s":"Configuración","p":"Privacidad y cookies","st":"Configuración de cookies","nn":"Necesarias","nd":"Necesarias para que el sitio web funcione. Siempre activas.","an":"Análisis","ad":"Nos ayuda a entender cómo se utiliza el sitio web (Google Analytics, Microsoft Clarity, Jarabot).","mn":"Marketing","md":"Mide los resultados de nuestros anuncios y muestra publicidad relevante (Meta Pixel, Google Ads).","sv":"Guardar preferencias","on":"Siempre activas"}
 };
+  var BOTH = {"en":"Your choice applies to both the website tagra.app and the online shop shop.tagra.app.","cs":"Vaše volba platí pro web tagra.app i pro e-shop shop.tagra.app.","sk":"Vaša voľba platí pre web tagra.app aj pre e-shop shop.tagra.app.","de":"Ihre Auswahl gilt sowohl für die Website tagra.app als auch für den Onlineshop shop.tagra.app.","el":"Η επιλογή σας ισχύει τόσο για τον ιστότοπο tagra.app όσο και για το ηλεκτρονικό κατάστημα shop.tagra.app.","es":"Su elección se aplica tanto al sitio web tagra.app como a la tienda online shop.tagra.app.","fr":"Votre choix s’applique à la fois au site tagra.app et à la boutique en ligne shop.tagra.app.","hu":"Az Ön választása a tagra.app weboldalra és a shop.tagra.app webáruházra egyaránt érvényes.","it":"La scelta si applica sia al sito web tagra.app sia al negozio online shop.tagra.app.","nl":"Uw keuze geldt voor zowel de website tagra.app als de webshop shop.tagra.app.","pl":"Dokonany wybór obowiązuje zarówno w witrynie tagra.app, jak i w sklepie internetowym shop.tagra.app.","ro":"Opțiunea dumneavoastră se aplică atât site-ului tagra.app, cât și magazinului online shop.tagra.app."};
   var PV = { de: '/de/datenschutz/', pl: '/pl/polityka-prywatnosci/', el: '/el/aporrito/', hu: '/hu/adatvedelmi-tajekoztato/',
     it: '/it/privacy/', fr: '/fr/confidentialite/', ro: '/ro/confidentialitate/', nl: '/nl/privacy/', es: '/es/privacidad/' };
 
@@ -38,18 +39,36 @@
   function gt() { if (typeof W.gtag === 'function') { try { W.gtag.apply(null, arguments); } catch (e) { /* měření nesmí rozbít stránku */ } } }
 
   /* ── uložený stav ── */
+  /* Společný souhlas web ↔ shop (Libor 12. 12. 2026): cookie 'tmx_cc' na .tagra.app = "a1m0t<ms>".
+     tagra.app ji zapisuje při volbě, shop.tagra.app (shop-tracking.js) při souhlasu v Shoptetu.
+     Novější záznam vyhrává (i odvolání souhlasu v shopu se tak propíše sem). */
+  var BR = 'tmx_cc';
+  function brRead() {
+    try { var m = doc.cookie.match(/(?:^|;\s*)tmx_cc=a([01])m([01])t(\d+)/); if (m) return { a: +m[1], m: +m[2], t: +m[3] }; } catch (e) { /* bez cookies */ }
+    return null;
+  }
+  function brWrite(a, m, t) {
+    try { if (/(^|\.)tagra\.app$/.test(location.hostname)) doc.cookie = BR + '=a' + (a ? 1 : 0) + 'm' + (m ? 1 : 0) + 't' + t + ';domain=.tagra.app;path=/;max-age=15552000;secure;samesite=lax'; } catch (e) { /* bez cookies */ }
+  }
   function read() {
-    var s = null, v1 = null;
+    var s = null, v1 = null, b = brRead();
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
-    if (s && typeof s === 'object') return { a: s.a ? 1 : 0, m: s.m ? 1 : 0, saved: true };
+    if (s && typeof s !== 'object') s = null;
+    if (b && (!s || b.t > (+s.t || 0))) {
+      try { localStorage.setItem(KEY, JSON.stringify({ a: b.a, m: b.m, t: b.t })); localStorage.removeItem(KEY1); } catch (e) { /* bez úložiště */ }
+      return { a: b.a, m: b.m, saved: true };
+    }
+    if (s) { if (!b || (+s.t || 0) > b.t) brWrite(s.a ? 1 : 0, s.m ? 1 : 0, +s.t || Date.now()); return { a: s.a ? 1 : 0, m: s.m ? 1 : 0, saved: true }; }
     try { v1 = localStorage.getItem(KEY1); } catch (e) { /* bez úložiště */ }
     return { a: v1 === 'granted' ? 1 : 0, m: 0, saved: false };
   }
   function write(a, m) {
+    var t = Date.now();
     try {
-      localStorage.setItem(KEY, JSON.stringify({ a: a, m: m, t: Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ a: a, m: m, t: t }));
       localStorage.removeItem(KEY1);
     } catch (e) { /* bez úložiště */ }
+    brWrite(a, m, t);
   }
 
   /* ── služby ── */
@@ -209,7 +228,7 @@
     injectCss();
     var tx = T[lc()] || T.en;
     var b = el('div', 'tmx-cc'); b.setAttribute('role', 'dialog'); b.setAttribute('aria-live', 'polite'); b.setAttribute('aria-label', tx.st);
-    var t = el('div', 'tmx-cc__txt', tx.t + ' ');
+    var t = el('div', 'tmx-cc__txt', tx.t + ' ' + (BOTH[lc()] || BOTH.en) + ' ');
     var a = el('a', null, tx.p); a.href = pv(); t.appendChild(a);
     var bt = el('div', 'tmx-cc__btns');
     var set = button('tmx-cc__b--set', tx.s), no = button('tmx-cc__b--no', tx.r), yes = button('tmx-cc__b--yes', tx.a);
