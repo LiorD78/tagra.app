@@ -735,6 +735,35 @@ async function notifyRukonTrial(apiKey, payload, data, { aud, lang, email }) {
   }
 }
 
+
+// ── OSOBNÍ E-MAIL RÁNO V PRACOVNÍ DEN (13. 12. 2026) ───────────────────
+// Místo slepých +24 h: nejbližší pracovní den v 8:30 místního času zájemce, nejdřív 12 h po registraci
+// (zájemci z mobilu mají větší šanci otevřít e-mail u počítače s Windows). Když to vychází na víc než 36 h
+// (pátek večer, víkend), zůstává původních +24 h.
+const LANG_TZ = { pl: "Europe/Warsaw", hu: "Europe/Budapest", ro: "Europe/Bucharest", gr: "Europe/Athens",
+  de: "Europe/Berlin", it: "Europe/Rome", fr: "Europe/Paris", nl: "Europe/Amsterdam", es: "Europe/Madrid",
+  en: "Europe/London", cz: "Europe/Prague", sk: "Europe/Bratislava" };
+function tzOffsetMin(ms, tz) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(ms));
+  const g = (t) => +parts.find((x) => x.type === t).value;
+  return (Date.UTC(g("year"), g("month") - 1, g("day"), g("hour"), g("minute")) - Math.floor(ms / 60000) * 60000) / 60000;
+}
+function nextBusinessMorning(nowMs, lang, minGapH = 12) {
+  const tz = LANG_TZ[lang] || "Europe/Prague";
+  for (let d = 0; d <= 5; d++) {
+    const local = new Date(nowMs + tzOffsetMin(nowMs, tz) * 60000 + d * DAY_MS);
+    const dow = local.getUTCDay();
+    if (dow === 0 || dow === 6) continue;
+    const wallUtc = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 8, 30);
+    const at = wallUtc - tzOffsetMin(wallUtc, tz) * 60000;
+    // text e-mailu říká „včera jste požádali“ → víc než 36 h po registraci raději původních +24 h
+    if (at - nowMs >= minGapH * 3600000) return new Date(at - nowMs <= 36 * 3600000 ? at : nowMs + DAY_MS).toISOString();
+  }
+  return new Date(nowMs + DAY_MS).toISOString();
+}
+exports.nextBusinessMorning = nextBusinessMorning;
+
 exports.buildRukonTrialEmail = buildRukonTrialEmail;
 exports.buildLeadSubject = buildLeadSubject;
 exports.isHungarianLead = isHungarianLead;
@@ -1009,9 +1038,10 @@ exports.handler = async (event) => {
     if (aud === "fleet" && skipPersonal) {
       logInfo(`personal-d1 skipped for ${email} (${skipPersonal})`);
     } else if (aud === "fleet") {
-      const scheduledAt = new Date(now + DAY_MS).toISOString();
+      const scheduledAt = nextBusinessMorning(now, lang);
       try {
-        const p = buildPersonalFollowup(lang, name);
+        const dlLink = `https://tagra.app/dl/?k=${dlKeyFor(email)}&m=personal&l=${lang}&a=${aud}&p=iii`;
+        const p = buildPersonalFollowup(lang, name, dlLink);
         const sent = await sendViaResend(apiKey, {
           from: PERSONAL_FROM,
           to: [email],
