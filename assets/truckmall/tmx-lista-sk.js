@@ -2,3 +2,34 @@ try{!function(){var e=document.getElementById("HeaderInfoPanel");e&&(e.style.set
 try{!function(){var e=/truck\s*shop/i;function t(){var t,a,o,n=document.querySelectorAll("tr.attr_bsshop_maker");for(t=0;t<n.length;t++)(a=n[t].querySelector("td.value"))&&e.test(a.textContent)&&n[t].style.setProperty("display","none","important");var r=document.querySelectorAll("bs-grid-item.maker.value");for(t=0;t<r.length;t++)e.test(r[t].textContent)&&(r[t].style.setProperty("display","none","important"),(o=r[t].previousElementSibling)&&/\bmaker\b/.test(o.className)&&/\bcaption\b/.test(o.className)&&o.style.setProperty("display","none","important"))}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",t):t()}()}catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 98b",e)}
 
 try{!function(){var T="čítačka zadarmo",R=/-p(212497|212498|393179)\/?(?:[?#].*)?$/,H=/-p(212493|212494|212495|212496|212497|212498|212499|393179|212482|212485|212486|212488|212489|185402)\/?(?:[?#].*)?$/,Q=/(\/images\/\d+\/[0-9a-f]+\/)[01]\//;function g(e,t){var n,o,i=["data-src","src"];for(n=0;n<i.length;n++)(o=e.getAttribute(i[n]))&&o.indexOf("cdn.truckmall.cz")>-1&&Q.test(o)&&o.replace(Q,"$1"+t+"/")!==o&&e.setAttribute(i[n],o.replace(Q,"$1"+t+"/"))}function f(){var e,t,n,o,i,a,r,c=document.querySelectorAll(".ProductView");for(e=0;e<c.length;e++){n=c[e];o=n.querySelector("a.image");i=o&&o.getAttribute("href")||"";(t=n.querySelector("img.thumbnail"))&&g(t,H.test(i)?2:1);R.test(i)&&s(n);p(n)}var l=document.querySelectorAll("img.thumbnail");for(e=0;e<l.length;e++)l[e].closest&&!l[e].closest(".ProductView")&&g(l[e],1);var k=document.querySelectorAll(".productFlag.cs_DAREK_ZDARMA>span");for(e=0;e<k.length;e++)k[e].textContent!=="+ darček"&&(k[e].textContent="+ darček");for(r=document.querySelectorAll(".mainImage img"),e=0;e<r.length;e++)g(r[e],2);if(R.test(location.pathname)&&(a=document.querySelector(".mainImage"))&&!a.querySelector(".tmx-ctecka-badge")){var d=document.createElement("div");d.className="tmx-ctecka-badge productFlag",d.innerHTML="<span>"+T+"</span>",a.appendChild(d)}}function p(e){var t=e.querySelector(":scope>.top");if(t){var n=t.querySelector(":scope>a.image")||t.firstElementChild,o=e.querySelector(":scope>.ActionIcons"),i=t.querySelector(":scope>.tmx-flagrow");if(n)if(o){i&&i.parentNode.removeChild(i);n.nextSibling!==o&&n.parentNode.insertBefore(o,n.nextSibling)}else if(!i&&!t.querySelector(":scope>.ActionIcons")){(i=document.createElement("div")).className="tmx-flagrow";n.parentNode.insertBefore(i,n.nextSibling)}}}function s(e){if(!e.querySelector(".cs_TMX_CTECKA")){var t=e.querySelector(":scope>.ActionIcons")||e.querySelector(":scope>.top>.ActionIcons");if(!t){(t=document.createElement("div")).className="ActionIconsView v1a v1 bs-view dcon dc70 big ActionIcons tmx-ai",t.innerHTML='<div class="icons count1"></div>';var n=e.querySelector(":scope>bs-empty"),o=e.querySelector(":scope>.spacer");n?e.replaceChild(t,n):o?e.insertBefore(t,o):e.appendChild(t)}var i=t.querySelector(".icons")||t,a=document.createElement("div");a.className="icon productFlag cs_TMX_CTECKA",a.innerHTML="<span>"+T+"</span>",i.appendChild(a)}}var l=0;function u(){l||(l=setTimeout(function(){l=0;try{f()}catch(e){}},60))}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",f):f();try{new MutationObserver(function(e){for(var t=0;t<e.length;t++)if(e[t].addedNodes&&e[t].addedNodes.length){u();break}}).observe(document.documentElement,{childList:!0,subtree:!0})}catch(e){}window.addEventListener("load",f);0}()}catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 207",e)}
+
+/* blok 228 (14. 12. 2026): „rovnou do košíku“ – místo vložení do <head> v BSADMIN je v liště (ROZHODNUTI 17. 11.: globální JS jen v tmx-lista). */
+try{
+/* TMX „rovnou do košíku“ (10. 12. 2026, Libor): tdt.cz / tdt.sk posílají zákazníka na produkt s #tm-kosik.
+   Skript na stránce produktu klikne na „Koupit“, počká, až se košík zvýší, a otevře /objednat-krok1/.
+   Bez #tm-kosik nedělá nic. Ochrana proti dvojímu vložení (Zpět / obnovení) přes sessionStorage. */
+(function () {
+  if (!/^#tm-kosik/.test(location.hash)) return;
+  var key = 'tmk:' + location.pathname;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var t = 0;
+  try { t = +sessionStorage.getItem(key) || 0; } catch (e) {}
+  if (Date.now() - t < 120000) { location.href = '/objednat-krok1/'; return; }
+  function count() {
+    var v = document.querySelector('#SimpleBasket .totalItemsParts .value');
+    return v ? (parseInt(v.textContent, 10) || 0) : 0;
+  }
+  var tries = 0;
+  (function wait() {
+    var b = document.querySelector('.PDAddToCart a.xta_addToCart, a.button.buy.xta_addToCart');
+    if (!b) { if (++tries < 50) setTimeout(wait, 200); return; }
+    var before = count(), n = 0;
+    try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
+    b.click();
+    (function done() {
+      if (count() > before || ++n > 30) { location.href = '/objednat-krok1/'; return; }
+      setTimeout(done, 200);
+    })();
+  })();
+})();
+}catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 228",e)}
