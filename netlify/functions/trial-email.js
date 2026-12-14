@@ -1084,6 +1084,9 @@ exports.handler = async (event) => {
     sequenced: [...new Set([...prevSequenced, ...(scheduleSeq ? [aud] : [])])],
     // #491: pro anketu „Proč jste nekoupili?“ (trial-why) – adresa, země a začátek fleet zkušebky
     email: email.toLowerCase(),
+    // 14. 12. 2026: pro upozornění „někdo si stáhl program“ (dl-notify-cron) – jméno a firma
+    name: name || (prev && prev.name) || "",
+    company: String(data.company || "").trim().slice(0, 120) || (prev && prev.company) || "",
     country: String(data.country || (prev && prev.country) || "").trim().toUpperCase().slice(0, 8),
     fleet_at: (prev && prev.fleet_at) || (scheduleSeq && aud === "fleet" ? nowIso : undefined),
     why_sent: prev ? prev.why_sent : undefined,
