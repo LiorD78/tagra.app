@@ -114,7 +114,9 @@ const FOLLOWUP_SCHEDULE = [
 // Osobní e-mail od Ivana (+24 h, fleet). BCC, ať Ivan vidí, komu odešel.
 const PERSONAL_FROM     = "Ivan Szabó <sales@tagra.app>";
 const PERSONAL_REPLY_TO = ["sales@tagra.app", "ivan.szabo@tdt.cz"];
-const PERSONAL_BCC      = ["ivan.szabo@tdt.cz"];
+// 14. 12. 2026: Ivan už nedostává skrytou kopii každého osobního e-mailu (Libor: „brutální spam“).
+// Odpovědi zákazníků k němu dál chodí přes PERSONAL_REPLY_TO.
+const PERSONAL_BCC      = [];
 
 // Publika, kterým sekvence běží. Enforcement úmyslně chybí — viz hlavička.
 const SEQUENCE_AUDIENCES = ["fleet", "driver"];
@@ -404,7 +406,7 @@ async function notifyRateLimit(apiKey, reason, email, data) {
   try {
     await sendViaResend(apiKey, {
       from: NOTIFY_FROM,
-      to: [process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT],
+      to: [NOTIFY_TO_DEFAULT],   // 14. 12. 2026: jen Liborovi
       subject: `[chyba] tagra.app trial-email: překročen limit (${reason})`,
       html: `<p>Funkce trial-email zablokovala odeslání zkušebních e-mailů – podezření na zneužití formuláře.</p>` +
             `<p>Důvod: <b>${escapeHtml(reason)}</b><br>Poslední zablokovaná adresa: ${escapeHtml(email)}<br>` +
@@ -497,7 +499,7 @@ async function notifyLead(apiKey, { data, name, aud, lang, prev, count, situatio
     // Záměrně bez reply_to na zákazníka: zákaznická komunikace nemá jít od Libora.
     await sendViaResend(apiKey, {
       from: NOTIFY_FROM,
-      to: (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((s) => s.trim()).filter(Boolean),
+      to: [NOTIFY_TO_DEFAULT],   // 14. 12. 2026: chyby jen Liborovi, ne na sales@tagra.app (Ivan)
       subject,
       html: `${extra.join("")}<table style="font:14px sans-serif">${rows}</table>`,
       tags: [{ name: "campaign", value: ok ? "lead-notify" : "lead-notify-error" }],
@@ -1046,7 +1048,7 @@ exports.handler = async (event) => {
           from: PERSONAL_FROM,
           to: [email],
           reply_to: PERSONAL_REPLY_TO,
-          bcc: PERSONAL_BCC,
+          ...(PERSONAL_BCC.length ? { bcc: PERSONAL_BCC } : {}),
           subject: p.subject,
           text: p.text,
           scheduled_at: scheduledAt,
@@ -1096,7 +1098,9 @@ exports.handler = async (event) => {
   if (result.failed.length) {
     await notifyLead(apiKey, { ...lead, prev, count, situation, result });
   } else if (situation !== "repeat-throttled") {
-    await notifyLead(apiKey, { ...lead, prev, count, situation, result, ok: true });
+    // 14. 12. 2026 (Libor): běžná notifikace o každém zájemci se už neposílá – proces funguje,
+    // chce vědět jen o objednávkách (ty hlásí Shoptet). Chybové notifikace výše zůstávají.
+    logInfo(`Lead notify (ok) suppressed for ${email}: ${situation}`);
   } else {
     logInfo(`Lead notify skipped for ${email}: repeat ${Math.round(sinceLastMin)} min after last`);
   }

@@ -22,7 +22,7 @@ exports.handler = async () => {
   }
   try {
     await call("sweep=1", key);
-    if (new Date().getUTCDay() === 1) await call("weekly=1", key);
+    // 14. 12. 2026 (Libor): týdenní souhrn e-mailem se už neposílá; ručně jde dál přes trial-why?weekly=1.
     return { statusCode: 200 };
   } catch (e) {
     console.error(`[trial-why-cron] ${e.message}`);
