@@ -214,7 +214,7 @@ exports.handler = async (event) => {
       if (q.dry === "1") return html(summaryHtml(s, sent));
       const to = (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((x) => x.trim()).filter(Boolean);
       const r = await resend("", "POST", {
-        from: "TAGRA leads <sales@tagra.app>", to, cc: [process.env.TRIAL_WHY_IVAN || IVAN_DEFAULT],
+        from: "TAGRA leads <sales@tagra.app>", to: ["libor.dospel@gmail.com"],   // 14. 12. 2026: bez kopie Ivanovi; jen při ručním spuštění
         subject: `TAGRA – anketa „Proč jste nekoupili?“ – týden do ${new Date().toISOString().slice(0, 10)} (odpovědi: ${s.answers})`,
         html: summaryHtml(s, sent), tags: [{ name: "campaign", value: "trial-why-weekly" }],
       });

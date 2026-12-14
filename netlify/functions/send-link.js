@@ -124,7 +124,8 @@ async function bump(store, key) {
 }
 
 async function notifyInternal(apiKey, { email, lang, page, test, hu }) {
-  try {
+  // 14. 12. 2026 (Libor): interní notifikace o každém zájemci se už neposílá (jen test).
+  if (test) try {
     const to = (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((s) => s.trim()).filter(Boolean);
     const from = process.env.RESEND_FROM || "TAGRA <sales@tagra.app>";
     const subject = `${test ? "[TEST] " : ""}Mobile bridge lead (${lang}) · ${email}`;

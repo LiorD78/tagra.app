@@ -199,7 +199,7 @@ async function notifyError(apiKey, subject, detail, data) {
       .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${escapeHtml(k)}</td><td>${escapeHtml(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`).join("");
     await resend(apiKey, "", "POST", {
       from: process.env.TDT_RESEND_FROM || FROM_DEFAULT,
-      to: (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((s) => s.trim()).filter(Boolean),
+      to: [NOTIFY_TO_DEFAULT],   // 14. 12. 2026: chyby jen Liborovi, ne na sales@tagra.app
       subject: `[chyba] tdt.cz zkušební verze · ${subject}`.replace(/[\r\n]+/g, " "),
       html: `<p>${escapeHtml(detail)}</p><table style="font:14px sans-serif">${rows}</table>`,
       tags: [{ name: "campaign", value: "tdt-trial-error" }],

@@ -23,7 +23,7 @@
  */
 
 const STORE = "cart-health";
-const ALERT_TO = ["libor.dospel@gmail.com", "sales@tagra.app"];
+const ALERT_TO = ["libor.dospel@gmail.com"];   // 14. 12. 2026: jen při poruše a jen Liborovi (ne Ivanovi přes sales@)
 const ALERT_EVERY_MS = 3 * 60 * 60 * 1000;
 const OK_P = new Set(["48","51","54","57","60","75","78","81","84","87","63","69","100","103","106","109","94","97"]);
 const OK_L = new Set(["en","de","el","es","fr","hu","it","nl","pl","ro"]);
