@@ -1,0 +1,29 @@
+<script type="text/javascript">
+/* TMX „rovnou do košíku“ (10. 12. 2026, Libor): tdt.cz / tdt.sk posílají zákazníka na produkt s #tm-kosik.
+   Skript na stránce produktu klikne na „Koupit“, počká, až se košík zvýší, a otevře /objednat-krok1/.
+   Bez #tm-kosik nedělá nic. Ochrana proti dvojímu vložení (Zpět / obnovení) přes sessionStorage. */
+(function () {
+  if (!/^#tm-kosik/.test(location.hash)) return;
+  var key = 'tmk:' + location.pathname;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var t = 0;
+  try { t = +sessionStorage.getItem(key) || 0; } catch (e) {}
+  if (Date.now() - t < 120000) { location.href = '/objednat-krok1/'; return; }
+  function count() {
+    var v = document.querySelector('#SimpleBasket .totalItemsParts .value');
+    return v ? (parseInt(v.textContent, 10) || 0) : 0;
+  }
+  var tries = 0;
+  (function wait() {
+    var b = document.querySelector('.PDAddToCart a.xta_addToCart, a.button.buy.xta_addToCart');
+    if (!b) { if (++tries < 50) setTimeout(wait, 200); return; }
+    var before = count(), n = 0;
+    try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
+    b.click();
+    (function done() {
+      if (count() > before || ++n > 30) { location.href = '/objednat-krok1/'; return; }
+      setTimeout(done, 200);
+    })();
+  })();
+})();
+</script>
