@@ -326,11 +326,13 @@ p.lead { font-size: 19px; color: var(--text-muted); margin-bottom: 48px; }
    na celou výšku slotu. Na 360 px je box o 20–45 px vyšší (posun < 0,05 CLS). */
 .tms-slot { display: none; }
 @media (max-width: 720px) {
-  /* 15. 12. 2026: box už nemá volbu řidič/firma – výšky znovu naměřené na 390 px */
-  .tms-slot { display: flex; flex-direction: column; min-height: var(--tms-slot-h, 334px); }
-  html[lang="en"] .tms-slot { --tms-slot-h: 291px; }
-  html[lang="de"] .tms-slot { --tms-slot-h: 353px; }
-  html[lang="el"] .tms-slot { --tms-slot-h: 360px; }
+  /* 15. 12. 2026: jen e-mail + nepovinný souhlas s novinkami – výšky naměřené na 390 px (+ 8 px okraj) */
+  .tms-slot { display: flex; flex-direction: column; min-height: var(--tms-slot-h, 528px); }
+  html[lang="en"] .tms-slot { --tms-slot-h: 447px; }
+  html[lang="it"] .tms-slot, html[lang="hu"] .tms-slot { --tms-slot-h: 509px; }
+  html[lang="es"] .tms-slot { --tms-slot-h: 546px; }
+  html[lang="pl"] .tms-slot { --tms-slot-h: 565px; }
+  html[lang="el"] .tms-slot { --tms-slot-h: 610px; }
   .tms-slot > .tms { flex: 1 1 auto; display: flex; flex-direction: column; }
   .tms-slot .tms__box { flex: 1 1 auto; width: 100%; }
   .tms-slot.is-done { min-height: 0; }

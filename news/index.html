@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<title>TAGRA</title>
+<!-- Potvrzení odběru novinek (double opt-in, 15. 12. 2026). Odkaz sem vede z uvítacího e-mailu; potvrzuje až kliknutí na tlačítko.
+     Bez měření a cookies. Texty: netlify/lib/news/texts.json (crew). -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 16px;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%)}
+main{width:100%;max-width:520px;padding:32px 24px;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(16,42,74,.12);text-align:center}
+h1{margin:0 0 12px;font-size:26px;line-height:1.2;color:#0b2c4a}
+p{margin:0 0 20px}
+button{width:100%;min-height:52px;padding:13px 24px;border:0;border-radius:99px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#6E9B12,#5C820F);cursor:pointer}
+button:disabled{opacity:.6}button:focus-visible{outline:3px solid #134a8e;outline-offset:3px}
+#msg{margin:16px 0 0;font-weight:700}#msg:empty,[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a href="https://tagra.app/"><img src="/assets/img/logo-light.svg" alt="TAGRA" width="132" height="30"/></a>
+<main>
+<h1 id="h"></h1>
+<p id="p"></p>
+<button id="b" type="button"></button>
+<p id="msg" role="status" aria-live="polite"></p>
+</main>
+<form name="odber-novinek" method="POST" data-netlify="true" hidden>
+<input type="hidden" name="form-name" value="odber-novinek"/>
+<input type="email" name="email"/><input name="language"/><input name="site"/><input name="consent_text"/><input name="consent_version"/><input name="consent_at"/><input name="confirmed_at"/><input name="page"/>
+</form>
+<script>
+(function () {
+  var T = {"en": {"ph": "Confirm news and offers by e-mail", "pp": "Click the button to confirm that Truck Data Technology, s.r.o. may send you news and offers about TAGRA and related devices by e-mail. You can unsubscribe at any time.", "mb": "Confirm subscription", "ok": "Done. Your subscription is confirmed.", "bad": "This link is not valid. Please write to us at {mail}.", "err": "Something went wrong. Please try again."}, "de": {"ph": "Anmeldung für Neuigkeiten und Angebote per E-Mail bestätigen", "pp": "Klicken Sie auf die Schaltfläche, um zu bestätigen, dass Truck Data Technology, s.r.o. Ihnen per E-Mail Neuigkeiten und Angebote zu TAGRA und zugehörigen Geräten senden darf. Sie können sich jederzeit abmelden.", "mb": "Anmeldung bestätigen", "ok": "Fertig. Ihre Anmeldung ist bestätigt.", "bad": "Dieser Link ist ungültig. Bitte schreiben Sie uns an {mail}.", "err": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."}, "pl": {"ph": "Potwierdzenie subskrypcji wiadomości o nowościach i ofertach", "pp": "Prosimy kliknąć przycisk, aby potwierdzić, że firma Truck Data Technology, s.r.o. może przesyłać Państwu pocztą elektroniczną wiadomości o nowościach i ofertach dotyczących TAGRA i powiązanych urządzeń. Mogą Państwo w każdej chwili zrezygnować z subskrypcji.", "mb": "Potwierdź subskrypcję", "ok": "Gotowe. Subskrypcja została potwierdzona.", "bad": "Ten link jest nieprawidłowy. Prosimy o kontakt pod adresem {mail}.", "err": "Wystąpił błąd. Prosimy spróbować ponownie."}, "nl": {"ph": "Aanmelding voor nieuws en aanbiedingen per e-mail bevestigen", "pp": "Klik op de knop om te bevestigen dat Truck Data Technology, s.r.o. u per e-mail nieuws en aanbiedingen over TAGRA en bijbehorende apparaten mag sturen. U kunt zich op elk moment afmelden.", "mb": "Aanmelding bevestigen", "ok": "Klaar. Uw aanmelding is bevestigd.", "bad": "Deze link is ongeldig. Stuur ons een e-mail op {mail}.", "err": "Er is iets misgegaan. Probeer het opnieuw."}, "fr": {"ph": "Confirmer l’inscription aux actualités et aux offres par e-mail", "pp": "Cliquez sur le bouton pour confirmer que Truck Data Technology, s.r.o. peut vous envoyer par e-mail des actualités et des offres concernant TAGRA et les appareils associés. Vous pouvez vous désabonner à tout moment.", "mb": "Confirmer l’inscription", "ok": "C’est fait. Votre inscription est confirmée.", "bad": "Ce lien n’est pas valide. Veuillez nous écrire à l’adresse {mail}.", "err": "Une erreur s’est produite. Veuillez réessayer."}, "it": {"ph": "Confermi l’iscrizione a novità e offerte via e-mail", "pp": "Faccia clic sul pulsante per confermare che Truck Data Technology, s.r.o. può inviarLe via e-mail novità e offerte su TAGRA e sui dispositivi correlati. Può annullare l’iscrizione in qualsiasi momento.", "mb": "Conferma iscrizione", "ok": "Fatto. La Sua iscrizione è confermata.", "bad": "Questo link non è valido. Ci scriva all’indirizzo {mail}.", "err": "Si è verificato un errore. La invitiamo a riprovare."}, "es": {"ph": "Confirme su suscripción a novedades y ofertas por correo electrónico", "pp": "Haga clic en el botón para confirmar que Truck Data Technology, s.r.o. puede enviarle por correo electrónico novedades y ofertas sobre TAGRA y los dispositivos relacionados. Puede darse de baja en cualquier momento.", "mb": "Confirmar suscripción", "ok": "Listo. Se ha confirmado su suscripción.", "bad": "Este enlace no es válido. Escríbanos a {mail}.", "err": "Se ha producido un error. Vuelva a intentarlo."}, "el": {"ph": "Επιβεβαιώστε την εγγραφή σας για λήψη νέων και προσφορών μέσω email", "pp": "Κάντε κλικ στο κουμπί για να επιβεβαιώσετε ότι η Truck Data Technology, s.r.o. μπορεί να σας στέλνει μέσω email νέα και προσφορές για το TAGRA και τις σχετικές συσκευές. Μπορείτε να διαγραφείτε από τη λίστα αποστολής ανά πάσα στιγμή.", "mb": "Επιβεβαίωση εγγραφής", "ok": "Η διαδικασία ολοκληρώθηκε. Η εγγραφή σας επιβεβαιώθηκε.", "bad": "Αυτός ο σύνδεσμος δεν είναι έγκυρος. Γράψτε μας στη διεύθυνση {mail}.", "err": "Κάτι πήγε στραβά. Δοκιμάστε ξανά."}, "hu": {"ph": "Erősítse meg feliratkozását az e-mailben küldött hírekre és ajánlatokra", "pp": "A gombra kattintva erősítse meg, hogy a Truck Data Technology, s.r.o. e-mailben híreket és ajánlatokat küldhet Önnek a TAGRA és a kapcsolódó eszközök témájában. Bármikor leiratkozhat.", "mb": "Feliratkozás megerősítése", "ok": "Kész. Feliratkozását megerősítette.", "bad": "Ez a link érvénytelen. Kérjük, írjon nekünk a következő címre: {mail}.", "err": "Hiba történt. Kérjük, próbálja újra."}, "ro": {"ph": "Confirmați abonarea la noutăți și oferte prin e-mail", "pp": "Faceți clic pe buton pentru a confirma că Truck Data Technology, s.r.o. vă poate trimite prin e-mail noutăți și oferte despre TAGRA și dispozitivele conexe. Vă puteți dezabona oricând.", "mb": "Confirmați abonarea", "ok": "Gata. Abonarea dumneavoastră a fost confirmată.", "bad": "Acest link nu este valid. Vă rugăm să ne scrieți la adresa {mail}.", "err": "A apărut o eroare. Vă rugăm să încercați din nou."}, "cs": {"ph": "Potvrďte odběr novinek a nabídek e-mailem", "pp": "Kliknutím na tlačítko potvrďte, že vám společnost Truck Data Technology, s.r.o. může e-mailem zasílat novinky a nabídky týkající se programu TAGRA a souvisejících zařízení. Odběr můžete kdykoli zrušit.", "mb": "Potvrdit odběr", "ok": "Hotovo. Váš odběr je potvrzen.", "bad": "Tento odkaz není platný. Napište nám prosím na adresu {mail}.", "err": "Něco se nepodařilo. Zkuste to prosím znovu."}, "sk": {"ph": "Potvrďte odber noviniek a ponúk e-mailom", "pp": "Kliknutím na tlačidlo potvrďte, že vám spoločnosť Truck Data Technology, s.r.o. môže e-mailom zasielať novinky a ponuky týkajúce sa programu TAGRA a súvisiacich zariadení. Odber môžete kedykoľvek zrušiť.", "mb": "Potvrdiť odber", "ok": "Hotovo. Váš odber je potvrdený.", "bad": "Tento odkaz nie je platný. Napíšte nám, prosím, na adresu {mail}.", "err": "Niečo sa nepodarilo. Skúste to, prosím, znova."}};
+  var q = new URLSearchParams(location.search), l = q.get('l'), k = q.get('k') || '';
+  if (!Object.prototype.hasOwnProperty.call(T, l || '')) l = 'en';
+  var t = T[l], $ = function (i) { return document.getElementById(i); };
+  var mail = l === 'cs' ? 'obchod@tdt.cz' : l === 'sk' ? 'obchod@tdt.sk' : 'sales@tagra.app';
+  document.documentElement.lang = l; document.title = t.ph + ' | TAGRA';
+  $('h').textContent = t.ph; $('p').textContent = t.pp; $('b').textContent = t.mb;
+  function end(x) { $('p').hidden = true; $('b').hidden = true; $('msg').textContent = x; }
+  if (!/^[a-f0-9]{32}$/.test(k)) return end(t.bad.replace('{mail}', mail));
+  $('b').addEventListener('click', function () {
+    $('b').disabled = true; $('msg').textContent = '';
+    fetch('/.netlify/functions/news-confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: k }) })
+      .then(function (r) { if (r.ok) return end(t.ok); if (r.status === 404) return end(t.bad.replace('{mail}', mail)); throw 0; })
+      .catch(function () { $('b').disabled = false; $('msg').textContent = t.err; });
+  });
+})();
+</script>
+</body>
+</html>

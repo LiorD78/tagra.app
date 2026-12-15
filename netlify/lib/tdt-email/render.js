@@ -356,6 +356,7 @@ function renderMail(m, common, lang) {
 ${top}
 ${hero}
 ${content}
+<!--news-->
 ${help}
 ${foot}
 </td></tr>

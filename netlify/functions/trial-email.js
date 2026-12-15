@@ -123,6 +123,7 @@ const SEQUENCE_AUDIENCES = ["fleet", "driver"];
 
 // "both" (15. 12. 2026, Libor): mobilní formulář má jen e-mail. Uvítací mail {lang}-both.html nese odkaz
 // pro řidiče i pro firmy; sekvence se naplánuje až podle kliknutí – viz runTrialChoices().
+const news = require("../lib/news/consent.js");   // nepovinný souhlas s novinkami; na sekvenci zkušebky nemá vliv
 const VALID_AUDIENCES = ["fleet", "driver", "enforcement", "both"];
 const VALID_LANGS     = ["en", "de", "pl", "cz", "sk", "gr", "hu", "it", "fr", "ro", "nl", "es"];
 
@@ -1104,6 +1105,9 @@ exports.handler = async (event) => {
     await notifyRukonTrial(apiKey, payload, data, { aud, lang, email });
   }
 
+  // 15. 12. 2026: souhlas s novinkami (jen když je políčko zaškrtnuté) → blok „potvrďte odběr“ v uvítacím mailu
+  const newsConsent = await news.recordConsent(event, { data, email, lang, site: "tagra.app" });
+
   // ── #1 UVÍTACÍ MAIL (hned) ──────────────────────────────────────────
   if (sendWelcome) {
     try {
@@ -1119,7 +1123,7 @@ exports.handler = async (event) => {
         to: [email],
         reply_to: replyTo,
         subject,
-        html: personalize(html, "1"),
+        html: news.insertConfirm(personalize(html, "1"), newsConsent),
         tags: [
           { name: "campaign", value: "trial-signup" },
           { name: "audience", value: aud },
