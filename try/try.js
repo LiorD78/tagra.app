@@ -251,11 +251,31 @@
   // vypínáme, protože dál si chyby zvýrazňujeme sami (.has-error).
   form.setAttribute('novalidate', '');
 
+  // 13. (15. 12. 2026) Přísnější tvar e-mailu než type=email (a@b, diakritika, dvě tečky…), viz assets/js/email-check.js
+  const emailEl = form.querySelector('input[type="email"]');
+  const EC = window.tagraEmail;
+  const syncEmail = () => { if (emailEl && EC) emailEl.setCustomValidity(!emailEl.value.trim() || EC.valid(emailEl.value) ? '' : 'x'); };
+  if (emailEl) emailEl.addEventListener('input', syncEmail);
+
   form.addEventListener('submit', function (e) {
+    syncEmail();
     const firstInvalid = validate();
     if (firstInvalid) {
       e.preventDefault();
       showFirst(firstInvalid);
+      return;
+    }
+    // Překlep v doméně / neexistující doména: ověřit a teprve pak odeslat (jen jednou pro danou adresu)
+    if (emailEl && EC && form.__emailOk !== emailEl.value.trim()) {
+      e.preventDefault();
+      if (form.__emailBusy) return;
+      form.__emailBusy = true;
+      EC.guard(emailEl).then((ok) => {
+        form.__emailBusy = false;
+        if (!ok) return;
+        form.__emailOk = emailEl.value.trim();
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      });
       return;
     }
 
@@ -395,7 +415,10 @@ var tagraGuessCountry = (function () {
   'use strict';
   var form = document.getElementById('trialForm');
   if (!form || !window.matchMedia || !window.fetch) return;
-  if (!window.matchMedia('(max-width: 720px)').matches) return;
+  // 15. 12. 2026: i tablet a telefon na šířku (program tam nejde nainstalovat) – .is-mob v main.css
+  var mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+  if (!mob && !window.matchMedia('(max-width: 720px)').matches) return;
+  if (mob) document.documentElement.classList.add('is-mob');
   var section = document.querySelector('.try-form-section');
   if (!section || document.getElementById('mobileSend')) return;
 
@@ -454,7 +477,7 @@ var tagraGuessCountry = (function () {
     '.tms__msg{margin:0;font-weight:600;color:#fff}.tms__msg:empty{display:none}.tms__msg a{color:#fff;text-decoration:underline}' +
     '.tms .is-err{outline:3px solid #f5a623;outline-offset:2px}' +
     '.tms.is-done form>*:not(.tms__msg){display:none}' +
-    '@media(min-width:721px){.tms{display:none}}';
+    '@media(min-width:721px){html:not(.is-mob) .tms{display:none}}';
 
   var wrap = el('div', { 'class': 'tms', id: 'mobileSend' });
   var box = el('div', { 'class': 'tms__box' });
@@ -526,14 +549,20 @@ var tagraGuessCountry = (function () {
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var bad = null;
-    if (!em.checkValidity()) bad = em;
-    else if (!gc.checked) bad = gl;
-    if (bad) {
-      bad.classList.add('is-err');
-      if (bad.focus) try { bad.focus(); } catch (x) { /* label */ }
+    if (f.__busy) return;
+    if (!window.tagraEmail) {
+      if (!em.checkValidity()) { em.classList.add('is-err'); em.focus(); return; }
+    } else if (f.__ok !== em.value.trim()) {
+      f.__busy = true;
+      window.tagraEmail.guard(em).then(function (ok) {
+        f.__busy = false;
+        if (!ok) return;
+        f.__ok = em.value.trim();
+        f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      });
       return;
     }
+    if (!gc.checked) { gl.classList.add('is-err'); try { gc.focus(); } catch (x) { /* label */ } return; }
     var l = landing();
     var srcVal = new URLSearchParams(location.search).get('src') || l.p || '';
     srcFld.value = srcVal;
