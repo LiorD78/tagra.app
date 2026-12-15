@@ -77,7 +77,7 @@
   function usp(){
     if(!isHP()||document.querySelector('.tgs-usp'))return;
     var U=[['usp-truck-eshop-3d','Hivatalos TAGRA webáruház','Közvetlenül a gyártótól.','https://tagra.app/hu/'],
-           ['usp-21-let-3d','21 év tapasztalat','Ismerjük. Tanácsot adunk. Megoldjuk.','https://tagra.app/hu/'],
+           ['usp-21-let-3d','Több mint 20 év tapasztalat','Ismerjük. Tanácsot adunk. Megoldjuk.','https://tagra.app/hu/'],
            ['usp-jednicka-palec-3d','Első számú Csehországban','A rendőrség és a vámhatóság is használja.','https://tagra.app/hu/'],
            ['','0% ÁFA uniós cégeknek','Fordított adózás érvényes közösségi adószámmal.','/hu/how-to-buy/']];
     var d=document.createElement('div');d.className='tgs-usp';d.setAttribute('aria-label','Miért vásároljon a TAGRA Shopban?');
