@@ -36,7 +36,7 @@ async function getJSON(store, key) {
 }
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const AUD = { fleet: "firma", driver: "řidič", enforcement: "kontrolní orgán" };
+const AUD = { fleet: "firma", driver: "řidič", enforcement: "kontrolní orgán", both: "řidič nebo firma" };
 
 /** Klik člověka z počítače, poprvé po SINCE. Vrací čas prvního kliku nebo "". */
 function desktopHumanClick(rec) {
@@ -113,6 +113,12 @@ async function run(event, dry) {
 }
 
 exports.handler = async (event) => {
+  // 15. 12. 2026: nejdřív doplnit publikum podle kliknutí v mailu, ať je v upozornění správný typ
+  try {
+    const { runTrialChoices } = require("./trial-email");
+    const c = await runTrialChoices({ leads: getStore(event, LEAD_STORE), dl: getStore(event, STORE), apiKey: process.env.RESEND_API_KEY });
+    console.log("[trial-choice]", JSON.stringify(c));
+  } catch (e) { console.error(`[trial-choice] ${e.message}`); }
   const res = await run(event, false);
   console.log("[dl-notify-cron]", JSON.stringify(res).slice(0, 500));
   return { statusCode: 200, body: JSON.stringify(res) };
