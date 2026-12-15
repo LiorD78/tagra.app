@@ -467,3 +467,18 @@ p.lead { font-size: 19px; color: var(--text-muted); margin-bottom: 48px; }
 /* CRO #4: one form on mobile – the short "email me the link" box replaces the full form (try.js adds .tms-on) */
 @media (max-width: 720px) { .try-form-section.tms-on .try-form-wrap { display: none; } }
 #trialForm { scroll-margin-top: calc(var(--nav-h, 64px) + 16px); }
+
+/* 15. 12. 2026 (Ivan: „na telefonu mě to nikam nehodilo“): v telefonu je políčko na e-mail hned pod nadpisem.
+   Box #mobileSendSlot je v HTML přesunutý před sekci dvou cest; hero je na mobilu jen nadpis. */
+@media (max-width: 720px) {
+  .try-hero { padding: 22px 0 12px; }
+  .try-hero .eyebrow, .try-hero .lead, .try-hero .try-os { display: none; }
+  .try-hero h1 { font-size: 26px; line-height: 1.15; margin: 0; }
+  .tms-full { margin-bottom: 28px; }
+}
+/* tablet a telefon na šířku (try.js přidá .is-mob) */
+html.is-mob .tms-slot { display: block; max-width: 600px; margin: 0 auto; }
+html.is-mob .try-next--m, html.is-mob .tms-full { display: block; }
+html.is-mob .try-form-section.tms-on .try-form-wrap { display: none; }
+html.is-mob .try-hero { padding-bottom: 20px; }
+html.is-mob .try-hero .lead, html.is-mob .try-hero .try-os { display: none; }
