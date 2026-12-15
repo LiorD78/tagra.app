@@ -470,6 +470,7 @@ var tagraGuessCountry = (function () {
     '.tms input[type="email"]{width:100%;max-width:100%;margin:0;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:#fff;color:#1d1d1f}' +
     '.tms__gdpr{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}' +
     '.tms__gdpr input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}' +
+    '.tms__info{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}' +
     '.tms__gdpr a{color:#fff;text-decoration:underline}.tms__gdpr em{font-style:normal}' +
     '.tms button{box-sizing:border-box;margin:0;display:inline-flex;justify-content:center;align-items:center;width:100%;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 24px;border-radius:99px;color:#fff;' +
     'background:linear-gradient(135deg,var(--green-brand,#6E9B12) 0%,var(--green-cta,#5C820F) 100%);box-shadow:0 6px 18px rgba(110,155,18,.30),0 1px 0 rgba(255,255,255,.25) inset}' +
@@ -515,10 +516,21 @@ var tagraGuessCountry = (function () {
   gl.appendChild(gs);
   f.appendChild(gl);
 
+  // 15. 12. 2026: nepovinný souhlas s novinkami (e-maily ke zkušební verzi chodí i bez něj) + věta, co během zkušebky pošleme
+  var ns = form.querySelector('.news-check span');
+  if (ns) {
+    var nl = el('label', { 'class': 'tms__gdpr' });
+    nl.appendChild(el('input', { type: 'checkbox', name: 'news_consent', value: 'yes' }));
+    nl.appendChild(el('span', {}, ns.textContent));
+    f.appendChild(nl);
+  }
+
   var btn = el('button', { type: 'submit' }, t.btn);
   f.appendChild(btn);
   var msg = el('p', { 'class': 'tms__msg', role: 'status', 'aria-live': 'polite' });
   f.appendChild(msg);
+  var ti = form.querySelector('.trial-info');
+  if (ti) f.appendChild(el('p', { 'class': 'tms__info' }, ti.textContent));
 
   box.appendChild(f);
   wrap.appendChild(css);

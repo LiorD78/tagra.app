@@ -58,6 +58,7 @@ const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
 const { render, names } = require("../lib/tdt-email/render.js");
+const news = require("../lib/news/consent.js");   // nepovinný souhlas s novinkami; na e-maily zkušebky nemá vliv
 
 const RESEND_API    = "https://api.resend.com/emails";
 const LEAD_STORE    = "tdt-trial-leads";
@@ -108,7 +109,7 @@ function detectAudience(data) {
 /**
  * 15. 12. 2026: tlačítko „Vyzkoušet TAGRA III“ na tdt.cz/tdt.sk vede z telefonu na formulář
  * s ?verze=tagra-iii (ZIP je v telefonu k ničemu). Kdo přijde odtud, dostane odkaz na TAGRA III
- * ({lang}-tagra3). Navazující #2/#3 se neplánují – popisují původní TAGRU.
+ * ({lang}-tagra3). Navazující #2/#3 jsou vlastní (email2-tagra3-*, email3-tagra3-*).
  */
 function wantsTagra3(data) {
   return /[?&]verze=tagra-iii\b/i.test(String(data.referrer || ""));
@@ -331,7 +332,8 @@ exports.handler = async (event) => {
   const lic = await licenseStatus(email);
   const existing = !!lic.paid;
   const prevAudiences = prev ? prev.audiences || [] : [];
-  const scheduleSeq = !tagra3 && !existing && !prevAudiences.includes(aud);
+  // TAGRA III má vlastní #2/#3 (Libor 15. 12.: e-maily ke zkušebce i jejímu konci chodí vždy); kdo už sekvenci má, druhou nedostane
+  const scheduleSeq = !(tagra3 && prevAudiences.length) && !existing && !prevAudiences.includes(aud);
 
   const tags = [
     { name: "site", value: `tdt-${lang}` },
@@ -342,7 +344,8 @@ exports.handler = async (event) => {
   const tpl1 = tagra3 ? `${lang}-tagra3` : existing ? `${lang}-existing-${aud}` : `${lang}-${aud}`;
   let welcomeId = null;
   try {
-    const html = await fetchTemplate(tpl1);
+    const newsConsent = await news.recordConsent(event, { data, email, lang, site: `tdt.${lang}` });
+    const html = news.insertConfirm(await fetchTemplate(tpl1), newsConsent);
     const sent = await resend(apiKey, "", "POST", {
       from,
       to: [email],
