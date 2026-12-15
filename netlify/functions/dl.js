@@ -110,6 +110,15 @@ async function record(event, hit) {
       return r;
     }));
   }
+  // 15. 12. 2026: první lidské kliknutí na odkaz pro řidiče / pro firmy v mailu = volba publika
+  // (mobilní formulář se na ni už neptá; zpracuje runTrialChoices v trial-email.js)
+  if (hit.k && hit.human && (hit.a === "driver" || hit.a === "fleet")) {
+    jobs.push((async () => {
+      let prev = null;
+      try { prev = await store.get(`c/${hit.k}`, { type: "json" }); } catch (e) { prev = null; }
+      if (!prev) await store.setJSON(`c/${hit.k}`, { a: hit.a, at: now });
+    })());
+  }
   const work = Promise.allSettled(jobs);
   await Promise.race([work, new Promise((res) => setTimeout(res, WRITE_BUDGET_MS))]);
 }
@@ -220,7 +229,7 @@ exports.handler = async (event) => {
     t: pick(q.t, /^[a-f0-9]{16}$/, 16),   // 4. 12. 2026: klíč zájemce z formuláře (děkovací stránka)
     m: pick(q.m, /^[a-z0-9-]{1,16}$/, 16),
     l,
-    a: pick(q.a, /^(fleet|driver|enforcement)$/, 12),
+    a: pick(q.a, /^(fleet|driver|enforcement|both)$/, 12),
     dev: device(header(event, "user-agent")),
     human: looksHuman(event),
   };

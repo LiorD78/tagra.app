@@ -386,11 +386,11 @@ var tagraGuessCountry = (function () {
 
 /* ─── 7. Mobile "e-mail me the link for my PC" (7. 11. 2026) ───
  * Program runs on Windows, mobile visitors (≈ 85 % of organic traffic) had
- * 0 leads in 28 days. Short box: role + e-mail + consent. POST to Netlify
+ * 0 leads in 28 days. Short box: e-mail + consent (role removed 15. 12. 2026). POST to Netlify
  * form `tagra-trial` (fields identical to the full form, so trial-email.js
- * sends the usual welcome mail with the download link). Texts reuse the
- * localized quick-mail strings from the error-code articles; role labels,
- * legend and consent text are cloned from the page's own full form. */
+ * sends the welcome mail {lang}-both.html with two links, driver and company).
+ * Texts reuse the localized quick-mail strings from the error-code articles;
+ * consent text is cloned from the page's own full form. */
 (function () {
   'use strict';
   var form = document.getElementById('trialForm');
@@ -444,11 +444,6 @@ var tagraGuessCountry = (function () {
     'background:linear-gradient(120deg,var(--blue-dark,#0b2c4a),var(--blue-mid,#134a8e) 62%,var(--blue-light,#1f5fa6));box-shadow:0 8px 24px rgba(16,42,74,.18)}' +
     '.tms form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;margin:0}' +
     '.tms__lead{margin:0;font-weight:600;font-size:17px;line-height:1.4;color:#fff}' +
-    '.tms__role{border:0;margin:0;padding:0;min-width:0;min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}' +
-    '.tms__role legend{font-size:13px;opacity:.85;margin-bottom:6px;padding:0}' +
-    '.tms__role label{display:flex;align-items:center;gap:8px;min-width:0;box-sizing:border-box;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;line-height:1.25;cursor:pointer}' +
-    '.tms__role input{width:18px;height:18px;flex:0 0 auto;margin:0}' +
-    '.tms__role span{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}' +
     '.tms input[type="email"]{width:100%;max-width:100%;margin:0;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:#fff;color:#1d1d1f}' +
     '.tms__gdpr{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}' +
     '.tms__gdpr input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}' +
@@ -481,22 +476,9 @@ var tagraGuessCountry = (function () {
   hp.appendChild(el('input', { name: 'bot-field', tabindex: '-1', autocomplete: 'off' }));
   f.appendChild(hp);
 
-  // Role: fleet / driver, labels and legend cloned from the full form
-  var fs = el('fieldset', { 'class': 'tms__role' });
-  var lg = form.querySelector('.audience-picker legend');
-  fs.appendChild(el('legend', {}, lg ? lg.textContent.trim() : ''));
-  var pre = form.querySelector('input[name="audience"]:checked');
-  ['fleet', 'driver'].forEach(function (v) {
-    var src = form.querySelector('input[name="audience"][value="' + v + '"]');
-    var strong = src ? src.closest('label') && src.closest('label').querySelector('strong') : null;
-    var lab = el('label', {});
-    var r = el('input', { type: 'radio', name: 'audience', value: v, required: '' });
-    if (pre && pre.value === v) r.checked = true;
-    lab.appendChild(r);
-    lab.appendChild(el('span', {}, strong ? strong.textContent.trim() : v));
-    fs.appendChild(lab);
-  });
-  f.appendChild(fs);
+  // 15. 12. 2026 (Libor): jen e-mail, bez volby řidič/firma. Uvítací mail nese oba odkazy
+  // a publikum se pozná podle kliknutí (audience=both → trial-email.js, runTrialChoices).
+  f.appendChild(hidden('audience', 'both'));
 
   var em = el('input', { type: 'email', name: 'email', required: '', autocomplete: 'email', inputmode: 'email', placeholder: t.ph, 'aria-label': t.ph });
   f.appendChild(em);
@@ -545,12 +527,11 @@ var tagraGuessCountry = (function () {
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = null;
-    if (!f.querySelector('input[name="audience"]:checked')) bad = fs;
-    else if (!em.checkValidity()) bad = em;
+    if (!em.checkValidity()) bad = em;
     else if (!gc.checked) bad = gl;
     if (bad) {
       bad.classList.add('is-err');
-      if (bad.focus) try { bad.focus(); } catch (x) { /* fieldset */ }
+      if (bad.focus) try { bad.focus(); } catch (x) { /* label */ }
       return;
     }
     var l = landing();
@@ -559,9 +540,9 @@ var tagraGuessCountry = (function () {
     srcUrl.value = (document.referrer || '(direct)') + ' → ' + location.href.split('#')[0] +
       (l.p ? ' | landing: ' + l.p + (l.s ? ' src=' + l.s : '') + ' via ' + (l.r || '(direct/internal)') + ' @' + l.t : '') +
       (srcVal ? ' | src: ' + srcVal : '') + ' | method: mobile_send';
-    var aud = f.querySelector('input[name="audience"]:checked').value;
+    var aud = 'both';
     var urlProd = (new URLSearchParams(location.search).get('product') || '').toLowerCase();
-    prodFld.value = ['trucker', 'company', 'control'].indexOf(urlProd) !== -1 ? urlProd : ({ driver: 'trucker', fleet: 'company', enforcement: 'control' }[aud] || '');
+    prodFld.value = ['trucker', 'company', 'control'].indexOf(urlProd) !== -1 ? urlProd : '';
     btn.disabled = true;
     btn.textContent = t.sending;
     fetch('/', {

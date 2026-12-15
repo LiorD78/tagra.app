@@ -121,7 +121,9 @@ const PERSONAL_BCC      = [];
 // Publika, kterým sekvence běží. Enforcement úmyslně chybí — viz hlavička.
 const SEQUENCE_AUDIENCES = ["fleet", "driver"];
 
-const VALID_AUDIENCES = ["fleet", "driver", "enforcement"];
+// "both" (15. 12. 2026, Libor): mobilní formulář má jen e-mail. Uvítací mail {lang}-both.html nese odkaz
+// pro řidiče i pro firmy; sekvence se naplánuje až podle kliknutí – viz runTrialChoices().
+const VALID_AUDIENCES = ["fleet", "driver", "enforcement", "both"];
 const VALID_LANGS     = ["en", "de", "pl", "cz", "sk", "gr", "hu", "it", "fr", "ro", "nl", "es"];
 
 // Jednorázové / testovací e-mailové domény — odeslání se tiše ignoruje.
@@ -296,11 +298,11 @@ function dlKeyFor(email) {
   const secret = process.env.TRIAL_MAKE_KEY || process.env.TDT_WEBHOOK_SECRET || "tagra-dl";
   return crypto.createHmac("sha256", secret).update(String(email || "").trim().toLowerCase()).digest("hex").slice(0, 20);
 }
-const DL_LINK_RE = /https:\/\/www\.tdt\.cz\/download\/TAGRA_(III|eu)\.zip/g;
+const DL_LINK_RE = /https:\/\/www\.tdt\.cz\/download\/TAGRA_(III|eu)\.zip(?:#(driver|fleet))?/g;   // #driver/#fleet = volba v mailu {lang}-both
 function trackDownloadLinks(html, { key, mail, lang, aud }) {
   const m = String(mail || "x").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "x";
-  return String(html).replace(DL_LINK_RE, (all, which) =>
-    `https://tagra.app/dl/?k=${key}&amp;m=${m}&amp;l=${lang}&amp;a=${aud}&amp;p=${which === "III" ? "iii" : "eu"}`);
+  return String(html).replace(DL_LINK_RE, (all, which, choice) =>
+    `https://tagra.app/dl/?k=${key}&amp;m=${m}&amp;l=${lang}&amp;a=${choice || aud}&amp;p=${which === "III" ? "iii" : "eu"}`);
 }
 
 /**
@@ -606,8 +608,8 @@ exports.buildAjanlatEmail = buildAjanlatEmail;
 const RUKON_LEADS_TO_DEFAULT = "varga@rukon.hu";
 const TEST_EMAIL_RE = /^test\+.*@tagra\.app$/i;
 
-const RUKON_ROLE    = { fleet: "Dopravce / správce vozového parku", driver: "Profesionální řidič", enforcement: "Kontrolní orgán" };
-const RUKON_PROGRAM = { fleet: "TAGRA (pro dopravce)", driver: "TAGRA TRUCKER (pro řidiče)", enforcement: "TAGRA Control" };
+const RUKON_ROLE    = { fleet: "Dopravce / správce vozového parku", driver: "Profesionální řidič", both: "Řidič nebo firma – vybere si odkazem v e-mailu", enforcement: "Kontrolní orgán" };
+const RUKON_PROGRAM = { fleet: "TAGRA (pro dopravce)", driver: "TAGRA TRUCKER (pro řidiče)", both: "TAGRA nebo TAGRA TRUCKER", enforcement: "TAGRA Control" };
 const RUKON_LANG    = { hu: "maďarština", en: "angličtina", de: "němčina", pl: "polština", cz: "čeština", sk: "slovenština",
                         gr: "řečtina", it: "italština", fr: "francouzština", ro: "rumunština", nl: "nizozemština", es: "španělština" };
 
@@ -769,6 +771,146 @@ exports.nextBusinessMorning = nextBusinessMorning;
 exports.buildRukonTrialEmail = buildRukonTrialEmail;
 exports.buildLeadSubject = buildLeadSubject;
 exports.isHungarianLead = isHungarianLead;
+
+/**
+ * Naplánuje navazující maily (FOLLOWUP_SCHEDULE) a pro firmy osobní e-mail od Ivana.
+ * Volá ji handler (publikum známé z formuláře) a runTrialChoices (publikum podle kliknutí v mailu).
+ */
+async function scheduleSequence({ apiKey, email, emailKey, name, data, lang, language, aud, now, personalize, result }) {
+  const fromAddr = process.env.RESEND_FROM || "TAGRA <sales@tagra.app>";
+  const replyTo  = "sales@tagra.app";
+  for (const step of FOLLOWUP_SCHEDULE) {
+    if (step.skipLangs && step.skipLangs.includes(lang)) continue;
+    const days        = (step.daysByLang && step.daysByLang[lang]) || step.days;
+    const tplUrl      = `${TEMPLATE_BASE}/${step.mail}-${aud}-${lang}.html`;
+    const scheduledAt = new Date(now + days * DAY_MS).toISOString();
+
+    try {
+      const html    = await fetchTemplate(tplUrl);
+      const subject = subjectFromTemplate(html, SUBJECTS.en[aud]);
+
+      const sent = await sendViaResend(apiKey, {
+        from: fromAddr,
+        to: [email],
+        reply_to: replyTo,
+        subject,
+        html: personalize(html, step.mail),
+        scheduled_at: scheduledAt,
+        tags: [
+          { name: "campaign", value: step.campaign },
+          { name: "audience", value: aud },
+          { name: "language", value: lang },
+        ],
+      }, `${step.idPrefix}-${emailKey}-${lang}-${aud}`);
+
+      result.scheduled.push({ mail: step.mail, at: scheduledAt, id: sent.id });
+      logInfo(`${step.mail} scheduled for ${email} at ${scheduledAt} (id=${sent.id})`);
+    } catch (e) {
+      // Jeden neúspěšný krok nesmí shodit další ani uvítací mail.
+      result.failed.push(step.mail);
+      logError(`${step.mail} scheduling failed for ${email}: ${e.message}`);
+    }
+  }
+  // ── OSOBNÍ E-MAIL OD IVANA (+24 h, jen fleet, plain text) ──────────
+  // Neposílá se: českým (cs/cz/CZ) a slovenským (sk/SK) leadům (rozhoduje původní jazyk/země) ani leadům na TAGRA TRUCKER.
+  const skipPersonal = aud !== "fleet" ? null
+    : isTruckerLead(data, aud) ? "TRUCKER"
+    : isCzechLead(data, lang, language) ? "český lead"
+    : isSlovakLead(data, lang, language) ? "slovenský lead" : null;
+  if (aud === "fleet" && skipPersonal) {
+    logInfo(`personal-d1 skipped for ${email} (${skipPersonal})`);
+  } else if (aud === "fleet") {
+    const scheduledAt = nextBusinessMorning(now, lang);
+    try {
+      const dlLink = `https://tagra.app/dl/?k=${dlKeyFor(email)}&m=personal&l=${lang}&a=${aud}&p=iii`;
+      const p = buildPersonalFollowup(lang, name, dlLink);
+      const sent = await sendViaResend(apiKey, {
+        from: PERSONAL_FROM,
+        to: [email],
+        reply_to: PERSONAL_REPLY_TO,
+        ...(PERSONAL_BCC.length ? { bcc: PERSONAL_BCC } : {}),
+        subject: p.subject,
+        text: p.text,
+        scheduled_at: scheduledAt,
+        tags: [
+          { name: "campaign", value: "trial-personal-d1" },
+          { name: "audience", value: aud },
+          { name: "language", value: lang },
+        ],
+      }, `trial6-${emailKey}-${lang}-${aud}`);
+      result.scheduled.push({ mail: "personal-d1", at: scheduledAt, id: sent.id });
+      logInfo(`personal-d1 scheduled for ${email} at ${scheduledAt} (id=${sent.id}, text=${p.textLang})`);
+    } catch (e) {
+      result.failed.push("personal-d1");
+      logError(`personal-d1 scheduling failed for ${email}: ${e.message}`);
+    }
+  }
+}
+
+// ── VOLBA ŘIDIČ / FIRMA KLIKNUTÍM V MAILU (15. 12. 2026) ──────────────
+// Lead z mobilního formuláře (audience=both) má v záznamu choice="pending". dl.js zapíše první lidské
+// kliknutí na odkaz pro řidiče / pro firmy (store "trial-dl", klíč c/<dl_key>). Tahle funkce běží
+// v dl-notify-cron každých 15 minut: podle kliknutí doplní publikum a naplánuje jeho sekvenci.
+// Kdo do 3 dnů neklikl, dostane uvítací mail s oběma odkazy ještě jednou (jen jednou).
+const CHOICE_REMIND_MS = 3 * DAY_MS;
+const CHOICE_MAX_MS    = 45 * DAY_MS;
+
+async function runTrialChoices({ leads, dl, apiKey, now = Date.now() }) {
+  const out = { pending: 0, chosen: 0, reminded: 0, errors: 0 };
+  if (!leads || !dl || !apiKey) return out;
+  let keys;
+  try { keys = ((await leads.list()).blobs || []).map((b) => b.key); }
+  catch (e) { logError(`choices list: ${e.message}`); return out; }
+  const recs = [];
+  for (let i = 0; i < keys.length; i += 25) {
+    const part = await Promise.all(keys.slice(i, i + 25).map(async (k) => [k, await readLead(leads, k)]));
+    recs.push(...part.filter(([, l]) => l && l.choice === "pending" && l.email && l.dl_key));
+  }
+  for (const [emailKey, lead] of recs) {
+    const age = now - Date.parse(lead.choice_at || lead.last_at || 0);
+    if (!(age < CHOICE_MAX_MS)) continue;
+    out.pending += 1;
+    const ctx = lead.choice_ctx || {};
+    const email = lead.email, name = lead.name || "", lang = lead.lang || "en";
+    const personalizeFor = (aud) => (html, mailTag) => trackDownloadLinks(
+      fillName(applyLead(html, lang, ""), name), { key: lead.dl_key, mail: mailTag, lang, aud });
+    const click = await readLead(dl, `c/${lead.dl_key}`);
+    try {
+      if (click && SEQUENCE_AUDIENCES.includes(click.a)) {
+        const aud = click.a;
+        const result = { scheduled: [], failed: [] };
+        const data = { email, country: lead.country, src: ctx.src, source_url: ctx.source_url,
+          product: aud === "driver" ? "trucker" : "company" };
+        await scheduleSequence({ apiKey, email, emailKey, name, data, lang, language: ctx.language || lang, aud, now,
+          personalize: personalizeFor(aud), result });
+        if (!result.scheduled.length) throw new Error(`nenaplánováno nic (${result.failed.join(", ")})`);
+        const nowIso = new Date(now).toISOString();
+        await writeLead(leads, emailKey, { ...lead, choice: aud, audience: aud,
+          product: aud === "driver" ? "trucker" : "company",
+          audiences: [...new Set([...(lead.audiences || []), aud])],
+          sequenced: [...new Set([...(lead.sequenced || []), aud])],
+          fleet_at: lead.fleet_at || (aud === "fleet" ? nowIso : undefined) });
+        out.chosen += 1;
+        logInfo(`choice ${aud} for ${email}: ${result.scheduled.length} scheduled, failed: ${result.failed.join(",") || "-"}`);
+      } else if (age > CHOICE_REMIND_MS && !lead.choice_reminded) {
+        const html = await fetchTemplate(`${TEMPLATE_BASE}/${lang}-both.html`);
+        const sent = await sendViaResend(apiKey, {
+          from: process.env.RESEND_FROM || "TAGRA <sales@tagra.app>", to: [email], reply_to: "sales@tagra.app",
+          subject: subjectFromTemplate(html, SUBJECTS.en.fleet), html: personalizeFor("both")(html, "remind"),
+          tags: [{ name: "campaign", value: "trial-choice-reminder" }, { name: "audience", value: "both" }, { name: "language", value: lang }],
+        }, `trial1b-${emailKey}-${lang}`);
+        await writeLead(leads, emailKey, { ...lead, choice_reminded: new Date(now).toISOString() });
+        out.reminded += 1;
+        logInfo(`choice reminder sent to ${email} (id=${sent.id})`);
+      }
+    } catch (e) {
+      out.errors += 1;
+      logError(`choice for ${email} failed: ${e.message}`);
+    }
+  }
+  return out;
+}
+exports.runTrialChoices = runTrialChoices;
 
 // ── OVĚŘENÍ VOLAJÍCÍHO (132/E, 1. 12. 2026) ────────────────────────────
 // Funkci smí spustit jen (a) webhook Netlify Forms podepsaný JWS (hlavička
@@ -965,8 +1107,9 @@ exports.handler = async (event) => {
   // ── #1 UVÍTACÍ MAIL (hned) ──────────────────────────────────────────
   if (sendWelcome) {
     try {
+      const subjAud = aud === "both" ? "fleet" : aud;   // obecný předmět „zkušební verze TAGRA je připravena“
       const html    = await fetchTemplate(`${TEMPLATE_BASE}/${lang}-${aud}.html`);
-      const subject = (SUBJECTS[lang] && SUBJECTS[lang][aud]) || SUBJECTS.en[aud];
+      const subject = (SUBJECTS[lang] && SUBJECTS[lang][subjAud]) || SUBJECTS.en[subjAud];
       // Opakování stejného publika dostane nový klíč, jinak by ho Resend
       // 24 h dedupoval a člověk by odkaz znovu nedostal.
       const keySuffix = situation === "repeat" ? `-r${count}` : "";
@@ -999,72 +1142,7 @@ exports.handler = async (event) => {
   // ── #2 a #3 (naplánované) ───────────────────────────────────────────
   // Enforcement přeskakujeme: trial jim začíná až Ivanovým mailem s odkazem.
   if (scheduleSeq) {
-    for (const step of FOLLOWUP_SCHEDULE) {
-      if (step.skipLangs && step.skipLangs.includes(lang)) continue;
-      const days        = (step.daysByLang && step.daysByLang[lang]) || step.days;
-      const tplUrl      = `${TEMPLATE_BASE}/${step.mail}-${aud}-${lang}.html`;
-      const scheduledAt = new Date(now + days * DAY_MS).toISOString();
-
-      try {
-        const html    = await fetchTemplate(tplUrl);
-        const subject = subjectFromTemplate(html, SUBJECTS.en[aud]);
-
-        const sent = await sendViaResend(apiKey, {
-          from: fromAddr,
-          to: [email],
-          reply_to: replyTo,
-          subject,
-          html: personalize(html, step.mail),
-          scheduled_at: scheduledAt,
-          tags: [
-            { name: "campaign", value: step.campaign },
-            { name: "audience", value: aud },
-            { name: "language", value: lang },
-          ],
-        }, `${step.idPrefix}-${emailKey}-${lang}-${aud}`);
-
-        result.scheduled.push({ mail: step.mail, at: scheduledAt, id: sent.id });
-        logInfo(`${step.mail} scheduled for ${email} at ${scheduledAt} (id=${sent.id})`);
-      } catch (e) {
-        // Jeden neúspěšný krok nesmí shodit další ani uvítací mail.
-        result.failed.push(step.mail);
-        logError(`${step.mail} scheduling failed for ${email}: ${e.message}`);
-      }
-    }
-    // ── OSOBNÍ E-MAIL OD IVANA (+24 h, jen fleet, plain text) ──────────
-    // Neposílá se: českým (cs/cz/CZ) a slovenským (sk/SK) leadům (rozhoduje původní jazyk/země) ani leadům na TAGRA TRUCKER.
-    const skipPersonal = aud !== "fleet" ? null
-      : isTruckerLead(data, aud) ? "TRUCKER"
-      : isCzechLead(data, lang, language) ? "český lead"
-      : isSlovakLead(data, lang, language) ? "slovenský lead" : null;
-    if (aud === "fleet" && skipPersonal) {
-      logInfo(`personal-d1 skipped for ${email} (${skipPersonal})`);
-    } else if (aud === "fleet") {
-      const scheduledAt = nextBusinessMorning(now, lang);
-      try {
-        const dlLink = `https://tagra.app/dl/?k=${dlKeyFor(email)}&m=personal&l=${lang}&a=${aud}&p=iii`;
-        const p = buildPersonalFollowup(lang, name, dlLink);
-        const sent = await sendViaResend(apiKey, {
-          from: PERSONAL_FROM,
-          to: [email],
-          reply_to: PERSONAL_REPLY_TO,
-          ...(PERSONAL_BCC.length ? { bcc: PERSONAL_BCC } : {}),
-          subject: p.subject,
-          text: p.text,
-          scheduled_at: scheduledAt,
-          tags: [
-            { name: "campaign", value: "trial-personal-d1" },
-            { name: "audience", value: aud },
-            { name: "language", value: lang },
-          ],
-        }, `trial6-${emailKey}-${lang}-${aud}`);
-        result.scheduled.push({ mail: "personal-d1", at: scheduledAt, id: sent.id });
-        logInfo(`personal-d1 scheduled for ${email} at ${scheduledAt} (id=${sent.id}, text=${p.textLang})`);
-      } catch (e) {
-        result.failed.push("personal-d1");
-        logError(`personal-d1 scheduling failed for ${email}: ${e.message}`);
-      }
-    }
+    await scheduleSequence({ apiKey, email, emailKey, name, data, lang, language, aud, now, personalize, result });
   } else if (sendWelcome) {
     logInfo(`Sequence not scheduled for ${email} (audience=${aud}, ${situation})`);
   }
@@ -1075,7 +1153,8 @@ exports.handler = async (event) => {
     first_at: prev ? prev.first_at : nowIso,
     last_at: nowIso,
     count,
-    audience: aud,
+    // "both" nepřepíše publikum, které už u zájemce známe
+    audience: aud === "both" && prevSequenced.length ? prev.audience : aud,
     lang,
     product: normalizeProduct(data.product) || (prev && prev.product) || "",
     vehicles: normalizeVehicles(data.vehicles, aud) || (prev && prev.vehicles) || "",
@@ -1084,6 +1163,11 @@ exports.handler = async (event) => {
     sequenced: [...new Set([...prevSequenced, ...(scheduleSeq ? [aud] : [])])],
     // #491: pro anketu „Proč jste nekoupili?“ (trial-why) – adresa, země a začátek fleet zkušebky
     email: email.toLowerCase(),
+    // 15. 12. 2026: čeká na volbu řidič/firma v mailu (runTrialChoices); kdo už sekvenci má, nečeká
+    choice: aud === "both" ? (prevSequenced.length ? "" : "pending") : "",
+    choice_at: aud === "both" ? nowIso : undefined,
+    choice_reminded: prev ? prev.choice_reminded : undefined,
+    choice_ctx: aud === "both" ? { src: String(data.src || "").slice(0, 200), source_url: String(data.source_url || "").slice(0, 400), language } : undefined,
     // 14. 12. 2026: pro upozornění „někdo si stáhl program“ (dl-notify-cron) – jméno a firma
     name: name || (prev && prev.name) || "",
     company: String(data.company || "").trim().slice(0, 120) || (prev && prev.company) || "",
