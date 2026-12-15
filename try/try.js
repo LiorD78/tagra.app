@@ -25,6 +25,9 @@
  *    middle of the screen (not under the fixed header).
  * 11. (30. 11. 2026, #485) Select `vehicles` (jen fleet; jinak disabled) a skryté
  *    `product` (trucker/company/control z audience, ?product= má přednost).
+ * 12. (15. 12. 2026) Links to #trialForm ("Start the free trial" in the two-paths
+ *    section) scroll to the form that is really visible: on mobile the full
+ *    form is hidden (.tms-on), so they go to the short #mobileSend box.
  * 10. (9. 11. 2026) After a valid submit the thank-you URL + audience are
  *    stored in localStorage (tagra_trial_v1, no personal data); nav.js shows
  *    returning visitors a "Download again" box instead of the form.
@@ -608,4 +611,42 @@ var tagraGuessCountry = (function () {
       msg.appendChild(document.createTextNode('.'));
     });
   });
+})();
+
+/* ─── 12. Odkazy na #trialForm (15. 12. 2026) ───
+ * Na mobilu je celý formulář skrytý (.tms-on) a místo něj je box #mobileSend, takže kotva
+ * #trialForm neměla kam skočit. nav.js navíc k odkazu doplní ?src=…, a klik tak stránku jen
+ * znovu načetl a vrátil nahoru. Tady se vždy posune na formulář, který je opravdu vidět,
+ * bez nového načtení (platí i pro desktop). Měření trial_cta_click v nav.js běží dál. */
+(function () {
+  'use strict';
+  function visible(e) { return !!(e && e.getClientRects().length); }
+  function target() {
+    var form = document.getElementById('trialForm');
+    if (visible(form)) return form;
+    var box = document.getElementById('mobileSend');
+    if (visible(box)) return box;
+    return document.getElementById('trialRemembered') || null;   // „zkušební verzi už máte“ místo formuláře
+  }
+  function go(smooth) {
+    var t = target();
+    if (!visible(t)) return false;
+    var nav = document.querySelector('.site-nav');
+    var top = t.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 64) - 16;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+    catch (x) { window.scrollTo(0, Math.max(0, top)); }
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="#trialForm"]') : null;
+    if (!a || a.hash !== '#trialForm' || a.pathname !== location.pathname || a.host !== location.host) return;
+    if (go(true)) e.preventDefault();
+  });
+  // Příchod rovnou na …#trialForm (odkaz z jiné stránky, uložená adresa)
+  if (location.hash === '#trialForm') {
+    if (document.readyState === 'complete') go(false);
+    else window.addEventListener('load', function () { go(false); });
+  }
 })();
