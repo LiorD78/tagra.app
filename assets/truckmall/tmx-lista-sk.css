@@ -77,3 +77,15 @@ html body .PDActionIcons .productFlag.cs_SLEVA_PRO_REGISTROVANE{background:#fff4
 html body .PDActionIcons .productFlag.cs_SLEVA_PRO_REGISTROVANE span{color:#8a4b00!important}
 html body .PDActionIcons .productFlag[title="Zakázková výroba"],html body .PDActionIcons .productFlag[title="Zákazková výroba"]{background:#eaf3f8!important;color:#0b2c4a!important;box-shadow:inset 0 0 0 1px #b9d3e8!important}
 html body .PDActionIcons .productFlag[title="Zakázková výroba"] span,html body .PDActionIcons .productFlag[title="Zákazková výroba"] span{color:#0b2c4a!important}
+
+/* 2026-12-16 reklamacia dlazdic: text nad tlacidlom na HP, Vybrat variant = pilulka, Nemozno zakupit = pilulka */
+.ProductView.HomeProduct>.description.short{order:60!important}
+.ProductView.HomeProduct>.AddToCartView{order:80!important}
+html body .ProductView .AddToCartView a.button.goToDetail{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:42px!important;min-height:42px!important;padding:0 20px!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:9999px!important;background:linear-gradient(135deg,#6e9b12 0,#5c820f 100%)!important;box-shadow:0 4px 12px rgba(110,155,18,.22),inset 0 1px 0 rgba(255,255,255,.22)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;line-height:1.25!important;letter-spacing:.3px!important;text-transform:uppercase!important}
+html body .ProductView .AddToCartView a.button.goToDetail:hover{background:linear-gradient(140deg,#79a517 0,#527311 100%)!important}
+html body .ProductView .AddToCartView a.button.goToDetail:focus-visible{outline:3px solid #134a8e!important;outline-offset:2px}
+html body .ProductView .disabledPurchase{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px;width:auto!important;height:42px!important;margin:5.6px 0!important;padding:0 20px!important;border:1px solid #b9d3e8!important;border-radius:9999px!important;background:#eaf3f8!important;color:#4a5b6b!important;cursor:not-allowed}
+html body .ProductView .disabledPurchase span{font-size:0!important;line-height:1!important}
+html body .ProductView .disabledPurchase span::before{content:"Nemožno zakúpiť";font-size:13px;font-weight:700;line-height:1.25;letter-spacing:.3px;text-transform:uppercase;color:#4a5b6b}
+html body .ProductView .disabledPurchase::after{opacity:.5}
+@media (max-width:767px){html body .ProductView .disabledPurchase{padding:0 14px!important}html body .ProductView .disabledPurchase::after{display:none!important}}
