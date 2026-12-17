@@ -97,3 +97,6 @@ html body img[src*="cfg-ico-vy-rolicky"]{content:url(https://tagra.app/assets/tr
 
 /* bal. 237 (17. 12. 2026): USP „Jednička na trhu“ = zdvižený palec v4 jako na tdt.cz (místo poháru usp-jednicka-v3) */
 .usp-item[href*="jednicka-na-trhu"] .usp-ico img:not(.usp-odlesk),.usp-item img[src*="usp-jednicka-v3"]{content:url(https://tagra.app/assets/truckmall/ico/usp-jednicka-palec-v4.webp)}
+
+/* 17. 12. 2026: přilepená hlavička (headerFixed) od 1400 px – menší fotka Lukáše, ať nezakrývá text menu */
+@media (min-width:1400px){#Contacts.headerFixed{padding-left:84px}#Contacts.headerFixed::before{width:76px;height:81px;top:calc(50% + 3px)}}
