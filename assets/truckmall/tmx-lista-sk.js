@@ -36,3 +36,42 @@ try{
   })();
 })();
 }catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 228",e)}
+
+/* blok 242 (17. 12. 2026): košík – cena „bez DPH“ u samostatné karty s dárkem zdarma (TAGRA 1, 2, 4, 6, MAX + kotoučky).
+   BSSHOP u takového řádku vypíše do „bez DPH“ částku S DPH (sady a produkty bez dárku má dobře). Oprava jen zobrazení řádku;
+   souhrn vpravo, celková cena i objednávka jsou správně a nesahá se na ně.
+   Pojistky: jen řádek s dárkem, jen když se obě částky rovnají, jen když souhrn opravdu počítá DPH 21 % / 23 %. */
+try{
+(function () {
+  if (!/^\/(objednat|kosik)/.test(location.pathname)) return;
+  var rate = /truckmall\.sk$/.test(location.hostname) ? 23 : 21, timer = 0;
+  function num(e) { return e ? parseFloat(e.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : 0; }
+  function taxed() {
+    var c = document.querySelectorAll('._vatValue ._caption'), i;
+    for (i = 0; i < c.length; i++) if (new RegExp('(^|\\D)' + rate + '\\s*%').test(c[i].textContent)) return true;
+    return false;
+  }
+  function fix() {
+    timer = 0;
+    try {
+      var rows = document.querySelectorAll('.BasketTableRwdView .mainEntry.hasChildEntries'), i, v, n, a, x, s;
+      if (!rows.length || !taxed()) return;
+      for (i = 0; i < rows.length; i++) {
+        v = rows[i].querySelector('.price.vat.primary .value');
+        n = rows[i].querySelector('.price.novat.secondary .value');
+        a = num(v);
+        if (!n || !(a > 0) || a !== num(n)) continue;
+        x = a / (1 + rate / 100);
+        s = a % 1 ? x.toFixed(2) : String(Math.round(x));
+        n.textContent = s.replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0' + (rate === 23 ? 'EUR' : 'Kč');
+      }
+    } catch (e) {}
+  }
+  function plan() { if (!timer) timer = setTimeout(fix, 30); }
+  function start() {
+    fix();
+    if (window.MutationObserver) new MutationObserver(plan).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+}catch(e){}
