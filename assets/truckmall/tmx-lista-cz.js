@@ -5,31 +5,34 @@ try{!function(){var T="čtečka zdarma",R=/-p(212497|212498|393179)\/?(?:[?#].*)
 
 /* blok 228 (14. 12. 2026): „rovnou do košíku“ – místo vložení do <head> v BSADMIN je v liště (ROZHODNUTI 17. 11.: globální JS jen v tmx-lista). */
 try{
-/* TMX „rovnou do košíku“ (10. 12. 2026, Libor): tdt.cz / tdt.sk posílají zákazníka na produkt s #tm-kosik.
-   Skript na stránce produktu klikne na „Koupit“, počká, až se košík zvýší, a otevře /objednat-krok1/.
-   Bez #tm-kosik nedělá nic. Ochrana proti dvojímu vložení (Zpět / obnovení) přes sessionStorage. */
+/* TMX „rovnou do košíku“ v2 (17. 12. 2026): tdt.cz / tdt.sk posílají zákazníka na produkt s #tm-kosik.
+   Skript počká, až BSSHOP naváže obsluhu tlačítka „Koupit“ (vlastnost BSSHOP_INTERFACE_HOOK_LINK), klikne PRÁVĚ JEDNOU,
+   počká, až se košík zvýší, a teprve pak otevře /objednat-krok1/. v1 klikala při první návštěvě moc brzy → prázdný košík.
+   Když se vložení nepovede, zákazník zůstane na stránce produktu. Bez #tm-kosik nedělá nic.
+   Hash se hned smaže → Zpět / obnovení produkt podruhé nevloží. */
 (function () {
   if (!/^#tm-kosik/.test(location.hash)) return;
-  var key = 'tmk:' + location.pathname;
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  var t = 0;
-  try { t = +sessionStorage.getItem(key) || 0; } catch (e) {}
-  if (Date.now() - t < 120000) { location.href = '/objednat-krok1/'; return; }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   function count() {
     var v = document.querySelector('#SimpleBasket .totalItemsParts .value');
     return v ? (parseInt(v.textContent, 10) || 0) : 0;
   }
-  var tries = 0;
-  (function wait() {
-    var b = document.querySelector('.PDAddToCart a.xta_addToCart, a.button.buy.xta_addToCart');
-    if (!b) { if (++tries < 50) setTimeout(wait, 200); return; }
-    var before = count(), n = 0;
-    try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
-    b.click();
-    (function done() {
-      if (count() > before || ++n > 30) { location.href = '/objednat-krok1/'; return; }
-      setTimeout(done, 200);
-    })();
+  function pieces() { return (document.querySelector('#SimpleBasket') || {}).textContent || ''; }
+  var full = 0, clicked = 0, before = 0, text = '';
+  (function tick() {
+    var now = Date.now(), b;
+    if (clicked) {
+      if (count() > before || (count() && pieces() !== text)) { location.href = '/objednat-krok1/'; return; }
+      if (now - clicked > 25000) return;
+    } else {
+      b = document.querySelector('.PDAddToCart a.xta_addToCart, a.button.buy.xta_addToCart');
+      if (document.readyState === 'complete' && !full) full = now;
+      if (full && !b && now - full > 10000) return;
+      if (b && (b.BSSHOP_INTERFACE_HOOK_LINK || (full && now - full > 5000))) {
+        before = count(); text = pieces(); clicked = now; b.click();
+      }
+    }
+    setTimeout(tick, 120);
   })();
 })();
 }catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 228",e)}
