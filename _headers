@@ -113,9 +113,38 @@
 
 # TRUCKMALL – styly a skripty Horní informační lišty (truckmall.cz / .sk načítá
 # https://tagra.app/assets/truckmall/tmx-lista-{cz,sk}.{css,js}?v=…).
-# Soubory se nikdy nepřepisují pod stejným ?v= – při změně se ve liště v BSADMIN
-# zvedne ?v=, proto může být cache roční a immutable.
-/assets/truckmall/*
+# Krátká cache (5 min): oprava lišty se projeví všem bez zvedání ?v= v BSADMIN.
+# Do 17. 12. 2026 byla cache roční a vracející se návštěvníci viděli starou lištu.
+/assets/truckmall/tmx-lista-cz.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-lista-sk.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-lista-cz.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-lista-sk.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-chat-cz.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-chat-sk.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+/assets/truckmall/tmx-56.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+
+# Ikony mají verzi v názvu souboru → roční cache.
+/assets/truckmall/ico/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
