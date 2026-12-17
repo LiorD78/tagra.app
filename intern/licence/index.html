@@ -15,8 +15,12 @@
   .card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(11,44,74,.08)}
   label{display:block;font-weight:600;margin:16px 0 6px}
   label small{font-weight:400;color:#6b7280}
-  input[type=text],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fff}
-  textarea{min-height:90px;font-family:ui-monospace,Consolas,monospace}
+  input[type=text],input[type=email],select{width:100%;padding:11px 12px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fff}
+  .lic{background:var(--bg);border-radius:12px;padding:4px 16px 16px;margin-top:20px}
+  .lic-h{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--blue-d)}
+  .lic input{font-family:ui-monospace,Consolas,monospace}
+  .b-add,.b-del{background:none;color:var(--blue);padding:10px 0;font:600 15px/1.2 inherit}
+  .b-del{padding:4px 0;font-size:14px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400}
   .chk input{margin-top:4px}
@@ -27,6 +31,7 @@
   button:disabled{opacity:.45;cursor:not-allowed}
   .msg{margin-top:18px;padding:12px 16px;border-radius:10px;display:none}
   .msg.err{display:block;background:#fdecec;color:#8a1c1c}
+  .msg.warn{display:block;background:#fff4d6;color:#6b4a00}
   .msg.ok{display:block;background:#eaf7e0;color:#2f5a07}
   .prev{display:none;margin-top:24px}
   .prev h2{font-size:18px;margin:0 0 8px;color:var(--blue-d)}
@@ -76,15 +81,15 @@
         <input type="text" id="name" placeholder="např. Robert Kalinay">
       </div>
     </div>
-    <label for="licence">Licenční klíč <small>(víc licencí = každá na nový řádek)</small></label>
-    <textarea id="licence" required></textarea>
+    <div id="lics"></div>
+    <button type="button" class="b-add" id="bAdd">+ Přidat další licenci</button>
     <label class="chk"><input type="checkbox" id="hw"> V objednávce je i hardware (čtečka, DOWNLOAD BOX…), posílá ho Lukáš zvlášť</label>
     <label class="chk"><input type="checkbox" id="force"> Poslat znovu (licence k této objednávce už jednou odešla)</label>
     <div class="btns">
       <button type="button" class="b-blue" id="bPrev">Náhled</button>
       <button type="button" class="b-green" id="bSend" disabled>Odeslat zákazníkovi</button>
     </div>
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="status"></div>
     <div class="prev" id="prev">
       <h2>Takhle to zákazník dostane</h2>
       <div class="meta" id="pMeta"></div>
@@ -103,23 +108,55 @@
   f.hidden = false;
   var $ = function (id) { return document.getElementById(id); };
   var msg = $("msg"), bSend = $("bSend"), bPrev = $("bPrev");
+  var box = $("lics"), uid = 0, rev = 0;
+  function renumber() {
+    var all = box.querySelectorAll(".lic");
+    for (var i = 0; i < all.length; i++) {
+      all[i].querySelector(".lic-h").style.display = all.length > 1 ? "" : "none";
+      all[i].querySelector(".lic-t").textContent = "Licence " + (i + 1);
+    }
+  }
+  function addLic() {
+    var n = ++uid, d = document.createElement("div");
+    d.className = "lic";
+    d.innerHTML = '<div class="lic-h"><span class="lic-t"></span><button type="button" class="b-del">Odebrat</button></div>' +
+      '<div class="row"><div><label for="num' + n + '">Číslo licence</label>' +
+      '<input type="text" class="num" id="num' + n + '" placeholder="1234-123-123-123" spellcheck="false" required></div>' +
+      '<div><label for="auth' + n + '">Autorizační klíč</label>' +
+      '<input type="text" class="auth" id="auth' + n + '" placeholder="z licencátoru" spellcheck="false" required></div></div>';
+    d.querySelector(".b-del").addEventListener("click", function () { box.removeChild(d); renumber(); stale(); });
+    box.appendChild(d); renumber();
+    return d;
+  }
+  function licences() {
+    return Array.prototype.map.call(box.querySelectorAll(".lic"), function (d) {
+      return { num: d.querySelector(".num").value, auth: d.querySelector(".auth").value };
+    });
+  }
+  // Po každé změně musí Tomáš znovu kliknout na Náhled – odejde jen to, co opravdu viděl.
+  function stale() { rev++; bSend.disabled = true; $("prev").style.display = "none"; show("", ""); }
+  $("bAdd").addEventListener("click", function () { var d = addLic(); stale(); d.querySelector(".num").focus(); });
+  addLic();
   function data(dry) {
     return { k: k, dry: dry, order: $("order").value, lang: $("lang").value, email: $("email").value,
-             name: $("name").value, licence: $("licence").value, hw: $("hw").checked, force: $("force").checked };
+             name: $("name").value, licences: licences(), hw: $("hw").checked, force: $("force").checked };
   }
   function show(cls, text) { msg.className = "msg " + cls; msg.textContent = text; }
   function call(dry) {
     return fetch("/.netlify/functions/licence-send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data(dry)) })
       .then(function (r) { return r.json(); });
   }
-  f.addEventListener("input", function () { bSend.disabled = true; });
+  f.addEventListener("input", stale);
   bPrev.addEventListener("click", function () {
     show("", ""); bPrev.disabled = true;
+    var seen = rev;
     call(true).then(function (r) {
       bPrev.disabled = false;
+      if (seen !== rev) { show("warn", "Údaje se mezitím změnily, klikněte znovu na Náhled."); return; }
       if (!r.ok) { show("err", r.err || "Chyba."); $("prev").style.display = "none"; return; }
       $("pMeta").textContent = "Komu: " + r.to + " · jazyk: " + r.lang + " · předmět: " + r.subject;
       $("pText").textContent = r.text; $("pCs").textContent = r.cs;
+      if (r.warn && r.warn.length) show("warn", "Pozor: " + r.warn.join(" "));
       $("prev").style.display = "block"; bSend.disabled = false;
     }).catch(function () { bPrev.disabled = false; show("err", "Spojení selhalo, zkuste to znovu."); });
   });
@@ -128,7 +165,7 @@
     call(false).then(function (r) {
       if (!r.ok) { show("err", r.err || "Chyba."); return; }
       show("ok", "Odesláno na " + r.to + " (" + r.lang + "). Kopie vám přijde na licence@tdt.cz.");
-      $("prev").style.display = "none"; f.reset();
+      $("prev").style.display = "none"; f.reset(); box.innerHTML = ""; addLic();
     }).catch(function () { show("err", "Spojení selhalo – zkontrolujte kopii v licence@tdt.cz, než to zkusíte znovu."); });
   });
 })();
