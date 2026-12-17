@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TAGRA e Teltonika TachoSync: import auto dal cronotachigrafo</title>
+<meta content="Ha localizzatori Teltonika con TachoSync? Con una chiave API, TAGRA importa in automatico i file del cronotachigrafo e delle carte conducente. Guida." name="description"/>
+<meta content="#0b2c4a" name="theme-color"/>
+<link href="/manifest.json" rel="manifest"/>
+<link href="https://tagra.app/it/integrazioni/teltonika-tachosync/" rel="canonical"/>
+
+
+
+
+<meta content="website" property="og:type"/>
+<meta content="it_IT" property="og:locale"/>
+<meta content="TAGRA" property="og:site_name"/>
+<meta content="TAGRA e Teltonika TachoSync: import auto dal cronotachigrafo" property="og:title"/>
+<meta content="Ha localizzatori Teltonika con TachoSync? Con una chiave API, TAGRA importa in automatico i file del cronotachigrafo e delle carte conducente. Guida." property="og:description"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
+<meta content="https://tagra.app/it/integrazioni/teltonika-tachosync/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+    /* ─── DESIGN TOKENS ────────────────────────────────────────── */
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    a { color: var(--green-brand); text-decoration: none; }
+    a:hover { color: var(--green-cta); text-decoration: underline; text-underline-offset: .18em; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    p + p { margin-top: 12px; }
+    p:empty { display: none; }
+
+    /* ─── SCROLL PROGRESS ──────────────────────────────────────── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green-brand), var(--blue-light));
+      width: 0%; z-index: 9999; pointer-events: none;
+      transition: width .1s ease-out;
+    }
+
+    /* ─── NAVIGATION ───────────────────────────────────────────── */
+.nav-inner {
+      margin: 0 auto; padding: 0 24px;
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none;
+    }
+    .nav-links li a {
+      font-size: 15px; font-weight: 500; color: var(--text);
+      padding: 8px 12px; border-radius: 8px;
+      transition: background .15s, color .15s;
+      text-decoration: none;
+    }
+    .nav-links li a:hover { background: var(--bg-apple-solid); color: var(--blue-mid); }
+    .nav-links .nav-cta a {
+      background: var(--green-cta); color: #fff !important;
+      border-radius: 99px; padding: 8px 18px; font-weight: 600;
+    }
+    .nav-links .nav-cta a:hover { background: var(--green-brand); }
+    .nav-lang {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 14px; font-weight: 600;
+    }
+    .nav-lang a {
+      padding: 5px 8px; border-radius: 6px; color: var(--text2);
+      text-decoration: none; transition: background .15s;
+    }
+    .nav-lang a:hover, .nav-lang a.active { background: var(--bg-apple-solid); color: var(--blue-mid); }
+    .nav-lang span { color: var(--border); }
+    .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-mobile-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; transition: .3s; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border); padding: 12px 24px 20px;
+      }
+    }
+
+    /* ─── LAYOUT ───────────────────────────────────────────────── */
+
+
+
+
+    .band--machero { background: linear-gradient(180deg, var(--bg-apple-solid) 0%, #fff 74%); padding: 60px 0; }
+    @media (max-width: 768px) { .band { padding: 50px 0; } }
+    /* ─── TYPOGRAPHY ───────────────────────────────────────────── */
+    h1, h2, h3 { font-weight: 800; }
+    h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    @media (max-width: 768px) { h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    } }
+    h2.hero-h2 {
+      font-size: 64px; line-height: 1.15; letter-spacing: -.02em;
+      display: block; text-transform: none; padding-bottom: 0.08em;
+    }
+    @media (max-width: 768px) { h2.hero-h2 { font-size: 42px; padding-bottom:0.08em;} }
+
+    .eyebrow {
+      font-size: 15px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--green-brand); margin-bottom: 12px;
+    }
+
+    /* ─── BUTTONS ──────────────────────────────────────────────── */
+
+    .btn-cta:hover { background: var(--green-brand); transform: scale(1.02); color: #fff !important; }
+
+
+    /* ─── BENTO GRID ───────────────────────────────────────────── */
+
+    .bc {
+      background: var(--bg-white); border-radius: var(--radius);
+      padding: 32px; border: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+
+
+
+
+
+
+
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .bc.s7, .bc.s5, .bc.s8 { grid-column: span 2; }
+      .bc.s4, .bc.s6 { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
+      .bento { grid-template-columns: 1fr; }
+      .bc { grid-column: span 1 !important; }
+    }
+
+
+    .bignum   { font-size: 110px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: rgba(19,74,142,.06); position: absolute; bottom: -16px; right: 16px; pointer-events: none; }
+
+    /* ─── 2-COL & 3-COL ────────────────────────────────────────── */
+
+
+    @media (max-width: 900px) { .g2 { grid-template-columns: 1fr; gap: 40px; } }
+
+
+    @media (max-width: 860px) { .three-col { grid-template-columns: 1fr; } }
+    @media (min-width: 600px) and (max-width: 860px) { .three-col { grid-template-columns: 1fr 1fr; } }
+
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 992px) { .two-col { grid-template-columns: 1fr 1fr; gap: 38px; } }
+    @media (min-width: 992px) { .two-col.stretch { gap: 64px; align-items: stretch; } }
+
+    /* ─── CALLOUT CARDS ────────────────────────────────────────── */
+    .callout {
+      border-radius: var(--radius); background: var(--bg-white);
+      padding: 32px; box-shadow: 0 12px 32px rgba(0,0,0,.04);
+      border: 1px solid var(--border); position: relative;
+    }
+
+    @media (min-width: 992px) { .stretch > .callout--plain { padding-top: 40px; } }
+
+    /* GREEN CALLOUT */
+    .callout--green {
+      background: linear-gradient(90deg,#74A81A,var(--green-brand) 55%,#638719);
+      border-radius: var(--radius); padding: 40px; position: relative; overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,.06);
+    }
+    .callout--green h2 {
+      background: linear-gradient(90deg,#052037,var(--blue-dark) 55%,#0e3a73);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      text-transform: none; margin-bottom: 8px;
+    padding-bottom:0.08em;}
+    .callout--green p, .callout--green li { color: #0b0b0c !important; }
+    .callout--green a { color: #052037 !important; }
+    .callout--green .cg-bg {
+      font-size: 200px; font-weight: 900; position: absolute;
+      right: -20px; bottom: -40px; color: rgba(255,255,255,.12);
+      line-height: 1; pointer-events: none;
+    }
+    ul li { padding: 3px 0; }
+
+    /* ─── FEATURE LIST ─────────────────────────────────────────── */
+
+
+
+    .fck svg { flex-shrink: 0; }
+
+    /* ─── WARNING / NOTE BOXES ─────────────────────────────────── */
+    .note-box {
+      position: relative; background: linear-gradient(180deg,var(--green-bg) 0%,#fff 100%);
+      border: 2px solid var(--green-brand); border-radius: var(--radius);
+      padding: 36px 28px 28px; margin-top: 40px;
+      box-shadow: 0 10px 26px rgba(110,155,18,.08);
+    }
+    .note-badge {
+      position: absolute; top: -16px; left: 24px;
+      background: var(--green-brand); color: #fff;
+      font-size: 14px; font-weight: 800; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(110,155,18,.22);
+    }
+    .note-title { font-size: 24px; font-weight: 800; line-height: 1.2; margin: 10px 0 12px; color: var(--text-strong); }
+    .note-box p  { font-size: 17px; line-height: 1.6; color: var(--text2); margin-bottom: 12px; }
+
+    /* ─── REVIEWS SLIDER ───────────────────────────────────────── */
+    .rev-rail-wrap {
+      overflow: hidden; margin-top: 24px;
+      mask-image: linear-gradient(to right, transparent 0%,black 6%,black 94%,transparent 100%);
+    }
+
+    .rev-rail::-webkit-scrollbar { display: none; }
+    .rev-rail:active { cursor: grabbing; }
+
+
+
+
+
+    /* ─── METHOD CARDS ─────────────────────────────────────────── */
+    .method-card { display: flex; flex-direction: column; height: 100%; }
+    .method-frame {
+      background: var(--bg-white); aspect-ratio: 4/3; padding: 20px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 20px; overflow: hidden;
+    }
+    .method-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .snum { font-size: 44px; font-weight: 800; color: rgba(19,74,142,.15); line-height: 1; margin-bottom: 8px; }
+    .stit { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: var(--text-strong); }
+
+    /* ─── SPECS TABLE ──────────────────────────────────────────── */
+    .specs { margin-top: 24px; }
+    .spec { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .spec:last-child { border-bottom: none; }
+    .sk { color: var(--text2); }
+    .sv { font-weight: 600; text-align: right; }
+
+    /* ─── COMPARISON TABLE ─────────────────────────────────────── */
+    .compare-wrap { width: 100%; overflow-x: auto; margin-top: 14px; padding-top: 32px; -webkit-overflow-scrolling: touch; }
+    .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; }
+    .compare-table th, .compare-table td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; }
+    .compare-table th { font-weight: 700; font-size: 15px; color: var(--text2); border-bottom: 2px solid var(--border); vertical-align: top; }
+    .compare-table .col-blue { background: var(--bg-apple-solid); position: relative; }
+    .compare-table th.col-blue { padding-top: 48px !important; color: var(--blue-mid); border-top: 2px solid var(--blue-mid); border-left: 2px solid var(--blue-mid); border-right: 2px solid var(--blue-mid); border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom: 2px solid var(--border); }
+    .compare-table td.col-blue { border-left: 2px solid var(--blue-mid); border-right: 2px solid var(--blue-mid); border-bottom: 1px solid rgba(19,74,142,.1); }
+    .compare-table tr:last-child td.col-blue { border-bottom: 2px solid var(--blue-mid); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+    .compare-table .col-green { background: #f4f9ea; position: relative; }
+    .compare-table th.col-green { padding-top: 48px !important; color: var(--green-brand); border-top: 2px solid var(--green-brand); border-left: 2px solid var(--green-brand); border-right: 2px solid var(--green-brand); border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom: 2px solid var(--border); }
+    .compare-table td.col-green { border-left: 2px solid var(--green-brand); border-right: 2px solid var(--green-brand); border-bottom: 1px solid rgba(110,155,18,.1); }
+    .compare-table tr:last-child td.col-green { border-bottom: 2px solid var(--green-brand); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+    .winner-badge, .winner-badge-green {
+      position: absolute; top: -18px; left: 16px;
+      display: inline-flex; align-items: center; color: #fff;
+      font-size: 13px; font-weight: 800; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; letter-spacing: .05em;
+      box-shadow: 0 6px 14px rgba(0,0,0,.15); z-index: 2; white-space: nowrap;
+    }
+    .winner-badge       { background: var(--blue-mid); }
+    .winner-badge-green { background: var(--green-brand); }
+    .tc-val { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--text2); }
+    td.col-blue .tc-val, td.col-green .tc-val { font-weight: 700; color: var(--text-strong); }
+    .tc-val.no-icon { padding-left: 0; }
+    .tb-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; }
+    .tb-icon--blue  { background: linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); }
+    .tb-icon--green { background: linear-gradient(135deg,#74A81A,var(--green-brand)); }
+    .tb-icon--gray  { background: #f2f2f7; }
+    .tb-icon--cross { background: #fff0f0; }
+    .tb-icon svg    { width: 12px; height: 12px; }
+
+    /* ─── FAQ ──────────────────────────────────────────────────── */
+
+
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 18px 40px 18px 0;
+      font-weight: 800; font-size: 18px; line-height: 1.4;
+      position: relative; color: var(--text-strong);
+    }
+
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 300; color: var(--green-brand); }
+
+
+
+    /* ─── MAC STAGE ────────────────────────────────────────────── */
+    .mac-stage { position: relative; width: 100%; line-height: 0; }
+    .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); }
+    .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
+
+    /* ─── MEDIA FRAME ──────────────────────────────────────────── */
+    .media-frame { width: 100%; border-radius: var(--radius); overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(#fff,#000); }
+    .media-frame img, .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── RELATED / ARTICLE GRID ───────────────────────────────── */
+    .related-featured {
+      display: flex; flex-direction: column; position: relative;
+      margin-top: 34px; padding: 36px 28px 28px;
+      background: linear-gradient(180deg,var(--bg-apple-solid) 0%,#fff 100%);
+      border: 2px solid var(--blue-mid); border-radius: var(--radius);
+      text-decoration: none !important; color: inherit !important;
+      box-shadow: 0 10px 26px rgba(19,74,142,.08);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .related-featured:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(19,74,142,.15); }
+    .related-badge, .article-eyebrow-badge {
+      position: absolute; top: -16px; left: 24px;
+      background: var(--blue-mid); color: #fff; font-size: 13px; font-weight: 800;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(19,74,142,.22);
+    }
+    .related-title { font-size: 24px; font-weight: 800; line-height: 1.25; color: var(--text-strong) !important; margin: 8px 0; }
+    .related-text  { font-size: 17px; line-height: 1.6; color: var(--text2) !important; margin-bottom: 16px; }
+
+    .article-card  {
+      position: relative; display: flex; flex-direction: column; height: 100%;
+      padding: 22px; background: var(--bg-white); border: 1.5px solid var(--border);
+      border-radius: var(--radius); text-decoration: none !important; color: inherit !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,.04); transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .article-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,.08); border-color: rgba(110,155,18,.45); }
+    .article-eyebrow { font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--blue-mid) !important; margin-bottom: 8px; display: block; }
+
+
+
+    .article-card:hover .article-chip, .related-featured:hover .article-chip { background: var(--green-brand); color: #fff !important; }
+
+    /* ─── ANIMATIONS ───────────────────────────────────────────── */
+    .anim-up   { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .fly-left  { opacity: 0; transform: translateX(-80px); transition: opacity 2.8s cubic-bezier(.16,1,.3,1), transform 2.8s cubic-bezier(.16,1,.3,1); }
+    .fly-right { opacity: 0; transform: translateX(80px);  transition: opacity 2.8s cubic-bezier(.16,1,.3,1), transform 2.8s cubic-bezier(.16,1,.3,1); }
+    .anim-up.on, .fly-left.on, .fly-right.on { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .anim-up, .fly-left, .fly-right { transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+  </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "it", "mainEntity": [{"@type": "Question", "name": "Con quali fornitori GPS funziona?", "acceptedAnswer": {"@type": "Answer", "text": "Con qualsiasi fornitore che scarichi i dati del cronotachigrafo tramite Teltonika TachoSync e Le fornisca una chiave API per la Sua azienda. Il solo localizzatore Teltonika non basta: alcuni fornitori inviano i dati al proprio server. Il modo più rapido per saperlo è chiedere al Suo fornitore."}}, {"@type": "Question", "name": "Quali cronotachigrafi supporta Teltonika?", "acceptedAnswer": {"@type": "Answer", "text": "Teltonika indica VDO DTCO 1381 (versioni 1.3a, 1.4 e successive) e Stoneridge SE5000 (dalla versione 7.1). Per alcuni localizzatori indica anche Intellic EFAS-4 dalla versione 4.5. Il Suo fornitore può verificare la compatibilità del Suo cronotachigrafo."}}, {"@type": "Question", "name": "TAGRA scarica i dati direttamente dal veicolo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se ne occupano il localizzatore e TachoSync. TAGRA importa i file presenti in TachoSync, poi li analizza e li archivia."}}, {"@type": "Question", "name": "Con quale frequenza va eseguita l'importazione?", "acceptedAnswer": {"@type": "Answer", "text": "Almeno una volta al giorno (intervallo 1d). I dati delle carte conducente vanno scaricati almeno ogni 28 giorni e quelli del cronotachigrafo almeno ogni 90 giorni. TAGRA può importare solo i dati già scaricati da TachoSync, quindi verifichi anche la frequenza di scarico impostata in TachoSync."}}, {"@type": "Question", "name": "Che cosa significa «invalid API key or access denied»?", "acceptedAnswer": {"@type": "Answer", "text": "La chiave è stata copiata male, disattivata o eliminata, oppure è scaduta. Crei una nuova chiave in TachoSync e la inserisca in TAGRA. Se l'importazione continua a non riuscire, scriva a support@tagra.app."}}, {"@type": "Question", "name": "L'importazione ha un costo aggiuntivo?", "acceptedAnswer": {"@type": "Answer", "text": "Non in TAGRA. La funzione Importazione dati è inclusa in TAGRA 1, 2, 4, 6 e MAX. TachoSync è un servizio a pagamento separato, da attivare con Teltonika o con il Suo fornitore GPS."}}, {"@type": "Question", "name": "TAGRA è partner di Teltonika?", "acceptedAnswer": {"@type": "Answer", "text": "No. TAGRA importa i dati da TachoSync utilizzando la Sua chiave API. Si tratta di compatibilità tecnica, non di una partnership né di un'approvazione. Teltonika e TachoSync sono marchi del rispettivo titolare."}}]}
+</script>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/integrations/teltonika-tachosync/" hreflang="en" rel="alternate"/>
+<link href="https://tagra.app/de/schnittstellen/teltonika-tachosync/" hreflang="de" rel="alternate"/>
+<link href="https://tagra.app/pl/integracje/teltonika-tachosync/" hreflang="pl" rel="alternate"/>
+<link href="https://tagra.app/nl/integraties/teltonika-tachosync/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/fr/integrations/teltonika-tachosync/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/it/integrazioni/teltonika-tachosync/" hreflang="it" rel="alternate"/>
+<link href="https://tagra.app/es/integraciones/teltonika-tachosync/" hreflang="es" rel="alternate"/>
+<link href="https://tagra.app/hu/integraciok/teltonika-tachosync/" hreflang="hu" rel="alternate"/>
+<link href="https://tagra.app/ro/integrari/teltonika-tachosync/" hreflang="ro" rel="alternate"/>
+<link href="https://tagra.app/el/ensomatoseis/teltonika-tachosync/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/integrations/teltonika-tachosync/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<a class="skip-link" href="#content">Vai al contenuto</a>
+<!-- ═══ NAVIGATION ═══════════════════════════════════════════════ -->
+<nav aria-label="Navigazione principale" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA – Home" class="nav-logo" href="/it/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/it/per-aziende/">Per le aziende</a></li>
+<li><a href="/it/per-autisti/">Per gli autisti</a></li>
+<li><a href="/it/organi-di-controllo/">Enti di controllo</a></li>
+<li><a href="/it/articoli/">Articoli</a></li><li><a href="/it/manuali/">Manuali</a></li>
+<li><a href="/it/faq/">FAQ</a></li>
+<li><a href="/it/contatti/">Contatti</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – acquista licenze e dispositivi" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/it/">Shop</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/it/prova-gratuita/?audience=fleet">Prova gratuita 30 giorni</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: IT">IT</summary>
+<div class="nav-lang-menu" role="menu"><a href="/integrations/teltonika-tachosync/" hreflang="en">English</a><a href="/de/schnittstellen/teltonika-tachosync/" hreflang="de">Deutsch</a><a href="/pl/integracje/teltonika-tachosync/" hreflang="pl">Polski</a><a href="/nl/integraties/teltonika-tachosync/" hreflang="nl">Nederlands</a><a href="/fr/integrations/teltonika-tachosync/" hreflang="fr">Français</a><a aria-current="page" class="active" href="/it/integrazioni/teltonika-tachosync/" hreflang="it">Italiano</a><a href="/es/integraciones/teltonika-tachosync/" hreflang="es">Español</a><a href="/hu/integraciok/teltonika-tachosync/" hreflang="hu">Magyar</a><a href="/ro/integrari/teltonika-tachosync/" hreflang="ro">Română</a><a href="/el/ensomatoseis/teltonika-tachosync/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/it/prova-gratuita/?audience=fleet">Prova gratis</a>
+<button aria-expanded="false" aria-label="Attiva/disattiva menu" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<main id="main-content">
+<!-- HERO -->
+<section aria-label="Teltonika TachoSync" class="band band--hero">
+<div class="container">
+<div class="eyebrow anim-up">Integrazione</div>
+<h1 class="hero-h2 anim-up" style="transition-delay:.05s">I dati del cronotachigrafo via Teltonika<br/>direttamente in TAGRA</h1>
+<p class="anim-up" style="font-size:21px;line-height:1.5;max-width:680px;margin:16px auto 32px;color:var(--text-muted);transition-delay:.1s">I Suoi veicoli sono dotati di localizzatori <strong>Teltonika</strong> e scaricano i dati del cronotachigrafo tramite <strong>TachoSync</strong>? TAGRA recupera i file in automatico. Niente trasferimenti manuali, niente chiavette USB.</p>
+<div class="anim-up" style="margin-bottom:16px;transition-delay:.15s">
+<a class="btn-cta" href="/it/prova-gratuita/?audience=fleet" rel="noopener" target="_blank">Prova TAGRA gratis per 30 giorni</a>
+</div>
+<p class="anim-up" style="font-size:15px;color:var(--text-muted);transition-delay:.2s">Windows · Prova gratuita di 30 giorni · Pronto per i furgoni oltre 2,5 t</p>
+</div>
+</section>
+<!-- CO PŘINÁŠÍ -->
+<section class="band">
+<div class="container">
+<div class="g2 top">
+<div class="anim-up">
+<div class="eyebrow">Cosa Le offre</div>
+<h2>Dal veicolo<br/>al report finale</h2>
+<p style="margin-bottom:16px">TachoSync è il portale online di Teltonika. I localizzatori installati sui Suoi veicoli, come l'FMC650, scaricano i dati dal cronotachigrafo e dalle carte conducente tramite la rete mobile. TachoSync conserva i file.</p>
+<p style="margin-bottom:16px">TAGRA si collega a TachoSync con una chiave API e importa i nuovi file <strong>automaticamente</strong>, con la frequenza che sceglie Lei.</p>
+<p>In TAGRA può poi verificare i tempi di guida e di riposo rispetto al regolamento (CE) n. 561/2006, consultare le infrazioni, stampare i report e archiviare i dati.</p>
+</div>
+<div class="anim-up" style="transition-delay:.1s">
+<div class="note-box">
+<span class="note-badge">Nessun cambio di fornitore</span>
+<span class="note-title" style="display:block">Può tenere il Suo fornitore GPS</span>
+<p>Molti fornitori di servizi GPS e di monitoraggio flotte installano localizzatori Teltonika come parte del loro servizio. Se il Suo fornitore usa TachoSync, non deve cambiare nulla sul veicolo. Gli chieda una chiave API per la Sua azienda e la inserisca in TAGRA.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CO JE POTŘEBA -->
+<section class="band band--blue">
+<div class="container">
+<div class="eyebrow anim-up">Prima di iniziare</div>
+<h2 class="anim-up">Cosa Le serve</h2>
+<div class="bento" style="margin-top:32px">
+<div class="bc s4 anim-up">
+<div class="eyebrow" style="color:var(--blue-mid)">Software</div>
+<div class="bc-title">TAGRA versione 374 o successiva</div>
+<div class="bc-text">Dalla versione 374 può scegliere Teltonika (TachoSync) come origine in Importazione dati. Il numero di versione è in fondo alla finestra di TAGRA. La funzione è disponibile in TAGRA 1, 2, 4, 6 e MAX.</div>
+</div>
+<div class="bc s4 bluefill anim-up" style="transition-delay:.05s">
+<div class="eyebrow" style="color:var(--blue-mid)">Veicoli</div>
+<div class="bc-title">Localizzatore Teltonika + TachoSync</div>
+<div class="bc-text">Serve un localizzatore Teltonika collegato al cronotachigrafo, con lo scarico da remoto attivo in TachoSync. La Sua carta azienda è autorizzata in TachoSync, non in TAGRA.</div>
+</div>
+<div class="bc s4 anim-up" style="transition-delay:.1s">
+<div class="eyebrow" style="color:var(--blue-mid)">Accesso</div>
+<div class="bc-title">Chiave API di TachoSync</div>
+<div class="bc-text">La chiave si crea in TachoSync, alla voce Integrations → API. Se il Suo fornitore gestisce l'account, gli chieda una chiave con accesso limitato alla Sua azienda.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- KROKY -->
+<section class="band band--gray">
+<div class="container">
+<div class="eyebrow anim-up">Guida alla configurazione</div>
+<h2 class="anim-up">Passo dopo passo</h2>
+<p class="anim-up" style="max-width:680px;margin:8px 0 40px;color:var(--text-muted)">Basta configurare l'importazione una volta. Da quel momento TAGRA recupera da solo i nuovi file.</p>
+<div class="three-col" style="grid-template-columns:1fr;gap:32px">
+<div class="anim-up" style="display:flex;gap:24px;align-items:flex-start;transition-delay:0s">
+<div class="snum">01</div>
+<div>
+<div class="stit">Ottenga la chiave API</div>
+<p>In TachoSync, apra <strong>Integrations → API</strong> e crei una chiave per la Sua azienda. La chiave viene mostrata una sola volta, quindi la copi subito. Se non ha accesso, il Suo fornitore può crearla per Lei.</p>
+</div>
+</div>
+<div class="anim-up" style="display:flex;gap:24px;align-items:flex-start;transition-delay:0.05s">
+<div class="snum">02</div>
+<div>
+<div class="stit">Apra Importazione dati</div>
+<p>Nella finestra principale di TAGRA, faccia clic su <strong>Importazione dati</strong> nel menu a sinistra e poi su <strong>Aggiungi importazione</strong>.</p>
+</div>
+</div>
+<div class="anim-up" style="display:flex;gap:24px;align-items:flex-start;transition-delay:0.1s">
+<div class="snum">03</div>
+<div>
+<div class="stit">Imposti la connessione</div>
+<p style="margin-bottom:12px">Compili i campi della finestra di configurazione:</p>
+<ul style="margin-left:20px;color:var(--text-muted);font-size:16px;line-height:1.7">
+<li><strong>Nome importazione</strong> – un nome a Sua scelta, per esempio «Teltonika»</li>
+<li><strong>Origine dei file</strong> – Teltonika (TachoSync)</li>
+<li><strong>Chiave API</strong> – la chiave di TachoSync</li>
+<li><strong>Includi aziende collegate</strong> – attivi questa opzione solo se TAGRA deve importare anche i file delle aziende che fanno capo alla Sua in TachoSync</li>
+<li><strong>Intervallo di esecuzione</strong> – la frequenza con cui TAGRA verifica se ci sono nuovi file (consigliato: <code>1d</code>, una volta al giorno)</li>
+<li><strong>Età massima dei file</strong> – il valore predefinito è di 30 giorni. Per importare dati più vecchi, inserisca un valore più alto, per esempio <code>120d</code></li>
+</ul>
+<p style="margin-top:12px">Confermi con <strong>OK</strong>.</p>
+</div>
+</div>
+<div class="anim-up" style="display:flex;gap:24px;align-items:flex-start;transition-delay:0.15s">
+<div class="snum">04</div>
+<div>
+<div class="stit">Avvii la prima importazione</div>
+<p>Selezioni la nuova connessione e faccia clic su <strong>Esegui importazione</strong>. TAGRA importa i file già presenti in TachoSync. Da quel momento l'importazione si avvia alla frequenza impostata.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- POSKYTOVATELÉ -->
+<section class="band" id="providers">
+<div class="container">
+<div class="eyebrow anim-up">Fornitori di servizi GPS</div>
+<h2 class="anim-up">Chi lavora<br/>con TachoSync</h2>
+<p class="anim-up" style="max-width:680px;margin:8px 0 0">Queste aziende dichiarano sui propri siti web di utilizzare o vendere Teltonika TachoSync. Se è cliente di una di queste aziende, le chieda una chiave API per la Sua azienda.</p>
+<div class="bento" style="margin-top:32px">
+<div class="bc s4 anim-up">
+<div class="eyebrow" style="color:var(--blue-mid)">Internazionale</div>
+<div class="bc-title" style="font-size:clamp(18px,5.4vw,24px);white-space:nowrap"><a href="https://3dtracking.com/en/remote-tachograph-download" rel="nofollow noopener" target="_blank">3Dtracking</a></div>
+<div class="bc-text">Monitoraggio GPS con scarico remoto dei dati del cronotachigrafo tramite TachoSync</div>
+</div>
+<div class="bc s4 anim-up">
+<div class="eyebrow" style="color:var(--blue-mid)">Italia</div>
+<div class="bc-title" style="font-size:clamp(18px,5.4vw,24px);white-space:nowrap"><a href="https://shop.marcomweb.it/en/shop-online/trackers/accessori-3/tachosync-remote-tachograph-data-download-solution-dettagli.html" rel="nofollow noopener" target="_blank">Marcom</a></div>
+<div class="bc-text">Rivenditore di localizzatori Teltonika e del servizio TachoSync</div>
+</div>
+<div class="bc s4 bluefill anim-up">
+<div class="bc-text">Il Suo fornitore non è nell’elenco? Gli chieda se usa TachoSync. Gestisce un servizio GPS? Scriva a <a href="mailto:sales@tagra.app">sales@tagra.app</a> e testeremo il collegamento con Lei.</div>
+</div>
+</div>
+<p class="anim-up" style="font-size:15px;color:var(--text-muted);margin-top:20px;max-width:820px">L’elenco è a titolo orientativo e si basa su informazioni pubbliche di dicembre 2026. Queste aziende non sono partner di TAGRA e non abbiamo testato l’importazione con ciascuna di esse.</p>
+</div>
+</section>
+<!-- BEZ TACHOSYNC -->
+<section class="band band--gray">
+<div class="container">
+<div class="g2 top">
+<div class="anim-up">
+<div class="eyebrow">Altre configurazioni</div>
+<h2>Il Suo fornitore non usa TachoSync?<br/>C'è un'altra soluzione</h2>
+<p style="margin-bottom:16px">Alcuni fornitori inviano i dati dei localizzatori Teltonika al proprio server anziché a TachoSync. In questo caso una chiave API non serve. Chieda se possono salvare i file <code>.DDD</code> originali in una cartella o su un server SFTP. TAGRA li importa automaticamente da entrambe le origini.</p>
+<p><a href="/it/integrazioni/dkv-live/">Usa DKV LIVE®? Consulti la guida alla configurazione</a></p>
+</div>
+<div class="anim-up" style="transition-delay:.1s">
+<div class="note-box">
+<span class="note-badge">Copia e invia</span>
+<span class="note-title" style="display:block">Cosa chiedere al Suo fornitore GPS</span>
+<ol style="margin:0 0 0 20px;font-size:17px;line-height:1.6;color:var(--text2)">
+<li style="padding:3px 0">Usate Teltonika TachoSync per scaricare i dati dei nostri cronotachigrafi?</li>
+<li style="padding:3px 0">Potete creare una chiave API di TachoSync riservata alla nostra azienda?</li>
+<li style="padding:3px 0">In caso contrario, potete inviare i file .DDD originali in una cartella o su un server SFTP?</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- POMOC -->
+<section aria-label="Serve aiuto" class="band band--blue">
+<div class="container">
+<div class="anim-up">
+<div class="eyebrow">Serve una mano?</div>
+<h2>Bloccato con la configurazione?<br/>La aiutiamo noi.</h2>
+<p style="max-width:680px;margin:16px 0 24px">Se l'importazione non si avvia, restituisce un errore, o vuole semplicemente un secondo parere sulla Sua configurazione — siamo felici di aiutarLa a farla funzionare.</p>
+<p><strong>Email:</strong> <a href="mailto:support@tagra.app">support@tagra.app</a></p>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="band">
+<div class="container">
+<div class="eyebrow anim-up">Domande comuni</div>
+<h2 class="anim-up">FAQ</h2>
+<div class="faq" style="margin-top:24px">
+<details>
+<summary>Con quali fornitori GPS funziona?</summary>
+<div class="faq-a">Con qualsiasi fornitore che scarichi i dati del cronotachigrafo tramite Teltonika TachoSync e Le fornisca una chiave API per la Sua azienda. Il solo localizzatore Teltonika non basta: alcuni fornitori inviano i dati al proprio server. Il modo più rapido per saperlo è chiedere al Suo fornitore.</div>
+</details>
+<details>
+<summary>Quali cronotachigrafi supporta Teltonika?</summary>
+<div class="faq-a">Teltonika indica VDO DTCO 1381 (versioni 1.3a, 1.4 e successive) e Stoneridge SE5000 (dalla versione 7.1). Per alcuni localizzatori indica anche Intellic EFAS-4 dalla versione 4.5. Il Suo fornitore può verificare la compatibilità del Suo cronotachigrafo.</div>
+</details>
+<details>
+<summary>TAGRA scarica i dati direttamente dal veicolo?</summary>
+<div class="faq-a">No. Se ne occupano il localizzatore e TachoSync. TAGRA importa i file presenti in TachoSync, poi li analizza e li archivia.</div>
+</details>
+<details>
+<summary>Con quale frequenza va eseguita l'importazione?</summary>
+<div class="faq-a">Almeno una volta al giorno (intervallo <code>1d</code>). I dati delle carte conducente vanno scaricati almeno ogni 28 giorni e quelli del cronotachigrafo almeno ogni 90 giorni. TAGRA può importare solo i dati già scaricati da TachoSync, quindi verifichi anche la frequenza di scarico impostata in TachoSync.</div>
+</details>
+<details>
+<summary>Che cosa significa «invalid API key or access denied»?</summary>
+<div class="faq-a">La chiave è stata copiata male, disattivata o eliminata, oppure è scaduta. Crei una nuova chiave in TachoSync e la inserisca in TAGRA. Se l'importazione continua a non riuscire, scriva a <a href="mailto:support@tagra.app">support@tagra.app</a>.</div>
+</details>
+<details>
+<summary>L'importazione ha un costo aggiuntivo?</summary>
+<div class="faq-a">Non in TAGRA. La funzione Importazione dati è inclusa in TAGRA 1, 2, 4, 6 e MAX. TachoSync è un servizio a pagamento separato, da attivare con Teltonika o con il Suo fornitore GPS.</div>
+</details>
+<details>
+<summary>TAGRA è partner di Teltonika?</summary>
+<div class="faq-a">No. TAGRA importa i dati da TachoSync utilizzando la Sua chiave API. Si tratta di compatibilità tecnica, non di una partnership né di un'approvazione. Teltonika e TachoSync sono marchi del rispettivo titolare.</div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Software professionale per l'analisi dei dati del tachigrafo. Download della carta conducente, analisi del cronotachigrafo digitale, tempi di guida e di riposo nell'UE (Regolamento 561/2006 e AETR). Sviluppato da Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Prodotto</h2>
+<ul>
+<li><a href="/it/per-aziende/">Per operatori di flotta</a></li>
+<li><a href="/it/per-autisti/">Per autisti professionisti</a></li>
+<li><a href="/it/organi-di-controllo/">Per gli enti di controllo</a></li>
+<li><a href="/it/come-funziona/">Come funziona</a></li>
+<li><a href="/it/a-chi-si-rivolge/">A chi si rivolge</a></li>
+<li><a href="/it/faq/">FAQ</a></li>
+<li><a href="/it/prezzi/">Listino prezzi completo</a></li>
+<li><a href="https://shop.tagra.app/it/" hreflang="en">TAGRA Shop</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Risorse</h2>
+<ul>
+<li><a href="/it/articoli/">Articoli</a></li><li><a href="/it/manuali/">Manuali</a></li>
+<li><a href="/it/articoli/simboli-cronotachigrafo/">Simboli del cronotachigrafo</a></li>
+<li><a href="/it/integrazioni/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/it/integrazioni/teltonika-tachosync/">Teltonika TachoSync</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Azienda</h2>
+<ul>
+<li><a href="/it/contatti/">Contatti</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/pl/" hreflang="pl">Polski</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a aria-current="page" class="active" href="/it/" hreflang="it">Italiano</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/el/" hreflang="el">Ελληνικά</a></li><li><a href="/hu/" hreflang="hu">Magyar</a></li><li><a href="/ro/" hreflang="ro">Română</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. Tutti i diritti riservati.</span>
+<span><a href="/it/contatti/">Contatti</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/it/privacy/">Privacy e cookie</a> · <a href="/it/note-legali/">Note legali</a></span>
+</div>
+</footer>
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════════════ -->
+<script>
+(function() {
+  /* 1. SCROLL PROGRESS */
+  var bar = document.getElementById('scroll-progress');
+  if (bar) {
+    window.addEventListener('scroll', function() {
+      var top = document.documentElement.scrollTop || document.body.scrollTop;
+      var h   = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      bar.style.width = (top / h * 100) + '%';
+    }, { passive: true });
+  }
+
+  /* 2. MOBILE NAV TOGGLE */
+  var toggle = document.getElementById('nav-toggle');
+  var links  = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function() {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  }
+
+  /* 3. INTERSECTION OBSERVER – ANIMATIONS */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
+  }
+
+  /* 4. REVIEWS SLIDER LOOP */
+  var rail = document.getElementById('rev-rail');
+  if (rail) {
+    rail.innerHTML += rail.innerHTML + rail.innerHTML;
+    var speed = 0.9, busy = false, pos = 0, isDown = false, startX, startScroll, resumeTimer;
+    function tick() {
+      if (!busy) {
+        pos += speed;
+        if (pos >= 1) { rail.scrollLeft += Math.floor(pos); pos -= Math.floor(pos); }
+        if (rail.scrollLeft >= rail.scrollWidth / 3) rail.scrollLeft = 0;
+      }
+      requestAnimationFrame(tick);
+    }
+    function pause()  { busy = true; clearTimeout(resumeTimer); }
+    function resume() { resumeTimer = setTimeout(function() { busy = false; }, 2000); }
+    rail.addEventListener('mousedown',  function(e) { isDown = true; pause(); startX = e.pageX - rail.offsetLeft; startScroll = rail.scrollLeft; });
+    rail.addEventListener('mouseleave', function()   { isDown = false; resume(); });
+    rail.addEventListener('mouseup',    function()   { isDown = false; resume(); });
+    rail.addEventListener('mousemove',  function(e)  { if (!isDown) return; e.preventDefault(); rail.scrollLeft = startScroll - (e.pageX - rail.offsetLeft - startX) * 1.5; });
+    rail.addEventListener('touchstart', pause,  { passive: true });
+    rail.addEventListener('touchend',   resume, { passive: true });
+    tick();
+  }
+
+  /* 5. MAC STAGE ZOOM ON SCROLL */
+  var macImg = document.getElementById('mac-img');
+  if (macImg) {
+    var ticking = false;
+    function zoom() {
+      var r = macImg.getBoundingClientRect();
+      var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2));
+      var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65));
+      var eased = Math.sin(prog * Math.PI / 2);
+      var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38);
+      macImg.style.transform = 'scale(' + s.toFixed(3) + ')';
+      ticking = false;
+    }
+    function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    setTimeout(zoom, 150);
+  }
+  /* 6. HERO VIDEO AUTOPLAY */
+  var heroVid = document.getElementById('hero-vid');
+  if (heroVid && 'IntersectionObserver' in window) {
+    var hvObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { heroVid.play().catch(function(){}); }
+        else { heroVid.pause(); }
+      });
+    }, { threshold: 0.1 });
+    hvObs.observe(heroVid);
+    document.addEventListener('touchstart', function() {
+      if (heroVid.paused) heroVid.play().catch(function(){});
+    }, { once: true, passive: true });
+  }
+
+
+
+})();
+</script>
+<!-- SCHEMA.ORG -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TAGRA – Software di analisi del tachigrafo per operatori di flotta",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows",
+  "description": "Software di analisi del tachigrafo per operatori di flotta. Download della carta conducente, analisi del tachigrafo digitale, archiviazione e download remoto del tachigrafo per un numero di veicoli da 1 a illimitato. Valuta i tempi di guida UE (Regolamento (CE) n. 561/2006) e l'AETR. Prova gratuita di 30 giorni. Pronto per i furgoni oltre 2,5 t.",
+  "url": "https://tagra.app/it/per-aziende/",
+  "inLanguage": "it",
+  "author": { "@type": "Organization", "@id": "https://tagra.app/#organization", "name": "Truck Data Technology, s.r.o.", "url": "https://www.tdt.cz" },
+  "offers": { "@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "49", "highPrice": "749", "offerCount": "6", "availability": "https://schema.org/InStock", "description": "Il prezzo d'acquisto include 12 mesi di aggiornamenti e assistenza. Dal secondo anno, per continuare a utilizzare il programma, è richiesto un rinnovo annuale di 19–149 €, in base alla versione." }
+}
+</script>
+</body>
+</html>
