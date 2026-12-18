@@ -9,7 +9,7 @@ $T=@{
 }
 $enc=New-Object System.Text.UTF8Encoding($false)
 $sha=[Security.Cryptography.SHA256]::Create()
-function H($t){ ([BitConverter]::ToString($sha.ComputeHash($enc.GetBytes($t)))).Replace('-','').ToLower() }
+function Get-Sha($t){ ([BitConverter]::ToString($sha.ComputeHash($enc.GetBytes($t)))).Replace('-','').ToLower() }
 try {
  if(-not $T.ContainsKey($k)){ throw "neznamy klic $k" }
  $e=$T[$k]
@@ -19,11 +19,11 @@ try {
  $ts=Get-Date -Format 'HHmmss'
  [IO.File]::WriteAllText((Join-Path $d "$ts-$k-zaloha.html"),$s,$enc)
  $n=$s.Replace("`r`n","`n").TrimEnd()
- $hin=(H $n).Substring(0,16)
+ $hin=(Get-Sha $n).Substring(0,16)
  if($hin -ne $e.in){ throw "vstup nesedi: $hin (cekano $($e.in)), delka $($n.Length)" }
  $r=Invoke-WebRequest $e.url -UseBasicParsing
  $new=$enc.GetString($r.RawContentStream.ToArray())
- $hout=H $new
+ $hout=Get-Sha $new
  if($hout -ne $e.out){ throw "stazeny soubor nesedi: $($hout.Substring(0,16))" }
  if(-not $new.StartsWith('<!--EXPERTMODE-->')){ throw 'EXPERTMODE neni na 1. radku' }
  Set-Clipboard -Value $new
