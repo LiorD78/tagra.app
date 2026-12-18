@@ -1,0 +1,31 @@
+# sw - vymena celeho popisu ve schrance po overeni vstupu. Spusteni: powershell -ep bypass -f %TEMP%\s.ps1 <klic>
+param($k)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"sw $k",$i) }
+$T=@{
+ 'c245'=@{in='84e379b2654ebb37'; url='https://tagra.app/tools/bsadmin/sw/c245.txt'; out='65de094d91e5308fa7a75538a05e30a5d6b8f8721bba49d5f18bb910373d856e'};
+ 's245'=@{in='5b3361f7cba83c91'; url='https://tagra.app/tools/bsadmin/sw/s245.txt'; out='3f5df2b8a7df327a9cbb5294914b3c4069985575c80827b0cfc8798340e36ef1'}
+}
+$enc=New-Object System.Text.UTF8Encoding($false)
+$sha=[Security.Cryptography.SHA256]::Create()
+function H($t){ ([BitConverter]::ToString($sha.ComputeHash($enc.GetBytes($t)))).Replace('-','').ToLower() }
+try {
+ if(-not $T.ContainsKey($k)){ throw "neznamy klic $k" }
+ $e=$T[$k]
+ $d=Join-Path $env:TEMP 'sw'; New-Item -ItemType Directory -Force $d | Out-Null
+ $s=Get-Clipboard -Raw
+ if(-not $s){ throw 'schranka prazdna' }
+ $ts=Get-Date -Format 'HHmmss'
+ [IO.File]::WriteAllText((Join-Path $d "$ts-$k-zaloha.html"),$s,$enc)
+ $n=$s.Replace("`r`n","`n").TrimEnd()
+ $hin=(H $n).Substring(0,16)
+ if($hin -ne $e.in){ throw "vstup nesedi: $hin (cekano $($e.in)), delka $($n.Length)" }
+ $r=Invoke-WebRequest $e.url -UseBasicParsing
+ $new=$enc.GetString($r.RawContentStream.ToArray())
+ $hout=H $new
+ if($hout -ne $e.out){ throw "stazeny soubor nesedi: $($hout.Substring(0,16))" }
+ if(-not $new.StartsWith('<!--EXPERTMODE-->')){ throw 'EXPERTMODE neni na 1. radku' }
+ Set-Clipboard -Value $new
+ Say ("OK - nova verze ve schrance.`nvstup $hin = v1_12`nvystup $($hout.Substring(0,12)) delka $($new.Length)`nzaloha $d\$ts-$k-zaloha.html") 64
+} catch { Say ("CHYBA: " + $_.Exception.Message + "`nschranka NEZMENENA, nic nevkladat.") 16 }
