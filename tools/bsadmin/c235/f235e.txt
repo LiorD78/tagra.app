@@ -1,0 +1,37 @@
+# f235e.ps1 v1_0 - bal. 235e: pokuty se zdrojem (paragraf) na TAGRA 1/2/4/6/MAX, CZ+SK. ASCII. Jedna veta v boxu "Proc to nestaci".
+# Poradi: VSTUP = vystup f235a2.ps1 (retez f235a -> f235a2 -> f235e). f235a je na webu uz zive (15. 12. 18:05 UTC overeno API).
+# Pouziti: powershell -ExecutionPolicy Bypass -File f235e.ps1 212499 cz [vstupni_soubor]   (napr. f235a2\p212499-cz.html; bez souboru = schranka)
+param([string]$p,[string]$l,[string]$src)
+$ErrorActionPreference="Stop"
+function Hx([string]$s){$b=[Text.Encoding]::UTF8.GetBytes($s);(([Security.Cryptography.SHA256]::Create().ComputeHash($b))|%{$_.ToString("x2")}) -join ""}
+function D([string]$s){[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))}
+if($src){$t=[IO.File]::ReadAllText($src,[Text.Encoding]::UTF8)}else{$t=(Get-Clipboard -Raw)}
+if(-not $t){Write-Host "CHYBA prazdny vstup";exit 3}
+$t=$t.Replace("`r`n","`n").TrimEnd()
+$R_cz=@("QmV6IHRvaG8gcmlza3VqZXRlIHNhbmtjZSA8c3Ryb25nPmHFviAzNTAgMDAwIEvEjTwvc3Ryb25nPiBvZCBkb3ByYXZuw61obyDDusWZYWR1IOKAlCBhIHDFmWkgcG9ydcWhZW7DrSBwcmFjb3Zuw60gZG9ieSDFmWlkacSNxa8gPHN0cm9uZz5hxb4gMiAwMDAgMDAwIEvEjTwvc3Ryb25nPiBvZCBJbnNwZWtjZSBwcsOhY2Uu","QmV6IHRvaG8gcmlza3VqZXRlIHBva3V0dSA8c3Ryb25nPmHFviAzNTAgMDAwIEvEjTwvc3Ryb25nPiBvZCBkb3ByYXZuw61obyDDusWZYWR1ICjCpyZuYnNwOzM1IG9kc3QuJm5ic3A7MiB6w6Frb25hIMSNLiZuYnNwOzExMS8xOTk0IFNiLikg4oCTIGEgcMWZaSBwb3J1xaFlbsOtIHByYWNvdm7DrSBkb2J5IMWZaWRpxI3FryA8c3Ryb25nPmHFviAyIDAwMCAwMDAgS8SNPC9zdHJvbmc+IG9kIGluc3Bla2NlIHByw6FjZSAowqcmbmJzcDsyOCB6w6Frb25hIMSNLiZuYnNwOzI1MS8yMDA1IFNiLiku")
+$R_sk=@("QmV6IHRvaG8gcmlza3VqZXRlIHZ5c29rw6kgc2Fua2NpZSBvZCBJbsWhcGVrdG9yw6F0dSBwcsOhY2UgYSDEj2FsxaHDrWNoIGtvbnRyb2xuw71jaCBvcmfDoW5vdiBwcmkgcG9ydcWhZW7DrSBwcmFjb3Zuw6lobyDEjWFzdSB2b2RpxI1vdiBhIG5lZG9kcsW+YW7DrSBwb3Zpbm5vc3TDrS4=","QmV6IHRvaG8gcmlza3VqZXRlIHBva3V0dSBvZCBJbsWhcGVrdG9yw6F0dSBwcsOhY2UgPHN0cm9uZz5hxb4gMTYgNTk2IOKCrDwvc3Ryb25nPiAowqcmbmJzcDszNyBvZHMuJm5ic3A7MyB6w6Frb25hIMSNLiZuYnNwOzQ2Mi8yMDA3IFouJm5ic3A7ei4pLCBuYXByw61rbGFkIGFrIG5lemFiZXpwZcSNw610ZSBrb3DDrXJvdmFuaWUgw7pkYWpvdiB6IGthcnR5IHZvZGnEjWEgbmFqbWVuZWogcmF6IHphIDI4IGRuw60u")
+$H=@{
+"212499-cz"=@("f083de449f200ba5cf42dfe82f997d19c63902adc9dc364eee1a143121e46bfa","c5c0835932787364c747287e07e08f2264d304c2165fc71aba4df5a2ec2fbe8d");
+"212499-sk"=@("a36e4110bf7b7439efd9d3f342554606942bdd54c0b80b163cd806dacdb30e8a","45ffa53f04c2324d165c309394f599eee5190b5a365d7c15b8fb861d9b5bc78a");
+"212496-cz"=@("46b891e81020963038cff6e9047f020a5bcff7f8d9a0ef5566dd6ad9ef3b9bcd","50441c24dcca2574c89742dd0bc4de7f6c0d6f7165ecdf0c14ec547ed811b52e");
+"212496-sk"=@("70b97bf06579d53265f7b615b8e809ab14026c5a6d4e0add63768dbe6a60cb67","02a36be15973017483c68fb923f8fb05c7404851ca74352ac9a58a7fd0587320");
+"212495-cz"=@("00a855ec1aa163ce99710afbd4be347231066efff237af4c571dde2af661907a","4405a29066f468fc8f4f456f2d0c5a7737130d2b90bbc96bb5a12355cbd3fd81");
+"212495-sk"=@("555d5891c97381b5345ccf4ddc8a08314da71307e5a1ea08dba06e358a99f3cb","049512f5666d48e2c212ceb458e4e9ea5b2091681e5f5c13bda1ca527414753c");
+"212494-cz"=@("1c48d94547709d2941f00c97af06249726595acdea733b850a3cee6a6474be20","8b16a22800981f8621f9611d5083dac8ede693c1467e8857bef4b6473d0f65d2");
+"212494-sk"=@("051607b82a7e453cc88e74b5526364b804f01316ff95234afd0e42fb30e550df","58996592f5f785bd13a59d1dc1af08a227cd285cd4a6712046e7576f69285c85");
+"212493-cz"=@("f207e65611d651d24acd0ddc7de5198aa95da0d3158dba8571136d184876b094","803d228eab7830ee55d15f6952aba334242b8d3c835fa8c419e2368aac9225b7");
+"212493-sk"=@("7c905b8f2a38da40e5000e22764e70600e703a40b3adaf8ad86986b5d5516261","e0a1d2e3951de4703744812bccdf7898df7d41bed65ca7f27008640e0aa08505");
+}
+$k=$p+"-"+$l
+if(-not $H.ContainsKey($k)){Write-Host "CHYBA pid/jazyk (212499|212496|212495|212494|212493 cz|sk)";exit 2}
+$ei=$H[$k][0];$eo=$H[$k][1]
+if((Hx $t) -ne $ei){Write-Host "CHYBA vstup sha $((Hx $t).Substring(0,12)) <> $($ei.Substring(0,12)) - chybi krok f235a2 nebo se zivy popis zmenil";exit 4}
+$x=Get-Variable -Name ("R_"+$l) -ValueOnly;$a=D $x[0];$b=D $x[1]
+if($t.IndexOf($a,[StringComparison]::Ordinal) -lt 0){Write-Host "CHYBA kotva";exit 5}
+$t=$t.Replace($a,$b)
+if((Hx $t) -ne $eo){Write-Host "CHYBA vystup sha";exit 6}
+New-Item -ItemType Directory -Force -Path f235e | Out-Null
+$f=Join-Path (Get-Location) ("f235e\p"+$p+"-"+$l+".html")
+[IO.File]::WriteAllText($f,$t,(New-Object Text.UTF8Encoding($false)))
+if((Hx ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8))) -ne $eo){Write-Host "CHYBA zapis";exit 7}
+Write-Host "OK $p-$l vystup $($eo.Substring(0,12))"

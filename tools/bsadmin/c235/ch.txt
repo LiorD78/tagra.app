@@ -1,0 +1,30 @@
+# ch - retez 235a2 -> 235e -> (MAX) 235a4 nad schrankou (1. popis), krat. popisy sad pres 235a3. Spusteni: powershell -ep bypass -f %TEMP%\ch.ps1 <pid> <cz|sk>
+param($p,$l)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"235 $p $l",$i) }
+try {
+ $d=Join-Path $env:TEMP 'c235'; New-Item -ItemType Directory -Force $d | Out-Null; Set-Location $d
+ foreach($n in 'f235a2','f235a3','f235a4','f235e'){ Invoke-WebRequest ("https://tagra.app/tools/bsadmin/c235/$n.txt") -OutFile "$n.ps1" -UseBasicParsing }
+ $enc=New-Object System.Text.UTF8Encoding($false)
+ $ts=Get-Date -Format 'HHmmss'
+ [IO.File]::WriteAllText((Join-Path $d "$ts-p$p-$l-zaloha.html"),(Get-Clipboard -Raw),$enc)
+ $log=@()
+ function Step($name,$argz){
+   $o = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $d "$name.ps1") @argz 2>&1 | Out-String
+   $c=$LASTEXITCODE
+   $script:log += ("$name ($c): " + $o.Trim())
+   if($c -ne 0){ throw ($script:log -join "`n") }
+ }
+ if(@('212485','212486','212488') -contains $p){
+   if($l -ne 'cz'){ throw 'kratke popisy sad jen cz' }
+   Step 'f235a3' @($p); $out="f235a3\s$p-cz.html"
+ } else {
+   Step 'f235a2' @($p,$l); $out="f235a2\p$p-$l.html"
+   if(@('212499','212496','212495','212494','212493') -contains $p){ Step 'f235e' @($p,$l,(Join-Path $d $out)); $out="f235e\p$p-$l.html" }
+   if($p -eq '212493'){ Step 'f235a4' @($l,(Join-Path $d $out)); $out="f235a4\p212493-$l.html" }
+ }
+ $t=[IO.File]::ReadAllText((Join-Path $d $out),$enc)
+ Set-Clipboard -Value $t
+ Say ("OK - vysledek ve schrance ($out, delka $($t.Length))`n" + ($log -join "`n")) 64
+} catch { Say ("CHYBA - schranka NEZMENENA, nic nevkladat.`n" + $_.Exception.Message) 16 }

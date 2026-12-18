@@ -1,0 +1,26 @@
+# f235a3.ps1 v1 - bal. 235a2 doplnek: KRATKY popis sad 212485/212486/212488 (CZ): "G2V2 tachografy i dodavky 2,5-3,5 t od cervence 2026" -> "tachografy G2V2 i pro dodavky nad 2,5 t v mezinarodni preprave" (crew 2:1). SK verze tuto vetu nema. ASCII.
+# Pouziti: kratky popis (pole nahore v detailu) -> Ctrl+A, Ctrl+C -> powershell -ExecutionPolicy Bypass -File f235a3.ps1 212485 -> %TEMP%\c.bat f235a3\s212485-cz.html -> Ctrl+A, Ctrl+V
+param([string]$p)
+$ErrorActionPreference="Stop"
+function Hx([string]$s){$b=[Text.Encoding]::UTF8.GetBytes($s);(([Security.Cryptography.SHA256]::Create().ComputeHash($b))|%{$_.ToString("x2")}) -join ""}
+function D([string]$s){[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))}
+$t=(Get-Clipboard -Raw)
+if(-not $t){Write-Host "CHYBA prazdna schranka";exit 3}
+$t=$t.Replace("`r`n","`n").TrimEnd()
+$a=D "UMWZaXByYXZlbm8gcHJvIDxzdHJvbmcgc3R5bGU9ImZvbnQtd2VpZ2h0OiA4MDA7Ij5HMlYyIHRhY2hvZ3JhZnk8L3N0cm9uZz4gaSBkb2TDoXZreSAyLDXigJMzLDUgdCBvZCDEjWVydmVuY2UgMjAyNi4="
+$b=D "UMWZaXByYXZlbm8gcHJvIDxzdHJvbmcgc3R5bGU9ImZvbnQtd2VpZ2h0OiA4MDA7Ij50YWNob2dyYWZ5IEcyVjI8L3N0cm9uZz4gaSBwcm8gZG9kw6F2a3kgbmFkIDIsNSB0IHYgbWV6aW7DoXJvZG7DrSBwxZllcHJhdsSbLg=="
+$H=@{
+"212485"=@("3562e37ae14a86ff1c97272717248e966690e7ceabec2fc098f753e0785b7e1b","02490a4a0f1f08d109a9ba3501ae613666c2e0c1692c0f6dcdf1fa2d38dbced6");
+"212486"=@("d2b26cee59a3161dd5d5f2428c56291902fb6537d438e17401798080a21bef87","72b6af972ff3e9735367a25458c7b7417a93e84ebe1bb18df61998dc16096b97");
+"212488"=@("4da8b37a659f4f40190e0c70ff14270f8ce549e215ca21d11bee300bbfb2b705","7c1ff8fca757ea314e2d7a1cfa1092a3170cd20d52dd572841c1ffc629671314");
+}
+if(-not $H.ContainsKey($p)){Write-Host "CHYBA pid (212485|212486|212488)";exit 2}
+if((Hx $t) -ne $H[$p][0]){Write-Host "CHYBA vstup sha $((Hx $t).Substring(0,12)) - zivy kratky popis se zmenil";exit 4}
+if($t.IndexOf($a,[StringComparison]::Ordinal) -lt 0){Write-Host "CHYBA kotva";exit 5}
+$t=$t.Replace($a,$b)
+if((Hx $t) -ne $H[$p][1]){Write-Host "CHYBA vystup sha";exit 6}
+New-Item -ItemType Directory -Force -Path f235a3 | Out-Null
+$f=Join-Path (Get-Location) ("f235a3\s"+$p+"-cz.html")
+[IO.File]::WriteAllText($f,$t,(New-Object Text.UTF8Encoding($false)))
+if((Hx ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8))) -ne $H[$p][1]){Write-Host "CHYBA zapis";exit 7}
+Write-Host "OK $p-cz kratky popis vystup $($H[$p][1].Substring(0,12))"

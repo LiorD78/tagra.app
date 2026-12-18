@@ -1,0 +1,28 @@
+# f235a4.ps1 v1_0 - bal. 235a4: TAGRA MAX p212493 - box TERMINAL bez ceny (fakt 8, Libor 15. 12.: cenu terminalove verze na web nepsat). CZ+SK. ASCII.
+# Poradi: VSTUP = vystup f235e.ps1 (retez f235a [zive] -> f235a2 -> f235e -> f235a4).
+# Pouziti: powershell -ExecutionPolicy Bypass -File f235a4.ps1 cz [vstupni_soubor]   (napr. f235e\p212493-cz.html; bez souboru = schranka)
+param([string]$l,[string]$src)
+$ErrorActionPreference="Stop"
+function Hx([string]$s){$b=[Text.Encoding]::UTF8.GetBytes($s);(([Security.Cryptography.SHA256]::Create().ComputeHash($b))|%{$_.ToString("x2")}) -join ""}
+function D([string]$s){[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))}
+if($src){$t=[IO.File]::ReadAllText($src,[Text.Encoding]::UTF8)}else{$t=(Get-Clipboard -Raw)}
+if(-not $t){Write-Host "CHYBA prazdny vstup";exit 3}
+$t=$t.Replace("`r`n","`n").TrimEnd()
+$R_cz=@("CQkJCQk8cD48c3Ryb25nPkNlbmE6PC9zdHJvbmc+IHrDoWtsYWRuw60gbGljZW5jZSB2ZXJ6ZSBURVJNSU7DgUwgMzkmbmJzcDs5OTAmbmJzcDtLxI0gYmV6IERQSC4gVcW+aXZhdGVsc2vDqSBwxZnDrXN0dXB5IHNlIGt1cHVqw60gc2Ftb3N0YXRuxJsg4oCUIDYmbmJzcDs5OTAmbmJzcDtLxI0gYmV6IERQSCB6YSBrYcW+ZMO9LjwvcD4KCQkJCQk8cCBzdHlsZT0ibWFyZ2luLWJvdHRvbTogMDsiPk5hc2F6ZW7DrSBwcm9qZGVtZSBwb2RsZSBwb8SNdHUgdcW+aXZhdGVsxa8gYSB2YcWhZWhvIHByb3N0xZllZMOtLg==","CQkJCQk8cCBzdHlsZT0ibWFyZ2luLWJvdHRvbTogMDsiPkNlbnUgaSBuYXNhemVuw60gcyB2w6FtaSBwcm9qZGVtZSBwb2RsZSBwb8SNdHUgdcW+aXZhdGVsxa8gYSB2YcWhZWhvIHByb3N0xZllZMOtLg==")
+$R_sk=@("CQkJCQk8cD48c3Ryb25nPkNlbmE6PC9zdHJvbmc+IHrDoWtsYWRuw6EgbGljZW5jaWEgdmVyemllIFRFUk1JTsOBTCAxJm5ic3A7Njk5Jm5ic3A7RVVSIGJleiBEUEguIFBvdcW+w612YXRlxL5za8OpIHByw61zdHVweSBzYSBrdXB1asO6IHNhbW9zdGF0bmUg4oCUIDI5OSZuYnNwO0VVUiBiZXogRFBIIHphIGthxb5kw70uPC9wPgoJCQkJCTxwIHN0eWxlPSJtYXJnaW4tYm90dG9tOiAwOyI+TmFzYWRlbmllIHByZWpkZW1lIHBvZMS+YSBwb8SNdHUgcG91xb7DrXZhdGXEvm92IGEgdsOhxaFobyBwcm9zdHJlZGlhLg==","CQkJCQk8cCBzdHlsZT0ibWFyZ2luLWJvdHRvbTogMDsiPkNlbnUgYWogbmFzYWRlbmllIHMgdmFtaSBwcmViZXJpZW1lIHBvZMS+YSBwb8SNdHUgcG91xb7DrXZhdGXEvm92IGEgdsOhxaFobyBwcm9zdHJlZGlhLg==")
+$H=@{
+"cz"=@("803d228eab7830ee55d15f6952aba334242b8d3c835fa8c419e2368aac9225b7","be7ff8e53665cc8877bd2cb71f61f0e798a959064fc8f74606604547ff231dc2");
+"sk"=@("e0a1d2e3951de4703744812bccdf7898df7d41bed65ca7f27008640e0aa08505","0c481aeb1a50710e02433b7be30bc098be157dd08300961f471e074648f421eb");
+}
+if(-not $H.ContainsKey($l)){Write-Host "CHYBA jazyk (cz|sk)";exit 2}
+$ei=$H[$l][0];$eo=$H[$l][1]
+if((Hx $t) -ne $ei){Write-Host "CHYBA vstup sha $((Hx $t).Substring(0,12)) <> $($ei.Substring(0,12)) - chybi krok f235e nebo se zivy popis zmenil";exit 4}
+$x=Get-Variable -Name ("R_"+$l) -ValueOnly;$a=D $x[0];$b=D $x[1]
+if($t.IndexOf($a,[StringComparison]::Ordinal) -lt 0){Write-Host "CHYBA kotva";exit 5}
+$t=$t.Replace($a,$b)
+if((Hx $t) -ne $eo){Write-Host "CHYBA vystup sha";exit 6}
+New-Item -ItemType Directory -Force -Path f235a4 | Out-Null
+$f=Join-Path (Get-Location) ("f235a4\p212493-"+$l+".html")
+[IO.File]::WriteAllText($f,$t,(New-Object Text.UTF8Encoding($false)))
+if((Hx ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8))) -ne $eo){Write-Host "CHYBA zapis";exit 7}
+Write-Host "OK 212493-$l vystup $($eo.Substring(0,12))"
