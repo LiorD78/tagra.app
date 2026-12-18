@@ -52,9 +52,14 @@ button,a.b{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;borde
      cookie pro celou doménu tagra.app řekne shop.js, do kterého košíku zákazníka poslat (2 min) */
   try{document.cookie='tg_cart='+encodeURIComponent(location.pathname)+';domain=.tagra.app;path=/;max-age=120;secure;samesite=lax';}catch(e){}
   ping('start');
-  f.submit();
-  /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
-  setTimeout(function(){ping('timeout');go.hidden=false;},6000);
+  /* 18. 12. 2026: jazyk hlášky „přidáno do košíku“ bere Shoptet z jazyka relace (poslední navštívená jazyková verze shopu),
+     ne z cesty – /<jazyk>/action/… vrací 404. Proto nejdřív načíst košík ve správném jazyce jako obrázek (stejný web
+     tagra.app → cookie relace se pošle i uloží), tím se relace přepne, a teprve pak odeslat formulář. Max. 1,5 s čekání. */
+  var sent=false;function send(){if(sent)return;sent=true;f.submit();
+    /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
+    setTimeout(function(){ping('timeout');go.hidden=false;},6000);}
+  try{var im=new Image();im.onload=im.onerror=send;im.src=go.href+'?lang=1&_='+Date.now();}catch(e){send();}
+  setTimeout(send,1500);
   window.addEventListener('pageshow',function(e){if(e.persisted)back();});
 })();
 </script>
