@@ -214,6 +214,7 @@ def page(l):
     h = s.index('</head>'); head, rest = s[:h], s[h:]
     head = re.sub(r'\s*<link\b(?=[^>]*\bhreflang=)(?=[^>]*rel="alternate")[^>]*>', '', head)
     alt = ''.join(f'\n<link href="https://tagra.app{URL[k]}" hreflang="{k}" rel="alternate"/>' for k in BASE)
+    alt += '\n<link href="https://www.tdt.cz/integrace-teltonika" hreflang="cs-CZ" rel="alternate"/>\n<link href="https://www.tdt.sk/integracia-teltonika" hreflang="sk-SK" rel="alternate"/>'
     head += alt + f'\n<link href="https://tagra.app{URL["en"]}" hreflang="x-default" rel="alternate"/>'
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': l, 'mainEntity': [
         {'@type': 'Question', 'name': plain(t[f'q{i}']), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(t[f'a{i}'])}} for i in range(1, 8)]}, ensure_ascii=False)
@@ -229,8 +230,8 @@ def page(l):
     for k in BASE:
         menu, n = re.subn(r'href="[^"]*"(\s+hreflang="%s")' % k, lambda x: f'href="{URL[k]}"' + x.group(1), menu); assert n == 1, (l, k, n)
     s = s[:m.start()] + menu + s[m.end():]
-    s = re.sub(r'https://www\.tdt\.cz/integrace-dkv-live', 'https://www.tdt.cz/', s)
-    s = re.sub(r'https://www\.tdt\.sk/integracia-dkv-live', 'https://www.tdt.sk/', s)
+    s = re.sub(r'https://www\.tdt\.cz/integrace-dkv-live', 'https://www.tdt.cz/integrace-teltonika', s)
+    s = re.sub(r'https://www\.tdt\.sk/integracia-dkv-live', 'https://www.tdt.sk/integracia-teltonika', s)
     s = s.replace(' aria-current="page" href="' + DKV[l], ' href="' + DKV[l])
     wr(BASE[l] + f'/{SLUG}/index.html', s)
 
@@ -261,6 +262,7 @@ for f in glob.glob('**/index.html', recursive=True):
 sm = rd('sitemap.xml')
 if SLUG not in sm:
     alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{k}" href="https://tagra.app{URL[k]}"/>\n' for k in sorted(BASE))
+    alts += '    <xhtml:link rel="alternate" hreflang="cs-CZ" href="https://www.tdt.cz/integrace-teltonika"/>\n    <xhtml:link rel="alternate" hreflang="sk-SK" href="https://www.tdt.sk/integracia-teltonika"/>\n'
     alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="https://tagra.app{URL["en"]}"/>\n'
     add = ''.join(f'  <url>\n    <loc>https://tagra.app{URL[l]}</loc>\n{alts}    <lastmod>{TODAY}</lastmod>\n  </url>\n' for l in BASE)
     wr('sitemap.xml', sm.replace('</urlset>', add + '</urlset>'))
