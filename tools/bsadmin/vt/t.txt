@@ -1,4 +1,5 @@
 # 238 - odstraneni vanocniho terminu ze schranky (BSADMIN). Spousti wrapper a/b/c/d.txt s $m (kat|prod) a $l (SK|CZ).
+param($m,$l)
 $ErrorActionPreference='Stop'
 $ws=New-Object -ComObject WScript.Shell
 function Say($t,$i){ [void]$ws.Popup($t,0,"238 $m $l",$i) }
