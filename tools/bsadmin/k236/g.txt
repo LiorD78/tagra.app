@@ -1,0 +1,21 @@
+# g - popis kategorie 236 do schranky. Spusteni: powershell -ep bypass -f %TEMP%\g.ps1 <cz|sk>
+param($l)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"236 $l",$i) }
+$S=@{ 'cz'='da406d56785d1cf441b4eba81f641cbc45907f876b39b8ee1231c3cf060ee812'; 'sk'='777e1ff46a8610f105399b6e537350e99d6627a31443cbbefad4333d61b36d4e' }
+try {
+ if(-not $S.ContainsKey($l)){ throw 'jazyk cz|sk' }
+ $d=Join-Path $env:TEMP 'k236'; New-Item -ItemType Directory -Force $d | Out-Null
+ $enc=New-Object System.Text.UTF8Encoding($false)
+ $old=Get-Clipboard -Raw; if($null -eq $old){ $old='' }
+ [IO.File]::WriteAllText((Join-Path $d ((Get-Date -Format 'HHmmss')+"-$l-zaloha.html")),$old,$enc)
+ $f=Join-Path $d "$l.html"
+ Invoke-WebRequest ("https://tagra.app/tools/bsadmin/k236/$l.txt") -OutFile $f -UseBasicParsing
+ $h=(Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+ if($h -ne $S[$l]){ throw "sha $($h.Substring(0,12)) <> $($S[$l].Substring(0,12))" }
+ $t=[IO.File]::ReadAllText($f,$enc)
+ if(-not $t.StartsWith('<!--EXPERTMODE-->')){ throw 'bez EXPERTMODE' }
+ Set-Clipboard -Value $t
+ Say ("OK - v1_0 ve schrance, sha $($h.Substring(0,12)), delka $($t.Length), puvodni obsah zalohovan ($($old.Length) zn.)") 64
+} catch { Say ("CHYBA - nic nevkladat. " + $_.Exception.Message) 16 }
