@@ -1,0 +1,35 @@
+# ri - REINDEX pres master_index_submit. Spusteni: powershell -ep bypass -f %TEMP%\r.ps1 <adresa-webhooku> <klic>
+# Adresa webhooku se zadava jen v prikazu, nikde se neuklada.
+param($h,$k)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"reindex $k",$i) }
+$L=@{
+ 'r238'=@('c102206','c102265','c102266','c102267','c102268');
+ 'r239'=@('c5720','p212499','p212496','p212495','p212494','p212493','p212497','p212498','p393179','p393355','p393356','p393357');
+ 'r243'=@('c5716','p185414','p185424','p185426','p212563','p212564','p212565','p212567','p212568','p212569','p212571')
+}
+try {
+ if(-not $h -or -not $h.StartsWith('https://hook.')){ throw 'chybi adresa webhooku' }
+ if(-not $L.ContainsKey($k)){ throw "neznamy klic $k" }
+ [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
+ $out=@()
+ foreach($host_ in 'www.truckmall.cz','www.truckmall.sk'){
+  $urls=@()
+  foreach($id in $L[$k]){
+   $r=Invoke-WebRequest ("https://$host_/x-$id/") -UseBasicParsing -MaximumRedirection 5
+   $u=$r.BaseResponse.ResponseUri.AbsoluteUri
+   if($u -notmatch "^https://$([regex]::Escape($host_))/.+-$id/$"){ throw "$host_ $id -> $u" }
+   $urls+=$u
+  }
+  for($i=0;$i -lt $urls.Count;$i+=10){
+   $chunk=@($urls[$i..([Math]::Min($i+9,$urls.Count-1))])
+   $body=@{host=$host_; urls=$chunk} | ConvertTo-Json
+   $res=Invoke-RestMethod -Method Post -Uri $h -ContentType 'application/json' -Body $body
+   $out+=("$host_ " + $chunk.Count + ' -> ' + ($res | ConvertTo-Json -Compress))
+  }
+ }
+ $d=Join-Path $env:TEMP 'ri'; New-Item -ItemType Directory -Force $d | Out-Null
+ ($out -join "`r`n") | Set-Content (Join-Path $d "$k.log")
+ Say ("OK`n" + ($out -join "`n")) 64
+} catch { Say ("CHYBA: " + $_.Exception.Message) 16 }
