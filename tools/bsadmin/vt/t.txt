@@ -1,0 +1,71 @@
+# 238 - odstraneni vanocniho terminu ze schranky (BSADMIN). Spousti wrapper a/b/c/d.txt s $m (kat|prod) a $l (SK|CZ).
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"238 $m $l",$i) }
+function U($x){ [regex]::Unescape($x) }
+try {
+$d=Join-Path $env:TEMP 's238'; New-Item -ItemType Directory -Force $d | Out-Null
+$s=Get-Clipboard -Raw
+if(-not $s -or $s.Length -lt 50){ Say "CHYBA: schranka prazdna nebo kratka" 16; exit }
+$ts=Get-Date -Format 'HHmmss'
+$enc=New-Object System.Text.UTF8Encoding($false)
+[IO.File]::WriteAllText((Join-Path $d "$ts-$m$l-in.html"),$s,$enc)
+$orig=$s
+$NB='(?:&nbsp;|\u00a0| )'
+function Fail($t){ throw $t }
+if($m -eq 'kat'){
+  $rx=[regex]'(?s)[ \t]*<div class="xmas"[^>]*>.*?</div>\r?\n?'
+  $n=$rx.Matches($s).Count; if($n -ne 1){ Fail "xmas div nalezen $n x" }
+  $s=$rx.Replace($s,'',1)
+  if($l -eq 'SK'){
+    $old="Objedn\u00e1vky s${NB}doru\u010den\u00edm do Vianoc prij\u00edmame do \u0161tvrtka 17\.${NB}12\.(?:${NB}2026)? do 12:00\..*?e-mailom\."
+    $newH=U 'Pri objedn\u00e1vkach prijat\u00fdch po 16.&nbsp;12.&nbsp;2026 nezaru\u010dujeme doru\u010denie do Vianoc. Na posledn\u00fa chv\u00ed\u013eu m\u00f4\u017eete k\u00fapi\u0165 dar\u010dekov\u00fd poukaz TRUCKMALL, ktor\u00fd v\u00e1m po\u0161leme e-mailom.'
+    $newJ=U 'Pri objedn\u00e1vkach prijat\u00fdch po 16. 12. 2026 nezaru\u010dujeme doru\u010denie do Vianoc. Na posledn\u00fa chv\u00ed\u013eu m\u00f4\u017eete k\u00fapi\u0165 dar\u010dekov\u00fd poukaz TRUCKMALL, ktor\u00fd v\u00e1m po\u0161leme e-mailom.'
+    $bad='17\.(?:&nbsp;|\u00a0| )12\.'
+  } else {
+    $old="Objedn\u00e1vky s${NB}doru\u010den\u00edm do V\u00e1noc p\u0159ij\u00edm\u00e1me do p\u00e1tku 18\.${NB}12\.(?:${NB}2026)? do 12:00\..*?e-mailem\."
+    $newH=U 'U objedn\u00e1vek p\u0159ijat\u00fdch po 16.&nbsp;12.&nbsp;2026 nezaru\u010dujeme doru\u010den\u00ed do V\u00e1noc. Na posledn\u00ed chv\u00edli m\u016f\u017eete koupit d\u00e1rkov\u00fd poukaz TRUCKMALL, kter\u00fd v\u00e1m po\u0161leme e-mailem.'
+    $newJ=U 'U objedn\u00e1vek p\u0159ijat\u00fdch po 16. 12. 2026 nezaru\u010dujeme doru\u010den\u00ed do V\u00e1noc. Na posledn\u00ed chv\u00edli m\u016f\u017eete koupit d\u00e1rkov\u00fd poukaz TRUCKMALL, kter\u00fd v\u00e1m po\u0161leme e-mailem.'
+    $bad='18\.(?:&nbsp;|\u00a0| )12\.'
+  }
+  $script:cnt=0
+  $s=[regex]::Replace($s,'(?s)(<script type="application/ld\+json">)(.*?)(</script>)',{ param($x)
+      $b=$x.Groups[2].Value; $r=[regex]$old; $script:cnt+=$r.Matches($b).Count
+      $x.Groups[1].Value + $r.Replace($b,$newJ.Replace('$','$$')) + $x.Groups[3].Value })
+  if($script:cnt -ne 1){ Fail "FAQ v JSON-LD nalezeno $($script:cnt) x" }
+  $r=[regex]$old; $c=$r.Matches($s).Count
+  if($c -ne 1){ Fail "FAQ viditelna odpoved nalezena $c x" }
+  $s=$r.Replace($s,$newH.Replace('$','$$'),1)
+  if([regex]::IsMatch($s,$bad)){ Fail "termin zustal" }
+} else {
+  if($l -eq 'SK'){ $lab=U 'Doru\u010denie do Vianoc:'; $bad='17\.(?:&nbsp;|\u00a0| )12\.' } else { $lab=U 'Doru\u010den\u00ed do V\u00e1noc:'; $bad='18\.(?:&nbsp;|\u00a0| )12\.' }
+  $rx=[regex]("(?s)\r?\n?[ \t]*<p[^>]*><strong>"+[regex]::Escape($lab)+"</strong>[^<]*</p>")
+  $n=$rx.Matches($s).Count
+  if($n -eq 1){ $s=$rx.Replace($s,'',1) }
+  else {
+    $rx2=[regex]("\s*(?:<br\s*/?>\s*)?<strong>"+[regex]::Escape($lab)+"</strong>[^<]*?\d{1,2}:\d{2}\.")
+    $n2=$rx2.Matches($s).Count
+    if($n2 -ne 1){ Fail "radek s terminem: odstavec $n x, veta $n2 x" }
+    $s=$rx2.Replace($s,'',1)
+  }
+  if($s.Contains($lab)){ Fail 'stitek zustal' }
+  if([regex]::IsMatch($s,$bad)){ Fail 'termin zustal' }
+}
+if($orig.TrimStart().StartsWith('<!--EXPERTMODE-->') -and -not $s.TrimStart().StartsWith('<!--EXPERTMODE-->')){ Fail 'EXPERTMODE' }
+foreach($t in 'div','p','details','section','ul','li','a','strong','span'){
+  $o=([regex]::Matches($s,"<$t[\s>]")).Count - ([regex]::Matches($s,"</$t>")).Count
+  $o0=([regex]::Matches($orig,"<$t[\s>]")).Count - ([regex]::Matches($orig,"</$t>")).Count
+  if($o -ne $o0){ Fail "bilance $t zmenena ($o vs $o0)" }
+}
+foreach($x in [regex]::Matches($s,'(?s)<script type="application/ld\+json">(.*?)</script>')){
+  try { $null = ($x.Groups[1].Value.Replace([char]0xa0,' ') | ConvertFrom-Json) } catch { Fail 'JSON-LD neparsuje' }
+}
+if($l -eq 'SK'){
+  $txt=[regex]::Replace([regex]::Replace($s,'(?s)<style.*?</style>|<script type="text/javascript".*?</script>',''),'<[^>]+>',' ')
+  if([regex]::IsMatch($txt,'[\u0159\u0158\u011b\u011a\u016f\u016e]')){ Fail 'SK gate: r/e/u s hackem' }
+}
+[IO.File]::WriteAllText((Join-Path $d "$ts-$m$l-out.html"),$s,$enc)
+Set-Clipboard -Value $s
+$h=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($enc.GetBytes($s))).Replace('-','').Substring(0,12)
+Say ("OK - vysledek je ve schrance.`ndelka $($orig.Length) -> $($s.Length)`nsha $h`nzaloha $d\$ts-$m$l-in.html") 64
+} catch { Say ("CHYBA: " + $_.Exception.Message + "`nschranka NEZMENENA, nic nevkladat.") 16 }
