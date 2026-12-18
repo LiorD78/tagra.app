@@ -8,6 +8,8 @@ $L=@{
  'r238'=@('c102206','c102265','c102266','c102267','c102268');
  'r239'=@('c5720','p212499','p212496','p212495','p212494','p212493','p212497','p212498','p393179','p393355','p393356','p393357');
  'r243'=@('c5716','p185414','p185424','p185426','p212563','p212564','p212565','p212567','p212568','p212569','p212571');
+ 'r236'=@('c102643','c5735');
+ 'r244'=@('c5076');
  'r1218'=@('p393143','p212499','p212496','p212495','p212494','p212493','p230206','p212480','p212485','p212486','p212488','p212497','p212498','p393179','p393355','p393356','p393357','p280923','a143')
 }
 $A=@{
@@ -27,6 +29,12 @@ try {
    $u=$r.BaseResponse.ResponseUri.AbsoluteUri
    if($u -notmatch "^https://$([regex]::Escape($host_))/.+-$id/$"){ throw "$host_ $id -> $u" }
    $urls+=$u
+  }
+  if($k -eq 'r244'){
+   $csv=(Invoke-WebRequest ("https://tagra.app/tools/bsadmin/s244/r"+$host_.Substring($host_.Length-2)+".csv") -UseBasicParsing).Content
+   if($csv -is [byte[]]){ $csv=[Text.Encoding]::UTF8.GetString($csv) }
+   foreach($ln in ($csv -split "`n")){ $p0=($ln.Trim() -split ';')[0]; if($p0 -match '^/[a-z0-9-]+-p\d+/$'){ $urls+=("https://$host_"+$p0) } }
+   if($urls.Count -ne 64){ throw "$host_ r244 pocet $($urls.Count) <> 64" }
   }
   for($i=0;$i -lt $urls.Count;$i+=10){
    $chunk=@($urls[$i..([Math]::Min($i+9,$urls.Count-1))])
