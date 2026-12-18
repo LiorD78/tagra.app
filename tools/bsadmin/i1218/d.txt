@@ -1,0 +1,12 @@
+# d - stahne obrazky 18. 12. a ulozi do \\tdt0003\BSSHOP\Obrazky\obr1218, overi sha256. Spusteni: powershell -ep bypass -f %TEMP%\d.ps1
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+$S=@{
+ 'solarni-elektrarna-1-240-darek-v1.webp'='0536dd3e8a972c98031864637762e444c416132d25639ce8644dae221246ccaa'
+}
+try {
+ $d='\\tdt0003\BSSHOP\Obrazky\obr1218'; New-Item -ItemType Directory -Force $d | Out-Null; $o=@()
+ foreach($f in $S.Keys){ $p=Join-Path $d $f; Invoke-WebRequest ("https://tagra.app/tools/bsadmin/i1218/$f") -OutFile $p -UseBasicParsing; $h=(Get-FileHash $p -Algorithm SHA256).Hash.ToLower(); if($h -ne $S[$f]){ throw "sha $f" }; $o+="$f OK" }
+ Set-Clipboard -Value $d
+ [void]$ws.Popup(("OK $($o.Count) souboru v $d (cesta ve schrance)`n"+($o -join "`n")),0,'i1218',64)
+} catch { [void]$ws.Popup("CHYBA "+$_.Exception.Message,0,'i1218',16) }
