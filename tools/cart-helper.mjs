@@ -3,6 +3,8 @@
 // z jaké přišel požadavek (Referer). Proto pomocná stránka leží na tagra.app na cestě shodné s cestou košíku v e-shopu
 // (např. /de/warenkorb/) a posílá plný Referer (meta referrer unsafe-url) → zákazník skončí rovnou v košíku svého jazyka.
 // 11. 12. 2026: CSP form-action musí povolovat https://shop.tagra.app (#551); hlídání /cart-health/; ochrana Zpět/obnovení podle typu navigace.
+// 18. 12. 2026: před odesláním se jako obrázek načte košík ve správném jazyce (přepne jazyk relace Shoptetu → hláška
+// „přidáno do košíku“ je ve správném jazyce). CSP img-src musí povolovat https://shop.tagra.app (_headers).
 // Spouští se: node tools/cart-helper.mjs
 import fs from 'fs';
 const L = {
@@ -73,9 +75,14 @@ button,a.b{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;borde
      cookie pro celou doménu tagra.app řekne shop.js, do kterého košíku zákazníka poslat (2 min) */
   try{document.cookie='tg_cart='+encodeURIComponent(location.pathname)+';domain=.tagra.app;path=/;max-age=120;secure;samesite=lax';}catch(e){}
   ping('start');
-  f.submit();
-  /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
-  setTimeout(function(){ping('timeout');go.hidden=false;},6000);
+  /* 18. 12. 2026: jazyk hlášky „přidáno do košíku“ bere Shoptet z jazyka relace (poslední navštívená jazyková verze shopu),
+     ne z cesty – /<jazyk>/action/… vrací 404. Proto nejdřív načíst košík ve správném jazyce jako obrázek (stejný web
+     tagra.app → cookie relace se pošle i uloží), tím se relace přepne, a teprve pak odeslat formulář. Max. 1,5 s čekání. */
+  var sent=false;function send(){if(sent)return;sent=true;f.submit();
+    /* když shop do 6 s neodpoví: nahlásit a ukázat odkaz do košíku (běžný přechod, žádné druhé vložení) */
+    setTimeout(function(){ping('timeout');go.hidden=false;},6000);}
+  try{var im=new Image();im.onload=im.onerror=send;im.src=go.href+'?lang=1&_='+Date.now();}catch(e){send();}
+  setTimeout(send,1500);
   window.addEventListener('pageshow',function(e){if(e.persisted)back();});
 })();
 </script>
