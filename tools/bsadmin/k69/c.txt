@@ -1,6 +1,6 @@
 # c - schranka pro 69ck/69ek/69fk. Spusteni: powershell -ep bypass -f %TEMP%\c.ps1 <klic>
 #  klic p285402-CZ  -> zaloha aktualni schranky (stary popis) do %TEMP%\k69\zaloha-<klic>.html, novy popis (sha) do schranky
-#  klic t:p285402-CZ / m:p285402-CZ -> SEO titulek / meta popis do schranky
+#  klic t:/m:/k:p285402-CZ -> SEO titulek / meta popis / kratky popis do schranky
 param($k)
 $ErrorActionPreference='Stop'
 $ws=New-Object -ComObject WScript.Shell
@@ -10,11 +10,12 @@ try {
  $sp=Join-Path $d 'sha256.txt'; Invoke-WebRequest ($B+'sha256.txt') -OutFile $sp -UseBasicParsing
  $S=@{}; foreach($l in Get-Content $sp){ $p=$l -split '\s+'; if($p.Count -ge 2){ $S[$p[1]]=$p[0] } }
  function Get1($f){ $p=Join-Path $d $f; Invoke-WebRequest ($B+$f) -OutFile $p -UseBasicParsing; $h=(Get-FileHash $p -Algorithm SHA256).Hash.ToLower(); if($h -ne $S[$f]){ throw "sha $f" }; return $p }
- if($k -match '^(t|m):(p\d+)-(CZ|SK)$'){
+ if($k -match '^(t|m|k):(p\d+)-(CZ|SK)$'){
   $kind=$matches[1]; $id="$($matches[2])-$($matches[3])"
   $js=$null; foreach($f in $S.Keys){ if($f -like 'seo-*.json'){ $j=Get-Content (Get1 $f) -Raw -Encoding UTF8 | ConvertFrom-Json; if($j.$id){ $js=$j.$id } } }
   if(-not $js){ throw "SEO $id nenalezeno" }
-  $v= if($kind -eq 't'){ $js.title } else { $js.meta }
+  $v= if($kind -eq 't'){ if($js.title){$js.title}else{$js.titulek} } elseif($kind -eq 'k'){ $js.kratky } else { $js.meta }
+  if(-not $v){ throw "prazdna hodnota $k" }
   Set-Clipboard -Value $v
   [void]$ws.Popup("OK $k ($($v.Length) zn.)`n$v",0,'k69',64); exit
  }
