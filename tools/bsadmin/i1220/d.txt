@@ -1,0 +1,16 @@
+# d - stahne obrazky 20. 12. (95o galerie + 183o stavebnice) a ulozi do \\tdt0003\BSSHOP\Obrazky\obr1220, overi sha256. Spusteni: powershell -ep bypass -f %TEMP%\d.ps1
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+$S=@{
+ 'parkovaci-set-4-kamery-1-kamion-v1.webp'='e1e165a7676456310d726fb34cec3c05e8e1d0dc1b56218e6ac2540bc22a6ddd';
+ 'parkovaci-set-4-kamery-2-studio-v1.webp'='65dfa1da96055edb690d952bd1b9061254f03edc1873c23d4748f9609eb5f10a';
+ 'parkovaci-set-4-kamery-3-detail-v2.webp'='f241ede5e489a1e19b62521fc848e00d8d6c73ca1e79bfea3af196a1d35e8c00';
+ 'parkovaci-set-4-kamery-4-darek-v1.webp'='8072e768a4f235348f0ac54f7ee10c50b2f2392d9091742325735e6085f7f401';
+ 'solarni-elektrarna-1-240-stavebnice-v2.webp'='f05f0b87eb635914addcd5a5d5fa2d5404eee13223bd20faff2174d8b8a40e72'
+}
+try {
+ $d='\\tdt0003\BSSHOP\Obrazky\obr1220'; New-Item -ItemType Directory -Force $d | Out-Null; $o=@()
+ foreach($f in $S.Keys){ $p=Join-Path $d $f; Invoke-WebRequest ("https://tagra.app/tools/bsadmin/i1220/$f") -OutFile $p -UseBasicParsing; $h=(Get-FileHash $p -Algorithm SHA256).Hash.ToLower(); if($h -ne $S[$f]){ throw "sha $f" }; $o+="$f OK" }
+ Set-Clipboard -Value $d
+ [void]$ws.Popup(("OK $($o.Count) souboru v $d (cesta ve schrance)`n"+($o -join "`n")),0,'i1220',64)
+} catch { [void]$ws.Popup("CHYBA "+$_.Exception.Message,0,'i1220',16) }
