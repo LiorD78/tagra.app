@@ -12,7 +12,8 @@
  *
  *   GET ?h=…&l=…&r=…&s=…           klik v e-mailu (HMAC podpis) → Blobs "trial-why" {h, lang, reason, ts}
  *                                   (klíč = hash e-mailu → opakovaný klik přepíše odpověď) → 302 na děkovací stránku jazyka
- *   GET ?summary=1[&days=7]         souhrn odpovědí (počty důvod × jazyk, bez osobních údajů) jako JSON – pro smyčku tagra-loop
+ *   GET ?summary=1[&days=7]         souhrn odpovědí (počty důvod × jazyk, bez osobních údajů) jako JSON – pro smyčku tagra-loop;
+ *                                   od 20. 12. 2026 i pole "sweep" = stav denního odesílání (jen počty, viz níže)
  *   GET ?preview=list | ?preview=de náhled e-mailu (odkazy s h=preview se nezapisují); &format=text = textová verze
  *   GET ?sweep=1 [&dry=1]           + hlavička X-Sweep-Key: denní odeslání ankety (dry = jen výpis, nic neodešle)
  *   GET ?weekly=1 [&dry=1]          + hlavička X-Sweep-Key: týdenní souhrn e-mailem Liborovi (LEAD_NOTIFY_TO) + kopie Ivanovi
@@ -20,6 +21,14 @@
  * Konfigurace: RESEND_API_KEY (povinné), TRIAL_WHY_SECRET (volitelné, jinak odvozeno z RESEND_API_KEY),
  * TRIAL_WHY_KEY (volitelné, klíč pro sweep/weekly, jinak odvozený), TRIAL_WHY_IVAN (výchozí ivan.szabo@tdt.cz – stejně
  * jako BCC osobního e-mailu #478), LEAD_NOTIFY_TO (výchozí libor.dospel@gmail.com).
+ *
+ * Stav denního odesílání (20. 12. 2026, nález Dota „0 odpovědí i 0 odeslání“): každý ostrý běh ?sweep=1 uloží do Blobs
+ * "trial-why-ops" svůj výsledek – jen počty, žádné adresy: kolik leadů prošel, kolik čeká na den 32 (waiting, next_due_days),
+ * kolik bylo na řadě (due), kolik odešlo (sent), kolik se přeskočilo a proč (skipped), kolik odeslání selhalo (errors)
+ * a kolik leadů okno 32–35 dní minulo bez ankety (missed; missed_no_email = lead z doby před 30. 11. 2026 bez uložené adresy).
+ * ?summary=1 z toho skládá pole "sweep" se stavem ok / errors / no-run / unknown, takže „0 odeslání“ jde rozlišit:
+ * nebylo komu poslat (due = 0, waiting > 0), odeslání selhalo (errors > 0), nebo úloha neběžela (no-run).
+ * Chybu běhu hlásí e-mailem Liborovi trial-why-cron.
  */
 const crypto = require("crypto");
 const cv = require("../lib/tagra-email/conversion.js");
@@ -27,6 +36,7 @@ const cv = require("../lib/tagra-email/conversion.js");
 const RESEND_API = "https://api.resend.com/emails";
 const LEAD_STORE = "trial-leads";
 const WHY_STORE = "trial-why";
+const OPS_STORE = "trial-why-ops";   // stav denního odesílání (jen počty)
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SEND_FROM_DAY = 32, SEND_TO_DAY = 35;   // 30 dní zkušebka + 2 dny; okno 3 dny pro jistotu
 const MAX_PER_RUN = 100;
@@ -52,7 +62,7 @@ const keyOk = (event) => {
 function stores(event) {
   const blobs = require("@netlify/blobs");
   if (typeof blobs.connectLambda === "function") blobs.connectLambda(event);
-  return { leads: blobs.getStore(LEAD_STORE), why: blobs.getStore(WHY_STORE) };
+  return { leads: blobs.getStore(LEAD_STORE), why: blobs.getStore(WHY_STORE), ops: blobs.getStore(OPS_STORE) };
 }
 
 async function resend(path, method, body) {
@@ -116,14 +126,57 @@ async function summary(event, days) {
     counts[a.reason][a.lang] = (counts[a.reason][a.lang] || 0) + 1;
     total[a.reason] = (total[a.reason] || 0) + 1;
   }
-  return { days, since: new Date(since).toISOString(), answers: n, by_reason: total, by_reason_lang: counts };
+  return { days, since: new Date(since).toISOString(), answers: n, by_reason: total, by_reason_lang: counts, sweep: await sweepStatus(event, days) };
+}
+
+// ── STAV DENNÍHO ODESÍLÁNÍ (jen počty, bez osobních údajů) ───────────────────────────────
+async function sweepStatus(event, days) {
+  const out = { status: "unknown", last: null, runs: 0, sent: 0, due: 0, errors: 0, failed_runs: 0 };
+  try {
+    const { ops } = stores(event);
+    const since = Date.now() - days * DAY_MS;
+    const list = await ops.list({ prefix: "run-" });
+    for (const { key } of list.blobs || []) {
+      const r = await ops.get(key, { type: "json" }).catch(() => null);
+      if (!r || !(Date.parse(r.at) >= since)) continue;
+      out.runs++;
+      out.sent += r.sent || 0; out.due += r.due || 0; out.errors += r.errors || 0;
+      if (r.failed) out.failed_runs++;
+      if (!out.last || Date.parse(r.at) > Date.parse(out.last.at)) out.last = r;
+    }
+    if (!out.last) out.last = await ops.get("last", { type: "json" }).catch(() => null);
+    if (!out.last) out.status = "unknown";                                            // od nasazení ještě žádný běh
+    else if (Date.now() - Date.parse(out.last.at) > 36 * 60 * 60 * 1000) out.status = "no-run";
+    else if (out.errors || out.failed_runs || out.last.failed) out.status = "errors";
+    else out.status = "ok";
+  } catch (e) {
+    logError(`sweep status failed: ${e.message}`);
+    out.status = "unknown"; out.error = "ops-store";
+  }
+  return out;
+}
+
+async function saveRun(event, rec) {
+  try {
+    const { ops } = stores(event);
+    const at = new Date().toISOString();
+    const r = { at, ...rec };
+    await ops.setJSON(`run-${at.slice(0, 10)}`, r);   // jeden záznam na den, poslední běh dne vyhrává
+    await ops.setJSON("last", r);
+  } catch (e) { logError(`ops write failed: ${e.message}`); }
 }
 
 function summaryHtml(s, sent) {
   const langs = cv.langs();
   const head = `<tr><th style="text-align:left;padding:4px 10px 4px 0">důvod</th>${langs.map((l) => `<th style="padding:4px 6px">${l}</th>`).join("")}<th style="padding:4px 6px">celkem</th></tr>`;
   const rows = cv.REASONS.map((r) => `<tr><td style="padding:4px 10px 4px 0">${r}</td>${langs.map((l) => `<td style="text-align:center;padding:4px 6px">${(s.by_reason_lang[r] || {})[l] || ""}</td>`).join("")}<td style="text-align:center;padding:4px 6px"><b>${s.by_reason[r] || 0}</b></td></tr>`).join("");
-  return `<p style="font:14px sans-serif">Anketa „Proč jste nekoupili?“ (fleet, 2 dny po konci zkušebky) – odpovědi za posledních ${s.days} dní: <b>${s.answers}</b>${sent != null ? `, odesláno anket za stejné období: <b>${sent}</b>` : ""}.</p>
+  const w = s.sweep || {}, last = w.last || {};
+  const warn = w.status === "errors" ? `Denní odesílání ankety hlásí chybu: neúspěšných odeslání ${w.errors || 0}, neúspěšných běhů ${w.failed_runs || 0}. Čísla níže proto nemusí být úplná.`
+    : w.status === "no-run" ? `Denní odesílání ankety neběželo déle než 36 hodin (poslední běh ${last.at || "neznámý"}). Nula níže neznamená, že nebylo komu poslat.`
+    : "";
+  const state = w.status === "ok" || w.status === "errors"
+    ? `<p style="font:13px sans-serif;color:#555">Denní odesílání: běhů ${w.runs}, na řadě ${w.due}, odesláno ${w.sent}, chyb ${w.errors}. Poslední běh ${last.at || "–"}: čeká na den 32: ${last.waiting != null ? last.waiting : "–"}${last.next_due_days != null ? ` (nejbližší za ${last.next_due_days} d)` : ""}, okno minulo bez ankety: ${last.missed != null ? last.missed : "–"}.</p>` : "";
+  return `${warn ? `<p style="font:14px sans-serif;background:#fde8e8;border-left:4px solid #b42318;padding:8px 12px"><b>Pozor:</b> ${warn}</p>` : ""}<p style="font:14px sans-serif">Anketa „Proč jste nekoupili?“ (fleet, 2 dny po konci zkušebky) – odpovědi za posledních ${s.days} dní: <b>${s.answers}</b>${sent != null ? `, odesláno anket za stejné období: <b>${sent}</b>` : ""}.</p>${state}
 <table style="font:14px sans-serif;border-collapse:collapse">${head}${rows}</table>
 <p style="font:12px sans-serif;color:#888">files = nemám soubory .DDD · import = nepovedl se import · price = cena · language = jazyk podpory · payment = způsob platby · elsewhere = koupili jinde. „Jiný důvod“ chodí jako odpověď na e-mail do sales@tagra.app. Zdroj: tagra.app/.netlify/functions/trial-why?summary=1 (gr = řečtina).</p>`;
 }
@@ -132,7 +185,7 @@ function summaryHtml(s, sent) {
 async function sweep(event, dry) {
   const { leads } = stores(event);
   const now = Date.now();
-  const rep = { checked: 0, due: 0, sent: 0, skipped: {}, errors: 0, dry: !!dry, items: [] };
+  const rep = { checked: 0, fleet: 0, waiting: 0, next_due_days: null, missed: 0, missed_no_email: 0, due: 0, sent: 0, skipped: {}, errors: 0, dry: !!dry, items: [] };
   const skip = (why) => { rep.skipped[why] = (rep.skipped[why] || 0) + 1; };
   const list = await leads.list();
   for (const { key } of list.blobs || []) {
@@ -141,10 +194,23 @@ async function sweep(event, dry) {
     rep.checked++;
     const fleet = (lead.sequenced || []).includes("fleet") || (!lead.sequenced && lead.audience === "fleet");
     if (!fleet) continue;
+    rep.fleet++;
     if (lead.why_sent) { skip("already"); continue; }
     const start = Date.parse(lead.fleet_at || lead.first_at || "");
     const age = (now - start) / DAY_MS;
-    if (!(age >= SEND_FROM_DAY && age < SEND_TO_DAY)) continue;
+    if (!(age >= SEND_FROM_DAY && age < SEND_TO_DAY)) {
+      // jen pro přehled (stav odesílání): kdo teprve čeká na den 32 a komu okno uteklo – na odesílání se nic nemění
+      const ok = cv.langs().includes(LANG_OF[lead.lang] || lead.lang) && lead.product !== "trucker" && !["CZ", "SK"].includes(String(lead.country || "").toUpperCase());
+      if (ok && age < SEND_FROM_DAY) {
+        rep.waiting++;
+        const d = Math.ceil(SEND_FROM_DAY - age);
+        if (rep.next_due_days == null || d < rep.next_due_days) rep.next_due_days = d;
+      } else if (ok && age >= SEND_TO_DAY) {
+        rep.missed++;
+        if (!lead.email) rep.missed_no_email++;
+      }
+      continue;
+    }
     const lang = LANG_OF[lead.lang] || lead.lang;
     if (!cv.langs().includes(lang)) { skip(`lang-${lead.lang}`); continue; }
     if (lead.product === "trucker") { skip("trucker"); continue; }
@@ -177,6 +243,7 @@ async function sweep(event, dry) {
     }
   }
   logInfo("sweep", JSON.stringify({ ...rep, items: rep.items.length }));
+  if (!dry) await saveRun(event, { checked: rep.checked, fleet: rep.fleet, waiting: rep.waiting, next_due_days: rep.next_due_days, missed: rep.missed, missed_no_email: rep.missed_no_email, due: rep.due, sent: rep.sent, skipped: rep.skipped, errors: rep.errors });
   return rep;
 }
 
@@ -208,14 +275,20 @@ exports.handler = async (event) => {
     if (q.summary) return json(200, await summary(event, Math.min(366, Math.max(1, parseInt(q.days, 10) || 7))));
     if (q.sweep || q.weekly) {
       if (!keyOk(event)) return { statusCode: 403, body: "forbidden" };
-      if (q.sweep) return json(200, await sweep(event, q.dry === "1"));
+      if (q.sweep) {
+        try { return json(200, await sweep(event, q.dry === "1")); }
+        catch (e) {
+          if (q.dry !== "1") await saveRun(event, { failed: true, why: String(e.message || e).slice(0, 200) });
+          throw e;
+        }
+      }
       const s = await summary(event, 7);
       const sent = await sentCount(event, 7);
       if (q.dry === "1") return html(summaryHtml(s, sent));
       const to = (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((x) => x.trim()).filter(Boolean);
       const r = await resend("", "POST", {
         from: "TAGRA leads <sales@tagra.app>", to: ["libor.dospel@gmail.com"],   // 14. 12. 2026: bez kopie Ivanovi; jen při ručním spuštění
-        subject: `TAGRA – anketa „Proč jste nekoupili?“ – týden do ${new Date().toISOString().slice(0, 10)} (odpovědi: ${s.answers})`,
+        subject: `${["errors", "no-run"].includes((s.sweep || {}).status) ? "[chyba] " : ""}TAGRA – anketa „Proč jste nekoupili?“ – týden do ${new Date().toISOString().slice(0, 10)} (odpovědi: ${s.answers})`,
         html: summaryHtml(s, sent), tags: [{ name: "campaign", value: "trial-why-weekly" }],
       });
       return json(200, { ok: true, id: r.id, summary: s, sent });

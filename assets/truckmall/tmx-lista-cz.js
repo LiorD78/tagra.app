@@ -75,3 +75,224 @@ try{
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 }catch(e){}
+
+/* blok 245 (20. 12. 2026): konfigurátor TAGRA → košík, v2 (nález Dota 17. 12.: TRUCKER 2 končil v prázdném košíku).
+   Konfigurátor (/tagra-konfigurator/) i sdílený odkaz posílají zákazníka do kategorie c5711 s #auto-add=ID,IDxN.
+   Původní skript v popisu kategorie klikal na „Přidat do košíku“ jen u produktů vypsaných na 1. stránce kategorie
+   (30 z ~47, řazeno podle prodejnosti). Produkt, který vypadl na 2. stránku (TRUCKER 2 na hraně, TRUCKER EDU na SK,
+   všechny varianty USB-C), se nevložil a zákazník skončil v prázdném košíku.
+   v2: 1) hash převezme tento blok (smaže ho dřív, než se spustí původní skript, ten pak nedělá nic),
+       2) u TRUCKER / TRUCKER 2 se nejdřív zeptá na koncovku čtečky USB-A / USB-C (crew GPT + Gemini 20. 12.: bez předvolby),
+       3) co je na stránce, vloží hned a po každém kliknutí počká, až košík opravdu naroste,
+       4) co na stránce není, vloží na detailu produktu (/x-pID/ → BSSHOP přesměruje na správnou adresu),
+       5) do košíku pošle až po vložení; co se vložit nepodařilo, ukáže zákazníkovi na detailu produktu s tlačítkem Koupit.
+   Stav mezi stránkami je v sessionStorage (max. 3 minuty). Bez #auto-add a bez rozpracovaného stavu nedělá nic. */
+try{
+(function () {
+  var T = { "adding": "Vkládáme do košíku… ({i} / {n})", "done": "Hotovo. Otevíráme košík…", "next": "Vkládáme další položku…", "title": "Jakou koncovku má mít čtečka karet?", "sub": "Čtečka je v balení zdarma. Vyberte podle portu ve svém počítači – cena je stejná.", "a_name": "USB-A", "a_desc": "klasický obdélníkový port", "c_name": "USB-C", "c_desc": "malý oválný port, novější notebooky", "cancel": "Zrušit a vybrat si v e-shopu", "fail": "Tuto položku se nepodařilo vložit do košíku automaticky. Přidejte ji prosím tlačítkem Koupit.", "fail_rest": "Ostatní položky ze sestavy už v košíku máte.", "dialog_label": "Výběr koncovky čtečky karet" };
+  var KEY = 'tmxAA2', MSG = 'tmxAA2msg', MAXAGE = 180000, CART = '/objednat-krok1/';
+  var USBC = { '212497': '393355', '393179': '393356' };   /* TRUCKER, TRUCKER 2: USB-A → USB-C (obě varianty skladem) */
+  var ICO = 'https://tagra.app/assets/truckmall/ico/';
+  function load(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function save(k, v) { try { if (v) sessionStorage.setItem(k, JSON.stringify(v)); else sessionStorage.removeItem(k); } catch (e) {} }
+  function count() {
+    var v = document.querySelector('#SimpleBasket .totalItemsParts .value');
+    return v ? (parseInt(v.textContent, 10) || 0) : 0;
+  }
+  function pieces() { return (document.querySelector('#SimpleBasket') || {}).textContent || ''; }
+  function banner(text, warn) {
+    var el = document.getElementById('tmx-aa2-banner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'tmx-aa2-banner';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;color:#fff;padding:14px 20px;text-align:center;' +
+        'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.4;font-weight:600;' +
+        'box-shadow:0 4px 16px rgba(11,44,74,.25)';
+      document.body.insertBefore(el, document.body.firstChild);
+    }
+    el.style.background = warn ? '#8a1c1c' : 'linear-gradient(90deg,#0b2c4a 0%,#134a8e 100%)';
+    el.textContent = text;
+  }
+  function ready(fn) { if (document.body) fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  /* jsme na detailu produktu, který se nepodařilo vložit: zákazník ho přidá tlačítkem Koupit.
+     Když produkt v e-shopu už není (stránka bez tlačítka Koupit), ukáže se košík s tím, co se vložilo. */
+  function failHere(added) {
+    if (!document.querySelector('.PDAddToCart a.xta_addToCart')) {
+      var el = document.getElementById('tmx-aa2-banner');
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+      if (added) location.href = CART;
+      return;
+    }
+    banner(T.fail + (added ? ' ' + T.fail_rest : ''), true);
+  }
+
+  /* hláška na detailu produktu, který se nepodařilo vložit */
+  var msg = load(MSG);
+  if (msg) {
+    save(MSG, null);
+    if (Date.now() - msg.t < MAXAGE) ready(function () { failHere(msg.added); });
+  }
+
+  var st = null, m = /#auto-add=([\w,]+)/i.exec(location.hash || '');
+  if (m) {
+    var q = [], parts = m[1].split(','), i, em, n;
+    for (i = 0; i < parts.length; i++) {
+      em = /^(\d+)(?:x(\d+))?$/.exec(parts[i]);
+      if (!em) continue;
+      n = parseInt(em[2] || '1', 10);
+      if (!(n >= 1 && n <= 50)) n = 1;
+      q.push({ id: em[1], qty: n });
+    }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    window.__tmxAutoAddRan = true;
+    if (q.length) st = { t: Date.now(), q: q, added: 0, failed: [], stage: 'cat', usb: 0 };
+  } else {
+    st = load(KEY);
+    if (st && (Date.now() - st.t > MAXAGE || st.stage !== 'detail' ||
+        !new RegExp('-p' + st.cur + '/?$').test(location.pathname))) { save(KEY, null); st = null; }
+  }
+  if (!st) return;
+
+  function total() { var s = 0, i; for (i = 0; i < st.q.length; i++) s += st.q[i].qty; return s + st.added + st.failed.length; }
+  function finish() {
+    save(KEY, null);
+    if (st.failed.length) {
+      save(MSG, { t: Date.now(), added: st.added });
+      if (new RegExp('-p' + st.failed[0] + '/?$').test(location.pathname)) { save(MSG, null); failHere(st.added); return; }
+      location.href = '/x-p' + st.failed[0] + '/';
+      return;
+    }
+    banner(T.done);
+    setTimeout(function () { location.href = CART; }, 500);
+  }
+  function nextPage() {
+    if (!st.q.length) { finish(); return; }
+    st.stage = 'detail'; st.cur = st.q[0].id; st.t = Date.now();
+    save(KEY, st);
+    banner(T.next);
+    location.href = '/x-p' + st.cur + '/';
+  }
+  /* jedno kliknutí na „Koupit“ a čekání, až košík naroste; cb(true/false) */
+  function buyOnce(sel, cb) {
+    var started = Date.now(), full = 0, clicked = 0, before = 0, text = '';
+    (function tick() {
+      var now = Date.now(), b = document.querySelector(sel);
+      if (clicked) {
+        if (count() > before || (count() && pieces() !== text)) { cb(true); return; }
+        if (now - clicked > 12000) { cb(false); return; }
+      } else {
+        if (document.readyState === 'complete' && !full) full = now;
+        if (!b && ((full && now - full > 6000) || now - started > 20000)) { cb(false); return; }
+        if (b && (b.BSSHOP_INTERFACE_HOOK_LINK || (full && now - full > 5000))) {
+          before = count(); text = pieces(); clicked = now;
+          try { b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }
+          catch (e) { try { b.click(); } catch (e2) { cb(false); return; } }
+        }
+      }
+      setTimeout(tick, 120);
+    })();
+  }
+  /* vloží položku it (qty kusů) tlačítkem sel; cb(počet vložených) */
+  function buyItem(sel, it, cb) {
+    var done = 0;
+    (function one() {
+      if (done >= it.qty) { cb(done); return; }
+      banner(T.adding.replace('{i}', st.added + st.failed.length + done + 1).replace('{n}', totalAll));
+      buyOnce(sel, function (ok) {
+        if (!ok) { cb(done); return; }
+        done++;
+        setTimeout(one, 350);
+      });
+    })();
+  }
+  var totalAll = 0;
+  function runCat() {
+    totalAll = total();
+    var here = [], rest = [], i;
+    for (i = 0; i < st.q.length; i++) (document.querySelector('.xta_addToCart_' + st.q[i].id) ? here : rest).push(st.q[i]);
+    st.q = rest;
+    (function step() {
+      if (!here.length) { nextPage(); return; }
+      var it = here.shift();
+      buyItem('.xta_addToCart_' + it.id, it, function (n) {
+        st.added += n;
+        if (n < it.qty) st.q.push({ id: it.id, qty: it.qty - n });   /* zbytek zkusí detail produktu */
+        step();
+      });
+    })();
+  }
+  function runDetail() {
+    totalAll = total();
+    var it = st.q.shift();
+    buyItem('.PDAddToCart a.xta_addToCart_' + it.id + ', .PDAddToCart a.xta_addToCart', it, function (n) {
+      st.added += n;
+      if (n < it.qty) st.failed.push(it.id);
+      nextPage();
+    });
+  }
+  /* dotaz na koncovku čtečky u TRUCKER / TRUCKER 2 */
+  function askUsb(go) {
+    var need = false, i;
+    for (i = 0; i < st.q.length; i++) if (USBC[st.q[i].id]) need = true;
+    if (!need || st.usb) { go(); return; }
+    var css = '#tmx-aa2-ov{position:fixed;inset:0;z-index:100000;background:rgba(11,44,74,.6);display:flex;align-items:center;justify-content:center;padding:16px;' +
+      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}' +
+      '#tmx-aa2-box{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:26px 22px 18px;box-shadow:0 24px 60px -20px rgba(11,44,74,.6);text-align:center;box-sizing:border-box}' +
+      '#tmx-aa2-box h2{margin:0 0 8px;font-size:22px;line-height:1.25;font-weight:800;color:#0b2c4a}' +
+      '#tmx-aa2-box p{margin:0 0 18px;font-size:15px;line-height:1.45;color:#515154}' +
+      '#tmx-aa2-box .aa2-g{display:flex;gap:12px}' +
+      '#tmx-aa2-box .aa2-t{flex:1 1 0;min-width:0;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;' +
+      'border-radius:16px;border:2px solid rgba(19,74,142,.25);background:#eaf3f8;color:#0b2c4a;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none}' +
+      '#tmx-aa2-box .aa2-t:hover,#tmx-aa2-box .aa2-t:focus-visible{border-color:#134a8e;background:#dcecf6;outline:none;box-shadow:0 8px 20px -12px rgba(11,44,74,.6)}' +
+      '#tmx-aa2-box .aa2-t img{display:block;width:48px;height:48px;border-radius:12px}' +
+      '#tmx-aa2-box .aa2-t b{font-size:19px;font-weight:800;line-height:1.1}' +
+      '#tmx-aa2-box .aa2-t span{font-size:13px;line-height:1.3;color:#515154}' +
+      '#tmx-aa2-box .aa2-x{margin:14px 0 0;padding:10px 12px;min-height:44px;border:0;background:none;color:#134a8e;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
+      '@media (max-width:380px){#tmx-aa2-box h2{font-size:19px}#tmx-aa2-box .aa2-t{min-height:120px}}';
+    var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+    var ov = document.createElement('div');
+    ov.id = 'tmx-aa2-ov';
+    ov.innerHTML = '<div id="tmx-aa2-box" role="dialog" aria-modal="true" aria-label="' + T.dialog_label + '"><h2>' + T.title + '</h2><p>' + T.sub + '</p>' +
+      '<div class="aa2-g">' +
+      '<button type="button" class="aa2-t" data-usb="a"><img src="' + ICO + 'ico-usb-a-v1.webp" srcset="' + ICO + 'ico-usb-a-v1.webp 1x, ' + ICO + 'ico-usb-a-v1@2x.webp 2x" width="48" height="48" alt=""><b>' + T.a_name + '</b><span>' + T.a_desc + '</span></button>' +
+      '<button type="button" class="aa2-t" data-usb="c"><img src="' + ICO + 'ico-usb-c-v1.webp" srcset="' + ICO + 'ico-usb-c-v1.webp 1x, ' + ICO + 'ico-usb-c-v1@2x.webp 2x" width="48" height="48" alt=""><b>' + T.c_name + '</b><span>' + T.c_desc + '</span></button>' +
+      '</div><button type="button" class="aa2-x">' + T.cancel + '</button></div>';
+    /* okno e-shopu se souhlasem s cookies má přednost: dokud je vidět, dotaz na koncovku počká (dvě okna přes sebe matou) */
+    var open = true;
+    function cookieUp() {
+      var c = document.getElementById('CookiesConfirmation'), cs;
+      if (!c || !c.getClientRects().length) return false;
+      cs = window.getComputedStyle(c);
+      return cs.display !== 'none' && cs.visibility !== 'hidden';
+    }
+    ov.style.display = 'none';
+    document.body.appendChild(ov);
+    (function watch() {
+      if (!open) return;
+      var hide = cookieUp(), was = ov.style.display === 'none';
+      ov.style.display = hide ? 'none' : 'flex';
+      if (!hide && was) { try { ov.querySelector('.aa2-t').focus(); } catch (e) {} }
+      setTimeout(watch, 250);
+    })();
+    function close() { open = false; document.removeEventListener('keydown', onKey, true); if (ov.parentNode) ov.parentNode.removeChild(ov); }
+    function cancel() { close(); save(KEY, null); }
+    function onKey(e) { if ((e.key === 'Escape' || e.keyCode === 27) && ov.style.display !== 'none') cancel(); }
+    document.addEventListener('keydown', onKey, true);
+    ov.addEventListener('click', function (e) {
+      var t = e.target, b = t.closest ? t.closest('button') : null, i;
+      if (!b) return;
+      if (b.className === 'aa2-x') { cancel(); return; }
+      st.usb = b.getAttribute('data-usb');
+      if (st.usb === 'c') for (i = 0; i < st.q.length; i++) if (USBC[st.q[i].id]) st.q[i].id = USBC[st.q[i].id];
+      st.t = Date.now();
+      close();
+      go();
+    });
+  }
+  ready(function () {
+    if (st.stage === 'detail') { runDetail(); return; }
+    askUsb(runCat);
+  });
+})();
+}catch(e){window.console&&console.warn&&console.warn("tmx-lista blok 245",e)}
