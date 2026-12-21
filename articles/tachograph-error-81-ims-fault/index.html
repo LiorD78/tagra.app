@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- TMX-ANALYTICS START -->
+<meta content="7F7894081BE7FBB245FF03AF8810B22F" name="msvalidate.01"/>
+<!-- Consent Mode v2 defaults (deny) + gtag stub — runs BEFORE gtag.js -->
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','default',{
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+      analytics_storage:'denied', functionality_storage:'denied',
+      personalization_storage:'denied', security_storage:'granted',
+      wait_for_update:500
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','url_passthrough',false);
+  </script>
+<!-- Google tag (gtag.js) -->
+<script>
+    gtag('js', new Date());
+    gtag('config','G-92253QFBNX');
+  </script>
+<!-- Cookie consent v2 (Analytika / Marketing) — banner a nastavení v /assets/js/consent.js -->
+<script>
+window.tmxLoadGtag=function(){if(window.tmxGaOn)return;window.tmxGaOn=true;try{var d=window.dataLayer,q=[],i;for(i=0;i<d.length;i++){if(!(d[i]&&d[i][0]==='event'))q.push(d[i]);}d.length=0;Array.prototype.push.apply(d,q);}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-92253QFBNX';document.head.appendChild(s);};
+(function(){try{var u={},s=JSON.parse(localStorage.getItem('tmx-consent-v2')||'null');
+if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_user_data='granted';u.ad_personalization='granted';}}
+else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
+for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
+</script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
+<!-- TMX-ANALYTICS END -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tachograph IMS fault 81: missing motion signal | TAGRA</title>
+<meta content="VDO DTCO 1381 IMS fault 81: the additional, independent motion signal is missing or not available. The tachograph itself does not have to be the cause." name="description"/>
+<link href="https://tagra.app/articles/tachograph-error-81-ims-fault/" rel="canonical"/>
+
+<meta content="Tachograph IMS fault 81: missing motion signal | TAGRA" property="og:title"/><meta content="VDO DTCO 1381 IMS fault 81: the additional, independent motion signal is missing or not available. The tachograph itself does not have to be the cause." property="og:description"/>
+<meta content="https://tagra.app/assets/img/hero-poster.jpg" property="og:image"/>
+<meta content="https://tagra.app/articles/tachograph-error-81-ims-fault/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    a{color:var(--blue-mid);text-decoration:none;}
+    a:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:.18em;}
+    p+p{margin-top:14px;}
+    ul,ol{padding-left:22px;}
+    li{margin:6px 0;line-height:1.65;}
+    li::marker{color:var(--blue-mid);}
+    strong{font-weight:700;color:var(--text-strong);}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+.nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+    .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
+    .nav-links a:hover{background:var(--bg-apple);color:var(--blue-mid);}
+    .nav-links .nav-cta a{background:var(--green-cta);color:#fff!important;border-radius:99px;padding:8px 18px;font-weight:600;}
+    .nav-links .nav-cta a:hover{background:var(--green-brand);text-decoration:none;}
+    .nav-lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;}
+    .nav-lang a{padding:5px 8px;border-radius:6px;color:var(--text2);text-decoration:none;transition:background .15s;}
+    .nav-lang a:hover,.nav-lang a.active{background:var(--bg-apple);color:var(--blue-mid);}
+    .nav-lang span{color:var(--border);}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+    .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;}
+    @media(max-width:900px){.nav-links{display:none;}.nav-toggle{display:block;}.nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:2px;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px 20px;}}
+    .art-hero{background:linear-gradient(180deg,var(--bg-apple) 0%,#fff 100%);padding:calc(var(--nav-h,64px) + 28px) 0 44px;}
+    .art-wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+    .breadcrumb{font-size:14px;color:var(--text2);margin-bottom:18px;}
+    .breadcrumb a{color:var(--text2);text-decoration:none;}
+    .breadcrumb a:hover{color:var(--blue-mid);}
+    .breadcrumb span{margin:0 5px;color:var(--border);}
+    .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-brand);margin-bottom:10px;}
+    .art-title{font-size:38px;line-height:1.15;font-weight:800;margin-bottom:16px;letter-spacing:-.02em;padding-bottom:0.08em;color:var(--blue-dark);}
+    .art-title .grad{background:var(--heading-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+    @media(max-width:700px){.art-title{font-size:26px;}}
+    .art-meta{font-size:15px;color:var(--text2);padding-bottom:24px;border-bottom:1px solid var(--border);display:flex;gap:20px;flex-wrap:wrap;}
+    .art-body{padding:44px 0 60px;}
+    .art-body h2 {
+      font-size: 36px; font-weight: 800;
+      line-height: 1.1; letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--blue-mid, #134a8e);
+      background: var(--heading-gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block; max-width: 100%; margin-bottom: 14px;
+      padding: 0.12em 0.15em 0.08em 0;
+    }
+    .art-body h3{font-size:20px;font-weight:700;color:var(--text-strong);margin:28px 0 10px;}
+    .art-body p{margin-bottom:18px;}
+    .art-body ul,.art-body ol{margin-bottom:20px;}
+    /* CALLOUT */
+    .callout--blue{background:var(--bg-apple);border-left:4px solid var(--blue-mid);}
+    .callout-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--blue-mid);margin-bottom:8px;}
+    .callout--green .callout-title{color:var(--green-brand);}
+    /* FAQ */
+    .faq-item{border-top:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:1px solid var(--border);}
+    .faq-item summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;line-height:1.4;padding-right:32px;position:relative;color:var(--text-strong);}
+    .faq-item summary::-webkit-details-marker{display:none;}
+    .faq-item summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:26px;font-weight:300;color:var(--green-cta);}
+    .faq-item[open] summary::after{content:"−";}
+    .faq-answer p+p{margin-top:10px;}
+    /* RELATED */
+    .related{border-top:1px solid var(--border);padding-top:36px;margin-top:36px;}
+    .related-title{font-size:20px;font-weight:800;color:var(--text-strong);margin-bottom:18px;}
+    .related-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+    @media(max-width:820px){.related-grid{grid-template-columns:1fr;}}
+    .related-card{display:block;padding:20px;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none!important;transition:border-color .15s,transform .15s;}
+    .related-card:hover{border-color:var(--blue-mid);transform:translateY(-2px);}
+    .related-card-eye{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue-mid);margin-bottom:6px;}
+    .related-card-title{font-size:16px;font-weight:700;color:var(--text-strong);line-height:1.4;}
+    /* ALSO DISPLAYED AS */
+    .lang-list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;}
+    @media(max-width:580px){.lang-list{grid-template-columns:1fr;}}
+    .lang-list li{margin:0;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;font-size:15px;}
+    .lang-list li span{color:var(--text2);font-size:13px;}
+  </style>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "IMS fault 81 — independent motion signal missing", "description": "VDO DTCO 1381 IMS fault 81: the additional, independent motion signal is missing or not available. The tachograph itself does not have to be the cause.", "image": "https://tagra.app/assets/img/hero-poster.jpg", "author": {"@type": "Organization", "@id": "https://tagra.app/#organization", "name": "Truck Data Technology, s.r.o.", "url": "https://www.tdt.cz"}, "publisher": {"@type": "Organization", "@id": "https://tagra.app/#organization", "name": "Truck Data Technology, s.r.o.", "logo": {"@type": "ImageObject", "url": "https://tagra.app/assets/img/logo-light.svg"}}, "datePublished": "2026-12-22T09:00:00+01:00", "dateModified": "2026-12-22T09:00:00+01:00", "inLanguage": "en", "mainEntityOfPage": "https://tagra.app/articles/tachograph-error-81-ims-fault/", "articleSection": "Driver knowledge base", "wordCount": 1080}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TAGRA", "item": "https://tagra.app/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://tagra.app/articles/"}, {"@type": "ListItem", "position": 3, "name": "Error 81", "item": "https://tagra.app/articles/tachograph-error-81-ims-fault/"}]}</script><noscript><style>.anim-up,.fly-left,.fly-right{opacity:1!important;transform:none!important}</style></noscript><script data-tr="1" defer="" src="/assets/js/mobile-bridge.js?v=20261201a"></script>
+<link href="https://tagra.app/articles/tachograph-error-81-ims-fault/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/ratgeber/tachograph-fehler-81-ims-stoerung/" hreflang="de" rel="alternate"/><link href="https://tagra.app/fr/articles/tachygraphe-erreur-81-anomalie-second-signal-ims/" hreflang="fr" rel="alternate"/><link href="https://tagra.app/it/articoli/tachigrafo-errore-81-ims-guasto-o-mancante/" hreflang="it" rel="alternate"/><link href="https://tagra.app/articles/tachograph-error-81-ims-fault/" hreflang="x-default" rel="alternate"/></head>
+<body class="art-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div aria-hidden="true" id="scroll-progress"></div>
+<nav aria-label="Main navigation" class="site-nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="TAGRA – Home" class="nav-logo" href="/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="/fleet/">For companies</a></li>
+<li><a href="/driver/">For drivers</a></li>
+<li><a href="/enforcement/">Enforcement</a></li>
+<li><a aria-current="page" href="/articles/">Articles</a></li><li><a href="/manuals/">Manuals</a></li>
+<li><a href="/faq/">FAQ</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – buy licences and devices" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/">Shop</a></li>
+<li class="nav-cta-li"><a class="nav-cta" href="/try/?audience=driver&amp;src=error-81">Try 30 days free</a></li>
+</ul>
+<details class="nav-lang">
+<summary aria-label="Language: EN">EN</summary>
+<div class="nav-lang-menu" role="menu"><a aria-current="page" class="active" href="/articles/tachograph-error-81-ims-fault/" hreflang="en">English</a><a href="/de/ratgeber/tachograph-fehler-81-ims-stoerung/" hreflang="de">Deutsch</a><a href="/pl/" hreflang="pl">Polski</a><a href="/nl/" hreflang="nl">Nederlands</a><a href="/fr/articles/tachygraphe-erreur-81-anomalie-second-signal-ims/" hreflang="fr">Français</a><a href="/it/articoli/tachigrafo-errore-81-ims-guasto-o-mancante/" hreflang="it">Italiano</a><a href="/es/" hreflang="es">Español</a><a href="/hu/" hreflang="hu">Magyar</a><a href="/ro/" hreflang="ro">Română</a><a href="/el/" hreflang="el">Ελληνικά</a><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></div>
+</details>
+<a class="nav-cta-mobile" href="/try/?audience=driver&amp;src=error-81">Try free</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="nav-mobile-toggle" id="nav-toggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<header class="art-hero">
+<div class="art-wrap">
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">TAGRA</a><span>›</span><a href="/articles/">Articles</a><span>›</span><span>Error 81</span></nav>
+<div class="eyebrow anim-up">Error code · VDO DTCO</div>
+<h1 class="art-title"><span class="grad">IMS fault 81 — independent motion signal missing</span></h1>
+<div class="art-meta"><span>Truck Data Technology</span><span>Updated December 2026</span><span>3 min read</span></div>
+<p class="hero-lede anim-up">In the VDO DTCO 1381 fault code list, code 81 is an IMS fault: the additional, independent motion signal is missing or not available. The list notes that the tachograph itself does not have to be the cause.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">Missing</div><div class="big">Independent motion signal</div><p>The additional, independent motion signal (IMS).</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Possible cause</div><div class="big">CAN bus</div><p>A fault in the CAN bus medium, according to the list.</p></div><div class="hero-card"><div class="eyebrow">If the cause remains</div><div class="big">Every hour</div><p>The message is displayed every hour until the cause is removed.</p></div></div>
+</div>
+</header>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">What it means</div><h2 class="h2-grad anim-up">What this code means</h2>
+<p>In the fault code list for the <strong>VDO DTCO 1381</strong>, code 81 (listed as <strong>081</strong>) is a fault message described as <strong>IMS fault</strong>: the <strong>additional, independent motion signal</strong> is <strong>missing or not available</strong>.</p>
+<p><a href="/articles/digital-tachograph-symbols/#error-codes">All tachograph symbols and error codes</a></p>
+<p>The list names a fault in the <strong>CAN bus medium</strong> as a possible cause and points out that the <strong>DTCO 1381 does not have to be the cause</strong> — one example given is a vehicle in an area without GPS reception. The message is displayed every hour until the cause is removed; it is not stored in the mass memory while the unit is in calibration mode.</p>
+<div class="callout callout--blue anim-up">
+<div class="callout-title">Don't confuse IMS fault 81 with motion sensor fault 21</div>
+<p style="margin:0">Code 81 concerns the additional, independent motion signal. <strong>Code 21</strong> in the same list is a communication error with the motion sensor itself — no real-time signal — see <a href="/articles/tachograph-error-21-motion-sensor-fault/">motion sensor fault 21</a>.</p>
+</div><div class="share-box anim-up">
+<h4>Send the code to your dispatcher or workshop</h4>
+<p>Share this fault code and article by email or WhatsApp.</p>
+<div class="share-btns">
+<a class="share-btn" href="mailto:?subject=IMS%20fault%2081%20%E2%80%94%20independent%20motion%20signal%20missing&amp;body=Hi%2C%20my%20tachograph%20is%20showing%20this%20message%3A%20IMS%20fault%2081%20%E2%80%94%20independent%20motion%20signal%20missing.%20Here%20are%20the%20details%20and%20what%20to%20do%3A%20https%3A%2F%2Ftagra.app%2Farticles%2Ftachograph-error-81-ims-fault%2F%3Fsrc%3Dshare-81">✉ Send by email</a>
+<a class="share-btn" href="https://wa.me/?text=Hi%2C%20my%20tachograph%20is%20showing%20this%20message%3A%20IMS%20fault%2081%20%E2%80%94%20independent%20motion%20signal%20missing.%20Here%20are%20the%20details%20and%20what%20to%20do%3A%20https%3A%2F%2Ftagra.app%2Farticles%2Ftachograph-error-81-ims-fault%2F%3Fsrc%3Dshare-81" rel="noopener" target="_blank">💬 Send via WhatsApp</a>
+</div>
+</div>
+<div class="cta-box cc-top br-box br-top" data-br-box="err-top" data-bridge-v="2" data-cc="error-81" data-src="error-81">
+<div class="br-eyebrow">For drivers</div>
+<h3>Warning explained. Now check what your driver card recorded.</h3>
+<p>TAGRA TRUCKER reads and analyses the data on your driver card on a Windows PC: driving and rest times and possible infringements. It does not repair tachograph faults.</p>
+<p class="br-price">€49&nbsp;excl.&nbsp;VAT · first licence year included, then €19/year</p>
+<p class="br-perk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="10" rx="2" width="13" x="3" y="7"></rect><path d="M16 10h3a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-3"></path><path d="M7 11h5M7 13.5h3"></path></svg><span>Free USB driver card reader included · free delivery across the EU</span></p>
+<p class="br-ai"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg><span>New: built-in AI assistant – ask in your own words about driving and rest times or tachograph rules.</span></p>
+<a class="cta-btn br-buy" data-bridge="err-top" data-cta="buy" href="https://shop.tagra.app/tagra-trucker/" rel="noopener">Get TRUCKER + free card reader</a>
+<p class="br-t2" data-t2="1" style="margin:10px 0 0;font-size:14px;line-height:1.45">Driving as a two-driver crew? <a style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px" href="https://shop.tagra.app/tagra-trucker-2/" rel="noopener" data-cta="buy-t2">TAGRA&nbsp;TRUCKER&nbsp;2</a>: one licence for two drivers and 1 USB card reader, €89&nbsp;excl.&nbsp;VAT.</p>
+<a class="br-trial br-desk" data-bridge="err-top" data-cta="trial" href="/try/?audience=driver&amp;src=error-81-bridge">Or try it free for 30 days</a>
+<details class="br-mail">
+<summary data-bridge="err-top" data-cta="mail">On your phone? Email me the trial link for my PC</summary>
+<form action="/try/" class="cc-mail" data-err="Something went wrong. Please try again or use the" data-errlink="full form" data-ok="Done! Check your inbox and open the email on your PC to download TAGRA." data-sending="Sending…" data-try="/try/?audience=driver&amp;src=error-81-mail" method="POST">
+<input name="form-name" type="hidden" value="tagra-trial"/>
+<input name="audience" type="hidden" value="driver"/>
+<input name="language" type="hidden" value="en"/>
+<input class="cc-src" name="source_url" type="hidden" value=""/>
+<p class="cc-hp" hidden=""><input autocomplete="off" name="bot-field" tabindex="-1"/></p>
+<input aria-label="First name" autocomplete="given-name" minlength="2" name="name" placeholder="First name" required="" type="text"/>
+<input aria-label="Email" autocomplete="email" inputmode="email" name="email" placeholder="Email" required="" type="email"/>
+<label class="cc-gdpr"><input name="gdpr_consent" required="" type="checkbox" value="yes"/> <span>I agree to the processing of my personal data for the purpose of contacting me about TAGRA. Details in the <a href="/privacy/" rel="noopener noreferrer" target="_blank">privacy policy</a>.</span></label>
+<button class="cta-btn cc-send" type="submit">Email me the link</button>
+<p aria-live="polite" class="cc-msg" role="status"></p>
+</form>
+</details>
+<blockquote class="br-review">“Great satisfaction and no problems during roadside checks.”<cite>Verified customer · Zboží.cz (Czech Republic) · translated from Czech</cite></blockquote>
+</div>
+</div></section><section class="band band--blue"><div class="container art-body"><div class="info-card anim-up">
+<span class="badge">What to do now</span>
+<h2 class="h2-grad anim-up" style="font-size:28px;">What to do now</h2>
+<p>The VDO DTCO 1381 fault code list recommends these checks for code 81:</p>
+<ol>
+<li><strong>Check the IMS function.</strong></li>
+<li><strong>Test the CAN bus medium</strong>, using a CAN analysis tool if needed.</li>
+<li><strong>Test the line</strong> between the DTCO 1381 and the vehicle CAN bus.</li>
+<li><strong>Check the power supply</strong> of the CAN subscriber (terminals 30, 15 and 31).</li>
+</ol>
+<p id="tagra-fleet-note">If the same fault keeps coming back in several vehicles, <a href="/fleet/">tachograph analysis software</a> shows it for the entire fleet in one place.</p>
+</div>
+<div class="cta-box br-box br-end" data-br-box="err-end" data-bridge-v="2" data-src="error-81">
+<h3>Your tachograph logs faults — TAGRA reads them</h3>
+<p>TAGRA doesn't repair the CAN bus or the tachograph — that is a job for the workshop. But when the fault is recorded in your downloaded tachograph data, TAGRA finds it, evaluates it and documents it — useful at a roadside check to show what happened and when.</p>
+<p class="br-price">€49&nbsp;excl.&nbsp;VAT · first licence year included, then €19/year</p>
+<a class="cta-btn br-buy" data-bridge="err-end" data-cta="buy" href="https://shop.tagra.app/tagra-trucker/" rel="noopener">Get TRUCKER + free card reader</a>
+<p class="br-t2" data-t2="1" style="margin:10px 0 0;font-size:14px;line-height:1.45">Driving as a two-driver crew? <a style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px" href="https://shop.tagra.app/tagra-trucker-2/" rel="noopener" data-cta="buy-t2">TAGRA&nbsp;TRUCKER&nbsp;2</a>: one licence for two drivers and 1 USB card reader, €89&nbsp;excl.&nbsp;VAT.</p>
+<a class="br-trial" data-bridge="err-end" data-cta="trial" href="/try/?audience=driver&amp;src=error-81-bridge">Or try it free for 30 days</a>
+<a class="br-fleet" data-bridge="err-end" data-cta="fleet" href="/fleet/">Running a fleet? TAGRA for companies from €149&nbsp;excl.&nbsp;VAT</a> <p class="br-boss">Not the one who decides about software at your company? <a data-bridge="err-end" data-cta="boss" href="mailto:?subject=Tip%3A%20TAGRA%20for%20our%20tachograph%20data&amp;body=Hello%2C%20I%20came%20across%20TAGRA%20%E2%80%93%20a%20Windows%20program%20that%20downloads%20and%20analyses%20data%20from%20driver%20cards%20and%20tachographs%20across%20the%20whole%20fleet%20and%20flags%20infringements%20before%20a%20roadside%20check%20or%20an%20audit.%20There%E2%80%99s%20a%20free%2030-day%20trial%3A%20https%3A//tagra.app/fleet/%3Futm_source%3Dboss_tip%26utm_medium%3Demail%26utm_campaign%3Ddriver_article" rel="nofollow">Send a tip to your boss</a></p> </div>
+<div class="cta-box">
+<h3>Send this to your fleet manager</h3>
+<p>One tap — your dispatcher gets the cause, the fix and what it means for the fleet.</p>
+<p style="font-size:14px;color:rgba(255,255,255,.7);margin-top:2px;"><a href="mailto:?subject=Tachograph%20fault%2081%20%E2%80%93%20IMS%20fault&amp;body=Hi%2C%20my%20tachograph%20shows%20'IMS%20fault%2081'.%20What%20it%20means%20and%20what%20to%20do%3A%20https%3A%2F%2Ftagra.app%2Farticles%2Ftachograph-error-81-card-fault%2F%3Fsrc%3Dshare-81%20%E2%80%94%20Fix%20it%20for%20the%20whole%20fleet%3A%20https%3A%2F%2Ftagra.app%2Ffleet%2F%3Fsrc%3Dshare-81" style="color:#fff;text-decoration:underline;">Email</a> · <a href="https://wa.me/?text=Hi%2C%20my%20tachograph%20shows%20'IMS%20fault%2081'.%20What%20it%20means%20and%20what%20to%20do%3A%20https%3A%2F%2Ftagra.app%2Farticles%2Ftachograph-error-81-card-fault%2F%3Fsrc%3Dshare-81%20%E2%80%94%20Fix%20it%20for%20the%20whole%20fleet%3A%20https%3A%2F%2Ftagra.app%2Ffleet%2F%3Fsrc%3Dshare-81" style="color:#fff;text-decoration:underline;">WhatsApp</a></p>
+<!-- shop-cta:start --><p class="shop-cta-link" style="font-size:14px;margin:2px 0 0;color:rgba(255,255,255,.88);"><a data-cta="article_end" href="https://shop.tagra.app/tagra-software/" rel="noopener" style="color:#fff;text-decoration:underline;">Buy a licence in TAGRA Shop →</a></p><!-- shop-cta:end --></div></div></section><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Why it happens</div><h2 class="h2-grad anim-up">Why it happens</h2>
+<p>According to the fault code list:</p>
+<ul>
+<li>IMS fault 81 occurs when the <strong>additional, independent motion signal is missing or not available</strong>;</li>
+<li>a possible cause is a <strong>fault in the CAN bus medium</strong>.</li>
+</ul>
+<p>The list adds that the DTCO 1381 does not have to be the cause of the error — for example when the vehicle is in an area without GPS reception.</p></div></section><section class="band band--gray"><div class="container art-body"><div class="eyebrow anim-up">Driving on</div><h2 class="h2-grad anim-up">Can you keep driving?</h2>
+<p>Tell your company and have the cause checked by a workshop.</p>
+<p>If the tachograph is not recording correctly, treat it as malfunctioning. Under <strong>Article 37 of Regulation (EU) No 165/2014</strong>, the transport undertaking must have it repaired by an approved fitter or workshop as soon as circumstances permit — en route if the vehicle cannot return to the company's premises within one week of the day of the breakdown or of the discovery of the defective operation. Until then, the driver writes down their name, driver card or driving licence number and signature, together with the periods no longer recorded or printed correctly, on the record sheet(s) or on a temporary sheet attached to the record sheet or kept with the driver card.</p></div></section><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Also searched as</div><h2 class="h2-grad anim-up">Also searched as</h2>
+<p>Drivers across Europe look up the same code in their own language. These are real search terms used for code 81:</p>
+<ul class="lang-list">
+<li>ims fault 81 <span>— English</span></li>
+<li>IMS Störung 81 <span>— German</span></li>
+<li>anomalie du second signal 81 <span>— French</span></li>
+<li>IMS guasto o mancante 81 <span>— Italian</span></li>
+</ul></div></section><section class="band band--gray"><div class="container art-body"><div class="eyebrow anim-up">Related codes</div><h2 class="h2-grad anim-up">Related codes</h2>
+<div class="related-grid">
+<a class="related-card anim-up" href="/articles/tachograph-error-80-motion-conflict/">
+<div class="related-card-eye">Error 80</div>
+<h3 class="related-card-title">Motion conflict 80 — tachograph error code 80</h3>
+</a>
+<a class="related-card anim-up" href="/articles/tachograph-error-21-motion-sensor-fault/">
+<div class="related-card-eye">Error 21</div>
+<h3 class="related-card-title">Motion sensor fault 21 — tachograph error code 21</h3>
+</a>
+<a class="related-card anim-up" href="/articles/digital-tachograph-symbols/">
+<div class="related-card-eye">Full reference</div>
+<h3 class="related-card-title">Tachograph symbols &amp; error codes: a driver's guide</h3>
+</a>
+</div></div></section><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Questions &amp; answers</div><h2 class="h2-grad anim-up">Frequently asked questions</h2>
+<details class="faq-item"><summary>What does IMS fault 81 mean on a VDO tachograph?</summary>
+<div class="faq-answer"><p>In the VDO DTCO 1381 fault code list, code 81 (081) is a fault message: the additional, independent motion signal (IMS) is missing or not available.</p></div>
+</details>
+<details class="faq-item"><summary>Is the tachograph broken when it shows IMS fault 81?</summary>
+<div class="faq-answer"><p>Not necessarily. The fault code list says the DTCO 1381 does not have to be the cause of the error — one example given is a vehicle in an area without GPS reception. A possible cause is a fault in the CAN bus medium.</p></div>
+</details>
+<details class="faq-item"><summary>Why does the IMS fault 81 message come back every hour?</summary>
+<div class="faq-answer"><p>According to the fault code list, the message is displayed every hour until the cause is removed.</p></div>
+</details>
+<details class="faq-item"><summary>Can I keep driving with IMS fault 81?</summary>
+<div class="faq-answer"><p>Tell your company and have the cause checked by a workshop. If the tachograph is not recording correctly, Article 37 of Regulation (EU) No 165/2014 applies: the transport undertaking has to have it repaired as soon as circumstances permit, and until then the driver writes down their name, driver card or driving licence number and signature, together with the periods no longer recorded or printed correctly, on a record sheet or a temporary sheet.</p></div>
+</details>
+</div></section></main>
+<footer class="site-footer" role="contentinfo">
+<div class="footer-inner">
+<div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<p class="footer-desc">Professional tachograph analysis software. Driver card download, digital tachograph analysis, EU drivers' hours and HGV Working Time Directive. Developed by Truck Data Technology, s.r.o.</p>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Product</h2>
+<ul>
+<li><a href="/fleet/">For fleet operators</a></li>
+<li><a href="/driver/">For professional drivers</a></li>
+<li><a href="/enforcement/">For enforcement</a></li>
+<li><a href="/how-it-works/">How it works</a></li>
+<li><a href="/for-whom/">For whom</a></li>
+<li><a href="/faq/">FAQ</a></li>
+<li><a href="/pricing/">Full price list</a></li>
+<li><a href="https://shop.tagra.app/" hreflang="en">TAGRA Shop</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Resources</h2>
+<ul>
+<li><a href="/articles/">Articles</a></li><li><a href="/manuals/">Manuals</a></li>
+<li><a href="/articles/digital-tachograph-symbols/">Tachograph symbols</a></li>
+<li><a href="/integrations/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/integrations/teltonika-tachosync/">Teltonika TachoSync</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h2 class="footer-col-title">Company</h2>
+<ul>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
+<li><a aria-current="page" class="active" href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/pl/" hreflang="pl">Polski</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/it/" hreflang="it">Italiano</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/el/" hreflang="el">Ελληνικά</a></li><li><a href="/hu/" hreflang="hu">Magyar</a></li><li><a href="/ro/" hreflang="ro">Română</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></li></ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Truck Data Technology, s.r.o. All rights reserved.</span>
+<span><a href="/contact/">Contact</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/legal-notice/">Legal notice</a></span>
+</div>
+</footer>
+<div aria-label="TAGRA TRUCKER" class="br-bar" data-bridge-v="2" data-src="error-81" id="brBar" role="complementary">
+<div class="br-bar-inner">
+<span class="br-bar-text">TRUCKER for Windows + free card reader · €49</span>
+<a class="br-bar-btn" data-bridge="sticky" data-cta="buy" href="https://shop.tagra.app/tagra-trucker/" rel="noopener" data-nocart="1">View offer</a>
+<button aria-label="Close" class="br-bar-x" type="button">×</button>
+</div>
+</div>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+/* INTERSECTION OBSERVER – ANIMATIONS */
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { io.observe(el); });
+} else {
+  document.querySelectorAll('.anim-up, .fly-left, .fly-right').forEach(function(el) { el.classList.add('on'); });
+}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does IMS fault 81 mean on a VDO tachograph?","acceptedAnswer":{"@type":"Answer","text":"In the VDO DTCO 1381 fault code list, code 81 (081) is a fault message: the additional, independent motion signal (IMS) is missing or not available."}},{"@type":"Question","name":"Is the tachograph broken when it shows IMS fault 81?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. The fault code list says the DTCO 1381 does not have to be the cause of the error — one example given is a vehicle in an area without GPS reception. A possible cause is a fault in the CAN bus medium."}},{"@type":"Question","name":"Why does the IMS fault 81 message come back every hour?","acceptedAnswer":{"@type":"Answer","text":"According to the fault code list, the message is displayed every hour until the cause is removed."}},{"@type":"Question","name":"Can I keep driving with IMS fault 81?","acceptedAnswer":{"@type":"Answer","text":"Tell your company and have the cause checked by a workshop. If the tachograph is not recording correctly, Article 37 of Regulation (EU) No 165/2014 applies: the transport undertaking has to have it repaired as soon as circumstances permit, and until then the driver writes down their name, driver card or driving licence number and signature, together with the periods no longer recorded or printed correctly, on a record sheet or a temporary sheet."}}]}</script>
+</body>
+</html>
