@@ -25,6 +25,8 @@
  *    middle of the screen (not under the fixed header).
  * 11. (30. 11. 2026, #485) Select `vehicles` (jen fleet; jinak disabled) a skryté
  *    `product` (trucker/company/control z audience, ?product= má přednost).
+ * 13. (21. 12. 2026) Volba enforcement (kontrolní orgán) je vidět jen při příchodu
+ *    ze stránky pro kontrolní orgány (?audience=enforcement nebo referrer /enforcement/).
  * 12. (15. 12. 2026) Links to #trialForm ("Start the free trial" in the two-paths
  *    section) scroll to the form that is really visible: on mobile the full
  *    form is hidden (.tms-on), so they go to the short #mobileSend box.
@@ -69,6 +71,22 @@
   if (audience) {
     const radio = document.querySelector('input[name="audience"][value="' + audience + '"]');
     if (radio) radio.checked = true;
+  }
+
+  // ─── 1a. (21. 12. 2026) „Kontrolní orgán“ jen pro příchozí ze stránek pro kontrolní orgány ───
+  // V obecném formuláři si tuto volbu od 7/2026 zvolilo 8 zájemců a ani jeden nebyl z úřadu:
+  // dopravci si ji vykládají jako „kontrolu svých řidičů“ (případ Bardoul FR → licence Control).
+  // Volbu proto ukážeme jen tomu, kdo přišel z /enforcement/ nebo s ?audience=enforcement
+  // (odkazy z lokalizovaných stránek pro kontrolní orgány). Ostatním ji skryjeme a vypneme
+  // (vypnuté pole formulář neodešle).
+  if (audience !== 'enforcement') {
+    const enf = document.querySelector('input[name="audience"][value="enforcement"]');
+    if (enf) {
+      enf.checked = false;
+      enf.disabled = true;
+      const opt = enf.closest('label');
+      if (opt) { opt.hidden = true; opt.style.display = 'none'; }
+    }
   }
 
   // ─── 1b. Company field — hidden for drivers (they don't have one) ───
