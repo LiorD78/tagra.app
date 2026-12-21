@@ -2505,10 +2505,10 @@ html, body { overflow-x: hidden; max-width: 100vw; }
   color: #fff;
 }
 
-/* header contact photo: Ivan vystupuje z kruhu, průhledné pozadí, hlava neuseknutá (21. 12. 2026) */
-.nav-contact .nav-contact__ph{position:relative;width:48px;height:48px;flex:0 0 48px;align-self:flex-end;margin:0 0 6px;border:0;border-radius:50%;box-shadow:0 4px 12px rgba(11,44,74,.18);background:linear-gradient(180deg,#e6f0f9 0%,#c6dcf0 100%);overflow:visible}
-.nav-contact .nav-contact__ph::after{content:"";position:absolute;left:50%;bottom:0;width:62px;height:58px;transform:translateX(-50%);background:url(/assets/img/team/ivan-szabo-busta.webp) center bottom/contain no-repeat;-webkit-mask:radial-gradient(circle 24px at 50% calc(100% - 24px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 24px) no-repeat;mask:radial-gradient(circle 24px at 50% calc(100% - 24px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 24px) no-repeat;pointer-events:none}
-@media (max-width:1280px){.nav-contact .nav-contact__ph{width:40px;height:40px;flex-basis:40px;margin-bottom:8px}.nav-contact .nav-contact__ph::after{width:52px;height:48px;-webkit-mask:radial-gradient(circle 20px at 50% calc(100% - 20px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 20px) no-repeat;mask:radial-gradient(circle 20px at 50% calc(100% - 20px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 20px) no-repeat}}
+/* header contact photo: původní fotka a velikost kruhu, hlava jen přesahuje horní okraj kruhu (21. 12. 2026) */
+.nav-contact .nav-contact__ph{position:relative;background:#fff;overflow:visible}
+.nav-contact .nav-contact__ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:109.06%;background:url(/assets/img/team/ivan-szabo-vyrez.webp) center bottom/100% auto no-repeat;-webkit-mask:radial-gradient(circle 24px at 50% calc(100% - 24px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 24px) no-repeat;mask:radial-gradient(circle 24px at 50% calc(100% - 24px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 24px) no-repeat;pointer-events:none}
+@media (max-width:1280px){.nav-contact .nav-contact__ph::after{-webkit-mask:radial-gradient(circle 19px at 50% calc(100% - 19px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 19px) no-repeat;mask:radial-gradient(circle 19px at 50% calc(100% - 19px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 19px) no-repeat}}
 /* TAGRA version selector v1.0 (7. 11. 2026) – tagra.app /fleet/ + /driver/ in all languages.
    Markup: tools/tagra-selector.mjs · behaviour: assets/js/tagra-selector.js · prices: assets/js/tagra-prices.js
    Same look as the shop.tagra.app version switcher (shop.css v6.1) and fleet calculator summary. */
