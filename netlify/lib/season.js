@@ -19,7 +19,7 @@ const MEAN = [
 ];
 const RAD = Math.PI / 180;
 
-function seasonStart(year, k) {
+function seasonInstant(year, k) {
   const Y = (year - 2000) / 1000, a = MEAN[k];
   const jde0 = a[0] + a[1] * Y + a[2] * Y * Y + a[3] * Y ** 3 + a[4] * Y ** 4;
   const T = (jde0 - 2451545.0) / 36525;
@@ -28,6 +28,19 @@ function seasonStart(year, k) {
   let S = 0;
   for (const [A, B, C] of TERMS) S += A * Math.cos((B + C * T) * RAD);
   return ((jde0 + (0.00001 * S) / dl) - 2440587.5) * 86400000 - 69000;
+}
+
+// 21. 12. 2026 (Libor: „Dneska už začíná zima“): období se přepíná na začátku DNE rovnodennosti / slunovratu
+// (půlnoc Europe/Prague), ne až v přesném astronomickém okamžiku (např. 21. 12. 2026 21:50).
+function pragueDayStart(ms) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  const offset = asUtc - Math.floor(ms / 1000) * 1000; // posun Prahy proti UTC v tom okamžiku
+  return Date.UTC(+parts.year, +parts.month - 1, +parts.day) - offset;
+}
+
+function seasonStart(year, k) {
+  return pragueDayStart(seasonInstant(year, k));
 }
 
 function seasonAt(t = Date.now()) {
