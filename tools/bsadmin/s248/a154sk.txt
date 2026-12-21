@@ -1,0 +1,1484 @@
+<!--EXPERTMODE-->
+<!-- v2 (21. 12. 2026, bal. 2026-12-21-02): doplneno oznameni OZNMVv26_1 (par. 85n ods. 9), XLSX vs PDF, stav tachometra pri ukonceni, tovary a sluzby, zdroj FS SR. v1 (6. 12. 2026, bal. 2026-12-06-199 A): novy clanek Kniha jazd 2026 (SK). Meta description resi JS patch (novinky nemaji vlastni pole, BSSHOP ukol 157804). -->
+<meta charset="utf-8">
+<!-- ============================================ -->
+<!-- META TAGY -->
+<!-- ============================================ -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie | TRUCKMALL">
+<meta property="og:description" content="Kniha jázd 2026: kto ju musí viesť, čo musí obsahovať podľa § 85n, 50 % alebo 100 % odpočet DPH, papier, Excel či aplikácia a vzor v Exceli zadarmo.">
+<meta property="og:url" content="https://www.truckmall.sk/kniha-jazd-2026-kto-ju-musi-viest-co-obsahuje-a-vzor-na-stiahnutie-a154/">
+<meta property="og:site_name" content="TRUCKMALL.sk">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:image" content="https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-og.jpg">
+<meta property="og:image:secure_url" content="https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie">
+<meta name="twitter:description" content="Kniha jázd 2026: kto ju musí viesť, čo musí obsahovať podľa § 85n, 50 % alebo 100 % odpočet DPH, papier, Excel či aplikácia a vzor v Exceli zadarmo.">
+<meta name="twitter:image" content="https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-og.jpg">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Truck Data Technology, s.r.o.">
+<meta name="theme-color" content="#5C820F">
+
+<style>
+/* SHOPTET & BSSHOP FORCE OVERFLOW – CSS pojistka pro BSSHOP full-bleed */
+dc-con, dc-con.dcContent, .dcContent, #ProductsMaster, #CategoryUserContent, .ProductsMasterView, .UserContentView, .p-detail-inner-content, .p-detail-inner, .p-detail-body, .p-detail, .p-tabs-content, .tab-content, .p-detail-description, #content .content-inner, #content { 
+    overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; 
+}
+:not(html):not(body):has(#tmx-art-wrap-kniha-jizd) { 
+    overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; 
+}
+
+/* ZÁKLADNÍ WRAPPER */
+#tmx-art-wrap-kniha-jizd.tmx-cat-wrap {
+    position: relative;
+    width: 100%;
+    background: transparent;
+    padding: 0;
+    overflow: visible !important;
+    clip-path: none !important;
+    contain: none !important;
+}
+
+/* SCROLL PROGRESS BAR */
+#tmx-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6E9B12, #1f5fa6);
+    z-index: 999999;
+    width: 0%;
+    transition: width 0.1s ease-out;
+    pointer-events: none;
+}
+#progress, .progress-bar, #progressbar { display: none !important; }
+
+#tmx-art-kniha-jizd {
+    --tmx-text: #1d1d1f;
+    --tmx-text2: #515154;
+    --tmx-strong: #0b0b0c;
+    --tmx-border: rgba(0,0,0,0.08);
+    --bg-page: #ffffff;
+    --bg-gray: #f5f5f7;
+    
+    --tmx-green-logo: #6E9B12;
+    --tmx-green-cta: #5C820F;
+    --tmx-blue-l: #0b2c4a;
+    --tmx-blue-m: #134a8e;
+    --tmx-blue-r: #1f5fa6;
+    
+    --tmx-bg-apple-light-solid: #eaf3f8;
+    --tmx-bg-apple-light-top: #f5f9fc;
+    --tmx-bg-apple-light-mid: #eaf3f8;
+    --tmx-bg-apple-light-bottom: #dcecf6;
+    --tmx-bg-apple-light-end: #eef5f9;
+    --bg-blue: var(--tmx-bg-apple-light-solid);
+    
+    --tmx-radius: 20px;
+    --tmx-maxw: 1180px;
+    --tmx-bs-h1-ls: 0px;
+}
+
+#tmx-art-kniha-jizd {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--tmx-text);
+    background: var(--bg-page);
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+#tmx-art-kniha-jizd *, #tmx-art-kniha-jizd *::before, #tmx-art-kniha-jizd *::after {
+    box-sizing: border-box;
+}
+
+/* TRUCKMALL BAND */
+#tmx-art-kniha-jizd .tmx-band {
+    position: relative;
+    width: 100vw !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    display: block;
+    padding: 80px 0;
+    background: var(--bg-page);
+}
+@media (max-width: 768px) {
+    #tmx-art-kniha-jizd .tmx-band { padding: 50px 0; }
+}
+
+#tmx-art-kniha-jizd .tmx-band--gray { background: var(--bg-gray); }
+#tmx-art-kniha-jizd .tmx-band--blue { background: var(--bg-blue); }
+#tmx-art-kniha-jizd .tmx-band--hero {
+    background: linear-gradient(180deg, var(--bg-blue) 0%, #ffffff 100%);
+    padding-top: 60px;
+    padding-bottom: 60px;
+    text-align: center;
+}
+
+#tmx-art-kniha-jizd .container {
+    position: relative;
+    width: 100%;
+    max-width: var(--tmx-maxw);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    z-index: 1;
+}
+
+/* TYPOGRAFIE */
+#tmx-art-kniha-jizd p, #tmx-art-kniha-jizd li { margin: 0; font-size: 17px !important; line-height: 1.6 !important; }
+#tmx-art-kniha-jizd p + p { margin-top: 12px; }
+#tmx-art-kniha-jizd ul, #tmx-art-kniha-jizd ol { padding-left: 22px; margin: 16px 0; }
+#tmx-art-kniha-jizd li { margin: 8px 0; }
+#tmx-art-kniha-jizd li::marker { color: var(--tmx-blue-m); }
+#tmx-art-kniha-jizd strong { font-weight: 700; color: var(--tmx-strong); }
+
+#tmx-art-kniha-jizd h2 {
+    font-size: 36px !important; 
+    line-height: 1.06 !important; 
+    letter-spacing: var(--tmx-bs-h1-ls);
+    margin: 0 0 12px; 
+    font-weight: 800; 
+    text-transform: uppercase;
+    color: var(--tmx-blue-m); 
+    display: inline-block; 
+    max-width: 100%;
+    padding: 0.12em 0.15em 0.08em 0;
+}
+#tmx-art-kniha-jizd h2::after { content: none !important; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    #tmx-art-kniha-jizd h2 {
+        background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+}
+@media (max-width: 768px) {
+    #tmx-art-kniha-jizd h2:not(.hero-h2) { font-size: 30px !important; }
+}
+
+#tmx-art-kniha-jizd h2.hero-h2 {
+    font-size: 64px !important; 
+    line-height: 1.1 !important; 
+    letter-spacing: var(--tmx-bs-h1-ls) !important;
+    font-weight: 800 !important;
+    background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%);
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    background-clip: text;
+    padding: 0.12em 0.15em 0.08em 0;
+}
+@media (max-width: 768px) {
+    #tmx-art-kniha-jizd h2.hero-h2 { font-size: 42px !important; }
+}
+
+#tmx-art-kniha-jizd h3 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    margin: 32px 0 12px;
+    font-weight: 800;
+    color: var(--tmx-strong);
+}
+
+#tmx-art-kniha-jizd .eyebrow {
+    font-size: 16px !important;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tmx-green-logo);
+    margin-bottom: 12px;
+    display: block;
+}
+
+#tmx-art-kniha-jizd a {
+    color: var(--tmx-green-logo);
+    font-weight: 400;
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+#tmx-art-kniha-jizd a:hover, #tmx-art-kniha-jizd a:focus {
+    color: var(--tmx-green-cta);
+    text-decoration: underline;
+}
+
+/* BTN-CTA + DUAL BUTTONS */
+#tmx-art-kniha-jizd .btn-cta {
+    background: var(--tmx-green-cta);
+    color: #ffffff !important;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 98px;
+    font-size: 18px !important;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none !important;
+    transition: background 0.2s, transform 0.15s;
+}
+#tmx-art-kniha-jizd .btn-cta:hover {
+    background: var(--tmx-green-logo);
+    color: #ffffff !important;
+    transform: scale(1.02);
+}
+#tmx-art-kniha-jizd .btn-cta--outline {
+    background: #ffffff;
+    color: var(--tmx-green-cta) !important;
+    border: 2px solid var(--tmx-green-cta);
+    padding: 12px 28px;
+}
+#tmx-art-kniha-jizd .btn-cta--outline:hover {
+    background: var(--tmx-green-logo);
+    color: #ffffff !important;
+    border-color: var(--tmx-green-logo);
+}
+#tmx-art-kniha-jizd .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+/* BENTO GRID */
+#tmx-art-kniha-jizd .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+    margin-top: 40px;
+}
+#tmx-art-kniha-jizd .bc {
+    background: #ffffff;
+    border-radius: var(--tmx-radius);
+    padding: 32px;
+    border: 1px solid var(--tmx-border);
+    position: relative;
+    overflow: hidden;
+}
+#tmx-art-kniha-jizd .bc.s4 { grid-column: span 4; }
+#tmx-art-kniha-jizd .bc.s6 { grid-column: span 6; }
+#tmx-art-kniha-jizd .bc.s12 { grid-column: span 12; }
+#tmx-art-kniha-jizd .bc.bluefill { background: var(--bg-blue); border-color: rgba(31,95,166,.1); }
+#tmx-art-kniha-jizd .bc.greenfill { background: #f0f6e4; border-color: rgba(110,155,18,.2); }
+@media (max-width: 900px) {
+    #tmx-art-kniha-jizd .bento { grid-template-columns: 1fr; }
+    #tmx-art-kniha-jizd .bc { grid-column: span 1 !important; }
+}
+
+/* HERO BENTO - 3 metriky pod hero-h2 */
+#tmx-art-kniha-jizd .bento--hero {
+    margin: 32px auto 24px;
+    max-width: 1080px;
+    text-align: left;
+}
+
+#tmx-art-kniha-jizd .bc-title {
+    font-size: 28px !important;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--tmx-strong);
+    margin-bottom: 8px;
+}
+#tmx-art-kniha-jizd .bc-text {
+    font-size: 16px !important;
+    line-height: 1.5;
+    color: var(--tmx-text2);
+}
+#tmx-art-kniha-jizd .bignum {
+    font-size: 110px !important;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(19,74,142,0.06);
+    position: absolute;
+    bottom: -16px;
+    right: 16px;
+    pointer-events: none;
+}
+
+/* VIDEO FRAMES */
+#tmx-art-kniha-jizd .video-shorts { display: block; }
+#tmx-art-kniha-jizd .video-landscape { display: none; }
+@media (min-width: 600px) { 
+    #tmx-art-kniha-jizd .video-shorts { display: none; } 
+    #tmx-art-kniha-jizd .video-landscape { display: block; } 
+}
+#tmx-art-kniha-jizd .tmx-video-frame { 
+    position: relative; 
+    width: 100%; 
+    border-radius: var(--tmx-radius); 
+    overflow: hidden; 
+    border: 0 !important; 
+    box-shadow: 0 18px 46px rgba(0,0,0,.10); 
+    background: #000 !important;
+    -webkit-mask-image: -webkit-radial-gradient(#fff, #000);
+}
+#tmx-art-kniha-jizd .tmx-video-frame--shorts { aspect-ratio: 9/16; max-width: 480px; margin: 0; }
+@media (max-width: 720px) {
+    #tmx-art-kniha-jizd .tmx-video-frame--shorts { margin: 0 auto; box-shadow: none; background: transparent !important; }
+    #tmx-art-kniha-jizd .tmx-video-frame--shorts iframe { top: 0; left: 0; width: 100%; height: 100%; }
+}
+#tmx-art-kniha-jizd .tmx-video-frame--landscape { aspect-ratio: 16/9; }
+#tmx-art-kniha-jizd .tmx-video-frame iframe { 
+    position: absolute; 
+    top: -1px; 
+    left: -1px; 
+    width: calc(100% + 2px); 
+    height: calc(100% + 2px); 
+    display: block; 
+    border: 0 !important; 
+}
+
+/* WARNING BOX */
+#tmx-art-kniha-jizd .warning-box {
+    position: relative;
+    display: block !important;
+    width: 100% !important;
+    background: linear-gradient(180deg, #f0f6e4 0%, #ffffff 100%);
+    border: 2px solid var(--tmx-green-logo);
+    padding: 30px 24px 24px;
+    border-radius: var(--tmx-radius);
+    margin: 40px 0 0;
+    box-shadow: 0 10px 26px rgba(110, 155, 18, 0.08);
+}
+#tmx-art-kniha-jizd .warning-badge {
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--tmx-green-logo);
+    color: #fff;
+    font-size: 15px !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: 0 6px 14px rgba(110, 155, 18, 0.22);
+}
+#tmx-art-kniha-jizd .warning-box .note-main {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    font-size: 26px !important;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 10px 0 12px !important;
+    color: var(--tmx-strong) !important;
+    display: block;
+}
+#tmx-art-kniha-jizd .warning-box p {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+    color: var(--tmx-text2) !important;
+    margin: 0 0 12px;
+    display: block;
+}
+
+/* INFO CARD modrá */
+#tmx-art-kniha-jizd .info-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 28px 24px 24px;
+    background: linear-gradient(180deg, var(--bg-blue) 0%, #ffffff 100%);
+    border: 2px solid var(--tmx-blue-m);
+    border-radius: var(--tmx-radius);
+    box-shadow: 0 10px 26px rgba(19,74,142,0.08);
+}
+#tmx-art-kniha-jizd .info-badge {
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--tmx-blue-m);
+    color: #fff;
+    font-size: 14px !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 14px rgba(19,74,142,0.22);
+}
+#tmx-art-kniha-jizd .info-title {
+    font-size: 22px !important;
+    font-weight: 800;
+    color: var(--tmx-strong);
+    line-height: 1.25;
+    margin: 8px 0 10px;
+    display: block;
+}
+#tmx-art-kniha-jizd .info-desc {
+    font-size: 17px !important;
+    line-height: 1.55;
+    color: var(--tmx-text2);
+    display: block;
+    margin: 0;
+}
+
+/* STEP CARDS - test */
+#tmx-art-kniha-jizd .tmx-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+}
+@media (max-width: 720px) { #tmx-art-kniha-jizd .tmx-steps { grid-template-columns: 1fr; } }
+#tmx-art-kniha-jizd .tmx-step {
+    background: #ffffff;
+    border: 1px solid var(--tmx-border);
+    border-radius: var(--tmx-radius);
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+#tmx-art-kniha-jizd .tmx-step .n {
+    font-size: 14px !important;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--tmx-green-cta) 0%, var(--tmx-green-logo) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+#tmx-art-kniha-jizd .tmx-step .t {
+    margin-top: 12px;
+    font-size: 20px !important;
+    line-height: 1.4;
+    color: var(--tmx-strong);
+    font-weight: 800;
+}
+#tmx-art-kniha-jizd .tmx-step .d {
+    margin-top: 10px;
+    color: var(--tmx-text2);
+    font-size: 16px !important;
+    line-height: 1.5;
+}
+
+/* TWO-COL CONTACT */
+#tmx-art-kniha-jizd .tmx-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+@media (min-width: 992px) {
+    #tmx-art-kniha-jizd .tmx-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 38px;
+    }
+}
+
+#tmx-art-kniha-jizd .tmx-callout {
+    border-radius: var(--tmx-radius);
+    background: #ffffff;
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.04);
+    border: 1px solid var(--tmx-border);
+}
+#tmx-art-kniha-jizd .tmx-callout--plain {
+    border: none;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* ZELENÝ EXPERT CALLOUT */
+#tmx-art-kniha-jizd .tmx-callout--green {
+    background: linear-gradient(90deg, #74A81A 0%, #6E9B12 55%, #638719 100%);
+    border-radius: var(--tmx-radius);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,.06);
+    border: none;
+}
+#tmx-art-kniha-jizd .tmx-callout--green h2 {
+    font-size: 36px !important;
+    line-height: 1.06 !important;
+    letter-spacing: var(--tmx-bs-h1-ls);
+    margin: 0 0 12px;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    color: #052037;
+    background: linear-gradient(90deg, #052037 0%, #0b2c4a 55%, #0e3a73 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.12em 0.15em 0.08em 0;
+}
+#tmx-art-kniha-jizd .tmx-callout--green h2::after { content: none !important; }
+#tmx-art-kniha-jizd .tmx-callout--green p,
+#tmx-art-kniha-jizd .tmx-callout--green li { color: #0b0b0c !important; }
+#tmx-art-kniha-jizd .tmx-callout--green a {
+    color: #052037 !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+#tmx-art-kniha-jizd .tmx-callout--green a:hover,
+#tmx-art-kniha-jizd .tmx-callout--green a:focus {
+    color: #052037 !important;
+    text-decoration: underline;
+    text-decoration-color: rgba(0,0,0,.35) !important;
+}
+
+/* DALŠÍ ČTENÍ */
+#tmx-art-kniha-jizd .related-featured {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    width: 100% !important;
+    margin-top: 34px;
+    padding: 30px 24px 24px;
+    text-decoration: none !important;
+    color: inherit !important;
+    background: linear-gradient(180deg, var(--bg-blue) 0%, #ffffff 100%);
+    border: 2px solid var(--tmx-blue-m);
+    border-radius: var(--tmx-radius);
+    box-shadow: 0 10px 26px rgba(19, 74, 142, 0.08);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+#tmx-art-kniha-jizd .related-featured:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(19, 74, 142, 0.15);
+}
+#tmx-art-kniha-jizd .related-badge {
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--tmx-blue-m);
+    color: #fff;
+    font-size: 15px !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: 0 6px 14px rgba(19, 74, 142, 0.22);
+}
+#tmx-art-kniha-jizd .related-featured-title {
+    color: var(--tmx-strong) !important;
+    font-size: 26px !important;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 10px 0 8px !important;
+    display: block;
+}
+#tmx-art-kniha-jizd .related-featured-text {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+    color: var(--tmx-text2) !important;
+    margin: 0 0 16px !important;
+    display: block;
+}
+#tmx-art-kniha-jizd .article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+#tmx-art-kniha-jizd .article-card {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    padding: 22px;
+    text-decoration: none !important;
+    color: inherit !important;
+    background: #ffffff;
+    border: 1.5px solid var(--tmx-border);
+    border-radius: var(--tmx-radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+#tmx-art-kniha-jizd .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    border-color: rgba(110, 155, 18, 0.45);
+}
+#tmx-art-kniha-jizd .article-eyebrow {
+    font-size: 14px !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--tmx-blue-m) !important;
+    margin-bottom: 10px;
+    display: block;
+    letter-spacing: 0.06em;
+}
+#tmx-art-kniha-jizd .article-title {
+    font-size: 18px !important;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--tmx-strong) !important;
+    margin-bottom: 10px;
+    display: block;
+}
+#tmx-art-kniha-jizd .article-meta {
+    font-size: 15px !important;
+    line-height: 1.5;
+    color: var(--tmx-text2) !important;
+    margin-bottom: 16px;
+    display: block;
+}
+#tmx-art-kniha-jizd .article-chip {
+    display: inline-flex !important; 
+    margin-top: auto; 
+    align-self: flex-start; 
+    font-size: 15px !important; 
+    font-weight: 700; 
+    color: var(--tmx-blue-l) !important; 
+    background: var(--bg-blue); 
+    padding: 8px 14px; 
+    border-radius: 999px; 
+    transition: background 0.2s;
+}
+#tmx-art-kniha-jizd .article-card:hover .article-chip, 
+#tmx-art-kniha-jizd .related-featured:hover .article-chip {
+    background: var(--tmx-green-logo); 
+    color: #fff !important;
+}
+#tmx-art-kniha-jizd .article-card.is-md {
+    border-color: rgba(19, 74, 142, 0.35);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+}
+#tmx-art-kniha-jizd .article-card.is-md .article-eyebrow { color: var(--tmx-blue-m) !important; }
+
+/* MEDIA REPORTS */
+#tmx-art-kniha-jizd .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+}
+@media (max-width: 768px) { #tmx-art-kniha-jizd .media-grid { grid-template-columns: 1fr; } }
+#tmx-art-kniha-jizd .media-item {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: transform .18s ease;
+}
+#tmx-art-kniha-jizd .media-item:hover { transform: translateY(-3px); }
+#tmx-art-kniha-jizd .media-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: var(--tmx-radius);
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(0,0,0,.10);
+    background: #000;
+}
+#tmx-art-kniha-jizd .media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+#tmx-art-kniha-jizd .media-playbtn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 80px;
+    height: 56px;
+    border-radius: 14px;
+    background: #ff0000;
+    box-shadow: 0 8px 28px rgba(0,0,0,.26);
+}
+#tmx-art-kniha-jizd .media-playbtn::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-35%,-50%);
+    width: 0;
+    height: 0;
+    border-left: 22px solid #fff;
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+}
+#tmx-art-kniha-jizd .media-label {
+    margin-top: 12px;
+    font-size: 15px !important;
+    line-height: 1.45;
+    color: var(--tmx-text2);
+}
+#tmx-art-kniha-jizd .media-label strong { display: block; color: var(--tmx-strong); margin-bottom: 4px; }
+
+/* PARTNER GRID */
+#tmx-art-kniha-jizd .tmx-partner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 36px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+@media (max-width: 640px) {
+    #tmx-art-kniha-jizd .tmx-partner-grid { grid-template-columns: 1fr; }
+}
+#tmx-art-kniha-jizd .tmx-partner-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px; background: #ffffff; border-radius: var(--tmx-radius);
+    border: 1px solid rgba(0,0,0,0.07); box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    min-height: 130px; overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+#tmx-art-kniha-jizd .tmx-partner-item:hover {
+    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+#tmx-art-kniha-jizd .tmx-partner-logo { width: 100%; display: block; }
+#tmx-art-kniha-jizd .tmx-partner-logo img { width: 100%; height: auto; max-width: 100%; display: block; object-fit: contain; }
+#tmx-art-kniha-jizd .tmx-partner-item--zilinska { background: #00296b; border-color: #00296b; }
+#tmx-art-kniha-jizd .tmx-partner-name {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* FAQ */
+#tmx-art-kniha-jizd .faq-block details {
+    border-bottom: 1px solid var(--tmx-border);
+    padding: 4px 0;
+}
+#tmx-art-kniha-jizd .faq-block details:first-child {
+    border-top: 1px solid var(--tmx-border);
+}
+#tmx-art-kniha-jizd .faq-block summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 40px 18px 0;
+    font-weight: 800;
+    font-size: 19px !important;
+    line-height: 1.4;
+    position: relative;
+    color: var(--tmx-strong);
+}
+#tmx-art-kniha-jizd .faq-block summary::-webkit-details-marker { display: none; }
+#tmx-art-kniha-jizd .faq-block summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px !important;
+    font-weight: 300;
+    color: var(--tmx-green-logo);
+}
+#tmx-art-kniha-jizd .faq-block details[open] summary::after { content: "−"; }
+#tmx-art-kniha-jizd .faq-a { 
+    padding: 0 0 18px; 
+    font-size: 18px !important; 
+    line-height: 1.6 !important; 
+    color: var(--tmx-text2); 
+}
+#tmx-art-kniha-jizd .faq-a p + p { margin-top: 10px; }
+
+/* RESULT KARTY */
+
+/* ANIMACE PŘEPÍNÁNÍ */
+@keyframes tmx-quiz-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO IMAGE */
+#tmx-art-kniha-jizd .hero-img {
+    width: 100%;
+    max-width: 1080px;
+    margin: 40px auto 0;
+    border-radius: var(--tmx-radius);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border: 1px solid var(--tmx-border);
+}
+#tmx-art-kniha-jizd .hero-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* GARANT BLOK - jen banner + datum revize */
+#tmx-art-kniha-jizd .tmx-garant-banner {
+    display: block;
+    max-width: 920px;
+    margin: 24px auto 0;
+    border-radius: var(--tmx-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+    border: 1px solid var(--tmx-border);
+    text-decoration: none !important;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+#tmx-art-kniha-jizd .tmx-garant-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.10);
+}
+#tmx-art-kniha-jizd .tmx-garant-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+#tmx-art-kniha-jizd .tmx-garant-reviewed {
+    display: block;
+    max-width: 920px;
+    margin: 12px auto 0;
+    font-size: 13px !important;
+    color: var(--tmx-text2);
+    font-style: italic;
+    text-align: right;
+}
+
+/* ANIMACE */
+#tmx-art-kniha-jizd .rev-anim { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+#tmx-art-kniha-jizd .rev-anim.on { opacity: 1; transform: translateY(0); }
+#tmx-art-kniha-jizd .fly-left { 
+    opacity: 0; 
+    transform: translateX(-100px); 
+    transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+#tmx-art-kniha-jizd .fly-right { 
+    opacity: 0; 
+    transform: translateX(100px); 
+    transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+#tmx-art-kniha-jizd .fly-left.on, #tmx-art-kniha-jizd .fly-right.on { opacity: 1; transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+    #tmx-art-kniha-jizd .rev-anim,
+    #tmx-art-kniha-jizd .fly-left,
+    #tmx-art-kniha-jizd .fly-right {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ─── STICKY DEADLINE BAR v1.0 – CTA na kategorii Stahování ─── */
+
+/* ── SPECS (parametrove radky) ─────────────────────────────── */
+#tmx-art-kniha-jizd .specs { margin-top: 24px; }
+#tmx-art-kniha-jizd .spec {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--tmx-border);
+}
+#tmx-art-kniha-jizd .spec:last-child { border-bottom: none; }
+#tmx-art-kniha-jizd .spec .sk {
+    color: var(--tmx-text2);
+    font-size: 17px !important;
+    line-height: 1.5;
+    flex: 1 1 auto;
+}
+#tmx-art-kniha-jizd .spec .sv {
+    font-weight: 600;
+    text-align: right;
+    font-size: 17px !important;
+    line-height: 1.5;
+    flex: 0 1 auto;
+    white-space: normal;
+}
+@media (max-width: 640px) {
+    #tmx-art-kniha-jizd .spec { flex-direction: column; gap: 4px; }
+    #tmx-art-kniha-jizd .spec .sv { text-align: left; }
+}
+
+
+/* bal. 199 – hero obrázek a modré tlačítko (stažení) */
+#tmx-art-kniha-jizd .kj-hero-img { margin: 8px auto 0; max-width: 1180px; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(11,44,74,.16); background: #dcecf6; }
+#tmx-art-kniha-jizd .kj-hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+#tmx-art-kniha-jizd .kj-fig { margin: 32px 0 0; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 46px rgba(11,44,74,.10); background: #eaf3f8; }
+#tmx-art-kniha-jizd .kj-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+#tmx-art-kniha-jizd .btn-cta.btn-cta--blue { background: var(--tmx-blue-m); }
+#tmx-art-kniha-jizd .btn-cta.btn-cta--blue:hover { background: var(--tmx-blue-r); }
+#tmx-art-kniha-jizd li::marker { color: var(--tmx-blue-m); }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie",
+  "description": "Kniha jázd 2026: kto ju musí viesť, čo musí obsahovať podľa § 85n, 50 % alebo 100 % odpočet DPH, papier, Excel či aplikácia a vzor v Exceli zadarmo.",
+  "image": "https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-hero.webp",
+  "inLanguage": "sk",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "Truck Data Technology, s.r.o.",
+    "url": "https://www.tdt.cz"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TRUCKMALL.sk",
+    "url": "https://www.truckmall.sk"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.truckmall.sk/kniha-jazd-2026-kto-ju-musi-viest-co-obsahuje-a-vzor-na-stiahnutie-a154/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Musím viesť knihu jázd?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Knihu jázd potrebujete, keď si výdavky na auto uplatňujete podľa skutočnosti alebo keď chcete pri osobnom aute obstaranom od 1. 1. 2026 odpočítať DPH v plnej výške. Bez knihy jázd si pri dani z príjmov uplatníte len paušálne výdavky na pohonné látky a pri DPH len 50 % odpočet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo musí kniha jázd obsahovať?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Za vozidlo VIN, evidenčné číslo, názov a typ a stav tachometra na začiatku evidencie, na konci zdaňovacieho obdobia a na konci evidencie. Za každú jazdu poradové číslo, meno a priezvisko vodiča, dátum a čas začiatku a skončenia, účel jazdy, miesto odchodu a cieľ, najazdené kilometre a stav tachometra pred jazdou a po nej."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ako funguje paušál bez knihy jázd?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pri dani z príjmov si bez knihy jázd uplatníte paušálne výdavky na pohonné látky najviac vo výške 80 % z preukázaného nákupu. Pri osobných autách a motocykloch obstaraných od 1. 1. 2026, ktoré jazdia služobne aj súkromne, platí paušálny 50 % odpočet DPH, aj to bez knihy jázd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Musí byť kniha jázd elektronická?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pre daň z príjmov nie, stačí papier alebo tabuľka. Na 100 % odpočet DPH pri osobných autách obstaraných od 1. 1. 2026 však zákon o DPH vyžaduje elektronickú evidenciu jázd vedenú za každé vozidlo zvlášť. Môže to byť aj tabuľka, ak obsahuje všetky zákonné údaje a je vierohodná. GPS nie je povinné, automatický záznam však pri kontrole obstojí ľahšie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Platia nové pravidlá DPH aj pre staršie autá?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Odpočet DPH z obstarania vozidiel kúpených pred 1. 1. 2026 sa nemení. Paušálny 50 % odpočet a elektronická evidencia sa týkajú osobných áut a motocyklov obstaraných od 1. 1. 2026 do 30. 6. 2028. Ako sa nový režim dotýka prevádzkových nákladov starších vozidiel, si overte s daňovým poradcom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo hrozí za chýbajúcu alebo zle vedenú knihu jázd?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Správca dane môže neuznať nepreukázané výdavky na auto alebo znížiť odpočet DPH a dorubiť daň so sankciami podľa daňového poriadku. Najčastejšie problémy sú dodatočne dopisované záznamy, všeobecný účel jazdy a kilometre či palivo, ktoré nesedia s dokladmi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Líši sa kniha jázd pre živnostníka a pre s.r.o.?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Náležitosti aj pravidlá sú rovnaké pre živnostníkov, s.r.o. aj iné firmy. Rozdiel je len v tom, či podnikateľ výdavky na auto uplatňuje podľa skutočnosti, alebo paušálom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nahradí tachograf knihu jázd?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Tachograf zaznamenáva čas jazdy a odpočinku vodiča na kontrolu podľa pravidiel jazdy a odpočinku. Pre dane treba evidenciu jázd s účelom cesty, ktorú tachograf neobsahuje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ako funguje elektronická kniha jázd EUTRACKER a koľko stojí?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPS jednotka vo vozidle zaznamená každú jazdu s časom, trasou a kilometrami, vy v aplikácii len označíte súkromné jazdy a knihu jázd stiahnete do PDF alebo XLSX. Paušál je 10 € mesačne bez DPH za vozidlo vrátane dátovej SIM pre celú EÚ, jednotka stojí 99 € bez DPH a odborná inštalácia 49 € bez DPH."
+      }
+    }
+  ]
+}
+</script>
+
+<div id="tmx-art-wrap-kniha-jizd" class="tmx-cat-wrap">
+    <div id="tmx-scroll-progress"></div>
+    <div id="tmx-art-kniha-jizd">
+
+        <section class="tmx-band tmx-band--hero" aria-label="Kniha jázd 2026">
+            <div class="container">
+                <div class="eyebrow rev-anim">Sprievodca pre podnikateľov a firmy</div>
+                <h2 class="rev-anim hero-h2">Kniha jázd<br>2026</h2>
+                <p class="rev-anim" style="font-size: 21px !important; line-height: 1.5 !important; max-width: 720px; margin: 0 auto 32px; color: var(--tmx-text2);">
+                    Kto musí viesť knihu jázd, čo v nej nesmie chýbať, čo sa od roku 2026 zmenilo pri odpočte DPH a prečo už na 100 % odpočet nestačí papier. Na konci nájdete vzor na stiahnutie a odpovede na najčastejšie otázky.
+                </p>
+                <figure class="kj-hero-img rev-anim">
+                    <img src="https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-hero.webp" alt="Elektronická kniha jázd v mobile na palubnej doske dodávky" width="1536" height="1024" loading="eager" decoding="async">
+                </figure>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--blue" aria-label="Kniha jázd v 1 minúte">
+            <div class="container">
+                <div class="eyebrow rev-anim">Zhrnutie</div>
+                <h2 class="rev-anim">Kniha jázd<br>v 1 minúte</h2>
+                <div class="bento rev-anim">
+                    <div class="bc s4"><div class="eyebrow">Kto ju vedie</div><div class="bc-title">Kto chce skutočné výdavky a 100 % DPH</div><div class="bc-text">Podnikateľ, ktorý si uplatňuje skutočné výdavky na pohonné látky, a platiteľ DPH, ktorý chce pri aute plný odpočet DPH.</div></div>
+                    <div class="bc s4 greenfill"><div class="eyebrow">Kedy ju nepotrebujete</div><div class="bc-title" style="color: var(--tmx-green-logo);">50 % DPH bez knihy jázd</div><div class="bc-text">Pri osobných autách obstaraných od 1. 1. 2026, ktoré jazdia služobne aj súkromne, platí paušálny 50 % odpočet DPH bez knihy jázd.</div></div>
+                    <div class="bc s4"><div class="eyebrow">Akú formu</div><div class="bc-title">Pre 100 % DPH elektronicky</div><div class="bc-text">Na plný odpočet DPH treba elektronickú evidenciu jázd za každé vozidlo. Papierová kniha jázd na to nestačí, GPS však povinné nie je.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--gray" aria-label="Čo je kniha jázd">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Základ</div>
+                    <h2>Čo je<br>kniha jázd</h2>
+                    <p>Kniha jázd je evidencia jednotlivých jázd vozidla: kedy ste išli, odkiaľ kam, prečo a koľko kilometrov ste najazdili. Pre správcu dane je to hlavný dôkaz, že auto naozaj slúžilo na podnikanie a že výdavky na pohonné látky, ktoré si dávate do nákladov, zodpovedajú skutočnosti.</p>
+                    <p>Pre daň z príjmov zákon formu knihy jázd nepredpisuje. Od 1. 1. 2026 však zákon o DPH pri osobných autách a motocykloch obstaraných od tohto dátumu vyžaduje na plný odpočet podrobnú elektronickú evidenciu jázd – bez nej si DPH odpočítate len do výšky 50 %.</p>
+                    <div class="specs" style="margin-top: 24px;">
+                        <div class="spec"><span class="sk">Na čo slúži</span><span class="sv">Preukázanie služobných jázd a spotreby</span></div>
+                        <div class="spec"><span class="sk">Kto ju kontroluje</span><span class="sv">Správca dane pri daňovej kontrole</span></div>
+                        <div class="spec"><span class="sk">Daň z príjmov</span><span class="sv">Forma nie je predpísaná</span></div>
+                        <div class="spec"><span class="sk">100 % odpočet DPH</span><span class="sv">Len elektronická evidencia</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band" aria-label="Kto musí viesť knihu jázd">
+            <div class="container">
+                <div class="rev-anim">
+                    <div class="eyebrow">Povinnosť</div>
+                    <h2>Kto musí<br>viesť knihu jázd</h2>
+                    <p style="max-width: 880px;">Knihu jázd potrebujete vždy, keď si chcete výdavky na auto uplatniť podľa skutočnosti alebo odpočítať DPH v plnej výške. Typicky v týchto prípadoch:</p>
+                    <div class="bento" style="margin-top: 32px;">
+                        <div class="bc s6"><div class="eyebrow">Skutočné výdavky</div><div class="bc-title">Pohonné látky podľa dokladov</div><div class="bc-text">Bez knihy jázd si pri dani z príjmov uplatníte len paušálne výdavky na pohonné látky, najviac 80 % z preukázaného nákupu. Na skutočné výdavky potrebujete knihu jázd.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Platitelia DPH</div><div class="bc-title">100 % odpočet DPH</div><div class="bc-text">Pri osobných autách a motocykloch obstaraných od 1. 1. 2026 dostanete plný odpočet DPH len vtedy, keď elektronickou evidenciou preukážete výlučne podnikateľské použitie.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Zmiešané použitie</div><div class="bc-title">Služobne aj súkromne</div><div class="bc-text">Ak auto jazdí aj súkromne, kniha jázd je jediný spoľahlivý spôsob, ako pri dani z príjmov oddeliť služobné kilometre od súkromných.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Firemné vozidlá</div><div class="bc-title">Auto v obchodnom majetku</div><div class="bc-text">Firma alebo podnikateľ s autom v obchodnom majetku musí pri kontrole preukázať, že vozidlo slúži na podnikanie. Kniha jázd to dokladá najlepšie.</div></div>
+                    </div>
+                    <div class="warning-box" role="note" style="margin-top: 28px;">
+                        <span class="warning-badge">Novinka 2026</span>
+                        <span class="note-main">Paušálny 50 % odpočet DPH</span>
+                        <p style="margin-bottom: 0;">Pri osobných autách (kategória M1) a motocykloch obstaraných od <strong>1. 1. 2026 do 30. 6. 2028</strong> platí pri zmiešanom používaní paušálny <strong>50 % odpočet DPH</strong> – aj z prevádzkových nákladov, ako sú pohonné látky, servis či pneumatiky. Knihu jázd na to nepotrebujete. Pri vozidlách obstaraných pred rokom 2026 sa pôvodný odpočet z obstarania nemení – ako sa nový režim týka ich prevádzkových nákladov, si overte s daňovým poradcom. Podrobnú evidenciu nepotrebujú vozidlá používané výlučne na prenájom, taxislužbu a prepravu osôb, výcvik v autoškole či ako predvádzacie alebo náhradné vozidlá počas opravy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--gray" aria-label="Čo musí kniha jázd obsahovať">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Náležitosti</div>
+                    <h2>Čo musí kniha jázd<br>obsahovať</h2>
+                    <p>Ak plný odpočet DPH preukazujete elektronickou evidenciou podľa § 85n zákona o DPH, musí obsahovať tieto údaje. Rovnaké údaje odporúčame zapisovať aj vtedy, keď knihu jázd vediete len pre daň z príjmov – pri kontrole obstojí najlepšie.</p>
+                    <div class="specs" style="margin-top: 24px;">
+                        <div class="spec"><span class="sk">Vozidlo</span><span class="sv">VIN, evidenčné číslo, názov a typ</span></div>
+                        <div class="spec"><span class="sk">Stav tachometra</span><span class="sv">Na začiatku evidencie, na konci zdaňovacieho obdobia a evidencie</span></div>
+                        <div class="spec"><span class="sk">Poradové číslo</span><span class="sv">Jedinečné číslo každej jazdy</span></div>
+                        <div class="spec"><span class="sk">Vodič</span><span class="sv">Meno a priezvisko</span></div>
+                        <div class="spec"><span class="sk">Dátum a čas</span><span class="sv">Začiatok a skončenie jazdy</span></div>
+                        <div class="spec"><span class="sk">Účel jazdy</span><span class="sv">Konkrétne, s podnikateľským charakterom</span></div>
+                        <div class="spec"><span class="sk">Trasa</span><span class="sv">Miesto odchodu a cieľ cesty</span></div>
+                        <div class="spec"><span class="sk">Kilometre</span><span class="sv">Najazdené km a stav tachometra pred jazdou a po nej</span></div>
+                        <div class="spec"><span class="sk">Náklady na vozidlo</span><span class="sv">Prijaté tovary a služby: dátum, názov a cena bez DPH</span></div>
+                    </div>
+                    <p style="margin-top: 16px;">Ku každému tankovaniu si odložte doklad. Správca dane porovnáva najazdené kilometre, natankované litre a spotrebu podľa technického preukazu – nesúlad je najčastejší dôvod, prečo výdavky neuzná.</p>
+                    <div class="warning-box" role="note" style="margin-top: 28px;">
+                        <span class="warning-badge">Oznámenie</span>
+                        <span class="note-main">Oznámenie finančnej správe</span>
+                        <p style="margin-bottom: 0;">Ak ste platiteľom DPH a&nbsp;pri osobnom motorovom vozidle nadobudnutom od 1.&nbsp;1.&nbsp;2026 si uplatňujete 100&nbsp;% odpočet DPH, musíte finančnej správe elektronicky podať oznámenie o&nbsp;použití osobného motorového vozidla výlučne na podnikanie (tlačivo OZNMVv26_1, §&nbsp;85n ods.&nbsp;9 zákona o&nbsp;DPH). Podajte ho najneskôr v&nbsp;lehote na podanie daňového priznania za zdaňovacie obdobie, v&nbsp;ktorom ste si odpočet uplatnili. Samotné oznámenie nestačí, musíte viesť aj podrobné elektronické záznamy. Výnimky z&nbsp;povinnosti viesť tieto záznamy upravuje §&nbsp;85n ods.&nbsp;4. Oznamovacia povinnosť sa nevzťahuje na vozidlá nadobudnuté pred 1.&nbsp;1.&nbsp;2026.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band" aria-label="Papier, Excel, alebo elektronická kniha jázd">
+            <div class="container">
+                <div class="rev-anim">
+                    <div class="eyebrow">Forma</div>
+                    <h2>Papier, Excel,<br>alebo aplikácia</h2>
+                    <p style="max-width: 880px;">Pre daň z príjmov sú povolené všetky tri formy. Pre 100 % odpočet DPH pri autách obstaraných od roku 2026 však zákon vyžaduje elektronickú evidenciu.</p>
+                    <figure class="kj-fig">
+                        <img src="https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-forma.webp" alt="Papierová kniha jázd, tabuľka v notebooku a elektronická kniha jázd v mobile" width="1536" height="1024" loading="lazy" decoding="async">
+                    </figure>
+                    <div class="bento" style="margin-top: 32px;">
+                        <div class="bc s4"><div class="eyebrow">Papierová kniha jázd</div><div class="bc-title">Lacná, ale prácna</div><div class="bc-text">Tlačivo z papiernictva alebo vytlačený vzor. Na 100 % odpočet DPH pri autách obstaraných od roku 2026 nestačí, lebo evidencia musí byť elektronická.</div></div>
+                        <div class="bc s4"><div class="eyebrow">Kniha jázd v Exceli</div><div class="bc-title">Prehľadnejšia, stále ručná</div><div class="bc-text">Aj tabuľka je elektronická evidencia, ak obsahuje všetky údaje a je vierohodná. Údaje však zadávate ručne a dajú sa prepisovať bez stopy, preto pri kontrole budí viac otázok.</div></div>
+                        <div class="bc s4 greenfill"><div class="eyebrow">Elektronická kniha jázd</div><div class="bc-title" style="color: var(--tmx-green-logo);">Zapisuje sa sama</div><div class="bc-text">GPS jednotka zaznamená každú jazdu s časom, trasou a kilometrami. Vy len označíte, či bola služobná, alebo súkromná.</div></div>
+                    </div>
+                    <div class="tmx-steps">
+                        <div class="tmx-step"><div class="n">Papier a Excel</div><div class="t">Časová náročnosť</div><div class="d">Pár minút na každú jazdu, k tomu dohľadávanie adries a stavu tachometra. Dodatočné dopĺňanie je najčastejšia chyba, ktorú kontrola odhalí.</div></div>
+                        <div class="tmx-step"><div class="n">Elektronicky</div><div class="t">Časová náročnosť</div><div class="d">Jazdy sa zapisujú automaticky v reálnom čase. Na konci mesiaca stiahnete výkaz do PDF alebo XLSX a pošlete ho účtovníčke.</div></div>
+                    </div>
+                    <p style="max-width: 880px; margin-top: 24px;">PDF slúži ako prehľad pre účtovníka. Ako elektronický záznam pre 100&nbsp;% odpočet DPH si uložte aj export v&nbsp;ďalej spracovateľnom formáte (XLSX). Finančná správa vyžaduje záznamy v&nbsp;elektronicky spracovateľnej podobe (napríklad MS Excel) a&nbsp;na jej výzvu ich musíte sprístupniť elektronicky.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--gray" aria-label="Vzor knihy jázd na stiahnutie">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Na stiahnutie</div>
+                    <h2>Vzor knihy jázd<br>v Exceli zadarmo</h2>
+                    <p>Vzor knihy jázd na rok 2026 obsahuje aj údaje vyžadované podľa §&nbsp;85n zákona o&nbsp;DPH: VIN, evidenčné číslo vozidla, stav tachometra na začiatku evidencie, na konci zdaňovacieho obdobia a&nbsp;pri ukončení vedenia záznamov, poradové číslo jazdy a&nbsp;meno a&nbsp;priezvisko vodiča. Na druhom hárku nájdete prehľad tovarov a&nbsp;služieb na prevádzku vozidla (špecifikácia, cena bez DPH, dátum). Kilometre a&nbsp;stav tachometra sa počítajú samy, služobné a&nbsp;súkromné jazdy tabuľka sčíta zvlášť.</p>
+                    <div class="cta-row" style="justify-content: flex-start;">
+                        <a class="btn-cta btn-cta--blue" href="https://cdn.truckmall.sk/data/user-content/kniha-jazd-2026-vzor.xlsx" download>Stiahnuť vzor knihy jázd (XLSX)</a>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 15px !important; color: var(--tmx-text2);">Na 100 % odpočet DPH musí byť evidencia elektronická, úplná a vierohodná – ručne vypĺňanú tabuľku vediete na vlastnú zodpovednosť, automatický záznam jázd pri kontrole obstojí ľahšie. Vzor otvoríte v Exceli, LibreOffice aj v Tabuľkách Google.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band" aria-label="Paušál, alebo kniha jázd">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Čo sa oplatí</div>
+                    <h2>Paušál,<br>alebo kniha jázd</h2>
+                    <p>Bez knihy jázd je to jednoduchšie, ale prídete o časť výdavkov aj DPH. S knihou jázd si uplatníte skutočnosť.</p>
+                    <div class="specs" style="margin-top: 24px;">
+                        <div class="spec"><span class="sk">Bez knihy jázd – daň z príjmov</span><span class="sv">Paušálne výdavky na PHL najviac 80 %</span></div>
+                        <div class="spec"><span class="sk">Bez knihy jázd – DPH</span><span class="sv">50 % odpočet (autá obstarané od 2026)</span></div>
+                        <div class="spec"><span class="sk">S knihou jázd – daň z príjmov</span><span class="sv">Skutočné výdavky podľa jázd</span></div>
+                        <div class="spec"><span class="sk">S elektronickou evidenciou – DPH</span><span class="sv">100 % odpočet pri výlučne podnikateľskom použití</span></div>
+                    </div>
+                    <p style="margin-top: 16px;">Pri autách, ktoré jazdia veľa a len služobne, sa elektronická kniha jázd oplatí, pretože rozdiel v odpočte DPH sa týka aj pohonných látok a servisu počas celého roka. Pri autách so zmiešaným používaním platí 50 % odpočet DPH povinne a kniha jázd ho nezvýši. Konkrétny postup si overte so svojou účtovníčkou alebo daňovým poradcom.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--blue" aria-label="Kontrola a sankcie">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Kontrola</div>
+                    <h2>Čo hrozí<br>pri kontrole</h2>
+                    <p>Keď povinná kniha jázd chýba alebo nie je vierohodná, správca dane môže neuznať nepreukázané výdavky na auto alebo znížiť odpočet DPH a dorubiť daň so sankciami podľa daňového poriadku.</p>
+                    <div class="bento" style="margin-top: 28px;">
+                        <div class="bc s6"><div class="eyebrow">Chyba č. 1</div><div class="bc-title">Dodatočné dopisovanie</div><div class="bc-text">Záznamy dopísané na konci roka prezradí rovnaké písmo, okrúhle čísla a jazdy, ktoré nesedia s dokladmi o tankovaní.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Chyba č. 2</div><div class="bc-title">Všeobecný účel jazdy</div><div class="bc-text">„Služobná jazda“ nestačí. Napíšte, za kým a prečo ste išli, napríklad „odovzdanie zákazky, Nitra, firma XY“.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Chyba č. 3</div><div class="bc-title">Nesedia kilometre</div><div class="bc-text">Súčet jázd nezodpovedá rozdielu stavu tachometra, alebo je trasa výrazne dlhšia ako podľa mapy.</div></div>
+                        <div class="bc s6"><div class="eyebrow">Chyba č. 4</div><div class="bc-title">Nesedí palivo</div><div class="bc-text">Natankovaných litrov je viac, ako zodpovedá najazdeným kilometrom a spotrebe auta. Rozdiel musíte vysvetliť a preukázať, inak ho správca dane môže neuznať.</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--gray" aria-label="Kniha jázd a tachograf">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Dopravcovia a dodávky</div>
+                    <h2>Kniha jázd<br>a tachograf</h2>
+                    <p>Tachograf knihu jázd nenahrádza. Záznamy z tachografu slúžia na kontrolu času jazdy a odpočinku vodiča podľa <a href="https://www.truckmall.sk/zakladne-pravidla-jazdy-a-odpocinkov-podla-predpisov-561-aetr-a51/">pravidiel jazdy a odpočinku</a>, nie na preukázanie účelu jazdy pre dane. Dopravca preto rieši dve veci: sťahovať a vyhodnocovať dáta z tachografu a zvlášť preukazovať daňové výdavky na vozidlá.</p>
+                    <p>Po novom sa to týka aj firiem s dodávkami. Od 1. júla 2026 musia mať tachograf aj <a href="https://www.truckmall.sk/tachografy-pre-dodavky-nova-povinnost-od-jula-2026-a136/">dodávky nad 2,5 t v medzinárodnej preprave tovaru a kabotáži</a> a dáta z neho treba pravidelne sťahovať.</p>
+                    <div class="warning-box" role="note" style="margin-top: 28px;">
+                        <span class="warning-badge">Tip</span>
+                        <span class="note-main">Kniha jázd aj sťahovanie tachografu v jednom</span>
+                        <p style="margin-bottom: 0;">GPS jednotka EUTRACKER vedie elektronickú knihu jázd a vo variante so sťahovaním dát z tachografu za vás diaľkovo stiahne aj dáta z tachografu. Podrobnosti nájdete v kategórii <a href="https://www.truckmall.sk/gps-sledovanie-a-monitoring-vozidiel-c6535/">GPS sledovanie a monitoring vozidiel</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--blue" aria-label="Elektronická kniha jázd EUTRACKER">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Od českého výrobcu</div>
+                    <h2>Elektronická kniha jázd<br>bez písania</h2>
+                    <p>EUTRACKER od Truck Data Technology zapisuje každú jazdu sám: čas, trasu aj kilometre. Vy v aplikácii len označíte súkromné jazdy a na konci mesiaca stiahnete knihu jázd do PDF alebo XLSX, prípadne si nastavíte jej automatické posielanie účtovníčke e-mailom.</p>
+                    <div class="bento" style="margin-top: 28px;">
+                        <div class="bc s4"><div class="eyebrow">Paušál</div><div class="bc-title">10 € mesačne</div><div class="bc-text">Bez DPH za vozidlo, dátová SIM v cene, platí v celej EÚ.</div></div>
+                        <div class="bc s4"><div class="eyebrow">GPS jednotka</div><div class="bc-title">99 €</div><div class="bc-text">Jednorazovo bez DPH. Odbornú inštaláciu vykoná náš technik za 49 € bez DPH.</div></div>
+                        <div class="bc s4"><div class="eyebrow">Aplikácia</div><div class="bc-title">iOS aj Android</div><div class="bc-text">Poloha vozidiel každých 5 s, história trás a upozornenia do mobilu.</div></div>
+                    </div>
+                    <div class="cta-row" style="justify-content: flex-start;">
+                        <a class="btn-cta" href="https://www.truckmall.sk/monitoring-vozidiel-eutracker-gps-sledovanie-a-elektronicka-kniha-jazd-p185413/">Elektronická kniha jázd EUTRACKER</a>
+                        <a class="btn-cta btn-cta--outline" href="https://www.truckmall.sk/gps-sledovanie-a-monitoring-vozidiel-c6535/">GPS sledovanie vozidiel</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band" aria-label="Zdroje a overenie">
+            <div class="container">
+                <div class="rev-anim" style="max-width: 880px;">
+                    <div class="eyebrow">Z čoho článok vychádza</div>
+                    <h2>Zdroje<br>a overenie</h2>
+                    <p>Údaje sme overili 6. 12. 2026 a doplnili 21. 12. 2026. Článok je všeobecný prehľad a nenahrádza daňové poradenstvo – konkrétny postup si potvrďte so svojou účtovníčkou alebo daňovým poradcom.</p>
+                    <div class="specs" style="margin-top: 20px;">
+                        <div class="spec"><span class="sk">Daňové výdavky na vozidlá</span><span class="sv" style="font-weight: 400; text-align: right;">zákon č. 595/2003 Z. z. o dani z príjmov, § 19</span></div>
+                        <div class="spec"><span class="sk">Odpočet DPH a evidencia jázd</span><span class="sv" style="font-weight: 400; text-align: right;">zákon č. 222/2004 Z. z. o DPH, § 49 a § 85n</span></div>
+                        <div class="spec"><span class="sk">Daňová kontrola a sankcie</span><span class="sv" style="font-weight: 400; text-align: right;">zákon č. 563/2009 Z. z., daňový poriadok</span></div>
+                        <div class="spec"><span class="sk">Záznamy a oznámenie pri osobných vozidlách</span><span class="sv" style="font-weight: 400; text-align: right;">Finančná správa SR, metodické usmernenie 3/DPH/2025/MU Obmedzenie odpočítania dane na osobné motorové vozidlá</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--blue" aria-label="Časté otázky">
+            <div class="container">
+                <div class="eyebrow rev-anim">Časté otázky</div>
+                <h2 class="rev-anim">FAQ</h2>
+                <div class="faq-block rev-anim">
+                    <details>
+                        <summary>Musím viesť knihu jázd?</summary>
+                        <div class="faq-a"><p>Knihu jázd potrebujete, keď si výdavky na auto uplatňujete podľa skutočnosti alebo keď chcete pri osobnom aute obstaranom od 1. 1. 2026 odpočítať DPH v plnej výške. Bez knihy jázd si pri dani z príjmov uplatníte len paušálne výdavky na pohonné látky a pri DPH len 50 % odpočet.</p></div>
+                    </details>
+                    <details>
+                        <summary>Čo musí kniha jázd obsahovať?</summary>
+                        <div class="faq-a"><p>Za vozidlo VIN, evidenčné číslo, názov a typ a stav tachometra na začiatku evidencie, na konci zdaňovacieho obdobia a na konci evidencie. Za každú jazdu poradové číslo, meno a priezvisko vodiča, dátum a čas začiatku a skončenia, účel jazdy, miesto odchodu a cieľ, najazdené kilometre a stav tachometra pred jazdou a po nej.</p></div>
+                    </details>
+                    <details>
+                        <summary>Ako funguje paušál bez knihy jázd?</summary>
+                        <div class="faq-a"><p>Pri dani z príjmov si bez knihy jázd uplatníte paušálne výdavky na pohonné látky najviac vo výške 80 % z preukázaného nákupu. Pri osobných autách a motocykloch obstaraných od 1. 1. 2026, ktoré jazdia služobne aj súkromne, platí paušálny 50 % odpočet DPH, aj to bez knihy jázd.</p></div>
+                    </details>
+                    <details>
+                        <summary>Musí byť kniha jázd elektronická?</summary>
+                        <div class="faq-a"><p>Pre daň z príjmov nie, stačí papier alebo tabuľka. Na 100 % odpočet DPH pri osobných autách obstaraných od 1. 1. 2026 však zákon o DPH vyžaduje elektronickú evidenciu jázd vedenú za každé vozidlo zvlášť. Môže to byť aj tabuľka, ak obsahuje všetky zákonné údaje a je vierohodná. GPS nie je povinné, automatický záznam však pri kontrole obstojí ľahšie.</p></div>
+                    </details>
+                    <details>
+                        <summary>Platia nové pravidlá DPH aj pre staršie autá?</summary>
+                        <div class="faq-a"><p>Odpočet DPH z obstarania vozidiel kúpených pred 1. 1. 2026 sa nemení. Paušálny 50 % odpočet a elektronická evidencia sa týkajú osobných áut a motocyklov obstaraných od 1. 1. 2026 do 30. 6. 2028. Ako sa nový režim dotýka prevádzkových nákladov starších vozidiel, si overte s daňovým poradcom.</p></div>
+                    </details>
+                    <details>
+                        <summary>Čo hrozí za chýbajúcu alebo zle vedenú knihu jázd?</summary>
+                        <div class="faq-a"><p>Správca dane môže neuznať nepreukázané výdavky na auto alebo znížiť odpočet DPH a dorubiť daň so sankciami podľa daňového poriadku. Najčastejšie problémy sú dodatočne dopisované záznamy, všeobecný účel jazdy a kilometre či palivo, ktoré nesedia s dokladmi.</p></div>
+                    </details>
+                    <details>
+                        <summary>Líši sa kniha jázd pre živnostníka a pre s.r.o.?</summary>
+                        <div class="faq-a"><p>Nie. Náležitosti aj pravidlá sú rovnaké pre živnostníkov, s.r.o. aj iné firmy. Rozdiel je len v tom, či podnikateľ výdavky na auto uplatňuje podľa skutočnosti, alebo paušálom.</p></div>
+                    </details>
+                    <details>
+                        <summary>Nahradí tachograf knihu jázd?</summary>
+                        <div class="faq-a"><p>Nie. Tachograf zaznamenáva čas jazdy a odpočinku vodiča na kontrolu podľa pravidiel jazdy a odpočinku. Pre dane treba evidenciu jázd s účelom cesty, ktorú tachograf neobsahuje.</p></div>
+                    </details>
+                    <details>
+                        <summary>Ako funguje elektronická kniha jázd EUTRACKER a koľko stojí?</summary>
+                        <div class="faq-a"><p>GPS jednotka vo vozidle zaznamená každú jazdu s časom, trasou a kilometrami, vy v aplikácii len označíte súkromné jazdy a knihu jázd stiahnete do PDF alebo XLSX. Paušál je 10 € mesačne bez DPH za vozidlo vrátane dátovej SIM pre celú EÚ, jednotka stojí 99 € bez DPH a odborná inštalácia 49 € bez DPH.</p></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+</div>
+
+<script type="text/javascript">
+(function(){
+    /* 0. SCROLL PROGRESS BAR */
+    var progressBar = document.getElementById('tmx-scroll-progress');
+    if(progressBar){
+        window.addEventListener('scroll', function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        }, {passive: true});
+    }
+
+    /* 1. BSSHOP BREAKOUT POJISTKA */
+    function unlockParents(){
+        try {
+            var wrap = document.getElementById('tmx-art-wrap-kniha-jizd');
+            if(!wrap) return;
+            wrap.style.setProperty('overflow', 'visible', 'important');
+            wrap.style.setProperty('clip-path', 'none', 'important');
+            wrap.style.setProperty('contain', 'none', 'important');
+            
+            var el = wrap.parentElement;
+            while(el && el !== document.documentElement){
+                el.style.setProperty('overflow', 'visible', 'important');
+                el.style.setProperty('overflow-x', 'visible', 'important');
+                el.style.setProperty('overflow-y', 'visible', 'important');
+                el.style.setProperty('clip-path', 'none', 'important');
+                el.style.setProperty('contain', 'none', 'important');
+                el = el.parentElement;
+            }
+            document.body.style.setProperty('overflow-x', 'hidden', 'important');
+            document.documentElement.style.setProperty('overflow-x', 'hidden', 'important');
+        } catch(e){}
+    }
+
+    /* 2. ANTI-MEZERY (TreeWalker) */
+    function fixSpaces(){
+        try {
+            var root = document.getElementById('tmx-art-kniha-jizd');
+            if(!root) return;
+            var SK = {SCRIPT:1, STYLE:1, NOSCRIPT:1, CODE:1, PRE:1, TEXTAREA:1};
+            var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+            while((n = tw.nextNode())){
+                var p = n.parentNode, bl = false;
+                while(p && p.nodeType === 1){ if(SK[p.tagName]){bl=true;break;} p = p.parentNode; }
+                if(bl) continue;
+                var o = n.nodeValue;
+                var v = o.replace(/[\u00A0\u2000-\u200B\u202F]+([.,;:!?])/g, '$1').replace(/[\u00A0\u2000-\u200B\u202F]+([\)\]\}])/g, '$1');
+                if(o !== v) n.nodeValue = v;
+            }
+        } catch(e){}
+    }
+
+    /* 2b. META PATCH - MULTI-PLATFORM (Bing + Meta + LinkedIn + Twitter/X) */
+    function patchMeta(){
+        try {
+            var head = document.head || document.getElementsByTagName('head')[0];
+            if(!head) return;
+            
+            var url = 'https://www.truckmall.sk/kniha-jazd-2026-kto-ju-musi-viest-co-obsahuje-a-vzor-na-stiahnutie-a154/';
+            var image = 'https://cdn.truckmall.sk/data/user-content/kniha-jizd-2026-og.jpg';
+            var titleFull = 'Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie | TRUCKMALL';
+            var titleShort = 'Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie';
+            var desc = 'Kniha jázd 2026: kto ju musí viesť, čo musí obsahovať podľa § 85n, 50 % alebo 100 % odpočet DPH, papier, Excel či aplikácia a vzor v Exceli zadarmo.';
+            /* Kratší meta description pro Google SERP řez (~160 znaků) */
+            var metaDesc = 'Kniha jázd 2026: kto ju musí viesť, čo musí obsahovať podľa § 85n, 50 % alebo 100 % odpočet DPH, papier, Excel či aplikácia a vzor v Exceli zadarmo.';
+            
+            function setMeta(prop, content, useName){
+                var sel = useName ? 'meta[name="' + prop + '"]' : 'meta[property="' + prop + '"]';
+                /* P1-2 fix: odstranit VŠECHNY existující tagy s tímto prop/name (BSSHOP vkládá duplicity) */
+                var existing = document.querySelectorAll(sel);
+                for(var i=0;i<existing.length;i++){
+                    if(existing[i].parentNode) existing[i].parentNode.removeChild(existing[i]);
+                }
+                /* Přidat čerstvý tag */
+                var m = document.createElement('meta');
+                if(useName) m.setAttribute('name', prop);
+                else m.setAttribute('property', prop);
+                m.setAttribute('content', content);
+                head.appendChild(m);
+            }
+            
+            /* Open Graph */
+            setMeta('og:type', 'article');
+            setMeta('og:title', titleFull);
+            setMeta('og:description', desc);
+            setMeta('og:url', url);
+            setMeta('og:site_name', 'TRUCKMALL.sk');
+            setMeta('og:locale', 'sk_SK');
+            setMeta('og:locale:alternate', 'cs_CZ');
+            setMeta('og:image', image);
+            setMeta('og:image:secure_url', image);
+            setMeta('og:image:type', 'image/jpeg');
+            setMeta('og:image:width', '1200');
+            setMeta('og:image:height', '630');
+            setMeta('og:image:alt', 'Elektronická kniha jázd v mobile na palubnej doske dodávky');
+            
+            /* Article */
+            setMeta('article:published_time', '2026-12-07T08:00:00+01:00');
+            setMeta('article:modified_time', new Date().toISOString());
+            setMeta('article:author', 'Truck Data Technology, s.r.o.');
+            setMeta('article:section', 'Legislatíva a doprava');
+            setMeta('article:publisher', 'https://www.tdt.cz');
+            
+            /* Twitter / X */
+            setMeta('twitter:card', 'summary_large_image', true);
+            setMeta('twitter:site', '@truckmall_cz', true);
+            setMeta('twitter:title', titleShort, true);
+            setMeta('twitter:description', desc, true);
+            setMeta('twitter:image', image, true);
+            setMeta('twitter:image:alt', 'Kniha jázd 2026: kto ju musí viesť, čo obsahuje a vzor na stiahnutie', true);
+            setMeta('twitter:label1', 'Odpočet DPH bez knihy jázd', true);
+            setMeta('twitter:data1', '50 %', true);
+            setMeta('twitter:label2', 'Vzor', true);
+            setMeta('twitter:data2', 'Excel zadarmo', true);
+            
+            /* LinkedIn-specific */
+            setMeta('author', 'Truck Data Technology, s.r.o.', true);
+            setMeta('og:see_also', 'https://www.tdt.cz');
+            
+            /* Bing / Microsoft */
+            setMeta('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1', true);
+            setMeta('googlebot', 'index, follow, max-snippet:-1, max-image-preview:large', true);
+            setMeta('bingbot', 'index, follow', true);
+            setMeta('rating', 'general', true);
+            setMeta('theme-color', '#5C820F', true);
+            setMeta('msapplication-TileColor', '#5C820F', true);
+            setMeta('application-name', 'TRUCKMALL.sk', true);
+            
+            /* Geo */
+            setMeta('geo.region', 'SK', true);
+            setMeta('geo.placename', 'Slovensko', true);
+            
+            /* Meta description override - VŽDY přepíše BSSHOP homepage fallback */
+            setMeta('description', metaDesc, true);
+            
+            /* Canonical link */
+            var canon = document.querySelector('link[rel="canonical"]');
+            if(!canon){
+                canon = document.createElement('link');
+                canon.setAttribute('rel', 'canonical');
+                canon.setAttribute('href', url);
+                head.appendChild(canon);
+            }
+        } catch(e){}
+    }
+
+    /* 3. INICIALIZACE */
+    function init(){
+        unlockParents();
+        fixSpaces();
+        patchMeta();
+        var emls = document.querySelectorAll('.tmx-eml-tdt');
+        for(var e=0; e < emls.length; e++){
+            emls[e].addEventListener('click', function(ev){
+                ev.preventDefault();
+                var u="obchod", d="tdt.sk";
+                window.location.href="mailto:" + u + "@" + d;
+            });
+        }
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+    window.addEventListener('load', unlockParents);
+    var rt;
+    window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(unlockParents, 100); });
+    
+    var fixing = false;
+    if(window.MutationObserver){
+        new MutationObserver(function(){
+            if(fixing) return;
+            fixing = true;
+            setTimeout(function(){ unlockParents(); fixing = false; }, 150);
+        }).observe(document.body, {childList: true, subtree: true});
+    }
+
+    /* 4. ANIMACE & OBSERVER */
+    if('IntersectionObserver' in window){
+        var ro = new IntersectionObserver(function(entries){
+            entries.forEach(function(x){
+                if(x.isIntersecting){
+                    x.target.classList.add('on');
+                    ro.unobserve(x.target);
+                }
+            });
+        }, {threshold: 0.1});
+        var anims = document.querySelectorAll('#tmx-art-kniha-jizd .rev-anim, #tmx-art-kniha-jizd .fly-left, #tmx-art-kniha-jizd .fly-right');
+        for(var i=0; i<anims.length; i++) ro.observe(anims[i]);
+    }
+
+    })();
+</script>
