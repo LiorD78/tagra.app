@@ -28,13 +28,13 @@ $A=@{
  'www.truckmall.sk|a154'='https://www.truckmall.sk/kniha-jazd-2026-kto-ju-musi-viest-co-obsahuje-a-vzor-na-stiahnutie-a154/';
  'www.truckmall.sk|a143'='https://www.truckmall.sk/dialkove-stahovanie-dat-tagra-download-box-remote-a143/'
 }
-$H=@{'r254'=@('www.truckmall.cz')}
+$HS=@{'r254'=@('www.truckmall.cz')}
 try {
  if(-not $h -or -not $h.StartsWith('https://hook.')){ throw 'chybi adresa webhooku' }
  if(-not $L.ContainsKey($k)){ throw "neznamy klic $k" }
  [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
  $out=@()
- $hosts=@('www.truckmall.cz','www.truckmall.sk'); if($H.ContainsKey($k)){ $hosts=$H[$k] }
+ $hosts=@('www.truckmall.cz','www.truckmall.sk'); if($HS.ContainsKey($k)){ $hosts=$HS[$k] }
  foreach($host_ in $hosts){
   $urls=@()
   foreach($id in $L[$k]){
