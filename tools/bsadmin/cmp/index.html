@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>cmp</title></head><body style="font:18px Arial;margin:20px">
+<textarea id="t" style="width:600px;height:80px" autofocus></textarea><pre id="o" style="font-size:20px;white-space:pre-wrap"></pre>
+<script type="text/javascript">
+var f=new URLSearchParams(location.search).get('f')||'';
+var t=document.getElementById('t'),o=document.getElementById('o');
+function n(s){return s.replace(/\r\n?/g,'\n').replace(/\n+$/,'');}
+t.addEventListener('input',async function(){
+ if(!/^\/tools\/bsadmin\/[\w\/.-]+\.txt$/.test(f)){o.textContent='chybi soubor';return;}
+ var a=n(await (await fetch(f,{cache:'no-store'})).text()).split('\n'),b=n(t.value).split('\n'),r=[],i;
+ for(i=0;i<Math.max(a.length,b.length);i++)if(a[i]!==b[i])r.push((i+1)+'\n  - '+String(a[i]).slice(0,300)+'\n  + '+String(b[i]).slice(0,300));
+ o.textContent='original '+a.length+' radku, vlozeno '+b.length+' radku\n'+(r.length?'ROZDILY '+r.length+'\n'+r.slice(0,8).join('\n'):'SHODNE');
+});
+</script></body></html>
