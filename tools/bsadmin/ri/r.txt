@@ -17,21 +17,25 @@ $L=@{
  'r69'=@('p285402','p318940','p318941','p340587','p340588','p388204','p161117','p161131','p161141','p185124','p185125','p185126','p185127','p185129','p366693','p366694','p366695','p366696','p366697','p366698','p388209','p388210','p388211','p388212','p388213','p388214');
  'r1220'=@('p360000','p347542','p348268','c5720');
  'r1222'=@('a154','p355526');
+ 'r254'=@('a18','p212499','p212496','p212495','p212494','p212493','p393355','p393356','p393357');
  'r248b'=@('p348749','p348750','p348751','p348752','p348753','p348754','p348755','p348756','p348757','p348758','p348759','p349069','p349381','p349382');
  'r1218'=@('p393143','p212499','p212496','p212495','p212494','p212493','p230206','p212480','p212485','p212486','p212488','p212497','p212498','p393179','p393355','p393356','p393357','p280923','a143')
 }
 $A=@{
+ 'www.truckmall.cz|a18'='https://www.truckmall.cz/digitalni-tachograf-2026-povinnosti-karty-a-terminy-a18/';
  'www.truckmall.cz|a143'='https://www.truckmall.cz/dalkove-stahovani-dat-tagra-download-box-remote-a143/';
  'www.truckmall.cz|a154'='https://www.truckmall.cz/kniha-jizd-2026-kdo-ji-musi-vest-co-obsahuje-a-vzor-ke-stazeni-a154/';
  'www.truckmall.sk|a154'='https://www.truckmall.sk/kniha-jazd-2026-kto-ju-musi-viest-co-obsahuje-a-vzor-na-stiahnutie-a154/';
  'www.truckmall.sk|a143'='https://www.truckmall.sk/dialkove-stahovanie-dat-tagra-download-box-remote-a143/'
 }
+$H=@{'r254'=@('www.truckmall.cz')}
 try {
  if(-not $h -or -not $h.StartsWith('https://hook.')){ throw 'chybi adresa webhooku' }
  if(-not $L.ContainsKey($k)){ throw "neznamy klic $k" }
  [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
  $out=@()
- foreach($host_ in 'www.truckmall.cz','www.truckmall.sk'){
+ $hosts=@('www.truckmall.cz','www.truckmall.sk'); if($H.ContainsKey($k)){ $hosts=$H[$k] }
+ foreach($host_ in $hosts){
   $urls=@()
   foreach($id in $L[$k]){
    if($A.ContainsKey("$host_|$id")){ $u=$A["$host_|$id"]; $r=Invoke-WebRequest $u -UseBasicParsing -MaximumRedirection 0; if($r.StatusCode -ne 200){ throw "$u $($r.StatusCode)" }; $urls+=$u; continue }
