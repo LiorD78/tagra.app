@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -39,12 +39,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <link href="/manifest.json" rel="manifest"/>
 <link href="https://tagra.app/ro/manuale/" rel="canonical"/>
 <link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/fr/manuels/" hreflang="fr" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/nl/handleidingen/" hreflang="nl" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/>
-<link href="https://tagra.app/ro/manuale/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/>
+<link href="https://tagra.app/ro/manuale/" hreflang="ro" rel="alternate"/>
+<link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="Manuals – Installation &amp; licensing guides | TAGRA" property="og:title"/><meta content="Manuale pas cu pas pentru instalarea, activarea și licențierea software-ului de tahograf TAGRA — cu capturi de ecran complete pentru fiecare etapă." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="https://tagra.app/ro/manuale/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <style>
@@ -125,11 +126,11 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   }
 }
 </script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
 
 
 
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Salt la conținut</a>
@@ -209,7 +210,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </details>
 <details>
 <summary>Întâmpin dificultăți în timpul instalării — cine mă poate ajuta?</summary>
-<div class="faq-a">Echipa noastră de asistență tehnică vă ajută direct. Scrieți la helpdesk@tagra.app și descrieți la care dintre etapele instalării apare problema — o captură de ecran cu eroarea accelerează considerabil soluționarea.</div>
+<div class="faq-a">Echipa noastră de asistență tehnică vă ajută direct. Scrieți la support@tagra.app și descrieți la care dintre etapele instalării apare problema — o captură de ecran cu eroarea accelerează considerabil soluționarea.</div>
 </details>
 </div>
 </div>
@@ -230,6 +231,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/ro/cum-functioneaza/">Cum funcționează</a></li>
 <li><a href="/ro/pentru-cine/">Pentru cine</a></li>
 <li><a href="/ro/intrebari-frecvente/">Întrebări frecvente</a></li>
+<li><a href="/ro/preturi/">Lista completă de prețuri</a></li>
 <li><a href="https://shop.tagra.app/ro/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -240,6 +242,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/ro/manuale/">Manuale</a></li>
 <li><a href="/ro/articole/simboluri-tahograf-digital/">Simboluri tahograf</a></li>
 <li><a href="/ro/integrari/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/ro/integrari/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -263,6 +266,6 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open);});}
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ro", "mainEntity": [{"@type": "Question", "name": "Pe ce versiuni de Windows funcționează TAGRA?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA funcționează pe Windows 10 și Windows 11. Este o aplicație desktop — se instalează pe computer, nu într-un browser, și funcționează offline după instalare."}}, {"@type": "Question", "name": "De ce trebuie să instalez Firebird și Desktop Runtime?", "acceptedAnswer": {"@type": "Answer", "text": "Firebird este baza de date care stochează datele dumneavoastră de tahograf pe propriul computer, iar Microsoft Desktop Runtime este componenta pe care rulează aplicația. Ambele sunt instalate automat ca parte a configurării TAGRA — nu trebuie să le descărcați separat. Dacă acestea sunt deja instalate pe computer, programul de instalare omite această etapă."}}, {"@type": "Question", "name": "Pot instala TAGRA pe mai multe computere?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Licența permite instalarea pe mai multe computere din cadrul aceleiași societăți. Baza de date poate fi partajată prin rețeaua locală, astfel încât mai multe persoane să lucreze cu aceleași date, în loc să păstreze copii separate."}}, {"@type": "Question", "name": "Unde găsesc cheia de licență?", "acceptedAnswer": {"@type": "Answer", "text": "Cheia este emisă după achiziție și se introduce direct în meniul de licență din software. În perioada de probă de 30 de zile nu este necesară nicio cheie — software-ul complet funcționează fără restricții."}}, {"@type": "Question", "name": "Instalarea TAGRA necesită drepturi de administrator?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Instalarea scrie în Program Files și înregistrează serviciul bazei de date, astfel încât contul care efectuează instalarea trebuie să aibă drepturi de administrator pe computer. Utilizarea obișnuită ulterioară nu necesită aceste drepturi de administrator."}}, {"@type": "Question", "name": "Întâmpin dificultăți în timpul instalării — cine mă poate ajuta?", "acceptedAnswer": {"@type": "Answer", "text": "Echipa noastră de asistență tehnică vă ajută direct. Scrieți la helpdesk@tagra.app și descrieți la care dintre etapele instalării apare problema — o captură de ecran cu eroarea accelerează considerabil soluționarea."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ro", "mainEntity": [{"@type": "Question", "name": "Pe ce versiuni de Windows funcționează TAGRA?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA funcționează pe Windows 10 și Windows 11. Este o aplicație desktop — se instalează pe computer, nu într-un browser, și funcționează offline după instalare."}}, {"@type": "Question", "name": "De ce trebuie să instalez Firebird și Desktop Runtime?", "acceptedAnswer": {"@type": "Answer", "text": "Firebird este baza de date care stochează datele dumneavoastră de tahograf pe propriul computer, iar Microsoft Desktop Runtime este componenta pe care rulează aplicația. Ambele sunt instalate automat ca parte a configurării TAGRA — nu trebuie să le descărcați separat. Dacă acestea sunt deja instalate pe computer, programul de instalare omite această etapă."}}, {"@type": "Question", "name": "Pot instala TAGRA pe mai multe computere?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Licența permite instalarea pe mai multe computere din cadrul aceleiași societăți. Baza de date poate fi partajată prin rețeaua locală, astfel încât mai multe persoane să lucreze cu aceleași date, în loc să păstreze copii separate."}}, {"@type": "Question", "name": "Unde găsesc cheia de licență?", "acceptedAnswer": {"@type": "Answer", "text": "Cheia este emisă după achiziție și se introduce direct în meniul de licență din software. În perioada de probă de 30 de zile nu este necesară nicio cheie — software-ul complet funcționează fără restricții."}}, {"@type": "Question", "name": "Instalarea TAGRA necesită drepturi de administrator?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Instalarea scrie în Program Files și înregistrează serviciul bazei de date, astfel încât contul care efectuează instalarea trebuie să aibă drepturi de administrator pe computer. Utilizarea obișnuită ulterioară nu necesită aceste drepturi de administrator."}}, {"@type": "Question", "name": "Întâmpin dificultăți în timpul instalării — cine mă poate ajuta?", "acceptedAnswer": {"@type": "Answer", "text": "Echipa noastră de asistență tehnică vă ajută direct. Scrieți la support@tagra.app și descrieți la care dintre etapele instalării apare problema — o captură de ecran cu eroarea accelerează considerabil soluționarea."}}]}</script>
 </body>
 </html>

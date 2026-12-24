@@ -1,0 +1,11 @@
+# n - texty 236 do schranky. Spusteni: powershell -ep bypass -f %TEMP%\n.ps1 <klic>
+param($k)
+$T=@{
+ 'sknazev'='\u010cist\u00e1 kab\u00edna';
+ 'sktitul'='\u010cistiace prostriedky do kab\u00edny kami\u00f3na';
+ 'cztitul'='\u010cistic\u00ed prost\u0159edky do kabiny kamionu'
+}
+$ws=New-Object -ComObject WScript.Shell
+if(-not $T.ContainsKey($k)){ [void]$ws.Popup("neznamy klic $k",0,'236',16); exit 1 }
+$v=[regex]::Unescape($T[$k]); Set-Clipboard -Value $v
+[void]$ws.Popup("OK ve schrance: $v",0,"236 $k",64)

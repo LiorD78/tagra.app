@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -332,6 +332,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── MAC STAGE ────────────────────────────────────────────── */
     .mac-stage { position: relative; width: 100%; line-height: 0; }
     .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); }
+@media (max-width: 767px) { .mac-stage img { filter: none; backface-visibility: hidden; } }
     .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
 
     /* ─── MEDIA FRAME ──────────────────────────────────────────── */
@@ -451,11 +452,14 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   ],
   "inLanguage": "hu"
 }</script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/hu.css?v=20261104" rel="stylesheet"/>
 <link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/>
-<link href="https://tagra.app/how-it-works/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/so-funktioniert-es/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/jak-to-dziala/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/come-funziona/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/como-funciona/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/hogyan-mukodik/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/pos-leitourgei/" hreflang="el" rel="alternate"/><link href="https://tagra.app/how-it-works/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://tagra.app/how-it-works/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/so-funktioniert-es/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/jak-to-dziala/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/come-funziona/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/como-funciona/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/hogyan-mukodik/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/pos-leitourgei/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/fr/fonctionnement/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/nl/hoe-het-werkt/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/ro/cum-functioneaza/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/how-it-works/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip-link" href="#main-content">Ugrás a tartalomhoz</a>
 <div aria-hidden="true" id="scroll-progress"></div>
@@ -464,12 +468,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="nav-inner">
 <a aria-label="TAGRA – Kezdőlap" class="nav-logo" href="/hu/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/></a>
 <ul class="nav-links" id="nav-links">
-<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA III</span></a></li><li><a href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA&nbsp;III</span></a></li><li><a href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
 <li><a href="/hu/letolto-eszkozok/">Letöltő eszközök</a></li>
 <li><a href="/hu/gps-nyomkovetes/">GPS-nyomkövetés</a></li>
 <li><a href="/hu/tachograf-adatkiertekeles/">Adatkiértékelés</a></li>
 <li><a href="/hu/cikkek/">Cikkek</a></li>
-<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA&nbsp;III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
 <li><a href="/hu/kapcsolat/">Kapcsolat</a></li>
 <li class="nav-shop-li"><a aria-label="TAGRA Shop" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/hu/">Shop</a></li>
 <li class="nav-cta-li"><a class="nav-cta" href="/hu/ingyenes-probaverzio/?audience=fleet">Próbálja ki 30 napig ingyen</a></li>
@@ -585,15 +589,15 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="t3p-head">
 <div class="eyebrow t3p-eyebrow"><span class="t3-badge">Újdonság</span>TAGRA Shop</div>
 <h2 class="t3p-h2">Már online is elérhető: rendelje meg a TAGRA termékeit néhány kattintással</h2>
-<p class="t3p-lead">Rendeljen TAGRA III licenceket, kedvezményes csomagokat és adatletöltő eszközöket az új TAGRA Shop webáruházban. Az árak euróban, áfa nélkül értendők; közösségi adószámmal rendelkező vállalkozások esetén fordított adózás alkalmazandó. A licenceket e-mailben küldjük el. A kiszállítás az EU minden országába ingyenes.</p>
+<p class="t3p-lead">Rendeljen TAGRA&nbsp;III licenceket, kedvezményes csomagokat és adatletöltő eszközöket az új TAGRA Shop webáruházban. Az árak euróban, áfa nélkül értendők; közösségi adószámmal rendelkező vállalkozások esetén fordított adózás alkalmazandó. A licenceket e-mailben küldjük el. A kiszállítás az EU minden országába ingyenes.</p>
 </div>
 <div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/hu/tagra-software/"><strong class="t3p-tile__t">TAGRA III licencek</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 és MAX: 1 járműtől korlátlan járműszámig. Az ár az első évet is tartalmazza.</span><span class="t3p-tile__p">149 €-tól, áfa nélkül</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/hu/software-device-bundles/"><span class="t3p-tile__badge">Takarítson meg 49 €-t</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Vásárolja meg együtt a programot és a letöltőkulcsot. A külön vásárláshoz képest 49 €-t takaríthat meg.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/hu/download-box-ii-s/"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Letöltőkulcs minden digitális tachográfhoz, beleértve a G2V2 típusokat is. Beépített sofőrkártya-olvasó, éves díj nélkül, 24 hónap garanciával.</span><span class="t3p-tile__p">299 €, áfa nélkül</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/hu/download-station/"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Zárható fali állomás a sofőrkártyák önkiszolgáló letöltéséhez az Ön telephelyén. DOWNLOAD STATION Wi-Fi változatban is kapható.</span><span class="t3p-tile__p">366 €-tól, áfa nélkül</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/hu/smart-card-reader/"><strong class="t3p-tile__t">Chipkártya-olvasó</strong><span class="t3p-tile__d">USB-s olvasó sofőrkártyákhoz és üzembentartói kártyákhoz.</span><span class="t3p-tile__p">33 €, áfa nélkül</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Hivatásos gépjárművezetőknek. Ajándék USB-s sofőrkártya-olvasóval, amelyet házhoz szállítunk Önnek.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/hu/tagra-trucker/"><span><b>1 gépjárművezető</b> TAGRA TRUCKER</span><strong>49 €</strong></a><a class="t3p-duo__o" href="https://shop.tagra.app/hu/tagra-trucker-2/"><span><b>2 gépjárművezető (többes személyzet)</b> TAGRA TRUCKER 2</span><strong>89 €</strong></a></span><span class="t3p-duo__vat">áfa nélkül</span></div>
+<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/hu/tagra-software/"><strong class="t3p-tile__t">TAGRA&nbsp;III licencek</strong><span class="t3p-tile__d">TAGRA&nbsp;1, 2, 4, 6 és MAX: 1 járműtől korlátlan járműszámig. Az ár az első évet is tartalmazza.</span><span class="t3p-tile__p">149&nbsp;€-tól, áfa nélkül</span></a>
+<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/hu/software-device-bundles/"><span class="t3p-tile__badge">Takarítson meg 49&nbsp;€-t</span><strong class="t3p-tile__t">TAGRA&nbsp;III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Vásárolja meg együtt a programot és a letöltőkulcsot. A külön vásárláshoz képest 49&nbsp;€-t takaríthat meg.</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/hu/download-box-ii-s/"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Letöltőkulcs minden digitális tachográfhoz, beleértve a G2V2 típusokat is. Beépített sofőrkártya-olvasó, éves díj nélkül, 24 hónap garanciával.</span><span class="t3p-tile__p">299&nbsp;€, áfa nélkül</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/hu/download-station/"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Zárható fali állomás a sofőrkártyák önkiszolgáló letöltéséhez az Ön telephelyén. DOWNLOAD STATION Wi-Fi változatban is kapható.</span><span class="t3p-tile__p">366&nbsp;€-tól, áfa nélkül</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/hu/smart-card-reader/"><strong class="t3p-tile__t">Chipkártya-olvasó</strong><span class="t3p-tile__d">USB-s olvasó sofőrkártyákhoz és üzembentartói kártyákhoz.</span><span class="t3p-tile__p">33&nbsp;€, áfa nélkül</span></a>
+<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Hivatásos gépjárművezetőknek. Ajándék USB-s sofőrkártya-olvasóval, amelyet házhoz szállítunk Önnek.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/hu/tagra-trucker/"><span><b>1 gépjárművezető</b> TAGRA TRUCKER</span><strong>49&nbsp;€</strong></a><a class="t3p-duo__o" href="https://shop.tagra.app/hu/tagra-trucker-2/"><span><b>2 gépjárművezető (többes személyzet)</b> TAGRA&nbsp;TRUCKER&nbsp;2</span><strong>89&nbsp;€</strong></a></span><span class="t3p-duo__vat">áfa nélkül</span></div>
 </div>
 <div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/hu/">Rendeljen online a TAGRA Shop webáruházban</a><a class="btn-outline" href="https://shop.tagra.app/hu/download-devices/">Tekintse meg az adatletöltő eszközöket</a></div>
 <p class="t3p-note">Kérdése van? Írjon nekünk: <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
@@ -637,6 +641,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/hu/cikkek/">Cikkek</a></li><li><a href="/hu/kezikonyvek/">Kézikönyvek</a></li><li><a href="/hu/letoltesek/">Letöltések</a></li>
 <li><a href="/hu/cikkek/tachograf-szimbolumok/">Tachográf szimbólumok</a></li>
 <li><a href="/hu/integraciok/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/hu/integraciok/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -660,7 +665,17 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   if (toggle && links) { toggle.addEventListener('click', function() { var open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); }); }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.1 }); document.querySelectorAll('.anim-up').forEach(function(el) { io.observe(el); }); } else { document.querySelectorAll('.anim-up').forEach(function(el) { el.classList.add('on'); }); }
   var macImg = document.getElementById('mac-img');
-  if (macImg) { var ticking = false; function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; } function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } } window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); setTimeout(zoom, 150); }
+  if (macImg) {
+    /* 10. 12. 2026: plynulé zvětšení i na iPhonu – cíl podle scrollu, vykreslení s dojezdem; na mobilu rozsah od 0,82 */
+    var mCur = -1, mTgt = 1, mRaf = 0;
+    function mTarget() { var r = macImg.getBoundingClientRect(); var vh = window.innerHeight; var dist = Math.abs(vh / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (vh * 0.7)); var e = Math.sin(prog * Math.PI / 2); var mob = window.innerWidth < 768; var mx = Math.min(mob ? 1.12 : 1.38, (document.documentElement.clientWidth * 0.98) / (macImg.offsetWidth || 1)); var mn = mob ? 0.82 : 1; return mn + e * (Math.max(mn, mx) - mn); }
+    function mFrame() { mTgt = mTarget(); if (mCur < 0) mCur = mTgt; mCur += (mTgt - mCur) * 0.2; if (Math.abs(mTgt - mCur) < 0.0008) mCur = mTgt; macImg.style.transform = 'translate3d(0,0,0) scale(' + mCur.toFixed(4) + ')'; mRaf = (mCur !== mTgt) ? requestAnimationFrame(mFrame) : 0; }
+    function mKick() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
+    window.addEventListener('scroll', mKick, { passive: true });
+    window.addEventListener('touchmove', mKick, { passive: true });
+    window.addEventListener('resize', mKick, { passive: true });
+    setTimeout(mKick, 150);
+  }
 })();
 </script>
 </body>

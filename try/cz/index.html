@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -39,18 +39,16 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="noindex,follow" name="robots"/>
 <link href="/manifest.json" rel="manifest"/>
 <link href="https://tagra.app/try/cz/" rel="canonical"/>
-<link href="https://tagra.app/try/cz/" hreflang="cs" rel="alternate"/><link href="https://tagra.app/de/testen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/el/dokimi/" hreflang="el" rel="alternate"/><link href="https://tagra.app/try/" hreflang="en" rel="alternate"/><link href="https://tagra.app/fr/essai-gratuit/" hreflang="fr" rel="alternate"/><link href="https://tagra.app/hu/ingyenes-probaverzio/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/it/prova-gratuita/" hreflang="it" rel="alternate"/><link href="https://tagra.app/nl/gratis-proefversie/" hreflang="nl" rel="alternate"/><link href="https://tagra.app/pl/wyprobuj/" hreflang="pl" rel="alternate"/>
-<link href="https://tagra.app/ro/incercare-gratuita/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/try/sk/" hreflang="sk" rel="alternate"/><link href="https://tagra.app/try/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="cs_CZ" property="og:locale"/>
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="Vyzkoušejte TAGRA zdarma — 30denní zkušební verze" property="og:title"/>
 <meta content="Plná funkčnost, bez platební karty. Okamžité stažení." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="https://tagra.app/try/cz/" property="og:url"/>
 <link href="/assets/css/main.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/>
 </head>
 <body>
@@ -94,7 +92,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <input name="audience" required="" type="radio" value="fleet"/>
 <div>
 <strong>Provozovatel vozového parku</strong>
-<span>Spravuji firemní vozidla a řidiče — získám <em>TAGRA III</em>.</span>
+<span>Spravuji firemní vozidla a řidiče — získám <em>TAGRA&nbsp;III</em>.</span>
 </div>
 </label>
 <label class="audience-opt">
@@ -125,7 +123,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="form-row">
 <label class="form-field">
 <span class="form-label">E-mail <em>*</em></span>
-<input autocomplete="email" name="email" required="" type="email"/><span class="form-hint">Na odkaz ke stažení a zprávy k licenci — nic jiného.</span>
+<input autocomplete="email" name="email" required="" type="email"/>
 </label>
 </div>
 <label class="form-field">
@@ -183,11 +181,16 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <input name="gdpr_consent" required="" type="checkbox" value="yes"/>
 <span>Souhlasím se zpracováním osobních údajů za účelem kontaktování ohledně produktu TAGRA. Podrobnosti v <a href="/privacy/cz/" rel="noopener noreferrer" target="_blank">zásadách ochrany osobních údajů</a>. <em>*</em></span>
 </label>
+<label class="gdpr-check news-check">
+<input name="news_consent" type="checkbox" value="yes"/>
+<span>Chci od společnosti Truck Data Technology, s.r.o. dostávat e-mailem novinky a nabídky týkající se programu TAGRA a souvisejících zařízení. Nepovinné – odběr mohu kdykoli zrušit.</span>
+</label>
 <button class="btn btn-primary btn-submit" type="submit">
 <span class="btn-text">Získat 30denní zkušební verzi</span>
 <span class="btn-loading" hidden="">Odesílám…</span>
 </button>
 <p class="form-footnote">Po odeslání obdržíte odkaz ke stažení v prohlížeči a e-mailem.</p>
+<p class="form-footnote trial-info">Během 30denní zkušební doby vám e-mailem zašleme odkaz ke stažení, stručnou příručku pro začátek, přehled licencí a před koncem zkušební doby připomenutí.</p>
 </form>
 </div>
 </div>
@@ -215,6 +218,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/articles/">Články</a></li><li><a href="/manuals/">Návody</a></li>
 <li><a href="/articles/digital-tachograph-symbols/">Symboly tachografu</a></li>
 <li><a href="/integrations/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/integrations/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -230,7 +234,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/contact/">Kontakt</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/privacy/cz/">Ochrana soukromí a cookies</a></span>
 </div>
 </footer>
-<script defer="" src="/try/try.js?v=20261204a"></script>
+<script defer="" src="/assets/js/email-check.js?v=1"></script>
+<script defer="" src="/try/try.js?v=20261215d"></script>
 <script>
 /* Předá audience + jazyk poděkovací stránce (nativní POST je jinak zahodí). */
 (function () {

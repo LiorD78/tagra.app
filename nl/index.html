@@ -29,11 +29,11 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>TAGRA III – software voor tachograafanalyse (Windows)</title>
+<title>TAGRA&nbsp;III – software voor tachograafanalyse (Windows)</title>
 <meta content="TAGRA III: de nieuwste generatie van het beproefde tachograafprogramma. Ook TAGRA Trucker voor chauffeurs. Bestel online of probeer 30 dagen gratis." name="description"/>
 <meta content="#0b2c4a" name="theme-color"/>
 <link href="/manifest.json" rel="manifest"/>
@@ -45,11 +45,11 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <link href="https://tagra.app/" hreflang="x-default" rel="alternate"/>
 <meta content="TAGRA III – software voor tachograafgegevensbeheer" property="og:title"/>
 <meta content="TAGRA helpt transportbedrijven en beroepschauffeurs om te voldoen aan de EU-tachograafvoorschriften. Gratis proefperiode van 30 dagen." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/images/0/ff1952bcc480ca3d/1/tagra-1-vyhodnoceni-dat-z-tachografu.webp" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="TAGRA-software voor tachograafanalyse – rapport over de naleving door bestuurders en voertuigen" property="og:image:alt"/>
 <meta content="website" property="og:type"/>
 <meta content="TAGRA" property="og:site_name"/>
-<meta content="https://cdn.truckmall.cz/images/0/ff1952bcc480ca3d/1/tagra-1-vyhodnoceni-dat-z-tachografu.webp" name="twitter:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" name="twitter:image"/>
 <meta content="TAGRA-software voor tachograafanalyse – rapport over de naleving door bestuurders en voertuigen" name="twitter:image:alt"/>
 <meta content="nl_NL" property="og:locale"/>
 <meta content="https://tagra.app/nl/" property="og:url"/>
@@ -698,12 +698,19 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   }
 }
 </script>
-<link href="/assets/css/core-sel.bundle.css?v=20261130a" rel="stylesheet"/>
+<link href="/assets/css/core-sel.bundle.css?v=20261211a" rel="stylesheet"/>
 
 
 
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
-<script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/>
+<style id="tg-picker-tabs">@media (max-width:900px){.picker .split>.split-card{flex:0 0 clamp(250px,74vw,320px)!important}
+.picker .split{mask-image:linear-gradient(to right,#000 0,#000 86%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,transparent 100%)!important}
+.picker-dots.is-tabs{justify-content:flex-start;gap:8px;margin:2px 0 16px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.picker-dots.is-tabs::-webkit-scrollbar{display:none}
+.picker-dots.is-tabs .picker-dot{width:auto;height:auto;padding:9px 15px;border-radius:99px;background:#fff;border:1.5px solid #c9d8e6;color:#0b2c4a;font-weight:700;font-size:13px;line-height:1.1;white-space:nowrap;box-shadow:0 2px 8px rgba(11,44,74,.06)}
+.picker-dots.is-tabs .picker-dot.is-active{width:auto;background:#0b2c4a;border-color:#0b2c4a;color:#fff}
+.picker-dots.is-tabs .picker-dot .n{display:inline-block;margin-right:6px;opacity:.6;font-weight:800}}</style>
 </head>
 <body class="home-fullbleed">
 <a class="skip-link" href="#main-content">Naar de inhoud</a>
@@ -742,10 +749,21 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <source media="(max-width: 1024px)" data-src="/assets/video/hero-720.mp4?v=2026-10-20" type="video/mp4"/>
 <source data-src="/assets/video/hero-1080.mp4?v=2026-10-20" type="video/mp4"/>
 <source data-src="/assets/video/hero-1080.webm?v=2026-10-20" type="video/webm"/>
-</video>
+</video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script>
 <div class="container">
 <div class="hero-glass anim-up">
-<div class="eyebrow"><span class="t3-badge">Nieuw</span>TAGRA III · software voor tachograafanalyse</div>
+<div class="eyebrow"><span class="t3-badge">Nieuw</span>TAGRA&nbsp;III · software voor tachograafanalyse</div>
 </div>
 <h1 class="anim-up" style="transition-delay:.05s">Tachograafanalyse <br/>voordat de controle het ontdekt</h1>
 <div class="hero-glass anim-up" style="transition-delay:.1s">
@@ -768,7 +786,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <!-- Fleet -->
 <a aria-label="TAGRA voor wagenparkbeheerders" class="split-card split-card--fleet" href="/nl/voor-transportbedrijven/">
 <div class="card-label">Wagenparkbeheerder</div>
-<h2 class="sr-only">TAGRA · software voor tachograafanalyse</h2><h3 class="card-title">TAGRA III<br/>Bedrijf</h3>
+<h2 class="sr-only">TAGRA · software voor tachograafanalyse</h2><h3 class="card-title">TAGRA&nbsp;III<br/>Bedrijf</h3>
 <p class="card-desc">U beheert voertuigen voor een bedrijf. U moet gegevens uitlezen en evalueren van <strong>voertuigeenheden en bestuurderskaarten</strong> — en alles archiveren voor controles.</p>
 <ul class="card-list">
 <li>1 tot onbeperkt aantal voertuigen</li>
@@ -776,7 +794,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li>Uitvoer die door handhavingsinstanties wordt aanvaard</li>
 <li>Ondersteunt vrachtwagens en bestelwagens boven 2,5 t</li>
 </ul>
-<span class="card-cta">Wagenparkoplossing →</span>
+<span class="card-price">vanaf € 149 excl. btw</span><span class="card-cta">Wagenparkoplossing →</span>
 <span class="card-note">30 dagen gratis proberen · zonder creditcard</span>
 </a>
 <!-- Driver -->
@@ -790,7 +808,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li>Rijtijden en rusttijden in één oogopslag</li>
 <li>Werkt offline op elke Windows-pc</li>
 </ul>
-<span class="card-cta">Bestuurdersoplossing →</span>
+<span class="card-price">€ 49 excl. btw · lezer inbegrepen</span><span class="card-cta">Bestuurdersoplossing →</span>
 <span class="card-note">30 dagen gratis proberen · zonder creditcard</span>
 </a>
 <!-- Enforcement -->
@@ -815,67 +833,49 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ TRUST BAR ══════════════════════════════════════════════════════ -->
-<!-- ═══ TAGRA III (latest generation) ═══ -->
-<section aria-label="TAGRA III" class="t3p-intro" id="tagra-iii">
-<div class="t3p-wrap t3p-intro__grid">
-<div class="t3p-intro__text">
-<div class="eyebrow t3p-eyebrow"><span class="t3-badge">Nieuw</span>TAGRA III · De nieuwste generatie</div>
-<h2 class="t3p-h2">TAGRA III: de nieuwste generatie van het beproefde TAGRA-programma</h2>
-<p class="t3p-lead">Gebouwd op 20+ jaar ervaring met TAGRA en vertrouwd door ruim 6.000 wagenparken. TAGRA III bundelt alles wat uw aandacht vraagt in één overzicht — overtredingen, kaart- en voertuigdownloads, verlopende kaarten en ijkingen — voordat een controle het opmerkt.</p>
-<ul class="t3p-list">
-<li>Elke overtreding met het betreffende wetsartikel en een aanbevolen actie</li>
-<li>Rij- en rusttijden (561/2006, AETR)</li>
-<li>Downloads, kaartgeldigheid en ijkingen: elke deadline in één oogopslag</li>
-<li>Draait op uw eigen Windows-pc — uw gegevens blijven in eigen huis</li>
-<li>Ingebouwde AI-assistent: stel vragen in uw eigen woorden, direct in het programma</li></ul>
-<div class="t3p-cta"><a class="btn-cta" href="/nl/gratis-proefversie/?audience=fleet" rel="noopener" target="_blank">TAGRA III 30 dagen gratis testen</a><a class="btn-outline" href="/nl/voor-transportbedrijven/#tagra-iii">Ontdek TAGRA III</a><a class="btn-outline" href="https://shop.tagra.app/nl/tagra-software/" hreflang="en">Kopen in de webshop (EN)</a></div>
-<p class="t3p-note">TAGRA 1 vanaf € 149 excl. btw, inclusief eerste jaar. Vanaf jaar 2 vanaf 79 € per jaar.</p>
+<!-- ═══ PRICING TEASER ════════════════════════════════════════════════ -->
+<section aria-label="Prijsoverzicht" class="section section--gray">
+<div class="section-inner">
+<div class="section-head anim-up">
+<span class="section-label">Prijzen</span>
+<h2 class="section-h2">Eerlijke prijzen. Geen verrassingen.</h2>
+<p class="section-intro">Het eerste jaar is inbegrepen in de aankoopprijs. Vanaf jaar 2 houdt een jaarlijkse vergoeding van 19–149&nbsp;€ uw software actief, bijgewerkt en ondersteund.</p>
 </div>
-<a class="t3p-shot" href="/nl/voor-transportbedrijven/#tagra-iii"><img alt="TAGRA III-evaluatie – activiteitengrafiek, inbreukdetails, activiteitentotalen en tekst van de verordening" decoding="async" height="1140" loading="lazy" sizes="(max-width: 980px) 100vw, 560px" src="/assets/img/tagra3/tagra3-evaluation-960.webp" srcset="/assets/img/tagra3/tagra3-evaluation-480.webp 480w, /assets/img/tagra3/tagra3-evaluation-768.webp 768w, /assets/img/tagra3/tagra3-evaluation-960.webp 960w, /assets/img/tagra3/tagra3-evaluation.webp 1920w" width="1920"/></a>
+<div class="pricing-teaser anim-up">
+<div>
+<div class="pricing-teaser-headline">Begin gratis. Licentie vanaf 49&nbsp;€.</div>
+<p class="pricing-teaser-price">30 dagen gratis proberen, zonder creditcard. TAGRA kost vanaf <strong>€49</strong> (TAGRA Trucker) tot 749&nbsp;€ (TAGRA&nbsp;MAX, onbeperkt aantal voertuigen), exclusief btw — het eerste jaar met updates en ondersteuning is inbegrepen. Vanaf jaar 2 houdt een jaarlijkse vergoeding van 19 tot 149&nbsp;€ de software actief. TAGRA Trucker bevat een gratis USB-bestuurderskaartlezer, bij u thuisbezorgd overal in de EU.</p>
+<ul class="pricing-teaser-features">
+<li>Volledige analyse van de rij- en rusttijden van EU-chauffeurs (561/2006 + AETR).</li>
+<li>Ondersteuning voor alle digitale tachografen, inclusief Smart G2V2</li>
+<li>Gratis software-updates bij elke wijziging van de regelgeving</li>
+<li>Het hele jaar door gespecialiseerde technische ondersteuning</li>
+</ul>
 </div>
-</section><section class="t3ai" id="ai-asistent" aria-label="AI-assistent in TAGRA III"><div class="t3ai__wrap"><div class="t3ai__text"><div class="t3ai__eyebrow"><span class="t3ai__badge">Nieuw</span>TAGRA&nbsp;III · AI-assistent</div><h2 class="t3p-h2 t3ai__h2">Een AI-assistent ingebouwd in TAGRA&nbsp;III</h2><p class="t3ai__lead">TAGRA&nbsp;III is de eerste TAGRA-versie met een ingebouwde AI-assistent. Open de assistent vanuit elk scherm en stel vragen in uw eigen woorden — over het gebruik van het programma, rijtijden, arbeidstijden of tachograafregels.</p><ul class="t3ai__feats"><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-obrazovka.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Hulp afgestemd op uw scherm</strong><span>TAGRA&nbsp;III laat de assistent weten vanuit welk venster u deze hebt geopend, zodat het antwoord aansluit op wat u aan het doen bent.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-predpisy.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Regels in gewone taal</strong><span>Rij- en rusttijden volgens Verordening (EG) nr. 561/2006 en het AETR, arbeidstijden van chauffeurs en tachograafregels volgens Verordening (EU) nr. 165/2014.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-jazyky.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>In de taal van uw programma</strong><span>De assistent antwoordt in de taal die in TAGRA&nbsp;III is ingesteld.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-chat.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Geen supportticket nodig</strong><span>Stel op elk moment vragen, rechtstreeks in de chat. Wilt u iemand spreken? Ons supportteam staat nog steeds voor u klaar.</span></div></li></ul><div class="t3ai__cta"><a class="btn-cta" href="/nl/gratis-proefversie/?audience=fleet" rel="noopener" target="_blank">TAGRA III 30 dagen gratis testen</a><a class="btn-outline" href="https://shop.tagra.app/nl/tagra-software/" hreflang="en">Kopen in de webshop (EN)</a></div><p class="t3ai__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>TAGRA&nbsp;III stuurt geen persoonsgegevens van chauffeurs naar de assistent. AI-antwoorden kunnen fouten bevatten — toets belangrijke beslissingen aan de regelgeving of overleg met ons supportteam.</span></p></div><figure class="t3ai__chat" role="img" aria-label="Voorbeeldgesprek met de AI-assistent in TAGRA III"><div class="t3ai__bar" aria-hidden="true"><span class="t3ai__dot"></span>TAGRA-assistent<span class="t3ai__ctx">Geopend vanuit: Overzicht</span></div><div class="t3ai__body" aria-hidden="true"><p class="t3ai__msg t3ai__msg--u">Wanneer mag de dagelijkse rijtijd worden verlengd tot 10 uur?</p><div class="t3ai__msg t3ai__msg--b"><span class="t3ai__who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>TAGRA-assistent</span>Hoogstens twee keer per week. Volgens Verordening (EG) nr. 561/2006 bedraagt de dagelijkse rijtijd 9 uur en mag deze maximaal twee keer per week worden verlengd tot 10 uur. Onderbrekingen en rusttijden blijven verplicht.</div></div><div class="t3ai__input" aria-hidden="true">Stel een vraag…<span class="t3ai__send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></figure></div></section>
+<div class="pricing-teaser-cta">
+<a class="btn-outline" href="/nl/voor-transportbedrijven/#tagra-pricing">Bekijk alle pakketten en prijzen →</a>
+<a class="btn-outline" href="https://shop.tagra.app/nl/tagra-software/" hreflang="en">Kopen in de webshop</a>
+<a class="btn-cta" href="/nl/gratis-proefversie/">30 dagen gratis proberen</a>
+<span class="pricing-teaser-cta-note">Geen creditcard. Windows-installatieprogramma.</span>
+</div>
+</div>
+<div class="tsel-home">
+<!-- tsel:fleet -->
+<div class="tsel tsel--fleet" data-tsel="fleet" id="tagra-selector" data-fmt="€{n}" data-dec="," data-fee="Eerste jaar inbegrepen · vanaf jaar 2: {fee} / jaar" data-note-box="Inclusief de DOWNLOAD BOX II S-downloadsleutel. Bezorging in alle EU-landen is gratis." data-cta="{name} in winkelwagen" role="group" aria-label="Kies uw TAGRA-versie op basis van het aantal voertuigen"><p class="tsel__t">Welke TAGRA past bij uw wagenpark?</p><p class="tsel__q">Hoeveel voertuigen hebben een tachograaf?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-1/" data-k="t1" data-cap="1 voertuig" aria-current="true" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-2/" data-k="t2" data-cap="2 voertuigen" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-4/" data-k="t4" data-cap="3–4 voertuigen" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-6/" data-k="t6" data-cap="5–6 voertuigen" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-max/" data-k="max" data-cap="Onbeperkt aantal voertuigen" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><p class="tsel__q">Downloadapparaat</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-1/" data-dev="none" aria-current="true" hreflang="en"><b>Alleen software</b></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-1-download-box-ii-s/" data-dev="box" hreflang="en"><b>Software + DOWNLOAD BOX II S</b><small data-save="bundel · bespaar {save}">bundel · bespaar €49</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Aanbevolen voor u</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 voertuig</span></div><p class="tsel__price"><span class="tsel__amt">€149</span><span class="tsel__vat">excl. btw</span></p><p class="tsel__fee">Eerste jaar inbegrepen · vanaf jaar 2: €79&nbsp;/&nbsp;jaar</p><p class="tsel__note" hidden></p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/nl/tagra-1/" data-product="tagra-1" hreflang="en">TAGRA&nbsp;1 in winkelwagen</a></div><p class="tsel__more">Alleen uw eigen bestuurderskaart? <a href="/nl/voor-chauffeurs/">TAGRA TRUCKER voor 1 chauffeur of dubbele bemanning →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Wat u betaalt</p><ul class="tsel__pay-l"><li>Het eerste jaar is inbegrepen in de licentieprijs.</li><li>Vanaf het tweede jaar betaalt u een jaarlijkse licentievergoeding (zie de prijs hierboven). U verlengt uw licentie rechtstreeks in het programma.</li><li>De vergoeding dekt programma-updates, inclusief wettelijk vereiste wijzigingen, en technische ondersteuning.</li><li>Als de licentievergoeding niet wordt betaald, werkt het programma niet meer.</li><li>Eén licentie werkt op één computer. Overzetten naar een andere computer is mogelijk: onze technische ondersteuning (support@tagra.app) deactiveert de licentie op de huidige computer en activeert deze op de nieuwe.</li></ul><p class="tsel__col"><a class="tsel__col-a" href="mailto:?subject=TAGRA%20%E2%80%93%20gegevens%20voor%20aankoopgoedkeuring&amp;body=https%3A%2F%2Ftagra.app%2Fnl%2Fvoor-transportbedrijven%2Fapproval%2F%3Fk%3Dtagra1" data-url="https://tagra.app/nl/voor-transportbedrijven/approval/" data-title="TAGRA – gegevens voor aankoopgoedkeuring">Aankoopgegevens naar een collega sturen</a></p></div></div>
+<!-- /tsel:fleet -->
+<!-- tsel:driver -->
+<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="€{n}" data-dec="," data-fee="Eerste jaar inbegrepen · vanaf jaar 2: {fee} / jaar" data-cta="Bestel {name}" role="group" aria-label="Kies TAGRA TRUCKER voor één of twee chauffeurs"><p class="tsel__t">Eén chauffeur of dubbele bemanning?</p><p class="tsel__q">Hoeveel chauffeurs gaan TAGRA TRUCKER gebruiken?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-trucker/" data-k="tr1" data-cap="Eén licentie voor één chauffeur · gratis USB-kaartlezer inbegrepen" aria-current="true" hreflang="en"><b>1 chauffeur</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-trucker-2/" data-k="tr2" data-cap="Eén licentie voor twee chauffeurs op één pc · 1 USB-kaartlezer inbegrepen"><b>2 chauffeurs in dubbele bemanning</b><small>TAGRA&nbsp;TRUCKER&nbsp;2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Aanbevolen voor u</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Eén licentie voor één chauffeur · gratis USB-kaartlezer inbegrepen</span></div><p class="tsel__price"><span class="tsel__amt">€49</span><span class="tsel__vat">excl. btw</span></p><p class="tsel__fee">Eerste jaar inbegrepen · vanaf jaar 2: €19&nbsp;/&nbsp;jaar</p><p class="tsel__fee tsel__free"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>Gratis bezorging in de EU</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/nl/tagra-trucker/" data-product="tagra-trucker" hreflang="en">Bestel TAGRA TRUCKER</a></div></div></div>
+<!-- /tsel:driver -->
+</div>
+</div>
+</section>
+
 <div class="trust-bar anim-up">
 <div class="container">
 <p><strong>Ontwikkeld voor de realiteit van het Europese wegvervoer.</strong> Dezelfde evaluatielogica wordt gebruikt door politiediensten, douanediensten en arbeidsinspecties.</p>
 </div>
 </div>
-<!-- ═══ UI SHOWCASE ════════════════════════════════════════════════════ -->
-<section aria-label="Wat TAGRA markeert — voorbeeldresultaten" class="section section--white">
-<div class="section-inner">
-<div class="section-head anim-up">
-<span class="section-label">Bekijk het in actie</span>
-<h2 class="section-h2">Bekijk precies wat TAGRA signaleert</h2>
-<p class="section-intro">Realistische voorbeelden van wat TAGRA zichtbaar maakt — termijnen voor het uitlezen, overtredingen van de rijtijd en nalevingsrapporten die klaar zijn voor export.</p>
-</div>
-<div class="showcase-grid anim-up">
-<div class="showcase-card showcase-card--critical">
-<span class="showcase-badge">Te laat</span>
-<p class="showcase-title">Uitlezen van bestuurderskaart te laat</p>
-<div class="showcase-row"><span>Bestuurder</span><strong>A. Walsh</strong></div>
-<div class="showcase-row"><span>Status</span><strong>3 dagen te laat</strong></div>
-<div class="showcase-row"><span>Laatste uitlezing</span><strong>2 juni 2026</strong></div>
-<p class="showcase-foot">Automatisch bijgehouden aan de hand van de regel van 28 dagen.</p>
-</div>
-<div class="showcase-card showcase-card--warn">
-<span class="showcase-badge">Overtreding</span>
-<p class="showcase-title">Dagelijkse rijtijd overschreden</p>
-<div class="showcase-row"><span>Bestuurder</span><strong>J. Kowalski</strong></div>
-<div class="showcase-row"><span>Gereden</span><strong>9 u 42 min</strong></div>
-<div class="showcase-row"><span>Limiet</span><strong>9 u · Verordening nr. 561/2006</strong></div>
-<p class="showcase-foot">Gemarkeerd met een volledige uitsplitsing naar tijd, type en duur.</p>
-</div>
-<div class="showcase-card showcase-card--ready">
-<span class="showcase-badge">Rapport gereed</span>
-<p class="showcase-title">Wekelijks overzicht van de naleving</p>
-<div class="showcase-row"><span>Geanalyseerde chauffeurs</span><strong>42</strong></div>
-<div class="showcase-row"><span>Overtredingen</span><strong>3 gemarkeerd</strong></div>
-<div class="showcase-row"><span>Week</span><strong>Week 26</strong></div>
-<p class="showcase-foot">In één klik uitvoerklare rapportage op auditniveau.</p>
-</div>
-</div>
-</div>
-</section>
+
 <!-- ═══ USP BENTO ═════════════════════════════════════════════════════ -->
 <section aria-label="Waarom TAGRA — belangrijkste functies" class="section section--white">
 <div class="section-inner">
@@ -975,62 +975,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ PRICING TEASER ════════════════════════════════════════════════ -->
-<section aria-label="Prijsoverzicht" class="section section--gray">
-<div class="section-inner">
-<div class="section-head anim-up">
-<span class="section-label">Prijzen</span>
-<h2 class="section-h2">Eerlijke prijzen. Geen verrassingen.</h2>
-<p class="section-intro">Het eerste jaar is inbegrepen in de aankoopprijs. Vanaf jaar 2 houdt een jaarlijkse vergoeding van 19–149 € uw software actief, bijgewerkt en ondersteund.</p>
-</div>
-<div class="pricing-teaser anim-up">
-<div>
-<div class="pricing-teaser-headline">Begin gratis. Licentie vanaf 49 €.</div>
-<p class="pricing-teaser-price">30 dagen gratis proberen, zonder creditcard. TAGRA kost vanaf <strong>€49</strong> (TAGRA Trucker) tot 749 € (TAGRA MAX, onbeperkt aantal voertuigen), exclusief btw — het eerste jaar met updates en ondersteuning is inbegrepen. Vanaf jaar 2 houdt een jaarlijkse vergoeding van 19 tot 149 € de software actief. TAGRA Trucker bevat een gratis USB-bestuurderskaartlezer, bij u thuisbezorgd overal in de EU.</p>
-<ul class="pricing-teaser-features">
-<li>Volledige analyse van de rij- en rusttijden van EU-chauffeurs (561/2006 + AETR).</li>
-<li>Ondersteuning voor alle digitale tachografen, inclusief Smart G2V2</li>
-<li>Gratis software-updates bij elke wijziging van de regelgeving</li>
-<li>Het hele jaar door gespecialiseerde technische ondersteuning</li>
-</ul>
-</div>
-<div class="pricing-teaser-cta">
-<a class="btn-outline" href="/nl/voor-transportbedrijven/#tagra-pricing">Bekijk alle pakketten en prijzen →</a>
-<a class="btn-outline" href="https://shop.tagra.app/nl/tagra-software/" hreflang="en">Kopen in de webshop (EN)</a>
-<a class="btn-cta" href="/nl/gratis-proefversie/">30 dagen gratis proberen</a>
-<span class="pricing-teaser-cta-note">Geen creditcard. Windows-installatieprogramma.</span>
-</div>
-</div>
-<div class="tsel-home">
-<!-- tsel:fleet -->
-<div class="tsel tsel--fleet" data-tsel="fleet" id="tagra-selector" data-fmt="€{n}" data-dec="," data-fee="Eerste jaar inbegrepen · vanaf jaar 2: {fee} / jaar" data-note-box="Inclusief de DOWNLOAD BOX II S-downloadsleutel. Bezorging in alle EU-landen is gratis." data-cta="Koop {name} in TAGRA Shop" role="group" aria-label="Kies uw TAGRA-versie op basis van het aantal voertuigen"><p class="tsel__t">Welke TAGRA past bij uw wagenpark?</p><p class="tsel__q">Hoeveel voertuigen hebben een tachograaf?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-1/" data-k="t1" data-cap="1 voertuig" aria-current="true" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-2/" data-k="t2" data-cap="2 voertuigen" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-4/" data-k="t4" data-cap="3–4 voertuigen" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-6/" data-k="t6" data-cap="5–6 voertuigen" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-max/" data-k="max" data-cap="Onbeperkt aantal voertuigen" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><p class="tsel__q">Downloadapparaat</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-1/" data-dev="none" aria-current="true" hreflang="en"><b>Alleen software</b></a><a class="tsel__o" href="https://shop.tagra.app/nl/tagra-1-download-box-ii-s/" data-dev="box" hreflang="en"><b>Software + DOWNLOAD BOX II S</b><small data-save="bundel · bespaar {save}">bundel · bespaar €49</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Aanbevolen voor u</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 voertuig</span></div><p class="tsel__price"><span class="tsel__amt">€149</span><span class="tsel__vat">excl. btw</span></p><p class="tsel__fee">Eerste jaar inbegrepen · vanaf jaar 2: €79 / jaar</p><p class="tsel__note" hidden></p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/nl/tagra-1/" data-product="tagra-1" hreflang="en">Koop TAGRA 1 in TAGRA Shop</a></div><p class="tsel__more">Alleen uw eigen bestuurderskaart? <a href="/nl/voor-chauffeurs/">TAGRA TRUCKER voor 1 chauffeur of dubbele bemanning →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Wat u betaalt</p><ul class="tsel__pay-l"><li>Het eerste jaar is inbegrepen in de licentieprijs.</li><li>Vanaf het tweede jaar betaalt u een jaarlijkse licentievergoeding (zie de prijs hierboven). U verlengt uw licentie rechtstreeks in het programma.</li><li>De vergoeding dekt programma-updates, inclusief wettelijk vereiste wijzigingen, en technische ondersteuning.</li><li>Als de licentievergoeding niet wordt betaald, werkt het programma niet meer.</li><li>Eén licentie werkt op één computer. Overzetten naar een andere computer is mogelijk: onze technische ondersteuning (support@tagra.app) deactiveert de licentie op de huidige computer en activeert deze op de nieuwe.</li></ul><p class="tsel__col"><a class="tsel__col-a" href="mailto:?subject=TAGRA%20%E2%80%93%20gegevens%20voor%20aankoopgoedkeuring&amp;body=https%3A%2F%2Ftagra.app%2Fnl%2Fvoor-transportbedrijven%2Fapproval%2F%3Fk%3Dtagra1" data-url="https://tagra.app/nl/voor-transportbedrijven/approval/" data-title="TAGRA – gegevens voor aankoopgoedkeuring">Aankoopgegevens naar een collega sturen</a></p></div></div>
-<!-- /tsel:fleet -->
-<!-- tsel:driver -->
-<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="€{n}" data-dec="," data-fee="Eerste jaar inbegrepen · vanaf jaar 2: {fee} / jaar" data-cta="Bestel {name}" role="group" aria-label="Kies TAGRA TRUCKER voor één of twee chauffeurs"><p class="tsel__t">Eén chauffeur of dubbele bemanning?</p><p class="tsel__q">Hoeveel chauffeurs gaan TAGRA TRUCKER gebruiken?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/nl/tagra-trucker/" data-k="tr1" data-cap="Eén licentie voor één chauffeur · gratis USB-kaartlezer inbegrepen" aria-current="true" hreflang="en"><b>1 chauffeur</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="/go/tagra-trucker-2/" data-k="tr2" data-cap="Eén licentie voor twee chauffeurs op één pc · 1 USB-kaartlezer inbegrepen"><b>2 chauffeurs in dubbele bemanning</b><small>TAGRA TRUCKER 2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Aanbevolen voor u</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Eén licentie voor één chauffeur · gratis USB-kaartlezer inbegrepen</span></div><p class="tsel__price"><span class="tsel__amt">€49</span><span class="tsel__vat">excl. btw</span></p><p class="tsel__fee">Eerste jaar inbegrepen · vanaf jaar 2: €19 / jaar</p><p class="tsel__fee tsel__free"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>Gratis bezorging in de EU</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/nl/tagra-trucker/" data-product="tagra-trucker" hreflang="en">Bestel TAGRA TRUCKER</a></div></div></div>
-<!-- /tsel:driver -->
-</div>
-</div>
-</section>
-<!-- ═══ TAGRA SHOP (order online) ═══ -->
-<section aria-label="TAGRA Shop" class="t3p-shop" id="tagra-shop">
-<div class="t3p-wrap">
-<div class="t3p-head">
-<div class="eyebrow t3p-eyebrow"><span class="t3-badge">Nieuw</span>TAGRA Shop</div>
-<h2 class="t3p-h2">Nu online verkrijgbaar: bestel TAGRA in een paar klikken</h2>
-<p class="t3p-lead">Bestel TAGRA III-licenties, voordelige bundels en uitleesapparatuur in de gloednieuwe TAGRA Shop. Prijzen in EUR excl. btw; btw verlegd voor bedrijven met een geldig btw-nummer. Licenties ontvangt u per e-mail. Bezorging in alle EU-landen is gratis.</p>
-</div>
-<div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/nl/tagra-software/" hreflang="en"><strong class="t3p-tile__t">TAGRA III-licenties</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 en MAX: van 1 tot een onbeperkt aantal voertuigen. Eerste jaar inbegrepen.</span><span class="t3p-tile__p">vanaf € 149 excl. btw</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/nl/software-device-bundles/" hreflang="en"><span class="t3p-tile__badge">Bespaar 49 €</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Het programma en de uitleessleutel samen in één pakket. Bespaar 49 € ten opzichte van losse aanschaf.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/nl/download-box-ii-s/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Uitleessleutel voor alle digitale tachografen, inclusief G2V2. Ingebouwde bestuurderskaartlezer, geen jaarlijkse kosten, 24 maanden garantie.</span><span class="t3p-tile__p">€ 299 excl. btw</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/nl/download-station/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Afsluitbaar wandstation waarmee chauffeurs op uw vestiging zelf hun bestuurderskaart uitlezen. Ook verkrijgbaar als DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">vanaf € 366 excl. btw</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/nl/smart-card-reader/" hreflang="en"><strong class="t3p-tile__t">Smartcardlezer</strong><span class="t3p-tile__d">USB-kaartlezer voor bestuurders- en bedrijfskaarten.</span><span class="t3p-tile__p">€ 33 excl. btw</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Voor beroepschauffeurs. Gratis USB-bestuurderskaartlezer inbegrepen, bij u thuisbezorgd.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/nl/tagra-trucker/" hreflang="en"><span><b>1 chauffeur</b> TAGRA TRUCKER</span><strong>€49</strong></a><a class="t3p-duo__o" href="/go/tagra-trucker-2/"><span><b>2 chauffeurs in dubbele bemanning</b> TAGRA TRUCKER 2</span><strong>€89</strong></a></span><span class="t3p-duo__vat">excl. btw</span></div>
-</div>
-<div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/nl/" hreflang="en">Bestel online in de TAGRA Shop (EN)</a><a class="btn-outline" href="https://shop.tagra.app/nl/download-devices/" hreflang="en">Bekijk uitleesapparatuur (EN)</a></div>
-<p class="t3p-note">De Vragen? Mail naar <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
-</div>
-</section>
+
+
 
 <!-- ═══ FAQ TEASER ════════════════════════════════════════════════════ -->
 <section aria-label="Veelgestelde vragen" class="section section--white">
@@ -1059,13 +1005,11 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
+<!-- ═══ CLOSE CTA (UX audit kolo 3) -->
+<section class="section ux-close" style="text-align:center;padding:24px 0 48px"><div class="container"><a class="btn-cta" href="/nl/gratis-proefversie/?src=home-hero">Probeer TAGRA 30 dagen gratis</a></div></section>
 <!-- ═══ VYZKOUŠEJTE TAGRA (modrý pruh, stejný jako na tdt.cz) ═══ -->
 <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
-<!-- ═══ VYZKOUŠEJTE PROGRAM TAGRA (sdíleno s tdt.cz) ═══ -->
-<section aria-label="Probeer TAGRA gratis" class="band--demo"><div class="demo-grid">
-<div class="demo-media"><img class="demo-shot demo-mac" src="/assets/img/mac/tagra-mac4-vyhodnoceni-seznam-800.webp" srcset="/assets/img/mac/tagra-mac4-vyhodnoceni-seznam-800.webp 800w, /assets/img/mac/tagra-mac4-vyhodnoceni-seznam-1600.webp 1600w, /assets/img/mac/tagra-mac4-vyhodnoceni-seznam-2400.webp 2400w" sizes="(max-width: 860px) 100vw, 560px" alt="TAGRA op een laptop – analyse en overzicht van overtredingen" width="800" height="704" loading="lazy" decoding="async"/></div>
-<div class="demo-text"><h2>Probeer het programma<span class="demo-h-logo"><img src="/assets/img/logo-tagra-white.svg" alt="TAGRA" width="263" height="60" loading="lazy" decoding="async"/></span></h2><p>En gebruik alle functies<br/><strong>30 dagen gratis.</strong></p><a class="btn-cta" href="/nl/gratis-proefversie/">30 dagen gratis proberen</a></div>
-</div></section>
+
 <section class="band" aria-label="Tachograaf uitlezen met bestuurderskaart of bedrijfskaart"><div class="container"><p style="text-align:center;margin:0"><a href="/nl/tachograaf-uitlezen/">Tachograaf uitlezen met bestuurderskaart of bedrijfskaart</a></p></div></section>
 <footer class="site-footer" role="contentinfo">
 <div class="footer-inner">
@@ -1082,6 +1026,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/nl/hoe-het-werkt/">Hoe het werkt</a></li>
 <li><a href="/nl/voor-wie/">Voor wie</a></li>
 <li><a href="/nl/veelgestelde-vragen/">Veelgestelde vragen</a></li>
+<li><a href="/nl/prijzen/">Volledige prijslijst</a></li>
 <li><a href="https://shop.tagra.app/nl/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -1091,6 +1036,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/nl/artikelen/">Artikelen</a></li><li><a href="/nl/handleidingen/">Handleidingen</a></li>
 <li><a href="/nl/artikelen/tachograaf-symbolen/">Tachograafsymbolen</a></li>
 <li><a href="/nl/integraties/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/nl/integraties/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -1229,13 +1175,20 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     if (done) return; done = true;
     var ss = v.querySelectorAll('source[data-src]');
     for (var i = 0; i < ss.length; i++) { ss[i].src = ss[i].getAttribute('data-src'); ss[i].removeAttribute('data-src'); }
-    v.preload = 'auto'; v.addEventListener('canplay', ready, { once: true });
+    v.preload = 'auto'; v.addEventListener('canplay', ready, { once: true }); v.addEventListener('playing', ready, { once: true }); v.addEventListener('loadeddata', ready, { once: true });
     try { v.load(); } catch (e) {}
+    /* 10. 12. 2026: iOS Safari někdy nevyšle canplay, dokud se nezavolá play() → hned požádat o přehrání */
+    play(); setTimeout(function () { if (v.readyState >= 2 && !v.classList.contains('is-active')) ready(); else play(); }, 1500);
   }
   if (mob) {
     var evs = ['scroll', 'touchstart', 'pointerdown', 'keydown'];
     var go = function () { for (var i = 0; i < evs.length; i++) window.removeEventListener(evs[i], go); attach(); };
     for (var i = 0; i < evs.length; i++) window.addEventListener(evs[i], go, { passive: true }); /* bubble phase: page scroll only, not carousels */
+    /* tg-autoload (10. 12. 2026): Libor – video má jet hned; po načtení stránky připojit i bez interakce */
+    /* 10. 12. 2026: nečekat na 'load' (na mobilu přijde pozdě, chat/obrázky) – připojit hned po prvním vykreslení */
+    var soon = function () { requestAnimationFrame(function () { setTimeout(go, 50); }); };
+    if (document.readyState !== 'loading') soon(); else document.addEventListener('DOMContentLoaded', soon, { once: true });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) play(); });
   } else attach();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(es) { inView = es[0].isIntersecting; if (inView) play(); else { try { v.pause(); } catch (e) {} } }, { threshold: 0.05 }).observe(hero);
@@ -1370,5 +1323,6 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 
 })();
 </script>
+<script>(function(){var r=document.getElementById("picker-rail"),d=document.querySelector(".picker-dots");if(!r||!d)return;var c=r.querySelectorAll(".split-card");d.querySelectorAll(".picker-dot").forEach(function(b,i){var l=c[i]&&c[i].querySelector(".card-label");if(l){b.innerHTML='<span class="n">'+(i+1)+'</span>'+l.textContent.trim();b.setAttribute("aria-label",l.textContent.trim())}});d.classList.add("is-tabs");r.parentNode.insertBefore(d,r)})();</script>
 </body>
 </html>

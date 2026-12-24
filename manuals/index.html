@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -44,7 +44,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="en_US" property="og:locale"/>
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="Manuals – Installation &amp; licensing guides | TAGRA" property="og:title"/><meta content="Step-by-step manuals for installing, activating and licensing TAGRA tachograph software — with full screenshots for every step." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="https://tagra.app/manuals/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <style>
@@ -125,9 +125,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   }
 }
 </script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
-<link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/></head>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/fr/manuels/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/nl/handleidingen/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/ro/manuale/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div aria-hidden="true" id="scroll-progress"></div>
@@ -206,7 +209,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </details>
 <details>
 <summary>I am stuck during installation — who can help?</summary>
-<div class="faq-a">Our technical support team helps directly. Write to helpdesk@tagra.app and describe which of the installation steps the problem appears in — a screenshot of the error speeds things up considerably.</div>
+<div class="faq-a">Our technical support team helps directly. Write to support@tagra.app and describe which of the installation steps the problem appears in — a screenshot of the error speeds things up considerably.</div>
 </details>
 </div>
 </div>
@@ -227,6 +230,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/how-it-works/">How it works</a></li>
 <li><a href="/for-whom/">For whom</a></li>
 <li><a href="/faq/">FAQ</a></li>
+<li><a href="/pricing/">Full price list</a></li>
 <li><a href="https://shop.tagra.app/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -237,6 +241,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/manuals/">Manuals</a></li>
 <li><a href="/articles/digital-tachograph-symbols/">Tachograph symbols</a></li>
 <li><a href="/integrations/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/integrations/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -260,6 +265,6 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   if(toggle&&links){toggle.addEventListener('click',function(){var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open);});}
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which versions of Windows does TAGRA run on?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA runs on Windows 10 and Windows 11. It is a desktop application — it installs on the computer, not in a browser, and works offline once installed."}}, {"@type": "Question", "name": "Why do I need to install Firebird and Desktop Runtime?", "acceptedAnswer": {"@type": "Answer", "text": "Firebird is the database that stores your tachograph data on your own computer, and Microsoft Desktop Runtime is the component the application itself runs on. Both are installed automatically as part of the TAGRA setup — you do not have to download them separately. If you already have them on the machine, the installer skips that step."}}, {"@type": "Question", "name": "Can I install TAGRA on more than one computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The licence allows installation on several computers within one company. The database can be shared over the local network, so several people work with the same data instead of keeping separate copies."}}, {"@type": "Question", "name": "Where do I find my licence key?", "acceptedAnswer": {"@type": "Answer", "text": "The key is issued after purchase and is entered directly in the licence menu inside the software. During the 30-day trial no key is needed — the full software runs unrestricted."}}, {"@type": "Question", "name": "Does installing TAGRA require administrator rights?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The installation writes to Program Files and registers the database service, so the account performing the installation needs administrator rights on the computer. Everyday use afterwards does not."}}, {"@type": "Question", "name": "I am stuck during installation — who can help?", "acceptedAnswer": {"@type": "Answer", "text": "Our technical support team helps directly. Write to helpdesk@tagra.app and describe which of the installation steps the problem appears in — a screenshot of the error speeds things up considerably."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which versions of Windows does TAGRA run on?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA runs on Windows 10 and Windows 11. It is a desktop application — it installs on the computer, not in a browser, and works offline once installed."}}, {"@type": "Question", "name": "Why do I need to install Firebird and Desktop Runtime?", "acceptedAnswer": {"@type": "Answer", "text": "Firebird is the database that stores your tachograph data on your own computer, and Microsoft Desktop Runtime is the component the application itself runs on. Both are installed automatically as part of the TAGRA setup — you do not have to download them separately. If you already have them on the machine, the installer skips that step."}}, {"@type": "Question", "name": "Can I install TAGRA on more than one computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The licence allows installation on several computers within one company. The database can be shared over the local network, so several people work with the same data instead of keeping separate copies."}}, {"@type": "Question", "name": "Where do I find my licence key?", "acceptedAnswer": {"@type": "Answer", "text": "The key is issued after purchase and is entered directly in the licence menu inside the software. During the 30-day trial no key is needed — the full software runs unrestricted."}}, {"@type": "Question", "name": "Does installing TAGRA require administrator rights?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The installation writes to Program Files and registers the database service, so the account performing the installation needs administrator rights on the computer. Everyday use afterwards does not."}}, {"@type": "Question", "name": "I am stuck during installation — who can help?", "acceptedAnswer": {"@type": "Answer", "text": "Our technical support team helps directly. Write to support@tagra.app and describe which of the installation steps the problem appears in — a screenshot of the error speeds things up considerably."}}]}</script>
 </body>
 </html>

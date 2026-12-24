@@ -4,6 +4,7 @@
  *
  * Názvy (jako u tagra.app):
  *   {lang}-{aud}               #1 uvítací (zkušební verze)
+ *   {lang}-tagra3              #1 odkaz na TAGRA III (formulář s ?verze=tagra-iii, hlavně z telefonu)
  *   {lang}-existing-{aud}      #1 pro stávajícího zákazníka (placená licence)
  *   email2-{aud}-{lang}        #2 rychlý start (+3 dny)
  *   email3-{aud}-{lang}        #3 zkušební verze brzy končí
@@ -355,6 +356,7 @@ function renderMail(m, common, lang) {
 ${top}
 ${hero}
 ${content}
+<!--news-->
 ${help}
 ${foot}
 </td></tr>

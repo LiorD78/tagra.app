@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Odeslat licenci zákazníkovi – TAGRA</title>
+<style>
+  :root{--blue:#134a8e;--blue-d:#0b2c4a;--bg:#eaf3f8;--green:#6e9b12}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d1d1f;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);min-height:100vh}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:28px;font-weight:800;margin:0 0 6px;color:var(--blue-d)}
+  p.lead{margin:0 0 24px;color:#515154}
+  .card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(11,44,74,.08)}
+  label{display:block;font-weight:600;margin:16px 0 6px}
+  label small{font-weight:400;color:#6b7280}
+  input[type=text],input[type=email],select{width:100%;padding:11px 12px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fff}
+  .lic{background:var(--bg);border-radius:12px;padding:4px 16px 16px;margin-top:20px}
+  .lic-h{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--blue-d)}
+  .lic input{font-family:ui-monospace,Consolas,monospace}
+  .b-add,.b-del{background:none;color:var(--blue);padding:10px 0;font:600 15px/1.2 inherit}
+  .b-del{padding:4px 0;font-size:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400}
+  .chk input{margin-top:4px}
+  .btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  button{border:0;border-radius:98px;padding:13px 26px;font:600 16px/1 inherit;cursor:pointer;color:#fff}
+  .b-blue{background:linear-gradient(135deg,#1f5fa6 0%,#134a8e 100%)}
+  .b-green{background:linear-gradient(135deg,#7fb317 0%,#5c820f 100%)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .msg{margin-top:18px;padding:12px 16px;border-radius:10px;display:none}
+  .msg.err{display:block;background:#fdecec;color:#8a1c1c}
+  .msg.warn{display:block;background:#fff4d6;color:#6b4a00}
+  .msg.ok{display:block;background:#eaf7e0;color:#2f5a07}
+  .prev{display:none;margin-top:24px}
+  .prev h2{font-size:18px;margin:0 0 8px;color:var(--blue-d)}
+  .meta{font-size:14px;color:#515154;margin-bottom:10px}
+  pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:16px;font:14px/1.55 -apple-system,Segoe UI,Arial,sans-serif;margin:0 0 16px}
+  .noaccess{display:none}
+  @media (max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Odeslat licenci zákazníkovi</h1>
+  <p class="lead">Objednávky ze shop.tagra.app. Zákazník dostane e-mail s licencí ve svém jazyce ze support@tagra.app. Vy dostanete skrytou kopii.</p>
+
+  <div class="card noaccess" id="noaccess">Formulář otevřete přes odkaz z e-mailu „TAGRA – formulář pro odeslání licence zákazníkovi“.</div>
+
+  <form class="card" id="f" autocomplete="off" hidden>
+    <div class="row">
+      <div>
+        <label for="order">Číslo objednávky</label>
+        <input type="text" id="order" inputmode="numeric" placeholder="např. 7726000003" required>
+      </div>
+      <div>
+        <label for="lang">Jazyk zákazníka <small>(podle země z objednávky)</small></label>
+        <select id="lang" required>
+          <option value="">— vyberte zemi —</option>
+          <option value="de">Německo / Rakousko / Švýcarsko → němčina</option>
+          <option value="pl">Polsko → polština</option>
+          <option value="es">Španělsko → španělština</option>
+          <option value="fr">Francie / Belgie / Lucembursko → francouzština</option>
+          <option value="it">Itálie → italština</option>
+          <option value="nl">Nizozemsko → nizozemština</option>
+          <option value="hu">Maďarsko → maďarština</option>
+          <option value="ro">Rumunsko → rumunština</option>
+          <option value="el">Řecko / Kypr → řečtina</option>
+          <option value="en">Jiná země → angličtina</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="email">E-mail zákazníka</label>
+        <input type="email" id="email" placeholder="z objednávky" required>
+      </div>
+      <div>
+        <label for="name">Jméno zákazníka <small>(nepovinné)</small></label>
+        <input type="text" id="name" placeholder="např. Robert Kalinay">
+      </div>
+    </div>
+    <div id="lics"></div>
+    <button type="button" class="b-add" id="bAdd">+ Přidat další licenci</button>
+    <label class="chk"><input type="checkbox" id="hw"> V objednávce je i hardware (čtečka, DOWNLOAD BOX…), posílá ho Lukáš zvlášť</label>
+    <label class="chk"><input type="checkbox" id="force"> Poslat znovu (licence k této objednávce už jednou odešla)</label>
+    <div class="btns">
+      <button type="button" class="b-blue" id="bPrev">Náhled</button>
+      <button type="button" class="b-green" id="bSend" disabled>Odeslat zákazníkovi</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="prev" id="prev">
+      <h2>Takhle to zákazník dostane</h2>
+      <div class="meta" id="pMeta"></div>
+      <pre id="pText"></pre>
+      <h2>Česky (pro vaši kontrolu, zákazníkovi neodchází)</h2>
+      <pre id="pCs"></pre>
+    </div>
+  </form>
+</main>
+<script>
+(function () {
+  var k = (location.hash.match(/k=([a-f0-9]{32})/) || [])[1] || "";
+  try { if (k) localStorage.setItem("tagraLicKey", k); else k = localStorage.getItem("tagraLicKey") || ""; } catch (e) {}
+  var f = document.getElementById("f");
+  if (!k) { document.getElementById("noaccess").style.display = "block"; return; }
+  f.hidden = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $("msg"), bSend = $("bSend"), bPrev = $("bPrev");
+  var box = $("lics"), uid = 0, rev = 0;
+  function renumber() {
+    var all = box.querySelectorAll(".lic");
+    for (var i = 0; i < all.length; i++) {
+      all[i].querySelector(".lic-h").style.display = all.length > 1 ? "" : "none";
+      all[i].querySelector(".lic-t").textContent = "Licence " + (i + 1);
+    }
+  }
+  function addLic() {
+    var n = ++uid, d = document.createElement("div");
+    d.className = "lic";
+    d.innerHTML = '<div class="lic-h"><span class="lic-t"></span><button type="button" class="b-del">Odebrat</button></div>' +
+      '<div class="row"><div><label for="num' + n + '">Číslo licence</label>' +
+      '<input type="text" class="num" id="num' + n + '" placeholder="1234-123-123-123" spellcheck="false" required></div>' +
+      '<div><label for="auth' + n + '">Autorizační klíč</label>' +
+      '<input type="text" class="auth" id="auth' + n + '" placeholder="z licencátoru" spellcheck="false" required></div></div>';
+    d.querySelector(".b-del").addEventListener("click", function () { box.removeChild(d); renumber(); stale(); });
+    box.appendChild(d); renumber();
+    return d;
+  }
+  function licences() {
+    return Array.prototype.map.call(box.querySelectorAll(".lic"), function (d) {
+      return { num: d.querySelector(".num").value, auth: d.querySelector(".auth").value };
+    });
+  }
+  // Po každé změně musí Tomáš znovu kliknout na Náhled – odejde jen to, co opravdu viděl.
+  function stale() { rev++; bSend.disabled = true; $("prev").style.display = "none"; show("", ""); }
+  $("bAdd").addEventListener("click", function () { var d = addLic(); stale(); d.querySelector(".num").focus(); });
+  addLic();
+  function data(dry) {
+    return { k: k, dry: dry, order: $("order").value, lang: $("lang").value, email: $("email").value,
+             name: $("name").value, licences: licences(), hw: $("hw").checked, force: $("force").checked };
+  }
+  function show(cls, text) { msg.className = "msg " + cls; msg.textContent = text; }
+  function call(dry) {
+    return fetch("/.netlify/functions/licence-send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data(dry)) })
+      .then(function (r) { return r.json(); });
+  }
+  f.addEventListener("input", stale);
+  bPrev.addEventListener("click", function () {
+    show("", ""); bPrev.disabled = true;
+    var seen = rev;
+    call(true).then(function (r) {
+      bPrev.disabled = false;
+      if (seen !== rev) { show("warn", "Údaje se mezitím změnily, klikněte znovu na Náhled."); return; }
+      if (!r.ok) { show("err", r.err || "Chyba."); $("prev").style.display = "none"; return; }
+      $("pMeta").textContent = "Komu: " + r.to + " · jazyk: " + r.lang + " · předmět: " + r.subject;
+      $("pText").textContent = r.text; $("pCs").textContent = r.cs;
+      if (r.warn && r.warn.length) show("warn", "Pozor: " + r.warn.join(" "));
+      $("prev").style.display = "block"; bSend.disabled = false;
+    }).catch(function () { bPrev.disabled = false; show("err", "Spojení selhalo, zkuste to znovu."); });
+  });
+  bSend.addEventListener("click", function () {
+    bSend.disabled = true;
+    call(false).then(function (r) {
+      if (!r.ok) { show("err", r.err || "Chyba."); return; }
+      show("ok", "Odesláno na " + r.to + " (" + r.lang + "). Kopie vám přijde na licence@tdt.cz.");
+      $("prev").style.display = "none"; f.reset(); box.innerHTML = ""; addLic();
+    }).catch(function () { show("err", "Spojení selhalo – zkontrolujte kopii v licence@tdt.cz, než to zkusíte znovu."); });
+  });
+})();
+</script>
+</body>
+</html>

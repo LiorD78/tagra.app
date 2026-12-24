@@ -1,0 +1,66 @@
+# f235a2.ps1 v1_1 - bal. 235a krok 2: "2,5-3,5 t" -> "nad 2,5 t" (+ za odplatu a v kabotazi), software/softver -> program, report -> vykaz, "nova povinnost" -> "povinnost", CZ "za uplatu" -> "za odplatu". TAGRA 1/2/4/6/MAX/TRUCKER, DB II S 230206, STATION 212480; CZ+SK. ASCII.
+# Poradi: u 212499/212496/212495/212493/212497 NEJDRIV f235a.ps1 (vstup f235a2 = vystup f235a). 212494/230206/212480 = zivy popis.
+# Pouziti: powershell -ExecutionPolicy Bypass -File f235a2.ps1 212499 cz [vstupni_soubor]   (bez souboru = schranka se Zdrojovym kodem 1. popisu)
+param([string]$p,[string]$l,[string]$src)
+$ErrorActionPreference="Stop"
+function Hx([string]$s){$b=[Text.Encoding]::UTF8.GetBytes($s);(([Security.Cryptography.SHA256]::Create().ComputeHash($b))|%{$_.ToString("x2")}) -join ""}
+function D([string]$s){[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($s))}
+if($src){$t=[IO.File]::ReadAllText($src,[Text.Encoding]::UTF8)}else{$t=(Get-Clipboard -Raw)}
+if(-not $t){Write-Host "CHYBA prazdny vstup";exit 3}
+$t=$t.Replace("`r`n","`n").TrimEnd()
+$R_cz=@(
+@("T2QgxI1lcnZlbmNlIDIwMjYgYnVkb3UgbXVzZXQgaSBwcm92b3pvdmF0ZWzDqSBsZWhrw71jaCB1xb5pdGtvdsO9Y2ggdm96aWRlbCAoMiw14oCTMyw1IHQpIHN0YWhvdmF0IGRhdGEgeiB0YWNob2dyYWbFry4=","T2QgxI1lcnZlbmNlIDIwMjYgbXVzw60gaSBwcm92b3pvdmF0ZWzDqSBsZWhrw71jaCB1xb5pdGtvdsO9Y2ggdm96aWRlbCBuYWQgMiw1IHQgdiBtZXppbsOhcm9kbsOtIHDFmWVwcmF2xJsgemEgb2RwbGF0dSBhIHYga2Fib3TDocW+aSBzdGFob3ZhdCBkYXRhIHogdGFjaG9ncmFmxa8u"),
+@("cHJvIGRvZMOhdmt5ICh2b3ppZGxhIDIsNeKAkzMsNSB0IHYgbWV6aW7DoXJvZG7DrSBwxZllcHJhdsSbKSwgbmEga3RlcsOhIHNl","cHJvIGRvZMOhdmt5ICh2b3ppZGxhIG5hZCAyLDUgdCB2IG1lemluw6Fyb2Ruw60gcMWZZXByYXbEmyB6YSBvZHBsYXR1IGEgdiBrYWJvdMOhxb5pKSwgbmEga3RlcsOpIHNl"),
+@("cGxhdMOtIGkgcHJvIHZvemlkbGEgMiw14oCTMyw1IHQgdiBtZXppbsOhcm9kbsOtIHDFmWVwcmF2xJsu","cGxhdMOtIGkgcHJvIHZvemlkbGEgbmFkIDIsNSB0IHYgbWV6aW7DoXJvZG7DrSBwxZllcHJhdsSbIHphIG9kcGxhdHUgYSB2IGthYm90w6HFvmku"),
+@("diBtZXppbsOhcm9kbsOtIHDFmWVwcmF2xJsgemEgw7pwbGF0dSBhIHYga2Fib3TDocW+aQ==","diBtZXppbsOhcm9kbsOtIHDFmWVwcmF2xJsgemEgb2RwbGF0dSBhIHYga2Fib3TDocW+aQ=="),
+@("Miw14oCTMyw1IHQ=","bmFkIDIsNSB0"),
+@("dnp0YWh1amUgbm92w6EgcG92aW5ub3N0IGluc3RhbGFjZQ==","dnp0YWh1amUgcG92aW5ub3N0IGluc3RhbGFjZQ=="),
+@("VWvDoXprYSBzb2Z0d2FydSBUQUdSQQ==","VWvDoXprYSBwcm9ncmFtdSBUQUdSQQ=="),
+@("TmVwbGF0w610ZSB6YSBzb2Z0d2FyZSwgYWxlIHph","TmVwbGF0w610ZSBqZW4gemEgcHJvZ3JhbSwgYWxlIGkgemE="),
+@("TmVwbGF0w610ZSB0ZWR5IGplbiB6YSBzYW1vdG7DvSBzb2Z0d2FyZSwgYWxlIHph","TmVwbGF0w610ZSB0ZWR5IGplbiB6YSBzYW1vdG7DvSBwcm9ncmFtLCBhbGUgaSB6YQ=="),
+@("YWdlbmR1IG3DoXRlIMWZZcWhZW5vdSBzcHLDoXZuxJs=","YWdlbmR1IG3DoXRlIHZ5xZllxaFlbm91IHNwcsOhdm7Emw=="),
+@("dnlob2Rub2NvdmFjw60gc29mdHdhcmUg4oCTIG5hcMWZw61rbGFk","dnlob2Rub2NvdmFjw60gcHJvZ3JhbSDigJMgbmFwxZnDrWtsYWQ="),
+@("QW5vLCB6YcWhbGVtZSByZXBvcnQ=","QW5vLCB6YcWhbGVtZSB2w71rYXo=")
+)
+$R_sk=@(
+@("T2QgasO6bGEgMjAyNiBidWTDuiBtdXNpZcWlIGFqIHByZXbDoWR6a292YXRlbGlhIMS+YWhrw71jaCDDusW+aXRrb3bDvWNoIHZvemlkaWVsICgyLDXigJMzLDUgdCkgc8WlYWhvdmHFpSBkw6F0YSB6IHRhY2hvZ3JhZm92Lg==","T2QgasO6bGEgMjAyNiBtdXNpYSBhaiBwcmV2w6FkemtvdmF0ZWxpYSDEvmFoa8O9Y2ggw7rFvml0a292w71jaCB2b3ppZGllbCBuYWQgMiw1IHQgdiBtZWR6aW7DoXJvZG5laiBwcmVwcmF2ZSB6YSBvZHBsYXR1IGEgdiBrYWJvdMOhxb5pIHPFpWFob3ZhxaUgZMOhdGEgeiB0YWNob2dyYWZvdi4="),
+@("cHJlIGRvZMOhdmt5ICh2b3ppZGzDoSAyLDXigJMzLDUgdCB2IG1lZHppbsOhcm9kbmVqIHByZXByYXZlKQ==","cHJlIGRvZMOhdmt5ICh2b3ppZGzDoSBuYWQgMiw1IHQgdiBtZWR6aW7DoXJvZG5laiBwcmVwcmF2ZSB6YSBvZHBsYXR1IGEgdiBrYWJvdMOhxb5pKQ=="),
+@("cGxhdMOtIGFqIHByZSB2b3ppZGzDoSAyLDXigJMzLDUgdCB2IG1lZHppbsOhcm9kbmVqIHByZXByYXZlLg==","cGxhdMOtIGFqIHByZSB2b3ppZGzDoSBuYWQgMiw1IHQgdiBtZWR6aW7DoXJvZG5laiBwcmVwcmF2ZSB6YSBvZHBsYXR1IGEgdiBrYWJvdMOhxb5pLg=="),
+@("Miw14oCTMyw1IHQ=","bmFkIDIsNSB0"),
+@("dnrFpWFodWplIG5vdsOhIHBvdmlubm9zxaUgaW7FoXRhbMOhY2ll","dnrFpWFodWplIHBvdmlubm9zxaUgaW7FoXRhbMOhY2ll"),
+@("VWvDocW+a2Egc29mdHbDqXJ1IFRBR1JB","VWvDocW+a2EgcHJvZ3JhbXUgVEFHUkE="),
+@("TmVwbGF0w610ZSB6YSBzb2Z0dsOpciwgYWxlIHph","TmVwbGF0w610ZSBsZW4gemEgcHJvZ3JhbSwgYWxlIGFqIHph"),
+@("TmVwbGF0w610ZSB0ZWRhIGxlbiB6YSBzYW1vdG7DvSBzb2Z0dsOpciwgYWxlIHph","TmVwbGF0w610ZSB0ZWRhIGxlbiB6YSBzYW1vdG7DvSBwcm9ncmFtLCBhbGUgYWogemE="),
+@("dnlob2Rub2NvdmFjw60gc29mdHbDqXIg4oCTIG5hcHLDrWtsYWQ=","dnlob2Rub2NvdmFjw60gcHJvZ3JhbSDigJMgbmFwcsOta2xhZA=="),
+@("w4FubywgemHFoWxlbWUgcmVwb3J0","w4FubywgemHFoWxlbWUgdsO9a2F6")
+)
+$H=@{
+"212499-cz"=@("fdda314938e635d5a724598724def8d494f82fc018dd489337237a3334038752","f083de449f200ba5cf42dfe82f997d19c63902adc9dc364eee1a143121e46bfa");
+"212499-sk"=@("6fd29c9b77f9a67f867d0b551980dd923c546061696b962c7d7e0e795a319492","a36e4110bf7b7439efd9d3f342554606942bdd54c0b80b163cd806dacdb30e8a");
+"212496-cz"=@("0838af1d2ef2751684b6c977da48b4266805ee989548a52a6fd69338681adee7","46b891e81020963038cff6e9047f020a5bcff7f8d9a0ef5566dd6ad9ef3b9bcd");
+"212496-sk"=@("571dfe86107050b90c85cc72c6ea03c52b834bf77cedf0b9c733b90822b9e90a","70b97bf06579d53265f7b615b8e809ab14026c5a6d4e0add63768dbe6a60cb67");
+"212495-cz"=@("6b98c6ac465531be2a32a51d89c4b6e5a76b7b69db27091e5b2eaf8732283cb2","00a855ec1aa163ce99710afbd4be347231066efff237af4c571dde2af661907a");
+"212495-sk"=@("162b33140c33bd6560451a98b52378cd5c28ac967c91cbab2b8a55c9c5aeb3c7","555d5891c97381b5345ccf4ddc8a08314da71307e5a1ea08dba06e358a99f3cb");
+"212494-cz"=@("d1982a4b0f8e1550b53828b56069167a9088d5efc05916aa52b19e0330cdb0da","1c48d94547709d2941f00c97af06249726595acdea733b850a3cee6a6474be20");
+"212494-sk"=@("232e012935d689dd3c33be8bd1a8b1744d4dc0f2cb7aee175e7225017b488da1","051607b82a7e453cc88e74b5526364b804f01316ff95234afd0e42fb30e550df");
+"212493-cz"=@("72e59a14948e923d0876086f996dd97b7f3787105151826e69c1986f2c8ecdee","f207e65611d651d24acd0ddc7de5198aa95da0d3158dba8571136d184876b094");
+"212493-sk"=@("f9c9b6e1917b47c5e1af2bf7098e6b7db045064e0891876de5e941873e660793","7c905b8f2a38da40e5000e22764e70600e703a40b3adaf8ad86986b5d5516261");
+"212497-cz"=@("b4c8e12035b72db2cd5f34e774ebc7bcac33ed86d17c87817591e7a5353317d3","c61ad7c47ebbd3452813c109a54d9a46803dbe4c4213bcafc6a7e78514412284");
+"212497-sk"=@("312aac994f9b4e54dbdedab463d819a97d2303da1f166e70278f92c9e640013f","721590d04e6a8aa42d284ff3ccec03baeeacb41cd3acd73d987583bdd49ca4ae");
+"230206-cz"=@("df9d59fbc6b2c4ff3c6936b251659dec21b0c50c71dfad9c4db62b84fee255da","01c9b2922cf224f5f1757cc08529a9335817509285351a63b5a0c52465d97a30");
+"230206-sk"=@("10c4d192d27f944b3535b1e25aa682554108c7dce309918c41676df51992e5d5","1f5b3c2893810fc4bed980b1a4cd07890510b272193eeccf725df6db916ce5f0");
+"212480-cz"=@("726eba3e52617f5f8503fcc1bed811285b9c273c7dc34720c4640325c898606e","bc8830431bba612eae713f55bb310728d85520ce78795d87f2cfd01ab8cc4c1f");
+"212480-sk"=@("b5f5a9aea374042c604e814daa212492b58f8ec7494d121c126486bd1d1675d1","33cf8119a2b682c00e9ad4b5486a46647e9c056c60bc478ae63557f880089e48");
+}
+$k=$p+"-"+$l
+if(-not $H.ContainsKey($k)){Write-Host "CHYBA pid/jazyk (212499|212496|212495|212494|212493|212497|230206|212480 cz|sk)";exit 2}
+$ei=$H[$k][0];$eo=$H[$k][1]
+if((Hx $t) -ne $ei){Write-Host "CHYBA vstup sha $((Hx $t).Substring(0,12)) <> $($ei.Substring(0,12)) - zivy popis se zmenil nebo chybi krok f235a";exit 4}
+# dvojice v poradi (specificke pred obecnymi), kazda se nahradi VSUDE (viditelny text i JSON-LD); nepouzite dvojice se preskoci, pocet kontroluje vystupni sha
+foreach($x in (Get-Variable -Name ("R_"+$l) -ValueOnly)){$a=D $x[0];$b=D $x[1];if($t.IndexOf($a,[StringComparison]::Ordinal) -ge 0){$t=$t.Replace($a,$b)}}
+if((Hx $t) -ne $eo){Write-Host "CHYBA vystup sha";exit 6}
+New-Item -ItemType Directory -Force -Path f235a2 | Out-Null
+$f=Join-Path (Get-Location) ("f235a2\p"+$p+"-"+$l+".html")
+[IO.File]::WriteAllText($f,$t,(New-Object Text.UTF8Encoding($false)))
+if((Hx ([IO.File]::ReadAllText($f,[Text.Encoding]::UTF8))) -ne $eo){Write-Host "CHYBA zapis";exit 7}
+Write-Host "OK $p-$l vystup $($eo.Substring(0,12))"

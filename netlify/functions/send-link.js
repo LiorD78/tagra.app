@@ -54,7 +54,7 @@ const LINKS = {
   fr: { trial: "/fr/essai-gratuit/",             guide: "/fr/manuels/installer-tagra/" },
   nl: { trial: "/nl/gratis-proefversie/",        guide: "/nl/handleidingen/tagra-installeren/" },
   ro: { trial: "/ro/incercare-gratuita/",        guide: "/ro/manuale/instalare-tagra/" },
-  es: { trial: "/es/prueba-gratis/",             guide: "/manuals/how-to-install-tagra/" },
+  es: { trial: "/es/prueba-gratis/",             guide: "/es/manuales/instalacion-tagra/" },
 };
 
 // Texty doslova z brain/fronta/2026-11-15-42-mobil-i18n.json (crew GPT, kontrola Gemini);
@@ -124,7 +124,8 @@ async function bump(store, key) {
 }
 
 async function notifyInternal(apiKey, { email, lang, page, test, hu }) {
-  try {
+  // 14. 12. 2026 (Libor): interní notifikace o každém zájemci se už neposílá (jen test).
+  if (test) try {
     const to = (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((s) => s.trim()).filter(Boolean);
     const from = process.env.RESEND_FROM || "TAGRA <sales@tagra.app>";
     const subject = `${test ? "[TEST] " : ""}Mobile bridge lead (${lang}) · ${email}`;

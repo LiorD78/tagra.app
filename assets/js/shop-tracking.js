@@ -5,7 +5,9 @@
    obrázky z tdt.cz) s textem v jazyce stránky; klik otevře Jarabot ($chatwoot.toggle).
    (HTML kódy v Shoptetu mají limit 8 192 znaků, proto externí soubor.)
    GA4 se NEvkládá sem – běží přes nativní propojení Shoptetu (G-92253QFBNX, cross-domain tagra.app).
-   1) Microsoft Clarity – projekt „TAGRA Shop“ z89q96s7bd, jen po souhlasu s analytickými cookies.
+   1) Microsoft Clarity – od 11. 12. 2026 STEJNÝ projekt jako tagra.app (wt18054m0r), aby byla vidět celá cesta
+      tagra.app → shop.tagra.app v jedné relaci (Clarity cookies jsou na .tagra.app); dřív samostatný „TAGRA Shop“ z89q96s7bd
+      (historie do 11. 12. zůstává tam). Stránky shopu mají v Clarity tag site=shop. Jen po souhlasu s analytickými cookies.
       Po načtení se posílá consentv2: bez něj Clarity v EHP nepoužívá cookies
       a každé zobrazení stránky počítá jako nového uživatele.
    2) Jarabot – schránka „TAGRA Shop“ (#938), jazyk podle <html lang>.
@@ -31,7 +33,7 @@
   } catch (e) {}
 
   /* ---------- 1) Clarity (consent-gated) ---------- */
-  var CLARITY_ID = 'z89q96s7bd';
+  var CLARITY_ID = 'wt18054m0r';
   function loadClarity() {
     if (w.__tgsClarity) return;
     w.__tgsClarity = 1;
@@ -42,6 +44,7 @@
     })(w, d, 'clarity', 'script', CLARITY_ID);
     /* Volá se jen po souhlasu s analytikou; reklamní úložiště zůstává zakázané. */
     w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    try { w.clarity('set', 'site', 'shop'); } catch (e) {}
   }
   function analyticsAllowed() {
     try {
@@ -61,6 +64,110 @@
   if (analyticsAllowed()) loadClarity();
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bindConsent);
   else bindConsent();
+
+  /* ---------- 3) Lišta cookies v jazyce stránky (11. 12. 2026, audit cesty zákazníka) ----------
+     Shoptet má text lišty pro EL/ES/FR/IT/NL/PL/RO jen anglicky a odkaz „More information“ vede na EN
+     zásady. Překlad crew (GPT + Gemini). Až se texty doplní v Shoptetu (Nastavení → Cookies), je to no-op
+     pro jazyky, kde text už anglický není. */
+  try {
+    var CK = {"de":{"h":"Cookie-Einwilligung"},"hu":{"h":"Hozzájárulás a sütik használatához"},"el":{"h":"Συγκατάθεση για τη χρήση cookies","b":"Χρησιμοποιούμε cookies για να εξατομικεύουμε το περιεχόμενο και τις διαφημίσεις, να παρέχουμε λειτουργίες μέσων κοινωνικής δικτύωσης και να αναλύουμε την επισκεψιμότητά μας. Μπορείτε να αποδεχτείτε όλα τα cookies, να απορρίψετε τα μη απαραίτητα ή να επιλέξετε στις ρυθμίσεις.","m":"Περισσότερες πληροφορίες"},"es":{"h":"Consentimiento de cookies","b":"Utilizamos cookies para personalizar el contenido y los anuncios, ofrecer funciones de redes sociales y analizar nuestro tráfico. Puedes aceptar todas las cookies, rechazar las no esenciales o elegir en la configuración.","m":"Más información"},"fr":{"h":"Consentement aux cookies","b":"Nous utilisons des cookies pour personnaliser le contenu et les publicités, proposer des fonctionnalités de réseaux sociaux et analyser notre trafic. Vous pouvez accepter tous les cookies, refuser ceux qui ne sont pas essentiels ou faire votre choix dans les paramètres.","m":"Plus d’informations"},"it":{"h":"Consenso all’uso dei cookie","b":"Utilizziamo i cookie per personalizzare contenuti e annunci, offrire funzionalità dei social media e analizzare il nostro traffico. È possibile accettare tutti i cookie, rifiutare quelli non essenziali o scegliere nelle impostazioni.","m":"Maggiori informazioni"},"nl":{"h":"Toestemming voor cookies","b":"We gebruiken cookies om content en advertenties te personaliseren, functies voor sociale media aan te bieden en ons verkeer te analyseren. U kunt alle cookies accepteren, niet-essentiële cookies weigeren of uw voorkeuren instellen via de instellingen.","m":"Meer informatie"},"pl":{"h":"Zgoda na pliki cookie","b":"Używamy plików cookie, aby personalizować treści i reklamy, udostępniać funkcje mediów społecznościowych i analizować ruch w naszej witrynie. Mogą Państwo zaakceptować wszystkie pliki cookie, odrzucić te, które nie są niezbędne, lub dokonać wyboru w ustawieniach.","m":"Więcej informacji"},"ro":{"h":"Consimțământ pentru cookie-uri","b":"Folosim cookie-uri pentru a personaliza conținutul și reclamele, a oferi funcții de rețele sociale și a analiza traficul pe site. Puteți accepta toate cookie-urile, le puteți respinge pe cele neesențiale sau vă puteți alege preferințele din setări.","m":"Mai multe informații"}};
+    var ckl = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var ck = CK[ckl];
+    var bar = d.querySelector('.js-siteCookies');
+    if (ck && bar) {
+      var hh = bar.querySelector('#siteCookiesHeading');
+      if (hh && ck.h) hh.textContent = ck.h;
+      var tp = bar.querySelector('.siteCookies__text p');
+      if (tp && ck.b && /^We use cookies/.test(tp.textContent.trim())) {
+        tp.textContent = ck.b + ' ';
+        var la = d.createElement('a');
+        la.href = 'https://shop.tagra.app/' + ckl + '/privacy-policy/';
+        la.textContent = ck.m;
+        tp.appendChild(la); tp.appendChild(d.createTextNode('.'));
+      }
+    }
+  } catch (e) {}
+
+  /* ---------- 4) Hardware se posílá přepravcem, licence e-mailem (Libor 11. 12. 2026) ----------
+     Košík s fyzickým zbožím (váha > 0: čtečka, TAGRA TRUCKER / TRUCKER 2 s čtečkou, zařízení) nesmí nabídnout
+     „Electronic delivery (TAGRA licence)“ (shippingId 90) – Shoptet ji u TRUCKER/čtečky dokonce předvybral.
+     Tady: skrýt volbu 90, vybrat „Parcel delivery“ (96) a zobrazit vysvětlení v jazyce stránky (crew GPT+Gemini).
+     Trvalá oprava = v Shoptetu u produktů 45, 93, 90 zapnout Logistika → Atypická doprava (jako DOWNLOAD BOX II S). */
+  try {
+    var SM = {"cs":{"a":"Čtečku karet vám doručí přepravní společnost. Licenci programu TAGRA dostanete e-mailem.","b":"Zboží vám doručí přepravní společnost."},"en":{"a":"The card reader will be delivered by a carrier. You will receive the TAGRA program licence by email.","b":"Your order will be delivered by a carrier."},"de":{"a":"Das Kartenlesegerät wird Ihnen per Versanddienstleister zugestellt. Die Lizenz für das Programm TAGRA erhalten Sie per E-Mail.","b":"Die Ware wird Ihnen per Versanddienstleister zugestellt."},"el":{"a":"Η συσκευή ανάγνωσης καρτών θα σας παραδοθεί από μεταφορική εταιρεία. Θα λάβετε την άδεια χρήσης του προγράμματος TAGRA μέσω email.","b":"Τα προϊόντα θα σας παραδοθούν από μεταφορική εταιρεία."},"es":{"a":"Una empresa de transporte te entregará el lector de tarjetas. Recibirás la licencia del programa TAGRA por correo electrónico.","b":"Una empresa de transporte te entregará los productos."},"fr":{"a":"Le lecteur de cartes vous sera livré par un transporteur. Vous recevrez la licence du programme TAGRA par e-mail.","b":"Les articles vous seront livrés par un transporteur."},"hu":{"a":"A kártyaolvasót egy fuvarozó cég kézbesíti Önnek. A TAGRA program licencét e-mailben kapja meg.","b":"Az árut egy fuvarozó cég kézbesíti Önnek."},"it":{"a":"Il lettore di carte sarà consegnato tramite corriere. Riceverà la licenza del programma TAGRA via e-mail.","b":"La merce sarà consegnata tramite corriere."},"nl":{"a":"De kaartlezer wordt geleverd door een vervoerder. U ontvangt de licentie voor het programma TAGRA per e-mail.","b":"De bestelling wordt geleverd door een vervoerder."},"pl":{"a":"Czytnik kart zostanie dostarczony przez firmę kurierską. Licencję na program TAGRA otrzymają Państwo e-mailem.","b":"Towar dostarczy Państwu firma transportowa."},"ro":{"a":"Cititorul de carduri vă va fi livrat de o firmă de transport. Veți primi licența programului TAGRA prin e-mail.","b":"Produsele vă vor fi livrate de o firmă de transport."}};
+    var sml = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var smt = SM[sml] || SM.en;
+    var dli = null;
+    (w.dataLayer || []).forEach(function (x) { if (x && x.shoptet) dli = x.shoptet; });
+    var items = dli && dli.cartInfo && dli.cartInfo.cartItems || [];
+    var phys = items.some(function (it) { return +it.weight > 0; });
+    var lic = items.some(function (it) { return /TAGRA/i.test(it.name || ''); });
+    if (dli && phys && (dli.pageType === 'billingAndShipping' || dli.pageType === 'cart')) {
+      var msg = lic ? smt.a : smt.b;
+      var note = d.createElement('p');
+      note.className = 'tgs-ship-note';
+      note.setAttribute('role', 'note');
+      note.style.cssText = 'margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eaf3f8;color:#123a6b;font-weight:600;line-height:1.4';
+      note.textContent = '\u{1F69A} ' + msg;
+      if (dli.pageType === 'billingAndShipping') {
+        var e90 = d.getElementById('shipping-90'), r96 = d.getElementById('shippingId-96');
+        if (e90 && r96) {
+          var r90 = d.getElementById('shippingId-90');
+          e90.style.display = 'none';
+          if (r90) r90.disabled = true;
+          if (!r96.checked) { r96.checked = true; try { r96.click(); } catch (e) {} r96.dispatchEvent(new Event('change', { bubbles: true })); }
+        }
+        var box = d.querySelector('.co-delivery-method');
+        var h = box && box.querySelector('h2');
+        if (h && !d.querySelector('.tgs-ship-note')) h.parentNode.insertBefore(note, h.nextSibling);
+      } else {
+        var anchor = d.querySelector('.cart-summary, .summary-wrapper, .next-step');
+        if (anchor && !d.querySelector('.tgs-ship-note')) anchor.parentNode.insertBefore(note, anchor);
+      }
+    }
+  } catch (e) {}
+
+  /* ---------- 5) Společný souhlas s cookies web ↔ shop (Libor 12. 12. 2026) ----------
+     Cookie 'tmx_cc' na .tagra.app = "a1m0t<ms>" (zapisuje i consent.js na tagra.app).
+     - Kdo už se rozhodl na tagra.app (jen vše / nic), toho se shop znovu neptá: klikneme za něj stejnou volbu v liště Shoptetu.
+     - Volba v liště Shoptetu (CookiesConsent: analytics / personalisation) se zapíše do tmx_cc → platí i na tagra.app.
+     - Smíšená volba (jen analytika) → lišta zůstane, zákazník volí sám. */
+  try {
+    var BOTH = {"en":"Your choice applies to both the website tagra.app and the online shop shop.tagra.app.","cs":"Vaše volba platí pro web tagra.app i pro e-shop shop.tagra.app.","sk":"Vaša voľba platí pre web tagra.app aj pre e-shop shop.tagra.app.","de":"Ihre Auswahl gilt sowohl für die Website tagra.app als auch für den Onlineshop shop.tagra.app.","el":"Η επιλογή σας ισχύει τόσο για τον ιστότοπο tagra.app όσο και για το ηλεκτρονικό κατάστημα shop.tagra.app.","es":"Su elección se aplica tanto al sitio web tagra.app como a la tienda online shop.tagra.app.","fr":"Votre choix s’applique à la fois au site tagra.app et à la boutique en ligne shop.tagra.app.","hu":"Az Ön választása a tagra.app weboldalra és a shop.tagra.app webáruházra egyaránt érvényes.","it":"La scelta si applica sia al sito web tagra.app sia al negozio online shop.tagra.app.","nl":"Uw keuze geldt voor zowel de website tagra.app als de webshop shop.tagra.app.","pl":"Dokonany wybór obowiązuje zarówno w witrynie tagra.app, jak i w sklepie internetowym shop.tagra.app.","ro":"Opțiunea dumneavoastră se aplică atât site-ului tagra.app, cât și magazinului online shop.tagra.app."};
+    var ccl = ((d.documentElement.getAttribute('lang') || 'en').slice(0, 2) || 'en').toLowerCase();
+    var getCk = function (n) { var m = d.cookie.match(new RegExp('(?:^|;\\s*)' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; };
+    var brw = function (a, m) { d.cookie = 'tmx_cc=a' + a + 'm' + m + 't' + Date.now() + ';domain=.tagra.app;path=/;max-age=15552000;secure;samesite=lax'; };
+    var sync = function () {
+      var sc = getCk('CookiesConsent'); if (!sc) return false;
+      var cons = ''; try { cons = JSON.parse(sc).consent || ''; } catch (e) { cons = sc; }
+      var val = 'a' + (/analytics/.test(cons) ? 1 : 0) + 'm' + (/personalisation|marketing/.test(cons) ? 1 : 0);
+      var last = null; try { last = w.localStorage.getItem('tmx_shop_cc'); } catch (e) {}
+      if (val !== last) { brw(val.charAt(1), val.charAt(3)); try { w.localStorage.setItem('tmx_shop_cc', val); } catch (e) {} }
+      return true;
+    };
+    var cbar = d.querySelector('.js-siteCookies');
+    var cp = cbar && cbar.querySelector('.siteCookies__text p');
+    if (cp && BOTH[ccl] && cp.textContent.indexOf('shop.tagra.app') < 0) {
+      var lk = cp.querySelector('a');
+      var sp = d.createTextNode(BOTH[ccl] + ' ');
+      if (lk) cp.insertBefore(sp, lk); else cp.appendChild(d.createTextNode(' ' + BOTH[ccl]));
+    }
+    if (!sync()) {
+      var br = (getCk('tmx_cc') || '').match(/^a([01])m([01])t\d+/);
+      if (br && cbar && br[1] === br[2]) {
+        var pick = function () {
+          var btn = cbar.querySelector('.js-cookiesConsentSubmit[value="' + (br[1] === '1' ? 'all' : 'reject') + '"]');
+          if (btn && !getCk('CookiesConsent')) btn.click();
+        };
+        if (d.readyState === 'complete') setTimeout(pick, 0); else w.addEventListener('load', function () { setTimeout(pick, 0); });
+      }
+      // po vlastní volbě zákazníka v liště přenést na tagra.app
+      d.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('.js-cookiesConsentSubmit, .js-cookiesSettingsSubmit, [data-testid="buttonCookiesSettingsSave"]') : null;
+        if (t) setTimeout(sync, 800);
+      }, true);
+    }
+  } catch (e) {}
 
   /* ---------- 2) Jarabot chat ---------- */
   var JB_URL = 'https://chat.jarabot.com';

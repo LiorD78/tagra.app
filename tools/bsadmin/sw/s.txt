@@ -1,0 +1,43 @@
+# sw - vymena celeho popisu ve schrance po overeni vstupu. Spusteni: powershell -ep bypass -f %TEMP%\s.ps1 <klic>
+param($k)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"sw $k",$i) }
+$T=@{
+ 'c245'=@{in='84e379b2654ebb37'; url='https://tagra.app/tools/bsadmin/sw/c245.txt'; out='65de094d91e5308fa7a75538a05e30a5d6b8f8721bba49d5f18bb910373d856e'};
+ 's245'=@{in='5b3361f7cba83c91'; url='https://tagra.app/tools/bsadmin/sw/s245.txt'; out='3f5df2b8a7df327a9cbb5294914b3c4069985575c80827b0cfc8798340e36ef1'};
+ 'c212497'=@{in='28856901389341a1'; url='https://tagra.app/tools/bsadmin/sw/c212497.txt'; out='b43f0222656ca5717ab13a79ff43da745bc90eae75a403f0c84bf6f465d493a6'};
+ 's212497'=@{in='de25b3150db97f14'; url='https://tagra.app/tools/bsadmin/sw/s212497.txt'; out='288d4493b7f028d0282d649c8c008dcaf20deaa6aec7e7d4012b7d936a59eef6'};
+ 'c212498'=@{in='6440a3d2ce8143aa'; url='https://tagra.app/tools/bsadmin/sw/c212498.txt'; out='2e5534b7d1da9a37249ef9374175db972478fac9244612081ef75d390199534e'};
+ 's212498'=@{in='59d629b7006bdc75'; url='https://tagra.app/tools/bsadmin/sw/s212498.txt'; out='0b2b8a1b738cbe7ce42c8ac3ea0995bd79b73c9e834e21b7bca4c80cdc707280'};
+ 'c393179'=@{in='3c4f7df73ad07673'; url='https://tagra.app/tools/bsadmin/sw/c393179.txt'; out='b5d98272261663bfe98dba3a27bbda7b3a70f036247286144f79494ce1203588'};
+ 's393179'=@{in='f58b2e568e67c45e'; url='https://tagra.app/tools/bsadmin/sw/s393179.txt'; out='40814f0de745b837fa2bd41e404accb0a13fbc2f3244144b24ca605b2fea952c'};
+ 'c393355'=@{in='3b10f2979f593c24'; url='https://tagra.app/tools/bsadmin/sw/c393355.txt'; out='450fadb67c91cce8017f24791fba8265cfbdb0edf4935b3ec79698195f7127f4'};
+ 's393355'=@{in='b6bfebe1267b3242'; url='https://tagra.app/tools/bsadmin/sw/s393355.txt'; out='f81e9a2137e018858505450d27d8b57909fb5e74f202c1797cfa8925c72e87bd'};
+ 'c393356'=@{in='c4dd2889ae2177ca'; url='https://tagra.app/tools/bsadmin/sw/c393356.txt'; out='c8bf3f01113b6bce7289c2a39c14287d908907c8f8c9f1076879f78f0eb6f447'};
+ 's393356'=@{in='50fe94c38097f60f'; url='https://tagra.app/tools/bsadmin/sw/s393356.txt'; out='0165187c2d7ef7741676f201e983d210f57c08df68b261ca1abed2b6399db9f6'};
+ 'c393357'=@{in='d60566d68f18c266'; url='https://tagra.app/tools/bsadmin/sw/c393357.txt'; out='28d7a9fc915c5ccc75ef1a1bba4153bba8a29082f52b9b258489b8ca039a639a'};
+ 's393357'=@{in='649ce45265e8d3dc'; url='https://tagra.app/tools/bsadmin/sw/s393357.txt'; out='f29341739a4c505dfdc50879c67b8a22eb2e7ddec48cdf2001fa4e435ac09126'}
+}
+$enc=New-Object System.Text.UTF8Encoding($false)
+$sha=[Security.Cryptography.SHA256]::Create()
+function Get-Sha($t){ ([BitConverter]::ToString($sha.ComputeHash($enc.GetBytes($t)))).Replace('-','').ToLower() }
+try {
+ if(-not $T.ContainsKey($k)){ throw "neznamy klic $k" }
+ $e=$T[$k]
+ $d=Join-Path $env:TEMP 'sw'; New-Item -ItemType Directory -Force $d | Out-Null
+ $s=Get-Clipboard -Raw
+ if(-not $s){ throw 'schranka prazdna' }
+ $ts=Get-Date -Format 'HHmmss'
+ [IO.File]::WriteAllText((Join-Path $d "$ts-$k-zaloha.html"),$s,$enc)
+ $n=$s.Replace("`r`n","`n").TrimEnd()
+ $hin=(Get-Sha $n).Substring(0,16)
+ if($hin -ne $e.in){ throw "vstup nesedi: $hin (cekano $($e.in)), delka $($n.Length)" }
+ $r=Invoke-WebRequest $e.url -UseBasicParsing
+ $new=$enc.GetString($r.RawContentStream.ToArray())
+ $hout=Get-Sha $new
+ if($hout -ne $e.out){ throw "stazeny soubor nesedi: $($hout.Substring(0,16))" }
+ if(-not $new.StartsWith('<!--EXPERTMODE-->')){ throw 'EXPERTMODE neni na 1. radku' }
+ Set-Clipboard -Value $new
+ Say ("OK - nova verze ve schrance.`nvstup $hin = v1_12`nvystup $($hout.Substring(0,12)) delka $($new.Length)`nzaloha $d\$ts-$k-zaloha.html") 64
+} catch { Say ("CHYBA: " + $_.Exception.Message + "`nschranka NEZMENENA, nic nevkladat.") 16 }

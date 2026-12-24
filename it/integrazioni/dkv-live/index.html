@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -47,7 +47,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="TAGRA — DKV LIVE: importazione automatica dati cronotachigrafo" property="og:title"/>
 <meta content="Usi DKV LIVE per lo scarico remoto dei dati del cronotachigrafo? TAGRA importa i dati automaticamente via SFTP, senza trasferimenti manuali o clic in più." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="https://tagra.app/it/integrazioni/dkv-live/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <style>
@@ -383,11 +383,16 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── FOOTER ───────────────────────────────────────────────── */
   </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quali versioni di TAGRA supportano DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Tutte le versioni attuali di TAGRA — TAGRA 1, 2, 4, 6 e MAX — supportano l'importazione DKV LIVE® dalla versione 345 in poi. Il numero di versione è indicato nella parte inferiore della finestra di TAGRA. Se ha una build più vecchia, aggiorni tramite l'updater integrato nell'app — gli aggiornamenti sono compresi nella quota di rinnovo annuale."}}, {"@type": "Question", "name": "Dove trovo le mie credenziali DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Dal suo account manager DKV Mobility o dal rappresentante commerciale. TAGRA necessita di un nome utente e di una password SFTP validi per il server DKV LIVE® — gli stessi che utilizzerebbe per accedere direttamente al servizio. Non gestiamo l'attivazione degli account DKV."}}, {"@type": "Question", "name": "Ogni quanto TAGRA dovrebbe recuperare i dati da DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Consigliamo almeno una volta al giorno (intervallo 1d). Questo mantiene i suoi dati aggiornati e garantisce che rientri ampiamente nelle finestre legali di scarico di 28 e 90 giorni. Può impostarlo ogni poche ore se preferisce una valutazione quasi in tempo reale — entrambe le opzioni funzionano bene."}}, {"@type": "Question", "name": "Cosa succede se l'importazione fallisce o restituisce un errore?", "acceptedAnswer": {"@type": "Answer", "text": "Per prima cosa, controlli nuovamente il server SFTP (sftp.styletronic.eu), la porta (22) e le Sue credenziali. Se sono corretti e l'importazione continua a non riuscire, ci contatti via e-mail all'indirizzo helpdesk@tagra.app. Il messaggio di errore nell'elenco delle importazioni di TAGRA ci aiuta a diagnosticare rapidamente il problema."}}, {"@type": "Question", "name": "Ho bisogno di DKV LIVE® per lo scarico remoto del tachigrafo?", "acceptedAnswer": {"@type": "Answer", "text": "No. DKV LIVE® è uno dei diversi modi per trasferire i dati del tachigrafo in TAGRA — è un'ottima opzione se utilizza già il servizio di telematica DKV. In caso contrario, TAGRA accetta anche i file standard .DDD, .C1B e .V1B provenienti da qualsiasi altro strumento di scarico del tachigrafo. Ci contatti se desidera un consiglio."}}, {"@type": "Question", "name": "TAGRA è ufficialmente partner di DKV?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA importa i dati dal servizio SFTP di DKV LIVE® utilizzando le Sue credenziali DKV. Si tratta di una funzione di interoperabilità tecnica, non di una partnership formale o di un'approvazione. DKV LIVE® è un marchio registrato di DKV Mobility."}}, {"@type": "Question", "name": "L'importazione DKV LIVE® è inclusa nella mia licenza TAGRA?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. La funzione Data Import (inclusa la connettività DKV LIVE®) fa parte di ogni licenza TAGRA attuale senza costi aggiuntivi. Paga solo la normale licenza TAGRA e il normale abbonamento DKV LIVE® — nulla di più."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quali versioni di TAGRA supportano DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Tutte le versioni attuali di TAGRA — TAGRA 1, 2, 4, 6 e MAX — supportano l'importazione DKV LIVE® dalla versione 345 in poi. Il numero di versione è indicato nella parte inferiore della finestra di TAGRA. Se ha una build più vecchia, aggiorni tramite l'updater integrato nell'app — gli aggiornamenti sono compresi nella quota di rinnovo annuale."}}, {"@type": "Question", "name": "Dove trovo le mie credenziali DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Dal suo account manager DKV Mobility o dal rappresentante commerciale. TAGRA necessita di un nome utente e di una password SFTP validi per il server DKV LIVE® — gli stessi che utilizzerebbe per accedere direttamente al servizio. Non gestiamo l'attivazione degli account DKV."}}, {"@type": "Question", "name": "Ogni quanto TAGRA dovrebbe recuperare i dati da DKV LIVE®?", "acceptedAnswer": {"@type": "Answer", "text": "Consigliamo almeno una volta al giorno (intervallo 1d). Questo mantiene i suoi dati aggiornati e garantisce che rientri ampiamente nelle finestre legali di scarico di 28 e 90 giorni. Può impostarlo ogni poche ore se preferisce una valutazione quasi in tempo reale — entrambe le opzioni funzionano bene."}}, {"@type": "Question", "name": "Cosa succede se l'importazione fallisce o restituisce un errore?", "acceptedAnswer": {"@type": "Answer", "text": "Per prima cosa, controlli nuovamente il server SFTP (sftp.styletronic.eu), la porta (22) e le Sue credenziali. Se sono corretti e l'importazione continua a non riuscire, ci contatti via e-mail all'indirizzo support@tagra.app. Il messaggio di errore nell'elenco delle importazioni di TAGRA ci aiuta a diagnosticare rapidamente il problema."}}, {"@type": "Question", "name": "Ho bisogno di DKV LIVE® per lo scarico remoto del tachigrafo?", "acceptedAnswer": {"@type": "Answer", "text": "No. DKV LIVE® è uno dei diversi modi per trasferire i dati del tachigrafo in TAGRA — è un'ottima opzione se utilizza già il servizio di telematica DKV. In caso contrario, TAGRA accetta anche i file standard .DDD, .C1B e .V1B provenienti da qualsiasi altro strumento di scarico del tachigrafo. Ci contatti se desidera un consiglio."}}, {"@type": "Question", "name": "TAGRA è ufficialmente partner di DKV?", "acceptedAnswer": {"@type": "Answer", "text": "TAGRA importa i dati dal servizio SFTP di DKV LIVE® utilizzando le Sue credenziali DKV. Si tratta di una funzione di interoperabilità tecnica, non di una partnership formale o di un'approvazione. DKV LIVE® è un marchio registrato di DKV Mobility."}}, {"@type": "Question", "name": "L'importazione DKV LIVE® è inclusa nella mia licenza TAGRA?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. La funzione Data Import (inclusa la connettività DKV LIVE®) fa parte di ogni licenza TAGRA attuale senza costi aggiuntivi. Paga solo la normale licenza TAGRA e il normale abbonamento DKV LIVE® — nulla di più."}}]}
 </script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
-<link href="https://tagra.app/integrations/dkv-live/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/schnittstellen/dkv-live/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/integracje/dkv-live/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/integrazioni/dkv-live/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/integraciones/dkv-live/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/integraciok/dkv-live/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/ensomatoseis/dkv-live/" hreflang="el" rel="alternate"/><link href="https://tagra.app/integrations/dkv-live/" hreflang="x-default" rel="alternate"/></head>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/integrations/dkv-live/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/schnittstellen/dkv-live/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/integracje/dkv-live/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/integrazioni/dkv-live/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/integraciones/dkv-live/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/integraciok/dkv-live/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/ensomatoseis/dkv-live/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/fr/integrations/dkv-live/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/nl/integraties/dkv-live/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/ro/integrari/dkv-live/" hreflang="ro" rel="alternate"/>
+<link href="https://www.tdt.cz/integrace-dkv-live" hreflang="cs-CZ" rel="alternate"/>
+<link href="https://www.tdt.sk/integracia-dkv-live" hreflang="sk-SK" rel="alternate"/><link href="https://tagra.app/integrations/dkv-live/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip-link" href="#content">Vai al contenuto</a>
 <!-- ═══ NAVIGATION ═══════════════════════════════════════════════ -->
@@ -555,7 +560,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="eyebrow">Serve una mano?</div>
 <h2>Bloccato con la configurazione?<br/>La aiutiamo noi.</h2>
 <p style="max-width:680px;margin:16px 0 24px">Se l'importazione non si avvia, restituisce un errore, o vuole semplicemente un secondo parere sulla Sua configurazione — siamo felici di aiutarLa a farla funzionare.</p>
-<p><strong>Email:</strong> <a href="mailto:helpdesk@tagra.app">helpdesk@tagra.app</a></p>
+<p><strong>Email:</strong> <a href="mailto:support@tagra.app">support@tagra.app</a></p>
 </div>
 </div>
 </section>
@@ -567,7 +572,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="faq" style="margin-top:24px">
 <details>
 <summary>Quali versioni di TAGRA supportano DKV LIVE®?</summary>
-<div class="faq-a">Tutte le versioni attuali di TAGRA — TAGRA 1, 2, 4, 6 e MAX — supportano l'importazione DKV LIVE® dalla <strong>versione 345 in poi</strong>. Il numero di versione è indicato nella parte inferiore della finestra di TAGRA. Se ha una build più vecchia, aggiorni tramite l'updater integrato nell'app — gli aggiornamenti sono compresi nella quota di rinnovo annuale.</div>
+<div class="faq-a">Tutte le versioni attuali di TAGRA — TAGRA&nbsp;1, 2, 4, 6 e MAX — supportano l'importazione DKV LIVE® dalla <strong>versione 345 in poi</strong>. Il numero di versione è indicato nella parte inferiore della finestra di TAGRA. Se ha una build più vecchia, aggiorni tramite l'updater integrato nell'app — gli aggiornamenti sono compresi nella quota di rinnovo annuale.</div>
 </details>
 <details>
 <summary>Dove trovo le mie credenziali DKV LIVE®?</summary>
@@ -579,7 +584,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </details>
 <details>
 <summary>Cosa succede se l'importazione fallisce o restituisce un errore?</summary>
-<div class="faq-a">Per prima cosa, controlli nuovamente il server SFTP (<code>sftp.styletronic.eu</code>), la porta (<code>22</code>) e le Sue credenziali. Se sono corretti e l'importazione continua a non riuscire, ci contatti via e-mail all'indirizzo <a href="mailto:helpdesk@tagra.app">helpdesk@tagra.app</a>. Il messaggio di errore nell'elenco delle importazioni di TAGRA ci aiuta a diagnosticare rapidamente il problema.</div>
+<div class="faq-a">Per prima cosa, controlli nuovamente il server SFTP (<code>sftp.styletronic.eu</code>), la porta (<code>22</code>) e le Sue credenziali. Se sono corretti e l'importazione continua a non riuscire, ci contatti via e-mail all'indirizzo <a href="mailto:support@tagra.app">support@tagra.app</a>. Il messaggio di errore nell'elenco delle importazioni di TAGRA ci aiuta a diagnosticare rapidamente il problema.</div>
 </details>
 <details>
 <summary>Ho bisogno di DKV LIVE® per lo scarico remoto del tachigrafo?</summary>
@@ -612,6 +617,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/it/come-funziona/">Come funziona</a></li>
 <li><a href="/it/a-chi-si-rivolge/">A chi si rivolge</a></li>
 <li><a href="/it/faq/">FAQ</a></li>
+<li><a href="/it/prezzi/">Listino prezzi completo</a></li>
 <li><a href="https://shop.tagra.app/it/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -621,6 +627,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/it/articoli/">Articoli</a></li><li><a href="/it/manuali/">Manuali</a></li>
 <li><a href="/it/articoli/simboli-cronotachigrafo/">Simboli del cronotachigrafo</a></li>
 <li><a aria-current="page" href="/it/integrazioni/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/it/integrazioni/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">

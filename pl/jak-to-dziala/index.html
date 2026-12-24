@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -332,6 +332,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── MAC STAGE ────────────────────────────────────────────── */
     .mac-stage { position: relative; width: 100%; line-height: 0; }
     .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); }
+@media (max-width: 767px) { .mac-stage img { filter: none; backface-visibility: hidden; } }
     .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
 
     /* ─── MEDIA FRAME ──────────────────────────────────────────── */
@@ -451,10 +452,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   ],
   "inLanguage": "pl"
 }</script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/>
-<link href="https://tagra.app/how-it-works/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/so-funktioniert-es/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/jak-to-dziala/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/come-funziona/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/como-funciona/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/hogyan-mukodik/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/pos-leitourgei/" hreflang="el" rel="alternate"/><link href="https://tagra.app/how-it-works/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://tagra.app/how-it-works/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/so-funktioniert-es/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/jak-to-dziala/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/come-funziona/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/como-funciona/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/hogyan-mukodik/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/pos-leitourgei/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/fr/fonctionnement/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/nl/hoe-het-werkt/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/ro/cum-functioneaza/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/how-it-works/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 <div aria-hidden="true" id="scroll-progress"></div>
@@ -487,7 +491,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="container" style="text-align:center">
 <div class="eyebrow anim-up">Jak to działa</div>
 <h1 class="hero-h2 anim-up" style="transition-delay:.05s">Prosty proces.<br/>Pełna zgodność z przepisami.</h1>
-<p class="anim-up" style="font-size:21px;line-height:1.5;max-width:620px;margin:16px auto 0;color:var(--text2);transition-delay:.1s">Od pobrania danych z tachografu po zgodną z prawem analizę i archiwizację — TAGRA obsługuje cały proces. <strong>Teraz w najnowszej generacji: TAGRA III.</strong>
+<p class="anim-up" style="font-size:21px;line-height:1.5;max-width:620px;margin:16px auto 0;color:var(--text2);transition-delay:.1s">Od pobrania danych z tachografu po zgodną z prawem analizę i archiwizację — TAGRA obsługuje cały proces. <strong>Teraz w najnowszej generacji: TAGRA&nbsp;III.</strong>
 </p>
 </div>
 </section>
@@ -584,15 +588,15 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="t3p-head">
 <div class="eyebrow t3p-eyebrow"><span class="t3-badge">Nowość</span>TAGRA Shop</div>
 <h2 class="t3p-h2">Teraz online: TAGRA w kilku kliknięciach</h2>
-<p class="t3p-lead">W nowym sklepie TAGRA Shop zamówią Państwo licencje TAGRA III, korzystne zestawy i urządzenia do odczytu danych. Ceny w EUR netto; odwrotne obciążenie dla firm zarejestrowanych do VAT. Licencje wysyłamy e-mailem. Dostawa do wszystkich krajów UE jest bezpłatna.</p>
+<p class="t3p-lead">W nowym sklepie TAGRA Shop zamówią Państwo licencje TAGRA&nbsp;III, korzystne zestawy i urządzenia do odczytu danych. Ceny w EUR netto; odwrotne obciążenie dla firm zarejestrowanych do VAT. Licencje wysyłamy e-mailem. Dostawa do wszystkich krajów UE jest bezpłatna.</p>
 </div>
 <div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/pl/tagra-software/"><strong class="t3p-tile__t">Licencje TAGRA III</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 i MAX: od 1 pojazdu do floty bez limitu. Pierwszy rok w cenie.</span><span class="t3p-tile__p">od 149 € netto</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/pl/software-device-bundles/"><span class="t3p-tile__badge">Oszczędność 49 €</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Program i klucz do odczytu danych w zestawie. Oszczędność 49 € w porównaniu z zakupem osobno.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/pl/download-box-ii-s/"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Klucz do odczytu danych ze wszystkich tachografów cyfrowych, także G2V2. Wbudowany czytnik kart kierowców, bez opłat rocznych, 24 miesiące gwarancji.</span><span class="t3p-tile__p">299 € netto</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/pl/download-station/"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Zamykana stacja ścienna do samodzielnego odczytu kart kierowców w bazie transportowej. Dostępna także jako DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">od 366 € netto</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/pl/smart-card-reader/"><strong class="t3p-tile__t">Czytnik kart chipowych</strong><span class="t3p-tile__d">Czytnik USB do kart kierowców i kart przedsiębiorstwa.</span><span class="t3p-tile__p">33 € netto</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Dla kierowców zawodowych. Bezpłatny czytnik USB kart kierowcy w zestawie, z dostawą pod drzwi.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/pl/tagra-trucker/"><span><b>1 kierowca</b> TAGRA TRUCKER</span><strong>49 €</strong></a><a class="t3p-duo__o" href="https://shop.tagra.app/pl/tagra-trucker-2/"><span><b>2 kierowców w podwójnej obsadzie</b> TAGRA TRUCKER 2</span><strong>89 €</strong></a></span><span class="t3p-duo__vat">netto</span></div>
+<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/pl/tagra-software/"><strong class="t3p-tile__t">Licencje TAGRA&nbsp;III</strong><span class="t3p-tile__d">TAGRA&nbsp;1, 2, 4, 6 i MAX: od 1 pojazdu do floty bez limitu. Pierwszy rok w cenie.</span><span class="t3p-tile__p">od 149&nbsp;€&nbsp;netto</span></a>
+<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/pl/software-device-bundles/"><span class="t3p-tile__badge">Oszczędność 49&nbsp;€</span><strong class="t3p-tile__t">TAGRA&nbsp;III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Program i klucz do odczytu danych w zestawie. Oszczędność 49&nbsp;€ w porównaniu z zakupem osobno.</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/pl/download-box-ii-s/"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Klucz do odczytu danych ze wszystkich tachografów cyfrowych, także G2V2. Wbudowany czytnik kart kierowców, bez opłat rocznych, 24 miesiące gwarancji.</span><span class="t3p-tile__p">299&nbsp;€&nbsp;netto</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/pl/download-station/"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Zamykana stacja ścienna do samodzielnego odczytu kart kierowców w bazie transportowej. Dostępna także jako DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">od 366&nbsp;€&nbsp;netto</span></a>
+<a class="t3p-tile" href="https://shop.tagra.app/pl/smart-card-reader/"><strong class="t3p-tile__t">Czytnik kart chipowych</strong><span class="t3p-tile__d">Czytnik USB do kart kierowców i kart przedsiębiorstwa.</span><span class="t3p-tile__p">33&nbsp;€&nbsp;netto</span></a>
+<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Dla kierowców zawodowych. Bezpłatny czytnik USB kart kierowcy w zestawie, z dostawą pod drzwi.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/pl/tagra-trucker/"><span><b>1 kierowca</b> TAGRA TRUCKER</span><strong>49&nbsp;€</strong></a><a class="t3p-duo__o" href="https://shop.tagra.app/pl/tagra-trucker-2/"><span><b>2 kierowców w podwójnej obsadzie</b> TAGRA&nbsp;TRUCKER&nbsp;2</span><strong>89&nbsp;€</strong></a></span><span class="t3p-duo__vat">netto</span></div>
 </div>
 <div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/pl/">Zamów online w TAGRA Shop</a><a class="btn-outline" href="https://shop.tagra.app/pl/download-devices/">Zobacz urządzenia do odczytu</a></div>
 <p class="t3p-note">Mają Państwo pytania? Prosimy o kontakt: <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
@@ -627,6 +631,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/pl/jak-to-dziala/">Jak to działa</a></li>
 <li><a href="/pl/dla-kogo/">Dla kogo</a></li>
 <li><a href="/pl/faq/">FAQ</a></li>
+<li><a href="/pl/cennik/">Pełny cennik</a></li>
 <li><a href="https://shop.tagra.app/pl/">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -636,6 +641,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/pl/poradnik/">Artykuły</a></li><li><a href="/pl/instrukcje/">Instrukcje</a></li>
 <li><a href="/pl/poradnik/symbole-tachografu/">Symbole tachografu</a></li>
 <li><a href="/pl/integracje/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/pl/integracje/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -659,7 +665,17 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   if (toggle && links) { toggle.addEventListener('click', function() { var open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); }); }
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.1 }); document.querySelectorAll('.anim-up').forEach(function(el) { io.observe(el); }); } else { document.querySelectorAll('.anim-up').forEach(function(el) { el.classList.add('on'); }); }
   var macImg = document.getElementById('mac-img');
-  if (macImg) { var ticking = false; function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; } function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } } window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); setTimeout(zoom, 150); }
+  if (macImg) {
+    /* 10. 12. 2026: plynulé zvětšení i na iPhonu – cíl podle scrollu, vykreslení s dojezdem; na mobilu rozsah od 0,82 */
+    var mCur = -1, mTgt = 1, mRaf = 0;
+    function mTarget() { var r = macImg.getBoundingClientRect(); var vh = window.innerHeight; var dist = Math.abs(vh / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (vh * 0.7)); var e = Math.sin(prog * Math.PI / 2); var mob = window.innerWidth < 768; var mx = Math.min(mob ? 1.12 : 1.38, (document.documentElement.clientWidth * 0.98) / (macImg.offsetWidth || 1)); var mn = mob ? 0.82 : 1; return mn + e * (Math.max(mn, mx) - mn); }
+    function mFrame() { mTgt = mTarget(); if (mCur < 0) mCur = mTgt; mCur += (mTgt - mCur) * 0.2; if (Math.abs(mTgt - mCur) < 0.0008) mCur = mTgt; macImg.style.transform = 'translate3d(0,0,0) scale(' + mCur.toFixed(4) + ')'; mRaf = (mCur !== mTgt) ? requestAnimationFrame(mFrame) : 0; }
+    function mKick() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
+    window.addEventListener('scroll', mKick, { passive: true });
+    window.addEventListener('touchmove', mKick, { passive: true });
+    window.addEventListener('resize', mKick, { passive: true });
+    setTimeout(mKick, 150);
+  }
 })();
 </script>
 </body>

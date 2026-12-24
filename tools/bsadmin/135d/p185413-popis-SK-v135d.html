@@ -1,0 +1,1735 @@
+<!--EXPERTMODE-->
+<style>
+
+dc-con, dc-con.dcContent, .dcContent, #ProductsMaster, #CategoryUserContent, .ProductsMasterView, .UserContentView, .p-detail-inner-content, .p-detail-inner, .p-detail-body, .p-detail, .p-tabs-content, .tab-content, .p-detail-description, #content .content-inner, #content {
+    overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important;
+}
+:not(html):not(body):has(#tmx-prod-wrap-eut) {
+    overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important;
+}
+#tmx-prod-wrap-eut.tmx-cat-wrap { position: relative; width: 100%; background: transparent; padding: 0; overflow: visible !important; clip-path: none !important; contain: none !important; }
+
+#tmx-scroll-progress-e { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, #6E9B12, #1f5fa6); z-index: 999999; width: 0%; transition: width 0.1s ease-out; pointer-events: none; }
+
+#tmx-prod-eut {
+    --tmx-text: #1d1d1f;
+    --tmx-text2: #515154;
+    --tmx-strong: #0b0b0c;
+    --tmx-border: rgba(0,0,0,0.08);
+    --bg-page: #ffffff;
+    --bg-gray: #f5f5f7;
+    --tmx-green-logo: #6E9B12;
+    --tmx-green-cta: #5C820F;
+    --tmx-blue-l: #0b2c4a;
+    --tmx-blue-m: #134a8e;
+    --tmx-blue-r: #1f5fa6;
+    --tmx-bg-apple-light-solid: #eaf3f8;
+    --tmx-bg-apple-light: linear-gradient(180deg, #f5f9fc 0%, #eaf3f8 35%, #dcecf6 70%, #eef5f9 100%);
+    --bg-blue: #eaf3f8;
+    --tmx-radius: 20px;
+    --tmx-maxw: 1308px; /* = TRUCKMALL header width 1260 px + 2 x 24 px padding, content aligns with the logo */
+    --tmx-bs-h1-ls: 0px;
+    width: 100%; margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--tmx-text); background: var(--bg-page);
+    font-size: 17px !important; line-height: 1.6 !important;
+    -webkit-font-smoothing: antialiased;
+}
+#tmx-prod-eut *, #tmx-prod-eut *::before, #tmx-prod-eut *::after { box-sizing: border-box; }
+
+#tmx-prod-eut .tmx-band { position: relative; width: 100vw !important; left: 50% !important; right: 50% !important; margin-left: -50vw !important; margin-right: -50vw !important; display: block; padding: 80px 0; background: var(--bg-page); }
+@media (max-width: 768px) { #tmx-prod-eut .tmx-band { padding: 50px 0; } }
+#tmx-prod-eut .tmx-band--gray { background: var(--bg-gray); }
+#tmx-prod-eut .tmx-band--blue { background: var(--bg-blue); }
+#tmx-prod-eut .tmx-band--hero { background: var(--tmx-bg-apple-light); padding-top: 32px; padding-bottom: 60px; text-align: center; }
+#tmx-prod-eut .container { position: relative; width: 100%; max-width: var(--tmx-maxw); margin: 0 auto; padding-left: 24px; padding-right: 24px; z-index: 1; }
+
+#tmx-prod-eut p, #tmx-prod-eut li { margin: 0; font-size: 17px !important; line-height: 1.6 !important; }
+#tmx-prod-eut p + p { margin-top: 12px; }
+#tmx-prod-eut p:empty, #tmx-prod-eut p:has(> br:only-child) { display: none !important; margin: 0 !important; padding: 0 !important; }
+#tmx-prod-eut strong { font-weight: 700; color: var(--tmx-strong); }
+#tmx-prod-eut h2 { font-size: 36px !important; line-height: 1.06 !important; letter-spacing: var(--tmx-bs-h1-ls); margin: 0 0 12px; font-weight: 800; text-transform: uppercase; color: var(--tmx-blue-m); display: inline-block; max-width: 100%; padding: 0.12em 0.15em 0.08em 0; }
+#tmx-prod-eut h2::after { content: none !important; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    #tmx-prod-eut h2 { background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+}
+@media (max-width: 768px) { #tmx-prod-eut h2:not(.hero-h2) { font-size: 30px !important; } }
+#tmx-prod-eut h2.hero-h2 { font-size: 60px !important; line-height: 1.1 !important; font-weight: 800 !important; background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding: 0.12em 0.15em 0.08em 0; }
+@media (max-width: 768px) { #tmx-prod-eut h2.hero-h2 { font-size: 40px !important; } }
+#tmx-prod-eut h3 { font-size: 22px !important; line-height: 1.25 !important; font-weight: 800; color: var(--tmx-strong); margin: 0 0 8px; }
+#tmx-prod-eut .eyebrow { font-size: 16px !important; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tmx-green-logo); margin-bottom: 12px; }
+#tmx-prod-eut .lead { font-size: 20px !important; line-height: 1.5 !important; color: var(--tmx-text2); }
+#tmx-prod-eut .muted { color: var(--tmx-text2); }
+#tmx-prod-eut li::marker { color: var(--tmx-blue-m); }
+#tmx-prod-eut ul.tmx-list { margin: 12px 0 0; padding-left: 22px; }
+#tmx-prod-eut ul.tmx-list li + li { margin-top: 6px; }
+
+#tmx-prod-eut a { color: var(--tmx-green-logo); font-weight: 400; text-decoration: none; text-underline-offset: 0.18em; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+#tmx-prod-eut a:hover, #tmx-prod-eut a:focus { color: var(--tmx-green-cta); text-decoration: underline; }
+
+#tmx-prod-eut .btn-cta { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--tmx-green-logo) 0%, var(--tmx-green-cta) 100%); color: #ffffff !important; border: none; padding: 14px 30px; border-radius: 98px; font-size: 18px !important; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none !important; box-shadow: 0 6px 18px rgba(110,155,18,0.30), 0 1px 0 rgba(255,255,255,0.25) inset; transition: transform 0.15s, box-shadow 0.2s; }
+#tmx-prod-eut .btn-cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 60%); pointer-events: none; }
+#tmx-prod-eut .btn-cta:hover { transform: scale(1.02); box-shadow: 0 8px 22px rgba(110,155,18,0.38), 0 1px 0 rgba(255,255,255,0.25) inset; color: #fff !important; }
+#tmx-prod-eut .btn-cta.tmx-dec-jump { background: linear-gradient(135deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 100%); box-shadow: 0 6px 18px rgba(19,74,142,0.28), 0 1px 0 rgba(255,255,255,0.18) inset; }
+#tmx-prod-eut .btn-cta.tmx-dec-jump:hover { box-shadow: 0 8px 22px rgba(19,74,142,0.36), 0 1px 0 rgba(255,255,255,0.18) inset; }
+#tmx-prod-eut .btn-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+#tmx-prod-eut .btn-row.left { justify-content: flex-start; }
+
+#tmx-prod-eut .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px auto 0; max-width: 900px; }
+#tmx-prod-eut .chip { display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid rgba(19,74,142,.14); border-radius: 999px; padding: 8px 16px; font-size: 15px !important; font-weight: 600; color: var(--tmx-blue-l); box-shadow: 0 4px 12px rgba(19,74,142,.06); }
+#tmx-prod-eut .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tmx-green-logo); flex-shrink: 0; }
+
+#tmx-prod-eut .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 40px; text-align: left; }
+#tmx-prod-eut .bc { background: #ffffff; border-radius: var(--tmx-radius); padding: 32px; border: 1px solid var(--tmx-border); position: relative; overflow: hidden; }
+#tmx-prod-eut .bc.s3 { grid-column: span 3; } #tmx-prod-eut .bc.s4 { grid-column: span 4; } #tmx-prod-eut .bc.s5 { grid-column: span 5; } #tmx-prod-eut .bc.s6 { grid-column: span 6; } #tmx-prod-eut .bc.s7 { grid-column: span 7; } #tmx-prod-eut .bc.s8 { grid-column: span 8; } #tmx-prod-eut .bc.s12 { grid-column: span 12; }
+#tmx-prod-eut .bc.bluefill { background: var(--bg-blue); border-color: rgba(31,95,166,.1); }
+#tmx-prod-eut .bc.greenfill { background: #f0f6e4; border-color: rgba(110,155,18,.2); }
+@media (max-width: 900px) {
+    #tmx-prod-eut .bento { grid-template-columns: 1fr 1fr; }
+    #tmx-prod-eut .bc.s3, #tmx-prod-eut .bc.s4, #tmx-prod-eut .bc.s5, #tmx-prod-eut .bc.s6 { grid-column: span 1; }
+    #tmx-prod-eut .bc.s7, #tmx-prod-eut .bc.s8, #tmx-prod-eut .bc.s12 { grid-column: span 2; }
+}
+@media (max-width: 600px) { #tmx-prod-eut .bento { grid-template-columns: 1fr; } #tmx-prod-eut .bc { grid-column: span 1 !important; } }
+#tmx-prod-eut .bc-title { font-size: 28px !important; line-height: 1.15; font-weight: 800; color: var(--tmx-strong); margin-bottom: 8px; }
+#tmx-prod-eut .bc-text { font-size: 16px !important; line-height: 1.5; color: var(--tmx-text2); }
+#tmx-prod-eut .bc.eu-card { background: linear-gradient(135deg, #0B2C4A 0%, #134A8E 55%, #1F5FA6 100%); border-color: transparent; box-shadow: 0 18px 40px rgba(11,44,74,.22); }
+#tmx-prod-eut .bc.eu-card .eyebrow { color: #FFCC00 !important; }
+#tmx-prod-eut .bc.eu-card .bc-title { color: #ffffff; }
+#tmx-prod-eut .bc.eu-card .bc-text { color: rgba(255,255,255,.84); }
+#tmx-prod-eut .bc.eu-card .bignum { color: rgba(255,255,255,.07); }
+#tmx-prod-eut .bc.eu-card .eu-emblem { position: absolute; top: -150px; right: -150px; width: 340px; height: 340px; opacity: .95; filter: drop-shadow(0 0 12px rgba(255,204,0,.35)); pointer-events: none; }
+#tmx-prod-eut .bc.eu-card .bc-title, #tmx-prod-eut .bc.eu-card .bc-text, #tmx-prod-eut .bc.eu-card .eyebrow { padding-right: 120px; position: relative; z-index: 1; }
+@media (max-width: 600px) { #tmx-prod-eut .bc.eu-card .eu-emblem { width: 220px; height: 220px; top: -105px; right: -105px; } #tmx-prod-eut .bc.eu-card .bc-title, #tmx-prod-eut .bc.eu-card .bc-text, #tmx-prod-eut .bc.eu-card .eyebrow { padding-right: 76px; } #tmx-prod-eut .bc.eu-card .bc-text { padding-right: 0; } }
+#tmx-prod-eut .store-badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+#tmx-prod-eut .store-badges a { display: inline-block; border-radius: 10px; line-height: 0; transition: transform .15s ease, box-shadow .15s ease; }
+#tmx-prod-eut .store-badges a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11,44,74,.18); }
+#tmx-prod-eut .store-badges img { height: 48px; width: auto; display: block; }
+#tmx-prod-eut .store-qr { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0 0; }
+#tmx-prod-eut .store-qr .sq { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#tmx-prod-eut .store-qr .sq > a { display: inline-block; border-radius: 10px; line-height: 0; transition: transform .15s ease, box-shadow .15s ease; }
+#tmx-prod-eut .store-qr .sq > a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11,44,74,.18); }
+#tmx-prod-eut .store-qr .sq > a img { height: 48px; width: auto; display: block; }
+#tmx-prod-eut .store-qr .qr { display: block; width: 116px; height: 116px; padding: 6px; background: #fff; border: 1px solid var(--tmx-border); border-radius: 14px; box-shadow: 0 6px 16px rgba(11,44,74,.08); }
+#tmx-prod-eut .store-qr .qr-cap { font-size: 13px !important; line-height: 1.3; color: var(--tmx-text2); text-align: center; }
+#tmx-prod-eut .store-qr .sq-app { justify-content: center; padding-right: 8px; }
+#tmx-prod-eut .app-ico { display: block; width: 116px; height: 116px; border-radius: 26px; box-shadow: 0 12px 26px rgba(11,44,74,.22), 0 0 0 1px rgba(11,44,74,.06); }
+#tmx-prod-eut .store-qr .app-nm { font-size: 16px !important; font-weight: 800; color: var(--tmx-text); line-height: 1.1; }
+#tmx-prod-eut .store-badges { align-items: center; }
+#tmx-prod-eut .store-badges img.app-ico-s { height: 48px; width: 48px; border-radius: 11px; box-shadow: 0 6px 14px rgba(0,0,0,.22); }
+@media (max-width: 768px) { #tmx-prod-eut .app-ico { width: 48px; height: 48px; border-radius: 11px; } #tmx-prod-eut .store-qr .app-nm { display: none; } #tmx-prod-eut .store-qr .sq-app { padding-right: 0; } }
+@media (max-width: 768px) { #tmx-prod-eut .store-qr .qr, #tmx-prod-eut .store-qr .qr-cap { display: none; } #tmx-prod-eut .store-qr { gap: 12px; } }
+#tmx-prod-eut .bc.eu-card .bignum { display: none; }
+#tmx-prod-eut .bignum { font-size: 100px !important; font-weight: 800; line-height: 1; color: rgba(19,74,142,0.06); position: absolute; bottom: -16px; right: 16px; pointer-events: none; }
+
+#tmx-prod-eut .bc.tmx-shot { padding: 0 0 24px; }
+#tmx-prod-eut .bc.tmx-shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--tmx-border); margin-bottom: 20px; }
+#tmx-prod-eut .bc.tmx-shot .eyebrow, #tmx-prod-eut .bc.tmx-shot h3, #tmx-prod-eut .bc.tmx-shot p { padding: 0 24px; }
+
+#tmx-prod-eut .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+#tmx-prod-eut .g2.top { align-items: start; }
+#tmx-prod-eut .g2.no-media { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+    #tmx-prod-eut .g2 { grid-template-columns: 1fr; gap: 40px; }
+    #tmx-prod-eut .g2 .ord-2 { order: 2; }
+    #tmx-prod-eut .g2 .ord-1 { order: 1; }
+}
+#tmx-prod-eut .tmx-media { width: 100%; border-radius: var(--tmx-radius); overflow: hidden; border: 1px solid var(--tmx-border); box-shadow: 0 20px 40px rgba(0,0,0,0.08); background: #fff; }
+#tmx-prod-eut .tmx-media img { width: 100%; height: auto; display: block; }
+#tmx-prod-eut .tmx-media.clean { border: 0; box-shadow: none; background: transparent; }
+
+#tmx-prod-eut .feats { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+#tmx-prod-eut .fi { display: flex; align-items: flex-start; gap: 12px; font-size: 17px !important; line-height: 1.5; }
+#tmx-prod-eut .fck { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+#tmx-prod-eut .fck::after { content: ""; width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center center; background-size: contain; transform: none; }
+
+#tmx-prod-eut .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+@media (max-width: 900px) { #tmx-prod-eut .roles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { #tmx-prod-eut .roles { grid-template-columns: 1fr; } }
+#tmx-prod-eut .role { background: #fff; border: 1px solid var(--tmx-border); border-radius: var(--tmx-radius); padding: 26px; }
+#tmx-prod-eut .role .snum { font-size: 40px !important; font-weight: 800; color: rgba(19,74,142,.14); line-height: 1; margin-bottom: 10px; }
+
+#tmx-prod-eut .alerts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+@media (max-width: 900px) { #tmx-prod-eut .alerts { grid-template-columns: 1fr; } }
+#tmx-prod-eut .alert { background: #fff; border: 1px solid var(--tmx-border); border-left: 4px solid var(--tmx-green-logo); border-radius: 16px; padding: 20px 22px; }
+#tmx-prod-eut .alert .t { font-weight: 800; color: var(--tmx-strong); font-size: 18px !important; margin-bottom: 4px; display: block; }
+#tmx-prod-eut .alert .d { color: var(--tmx-text2); font-size: 16px !important; line-height: 1.5; display: block; }
+
+#tmx-prod-eut .specs { margin-top: 24px; }
+#tmx-prod-eut .spec { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--tmx-border); }
+#tmx-prod-eut .spec:last-child { border-bottom: none; }
+#tmx-prod-eut .sk { color: var(--tmx-text2); font-size: 17px !important; }
+#tmx-prod-eut .sv { font-weight: 600; text-align: right; font-size: 17px !important; }
+
+#tmx-prod-eut .cmp-wrap { width: 100%; overflow-x: auto; margin-top: 18px; padding-top: 30px; -webkit-overflow-scrolling: touch; }
+#tmx-prod-eut .cmp { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; text-align: left; }
+#tmx-prod-eut .cmp th, #tmx-prod-eut .cmp td { padding: 14px; border-bottom: 1px solid var(--tmx-border); vertical-align: top; font-size: 16px !important; line-height: 1.45; }
+#tmx-prod-eut .cmp th { font-weight: 800; color: var(--tmx-strong); border-bottom: 2px solid var(--tmx-border); }
+#tmx-prod-eut .cmp td:first-child { font-weight: 600; color: var(--tmx-strong); width: 24%; }
+#tmx-prod-eut .cmp .c-win { background: var(--bg-blue); border-left: 2px solid var(--tmx-blue-m); border-right: 2px solid var(--tmx-blue-m); font-weight: 600; color: var(--tmx-strong); position: relative; }
+#tmx-prod-eut .cmp th.c-win { border-top: 2px solid var(--tmx-blue-m); border-top-left-radius: 16px; border-top-right-radius: 16px; padding-top: 30px; color: var(--tmx-blue-m); }
+#tmx-prod-eut .cmp tr:last-child td.c-win { border-bottom: 2px solid var(--tmx-blue-m); border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+#tmx-prod-eut .cmp .c-tacho { background: #f4f9ea; }
+#tmx-prod-eut .cmp th.c-tacho { color: var(--tmx-green-logo); }
+#tmx-prod-eut .win-badge { position: absolute; top: -16px; left: 14px; background: var(--tmx-blue-m); color: #fff; font-size: 13px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 5px 12px; border-radius: 20px; box-shadow: 0 6px 14px rgba(0,0,0,.15); white-space: nowrap; }
+#tmx-prod-eut .yes { color: var(--tmx-green-cta); font-weight: 700; }
+#tmx-prod-eut .no { color: #b3261e; font-weight: 700; }
+
+#tmx-prod-eut .callout-green { background: linear-gradient(90deg, #74A81A 0%, #6E9B12 55%, #638719 100%); border-radius: var(--tmx-radius); padding: 40px; position: relative; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.06); }
+#tmx-prod-eut .callout-green * { position: relative; z-index: 1; }
+#tmx-prod-eut .callout-green .eyebrow { color: rgba(255,255,255,.8); }
+#tmx-prod-eut .callout-green h2 { font-size: 30px !important; background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; }
+#tmx-prod-eut .callout-green p, #tmx-prod-eut .callout-green li { color: rgba(255,255,255,.95) !important; }
+#tmx-prod-eut .callout-green strong { color: #fff !important; }
+#tmx-prod-eut .callout-green a { color: #fff !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); }
+#tmx-prod-eut .callout-green .cg-bg { font-size: 200px !important; font-weight: 900; position: absolute; right: -20px; bottom: -40px; color: rgba(255,255,255,0.12); line-height: 1; pointer-events: none; z-index: 0; }
+#tmx-prod-eut .demo-cred { display: inline-flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+#tmx-prod-eut .demo-cred span { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 16px !important; }
+
+#tmx-prod-eut .warning-box { position: relative; display: block !important; width: 100% !important; background: linear-gradient(180deg, #f0f6e4 0%, #ffffff 100%); border: 2px solid var(--tmx-green-logo); padding: 30px 24px 24px; border-radius: var(--tmx-radius); margin: 40px 0 0; box-shadow: 0 10px 26px rgba(110,155,18,0.08); }
+#tmx-prod-eut .warning-badge { position: absolute; top: -16px; left: 24px; padding: 6px 14px; border-radius: 999px; background: var(--tmx-green-logo); color: #fff; font-size: 15px !important; font-weight: 800; text-transform: uppercase; box-shadow: 0 6px 14px rgba(110,155,18,0.22); }
+#tmx-prod-eut .warning-box .note-main { font-size: 26px !important; font-weight: 800; line-height: 1.2; margin: 10px 0 12px !important; color: var(--tmx-strong) !important; display: block; }
+#tmx-prod-eut .warning-box p { color: var(--tmx-text2) !important; margin: 0 0 12px; }
+
+#tmx-prod-eut .tco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+@media (max-width: 760px) { #tmx-prod-eut .tco { grid-template-columns: 1fr; } }
+#tmx-prod-eut .tco > div { background: var(--bg-gray); border-radius: 16px; padding: 20px 22px; }
+#tmx-prod-eut .tco .k { font-size: 13px !important; color: var(--tmx-text2); text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 4px; }
+#tmx-prod-eut .tco .v { font-size: 26px !important; font-weight: 800; color: var(--tmx-blue-m); display: block; line-height: 1.18; padding-bottom: 2px; }
+#tmx-prod-eut .tco .s { font-size: 14px !important; color: var(--tmx-text2); display: block; margin-top: 4px; }
+#tmx-prod-eut .tco .hl { background: #f0f6e4; }
+#tmx-prod-eut .tco .hl .k { color: var(--tmx-green-cta); font-weight: 700; }
+#tmx-prod-eut .tco .hl .v { color: var(--tmx-green-cta); }
+
+#tmx-prod-eut .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+@media (max-width: 900px) { #tmx-prod-eut .steps { grid-template-columns: 1fr; } }
+#tmx-prod-eut .step { background: #fff; border: 1px solid var(--tmx-border); border-radius: var(--tmx-radius); padding: 28px; }
+#tmx-prod-eut .step .snum { font-size: 44px !important; font-weight: 800; color: rgba(19,74,142,.14); line-height: 1; margin-bottom: 10px; }
+
+#tmx-prod-eut .counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px; text-align: center; margin-top: 16px; }
+#tmx-prod-eut .counters .n { font-size: 52px; font-weight: 800; line-height: 1.18; padding-bottom: 2px; color: var(--tmx-blue-m); }
+#tmx-prod-eut .counters .n.g { color: var(--tmx-green-logo); }
+#tmx-prod-eut .counters .l { font-size: 15px; color: var(--tmx-text2); margin-top: 8px; line-height: 1.4; }
+
+#tmx-prod-eut .article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+#tmx-prod-eut .article-card { position: relative; display: flex !important; flex-direction: column; height: 100%; padding: 22px; text-decoration: none !important; color: inherit !important; background: #ffffff; border: 1.5px solid var(--tmx-border); border-radius: var(--tmx-radius); box-shadow: 0 8px 24px rgba(0,0,0,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+#tmx-prod-eut .article-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,0.08); border-color: rgba(110,155,18,0.45); }
+#tmx-prod-eut .article-eyebrow { font-size: 16px !important; font-weight: 800; text-transform: uppercase; color: var(--tmx-blue-m) !important; margin-bottom: 10px; display: block; }
+#tmx-prod-eut .article-title { font-size: 18px !important; font-weight: 800; line-height: 1.35; color: var(--tmx-strong) !important; margin-bottom: 10px; display: block; }
+#tmx-prod-eut .article-meta { font-size: 16px !important; color: var(--tmx-text2) !important; margin-bottom: 16px; display: block; }
+#tmx-prod-eut .article-chip { display: inline-flex !important; margin-top: auto; align-self: flex-start; font-size: 16px !important; font-weight: 700; color: var(--tmx-blue-l) !important; background: var(--bg-blue); padding: 8px 14px; border-radius: 999px; transition: background 0.2s; }
+#tmx-prod-eut .article-card:hover .article-chip { background: var(--tmx-green-logo); color: #fff !important; }
+
+#tmx-prod-eut .faq-block details { border-bottom: 1px solid var(--tmx-border); padding: 4px 0; }
+#tmx-prod-eut .faq-block details:first-child { border-top: 1px solid var(--tmx-border); }
+#tmx-prod-eut .faq-block summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; font-weight: 800; font-size: 19px !important; line-height: 1.4; position: relative; color: var(--tmx-strong); }
+#tmx-prod-eut .faq-block summary::-webkit-details-marker { display: none; }
+#tmx-prod-eut .faq-block summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 26px !important; font-weight: 300; color: var(--tmx-green-logo); }
+#tmx-prod-eut .faq-block details[open] summary::after { content: "−"; }
+#tmx-prod-eut .faq-a { padding: 0 0 18px; font-size: 18px !important; line-height: 1.6 !important; color: var(--tmx-text2); }
+
+#tmx-prod-eut .rev-anim { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+#tmx-prod-eut .rev-anim.on { opacity: 1; transform: translateY(0); }
+#tmx-prod-eut .fly-left { opacity: 0; transform: translateX(-80px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+#tmx-prod-eut .fly-right { opacity: 0; transform: translateX(80px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+#tmx-prod-eut .fly-left.on, #tmx-prod-eut .fly-right.on { opacity: 1; transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+    #tmx-prod-eut .rev-anim, #tmx-prod-eut .fly-left, #tmx-prod-eut .fly-right { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+#tmx-prod-eut .tmx-band--hero { text-align: left; padding-top: 28px; }
+#tmx-prod-eut .on-dark, #tmx-prod-eut .on-dark p, #tmx-prod-eut .on-dark li { color: rgba(255,255,255,.88); }
+#tmx-prod-eut .on-dark strong { color: #fff; }
+#tmx-prod-eut .on-dark h2, #tmx-prod-eut .on-dark h2.hero-h2 { background: none !important; -webkit-text-fill-color: #fff !important; color: #fff !important; }
+#tmx-prod-eut .on-dark .eyebrow { color: #a6cf3c; }
+#tmx-prod-eut .on-dark a:not(.btn-cta) { color: #c9e58a; }
+
+#tmx-prod-eut .hero-card { position: relative; border-radius: 28px; overflow: hidden; min-height: 560px; display: flex; align-items: center; background-color: #0b2c4a; background-size: cover; background-position: center right; box-shadow: 0 30px 60px rgba(11,44,74,.22); }
+#tmx-prod-eut .hero-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,32,56,.97) 0%, rgba(8,32,56,.88) 36%, rgba(11,44,74,.35) 62%, rgba(11,44,74,0) 82%); z-index: 0; }
+#tmx-prod-eut .hero-card::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(166,207,60,.16) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 55%); mask-image: linear-gradient(90deg, #000 0%, transparent 55%); z-index: 0; pointer-events: none; }
+#tmx-prod-eut .hero-card .hc-in { position: relative; z-index: 1; padding: 56px 56px; max-width: 640px; }
+#tmx-prod-eut .hero-card h2.hero-h2 { font-size: 54px !important; margin-bottom: 18px; }
+#tmx-prod-eut .hero-card .lead { color: rgba(255,255,255,.86) !important; margin-bottom: 28px; }
+@media (max-width: 900px) {
+    #tmx-prod-eut .hero-card { min-height: 0; display: block; background-size: auto 280px; background-repeat: no-repeat; background-position: 82% 0; }
+    #tmx-prod-eut .hero-card::before { background: linear-gradient(180deg, rgba(8,32,56,0) 0px, rgba(8,32,56,.15) 140px, rgba(8,32,56,.96) 270px, rgba(8,32,56,.98) 100%); }
+    #tmx-prod-eut .hero-card::after { display: none; }
+    #tmx-prod-eut .hero-card .hc-in { padding: 250px 24px 32px; }
+    #tmx-prod-eut .hero-card h2.hero-h2 { font-size: 38px !important; }
+}
+#tmx-prod-eut .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 98px; border: 1.5px solid rgba(255,255,255,.55); color: #fff !important; font-size: 18px !important; font-weight: 600; text-decoration: none !important; transition: background .2s, border-color .2s; }
+#tmx-prod-eut .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; color: #fff !important; }
+#tmx-prod-eut .hero-card .btn-row { justify-content: flex-start; }
+#tmx-prod-eut .hero-trust { margin-top: 26px; font-size: 15px !important; color: rgba(255,255,255,.7) !important; }
+#tmx-prod-eut .chips.left { justify-content: flex-start; margin-left: 0; }
+
+#tmx-prod-eut .icards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+@media (max-width: 900px) { #tmx-prod-eut .icards { grid-template-columns: 1fr; } }
+#tmx-prod-eut .icard { background: #fff; border: 1px solid var(--tmx-border); border-radius: var(--tmx-radius); padding: 28px 28px 32px; text-align: center; box-shadow: 0 10px 30px rgba(19,74,142,.05); transition: transform .2s, box-shadow .2s; }
+#tmx-prod-eut .icard:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(19,74,142,.12); }
+#tmx-prod-eut .icard .ic-img { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+#tmx-prod-eut .icard .ic-img img { max-height: 180px; width: auto; display: block; }
+#tmx-prod-eut .icard h3 { font-size: 24px !important; margin-bottom: 10px; }
+#tmx-prod-eut .icard p { color: var(--tmx-text2); }
+
+#tmx-prod-eut .car { position: relative; margin-top: 32px; }
+#tmx-prod-eut .car-track { display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 2px 18px; -webkit-overflow-scrolling: touch; }
+#tmx-prod-eut .car-track::-webkit-scrollbar { display: none; }
+#tmx-prod-eut .car-card { position: relative; flex: 0 0 min(520px, 84vw); border-radius: var(--tmx-radius); overflow: hidden; scroll-snap-align: start; background: #fff; border: 1px solid var(--tmx-border); box-shadow: 0 10px 28px rgba(19,74,142,.07); transition: transform .2s, box-shadow .2s; }
+#tmx-prod-eut .car-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(19,74,142,.13); }
+#tmx-prod-eut .car-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--tmx-border); }
+#tmx-prod-eut .car-cap { padding: 18px 22px 22px; }
+#tmx-prod-eut .car-cap .t { display: block; color: var(--tmx-strong); font-size: 20px !important; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+#tmx-prod-eut .car-cap .d { display: block; color: var(--tmx-text2); font-size: 16px !important; line-height: 1.5; }
+#tmx-prod-eut .car-ctrl { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+#tmx-prod-eut .car-bar { flex: 1; height: 4px; background: rgba(19,74,142,.12); border-radius: 4px; overflow: hidden; }
+#tmx-prod-eut .car-bar span { display: block; height: 100%; width: 20%; background: linear-gradient(90deg, var(--tmx-blue-l), var(--tmx-blue-r)); border-radius: 4px; transition: width .2s; }
+#tmx-prod-eut .car-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgba(19,74,142,.25); background: #fff; color: var(--tmx-blue-m); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
+#tmx-prod-eut .car-btn:hover { background: var(--tmx-blue-m); color: #fff; }
+
+#tmx-prod-eut .pkg { background: #fff; border: 1px solid var(--tmx-border); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 44px rgba(19,74,142,.10); }
+#tmx-prod-eut .pkg-top { background: #ffffff; padding: 22px 22px 4px; text-align: center; }
+#tmx-prod-eut .pkg-top img { max-width: 100%; max-height: 230px; width: auto; display: block; margin: 0 auto; }
+#tmx-prod-eut .pkg-body { padding: 26px 30px 32px; }
+#tmx-prod-eut .pkg-kicker { text-align: center; font-size: 14px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tmx-text2); }
+#tmx-prod-eut .pkg-name { text-align: center; font-size: 34px !important; font-weight: 800; line-height: 1.18; padding-bottom: 2px; background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; margin: 4px 0 8px; }
+#tmx-prod-eut .pkg-desc { text-align: center; color: var(--tmx-text2); font-size: 16px !important; max-width: 360px; margin: 0 auto 18px; }
+#tmx-prod-eut .pkg-list { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--tmx-border); }
+#tmx-prod-eut .pkg-list li { position: relative; padding: 5px 0 5px 32px; font-size: 16px !important; }
+#tmx-prod-eut .pkg-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--tmx-blue-l), var(--tmx-blue-m)) ; -webkit-mask: none; }
+#tmx-prod-eut .pkg-list li::after { content: ""; position: absolute; left: 5px; top: 12px; width: 10px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / contain; }
+#tmx-prod-eut .pkg-list li.opt { color: var(--tmx-text2); }
+#tmx-prod-eut .pkg-list li.opt::before { background: #e8eef4; }
+#tmx-prod-eut .pkg-list li.opt::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23134a8e' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E"); }
+#tmx-prod-eut .pkg-price { margin-top: 22px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+#tmx-prod-eut .pkg-price .big { font-size: 52px !important; font-weight: 800; line-height: 1.18; padding-bottom: 2px; color: var(--tmx-green-cta); }
+#tmx-prod-eut .pkg-price .u { font-size: 17px !important; color: var(--tmx-text2); }
+#tmx-prod-eut .pkg-note { font-size: 15px !important; color: var(--tmx-text2); margin-top: 6px; }
+#tmx-prod-eut .pkg .pkg-note { background: #eaf3f8; border: 1px solid #c9dff0; border-left: 4px solid #134a8e; border-radius: 12px; padding: 12px 16px; color: #0b2c4a !important; margin-top: 12px; }
+#tmx-prod-eut .pkg .btn-row { justify-content: flex-start; margin-top: 22px; }
+#tmx-prod-eut .btn-line { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 98px; border: 1.5px solid rgba(19,74,142,.3); color: var(--tmx-blue-m) !important; font-size: 17px !important; font-weight: 600; text-decoration: none !important; background: #fff; transition: border-color .2s, background .2s; }
+#tmx-prod-eut .btn-line:hover { border-color: var(--tmx-blue-m); background: var(--bg-blue); }
+#tmx-prod-eut .side-stack { display: flex; flex-direction: column; gap: 18px; }
+
+@media (max-width: 600px) {
+    #tmx-prod-eut .hero-card .btn-cta, #tmx-prod-eut .hero-card .btn-ghost { font-size: 16px !important; padding: 12px 22px; }
+    #tmx-prod-eut .hero-card .lead { font-size: 17px !important; }
+    #tmx-prod-eut .pkg-price .big { font-size: 42px !important; }
+}
+
+#tmx-prod-eut .callnote .cn-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+#tmx-prod-eut .callnote .cn-text { flex: 1 1 320px; }
+#tmx-prod-eut .callnote .cn-text p { margin: 0 !important; }
+#tmx-prod-eut .callnote .cn-act { display: flex; flex-direction: column; gap: 4px; }
+#tmx-prod-eut .callnote .cn-tel { font-size: 30px !important; font-weight: 800; line-height: 1.18; color: var(--tmx-blue-m) !important; text-decoration: none !important; white-space: nowrap; }
+#tmx-prod-eut .callnote .cn-hours { font-size: 14px !important; color: var(--tmx-text2); }
+
+#tmx-prod-eut .car {
+    position: relative;
+    width: 100vw !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    margin-top: 32px;
+}
+#tmx-prod-eut .car-track { gap: 0 !important; scroll-snap-type: none !important; padding: 6px 0 22px !important; cursor: grab; }
+#tmx-prod-eut .car-track:active { cursor: grabbing; }
+#tmx-prod-eut .car-card { margin-right: 20px; scroll-snap-align: none; user-select: none; -webkit-user-select: none; }
+#tmx-prod-eut .car-card img { pointer-events: none; -webkit-user-drag: none; }
+#tmx-prod-eut .rev-rail-wrap { position: relative; width: 100vw !important; left: 50% !important; right: 50% !important; margin-left: -50vw !important; margin-right: -50vw !important; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); margin-top: 20px; }
+#tmx-prod-eut .rev-rail { display: flex; align-items: stretch; gap: 0; padding: 16px 0 32px; overflow-x: auto; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+#tmx-prod-eut .rev-rail::-webkit-scrollbar { display: none; }
+#tmx-prod-eut .rev-rail:active { cursor: grabbing; }
+#tmx-prod-eut .rev-card { flex: 0 0 clamp(280px, 30vw, 400px); background: #ffffff; border-radius: 18px; border: 1px solid var(--tmx-border); padding: 24px; display: flex; flex-direction: column; min-height: 200px; margin-right: 20px; user-select: none; }
+#tmx-prod-eut .rev-stars { color: #f5b400; font-size: 18px !important; letter-spacing: 2px; margin-bottom: 12px; }
+#tmx-prod-eut .rev-stars .off { color: #d9dde3; }
+#tmx-prod-eut .rev-txt { font-size: 17px !important; flex: 1; margin: 0; }
+#tmx-prod-eut .rev-meta { font-size: 16px !important; color: var(--tmx-text2); margin: 16px 0 0; }
+#tmx-prod-eut .rev-note { font-size: 15px !important; color: var(--tmx-text2); margin: 0; }
+#tmx-prod-eut .store-qr .sq-app { justify-content: flex-start; }
+#tmx-prod-eut .store-qr .app-nm { height: 48px; display: flex; align-items: center; justify-content: center; font-size: 20px !important; font-weight: 800; color: var(--tmx-text); line-height: 1; }
+@media (prefers-reduced-motion: reduce) { #tmx-prod-eut .car-track, #tmx-prod-eut .rev-rail { cursor: auto; } }
+#tmx-prod-eut .hero-tel-wrap {
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, rgba(19,74,142,.05) 0%, rgba(31,95,166,.03) 100%);
+    border: 1px solid rgba(19,74,142,.12);
+    border-radius: 14px;
+}
+#tmx-prod-eut .hero-tel-wrap--horizontal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 36px;
+    align-items: center;
+}
+#tmx-prod-eut .hero-tel-header { grid-column: 1; min-width: 0; }
+#tmx-prod-eut .hero-tel-headline {
+    font-size: 26px !important;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0 0 8px !important;
+    padding: 0.1em 0;
+    background-image: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 50%, var(--tmx-blue-r) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--tmx-blue-m);
+    display: inline-block;
+    width: auto;
+}
+#tmx-prod-eut .hero-tel-prompt {
+    font-size: 15px !important;
+    font-weight: 500;
+    color: var(--tmx-text);
+    margin: 0 !important;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+    max-width: 480px;
+}
+@media (max-width: 900px) {
+    #tmx-prod-eut .hero-tel-wrap--horizontal {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    #tmx-prod-eut .hero-tel-wrap--horizontal .hero-tel-row {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+#tmx-prod-eut .hero-tel-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    grid-column: 2;
+    grid-row: 1;
+}
+#tmx-prod-eut .hero-tel-wrap--horizontal .hero-tel-email {
+    grid-column: 1 / -1;
+    margin-top: 4px !important;
+    padding-top: 14px;
+    border-top: 1px solid rgba(19,74,142,.10);
+}
+#tmx-prod-eut .hero-tel-block {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+#tmx-prod-eut .hero-tel-photo {
+    display: block;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-blue);
+    transition: transform .2s ease, box-shadow .2s ease;
+    line-height: 0;
+    box-shadow: 0 2px 8px rgba(19,74,142,.08);
+}
+#tmx-prod-eut .hero-tel-photo:hover,
+#tmx-prod-eut .hero-tel-photo:focus-visible {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(19,74,142,.22);
+    outline: none;
+}
+#tmx-prod-eut .hero-tel-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#tmx-prod-eut .hero-tel-info {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+#tmx-prod-eut .hero-tel-link,
+#tmx-prod-eut a.hero-tel-link,
+#tmx-prod-eut .hero-tel-wrap a.hero-tel-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    font-family: "PT Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--tmx-blue-m) !important;
+    line-height: 1.3 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    transition: color 0.2s ease;
+}
+#tmx-prod-eut .hero-tel-link:hover,
+#tmx-prod-eut .hero-tel-link:focus-visible {
+    color: var(--tmx-blue-r) !important;
+    text-decoration: underline !important;
+}
+#tmx-prod-eut .hero-tel-link::before {
+    content: "📞";
+    font-size: 19px;
+}
+
+#tmx-prod-eut .hero-tel-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--tmx-text2);
+    padding-left: 28px;
+    transition: opacity .3s ease;
+    margin-top: 2px;
+    position: relative;
+}
+#tmx-prod-eut .hero-tel-status::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+#tmx-prod-eut .hero-tel-status[data-state="open"] { color: #4a6b08; }
+#tmx-prod-eut .hero-tel-status[data-state="open"]::before {
+    background: var(--tmx-green-logo);
+    box-shadow: 0 0 0 3px rgba(110,155,18,0.18);
+    animation: tmx-pulse-status-green 2s ease-in-out infinite;
+}
+#tmx-prod-eut .hero-tel-status[data-state="closing"] { color: #9a5b08; }
+#tmx-prod-eut .hero-tel-status[data-state="closing"]::before {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.18);
+    animation: tmx-pulse-status-orange 2s ease-in-out infinite;
+}
+#tmx-prod-eut .hero-tel-status[data-state="break"] { color: #9a5b08; }
+#tmx-prod-eut .hero-tel-status[data-state="break"]::before {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.18);
+    animation: tmx-pulse-status-orange 2s ease-in-out infinite;
+}
+#tmx-prod-eut .hero-tel-status[data-state="closed"] { color: #8a2a2a; }
+#tmx-prod-eut .hero-tel-status[data-state="closed"]::before {
+    background: #c83838;
+    box-shadow: 0 0 0 3px rgba(200,56,56,0.18);
+    animation: tmx-pulse-status-red 2.5s ease-in-out infinite;
+}
+@keyframes tmx-pulse-status-green {
+    0%,100% { box-shadow:0 0 0 3px rgba(110,155,18,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(110,155,18,0.0); }
+}
+@keyframes tmx-pulse-status-orange {
+    0%,100% { box-shadow:0 0 0 3px rgba(217,119,6,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(217,119,6,0.0); }
+}
+@keyframes tmx-pulse-status-red {
+    0%,100% { box-shadow:0 0 0 3px rgba(200,56,56,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(200,56,56,0.0); }
+}
+
+#tmx-prod-eut .hero-tel-email {
+    margin: 14px 0 0 !important;
+    font-size: 14px !important;
+    color: var(--tmx-text2);
+    line-height: 1.4;
+}
+#tmx-prod-eut .hero-tel-email a,
+#tmx-prod-eut a.tmx-eml-tdt {
+    color: var(--tmx-blue-m) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: color .2s ease;
+}
+#tmx-prod-eut .hero-tel-email a:hover,
+#tmx-prod-eut .hero-tel-email a:focus-visible,
+#tmx-prod-eut a.tmx-eml-tdt:hover,
+#tmx-prod-eut a.tmx-eml-tdt:focus-visible {
+    color: var(--tmx-blue-r) !important;
+    text-decoration: underline !important;
+}
+#tmx-prod-eut .hero-tel-wrap--footer {
+    margin-top: 32px;
+    padding-top: 22px;
+}
+#tmx-prod-eut .hero-tel-wrap--footer .hero-tel-photo {
+    width: 120px;
+    height: 120px;
+}
+#tmx-prod-eut .hero-tel-wrap--footer .hero-tel-headline { margin-bottom: 10px; }
+#tmx-prod-eut .hero-tel-wrap--footer .hero-tel-prompt { margin-bottom: 22px; }
+#tmx-prod-eut .hero-tel-wrap--footer .hero-tel-row { margin-top: 8px; }
+
+@media (max-width: 768px) {
+    #tmx-prod-eut .hero-tel-headline { font-size: 22px !important; }
+    #tmx-prod-eut .hero-tel-prompt { font-size: 15px !important; }
+    #tmx-prod-eut .hero-tel-photo { width: 72px; height: 72px; }
+    #tmx-prod-eut .hero-tel-block { gap: 14px; }
+    #tmx-prod-eut .hero-tel-row { gap: 16px 32px; }
+    #tmx-prod-eut .hero-tel-link { font-size: 17px !important; }
+    #tmx-prod-eut .hero-tel-link::before { font-size: 17px; }
+    #tmx-prod-eut .hero-tel-status { font-size: 13px !important; padding-left: 26px; }
+    #tmx-prod-eut .hero-tel-status::before { left: 7px; }
+    #tmx-prod-eut .hero-tel-wrap--footer .hero-tel-photo { width: 80px; height: 80px; }
+}
+@media (max-width: 480px) {
+    #tmx-prod-eut .hero-tel-headline { font-size: 19px !important; }
+    #tmx-prod-eut .hero-tel-photo { width: 60px; height: 60px; }
+    #tmx-prod-eut .hero-tel-block { gap: 12px; }
+    #tmx-prod-eut .hero-tel-link { font-size: 16px !important; }
+    #tmx-prod-eut .hero-tel-status { font-size: 12px !important; padding-left: 24px; }
+    #tmx-prod-eut .hero-tel-status::before { left: 6px; }
+    #tmx-prod-eut .hero-tel-email { font-size: 13px !important; }
+    #tmx-prod-eut .hero-tel-wrap--footer .hero-tel-photo { width: 64px; height: 64px; }
+}
+
+#tmx-prod-eut .rada-band .hero-tel-wrap { margin-top: 0; background: #ffffff; box-shadow: 0 10px 28px rgba(19,74,142,.06); }
+
+#tmx-prod-eut .store-qr .qr-tile { display: block; width: 116px; height: 116px; padding: 13px; border-radius: 26px; background: linear-gradient(135deg, #0B2C4A 0%, #134A8E 55%, #1F5FA6 100%); box-shadow: 0 12px 26px rgba(11,44,74,.22), 0 0 0 1px rgba(11,44,74,.06); isolation: isolate; overflow: hidden; }
+#tmx-prod-eut .store-qr .qr-tile .qr { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; filter: invert(1); mix-blend-mode: screen; }
+@media (max-width: 768px) { #tmx-prod-eut .store-qr .qr-tile { display: none; } }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Čo je elektronická kniha jázd?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elektronická kniha jázd je evidencia jázd firemného vozidla vedená digitálne namiesto papierového zošita. S GPS jednotkou EUTRACKER sa každá jazda zapíše sama – dátum, čas, miesto začiatku a konca jazdy, najazdené kilometre, stav počítadla kilometrov aj rozlíšenie firemnej a súkromnej jazdy. Hotovú knihu jázd si potom stiahnete do Excelu (XLSX) alebo PDF vo webovom prehliadači aj v mobilnej aplikácii."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo sa mení v knihe jázd od 1. 1. 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Od 1. januára 2026 sa pri vozidlách, na ktoré sa vzťahuje režim podľa § 85n zákona o DPH, pri používaní na podnikanie aj na súkromné účely uplatňuje spravidla 50 % odpočet DPH. Na 100 % odpočet pri výlučnom používaní na podnikanie je spravidla potrebná podrobná evidencia v elektronicky spracovateľnej podobe a splnenie ďalších zákonných podmienok; zákon ustanovuje aj výnimky. Papierová kniha jázd ani samotné PDF na tento účel nestačia, vhodným formátom je napríklad Excel (XLSX). EUTRACKER export do XLSX podporuje – rozsah údajov a podmienky odpočtu si overte s účtovníkom alebo daňovým poradcom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo musí kniha jázd obsahovať?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Podrobná elektronická evidencia na účely 100 % odpočtu DPH podľa § 85n musí obsahovať VIN, EČV, názov, typ a kategóriu vozidla a stav počítadla kilometrov na začiatku vedenia evidencie. Pri každej jazde sa uvádza poradové číslo, meno vodiča, dátum a čas začiatku a konca jazdy, konkrétny účel, miesto začiatku a konca, počet prejdených kilometrov a stav počítadla pred jazdou a po nej. Záznamy sa uchovávajú 10 rokov. EUTRACKER automaticky zaznamenáva čas, adresu začiatku a konca, prejdené kilometre aj stav počítadla; pred odovzdaním exportu XLSX skontrolujte najmä konkrétny účel každej jazdy a meno vodiča."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funguje kniha jázd aj v mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Áno. Aplikácia EUTracker pre Android a iPhone je zadarmo – v mobile uvidíte polohu vozidiel, jazdy aj knihu jázd a dostanete upozornenia. Na počítači vám stačí bežný webový prehliadač, žiadny program sa neinštaluje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Aký je rozdiel medzi aplikáciou na knihu jázd a GPS jednotkou?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mobilná aplikácia, ktorá meria polohu telefónom, zaznamená jazdu len vtedy, keď má vodič telefón pri sebe, nabitý a so zapnutou polohou. GPS jednotka EUTRACKER je napevno vo vozidle a zapisuje každú jazdu automaticky, bez ohľadu na telefón vodiča. Kniha jázd je preto úplná a vodič nemusí na nič myslieť."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Čo dokáže GPS sledovanie vozidiel EUTRACKER?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EUTRACKER zobrazuje polohu a trasy vozidiel v reálnom čase, automaticky vytvára elektronickú knihu jázd s exportom do PDF a XLSX, rozlišuje firemné a súkromné jazdy, podporuje body záujmu, oblasti a geofence, plánovač trasy a meranie vzdialenosti. V mobilnej aplikácii posiela upozornenia na prechod hraníc, prekročenie rýchlosti a odťah vozidla. Jednotka komunikuje cez sieť 4G a poloha sa zaznamenáva každých 5 sekúnd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Koľko stojí GPS sledovanie vozidiel EUTRACKER?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPS jednotka stojí 99 € bez DPH, odborná inštalácia technikom 49 € bez DPH plus doprava technika a mesačný paušál 10 € bez DPH za vozidlo. Paušál platí pre celú EÚ a dátová SIM karta je v ňom zahrnutá. Prvý rok prevádzky jedného vozidla vyjde na 268 € bez DPH bez dopravy technika."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kto vykoná inštaláciu GPS jednotky?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inštaláciu vykonáva technik Truck Data Technology za 49 € bez DPH plus doprava technika. Jednotka sa skryje pod palubnú dosku alebo do technického priestoru vozidla. Termín si dohodnete na čísle 0905 190 653 alebo e-mailom obchod​@tdt.sk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funguje EUTRACKER aj v zahraničí?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Áno. Jednotka komunikuje cez sieť 4G (LTE), mesačný paušál 10 € bez DPH platí pre všetky krajiny EÚ a dátová SIM karta je jeho súčasťou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Je elektronická kniha jázd z EUTRACKER použiteľná pre účtovníctvo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kniha jázd sa vytvára automaticky z GPS dát: čas, adresa začiatku a konca jazdy a najazdené kilometre, s rozlíšením firemných a súkromných jázd. Export do PDF a XLSX odovzdáte účtovníkovi jedným klikom. Za správnosť a úplnosť evidencie zodpovedá prevádzkovateľ vozidla, náležitosti na daňové účely odporúčame overiť s účtovníkom alebo daňovým poradcom."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dokáže EUTRACKER vypočítať stravné a prechody hraníc?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Áno, za príplatok. Kniha jázd potom obsahuje aj výpočet stravného (diét) podľa sídla firmy v Českej alebo Slovenskej republike a evidenciu prechodov hraníc."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Môžem si EUTRACKER pred nákupom vyskúšať?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Áno. Na www.eutracker.cz sa prihláste do demoverzie ako používateľ demo s heslom demo. Uvidíte mapu s vozidlami, históriu jázd aj knihu jázd rovnako ako po nákupe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Potrebujem k EUTRACKER inštalovať program do počítača?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Stačí internetový prehliadač alebo mobilná aplikácia EUTracker zadarmo pre iOS a Android."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vie EUTRACKER sťahovať dáta z tachografu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Samotný EUTRACKER sleduje polohu a trasy vozidiel a vedie knihu jázd. Pre vozidlá s tachografom ponúkame EUTRACKER PLUS – jednotka okrem polohy diaľkovo sťahuje aj dáta z tachografu priamo do programu TAGRA. Ak chcete len diaľkové sťahovanie dát z tachografu bez GPS sledovania, zvoľte DOWNLOAD BOX REMOTE."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Je sledovanie firemných vozidiel v súlade so zákonom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sledovanie firemných vozidiel je bežné, zamestnávateľ však musí mať oprávnený dôvod, zamestnancov vopred informovať a nastaviť pravidlá pre súkromné jazdy, napríklad v internej smernici. Konkrétne nastavenie odporúčame konzultovať s právnikom alebo zodpovednou osobou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Môžem zdieľať polohu vozidla so zákazníkom alebo špedíciou?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Áno. Sledovanie môžete zdieľať obchodným partnerom a v nastavení vozidla možno zapnúť sledovanie pre DHL alebo DB Schenker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Koľko vozidiel môžem v EUTRACKER sledovať?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ľubovoľný počet. Každé vozidlo potrebuje vlastnú jednotku a mesačný paušál, vozidlá si v aplikácii rozdelíte do skupín. Pre väčšie flotily pripravíme ponuku na mieru na čísle 0905 190 653."
+      }
+    }
+  ]
+}
+</script>
+
+<div id="tmx-prod-wrap-eut" class="tmx-cat-wrap">
+<div id="tmx-scroll-progress-e"></div>
+<div id="tmx-prod-eut">
+
+<section class="tmx-band tmx-band--hero" aria-label="GPS sledovanie vozidiel EUTRACKER">
+    <div class="container">
+        <div class="hero-card on-dark rev-anim" style="background-image: url('//cdn.truckmall.sk/data/user-content/eutracker-hero.webp');">
+            <div class="hc-in">
+                <div class="eyebrow">GPS monitoring vozidiel · Elektronická kniha jázd</div>
+                <h2 class="hero-h2">Vaše vozidlá online<br>Kniha jázd bez práce</h2>
+                <p class="lead"><strong>GPS sledovanie vozidiel EUTRACKER</strong> ukazuje polohu a trasy osobných, dodávkových aj nákladných vozidiel <strong>v reálnom čase</strong> – v prehliadači aj v mobile. <strong>Elektronická kniha jázd</strong> sa vytvára automaticky a jeden paušál <strong>10&nbsp;€ mesačne</strong> platí pre celú EÚ vrátane dátovej SIM.</p>
+                <div class="btn-row">
+                    <a href="https://www.eutracker.cz/" class="btn-cta" target="_blank" rel="noopener">Vyskúšať demo zadarmo&nbsp;→</a>
+                    <a href="#tmx-eut-cena" class="btn-ghost">Koľko to stojí</a>
+                </div>
+                <p class="hero-trust">Od českého výrobcu Truck Data Technology – viac ako 20 rokov v doprave a tachografoch.</p>
+            </div>
+        </div>
+        <div class="chips left rev-anim">
+            <span class="chip">4G jednotka, poloha každých 5&nbsp;s</span>
+            <span class="chip">Celá EÚ, SIM v cene</span>
+            <span class="chip">Odborná inštalácia naším technikom</span>
+            <span class="chip">Aplikácia iOS a Android</span>
+            <span class="chip">Kniha jázd PDF aj XLSX</span>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Čo s EUTRACKER získate">
+    <div class="container">
+        <div class="eyebrow rev-anim">Čo s EUTRACKEROM získate</div>
+        <h2 class="rev-anim">Prehľad, úspora času<br>a pokoj na cestách</h2>
+        <div class="icards">
+            <div class="icard rev-anim">
+                <div class="ic-img tmx-opt"><img src="//cdn.truckmall.sk/data/user-content/eutracker-ico-poloha.webp" alt="Poloha vozidiel online v celej EÚ" loading="lazy" width="800" height="800" data-opt="1"></div>
+                <h3>Poloha online v celej EÚ</h3>
+                <p>Vozidlá na mape v reálnom čase, záznam polohy každých 5 sekúnd. Jeden paušál pre všetky krajiny EÚ.</p>
+            </div>
+            <div class="icard rev-anim" style="transition-delay: .08s;">
+                <div class="ic-img tmx-opt"><img src="//cdn.truckmall.sk/data/user-content/eutracker-ico-kniha.webp" alt="Elektronická kniha jázd automaticky" loading="lazy" width="800" height="800" data-opt="1"></div>
+                <h3>Kniha jázd bez písania</h3>
+                <p>Každá jazda sa zapíše sama. Export do PDF a XLSX alebo mesačný výkaz rovno e-mailom.</p>
+            </div>
+            <div class="icard rev-anim" style="transition-delay: .16s;">
+                <div class="ic-img tmx-opt"><img src="//cdn.truckmall.sk/data/user-content/eutracker-ico-upozorneni.webp" alt="Upozornenia do mobilu" loading="lazy" width="800" height="800" data-opt="1"></div>
+                <h3>Upozornenia do mobilu</h3>
+                <p>Prechod hraníc, prekročenie rýchlosti, odťah vozidla – viete o tom hneď, kdekoľvek ste.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--blue" aria-label="EUTRACKER na prvý pohľad">
+    <div class="container">
+        <div class="eyebrow rev-anim">Na prvý pohľad</div>
+        <h2 class="rev-anim">Všetko, čo potrebujete vedieť</h2>
+        <div class="bento">
+            <div class="bc s7 eu-card fly-left">
+                <svg class="eu-emblem" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false"><g fill="#FFCC00"><polygon points="60.00,16.80 61.70,21.65 66.85,21.78 62.76,24.90 64.23,29.82 60.00,26.90 55.77,29.82 57.24,24.90 53.15,21.78 58.30,21.65"></polygon><polygon points="78.00,21.62 79.70,26.48 84.85,26.60 80.76,29.72 82.23,34.65 78.00,31.72 73.77,34.65 75.24,29.72 71.15,26.60 76.30,26.48"></polygon><polygon points="91.18,34.80 92.88,39.65 98.02,39.78 93.93,42.90 95.41,47.82 91.18,44.90 86.94,47.82 88.42,42.90 84.33,39.78 89.47,39.65"></polygon><polygon points="96.00,52.80 97.70,57.65 102.85,57.78 98.76,60.90 100.23,65.82 96.00,62.90 91.77,65.82 93.24,60.90 89.15,57.78 94.30,57.65"></polygon><polygon points="91.18,70.80 92.88,75.65 98.02,75.78 93.93,78.90 95.41,83.82 91.18,80.90 86.94,83.82 88.42,78.90 84.33,75.78 89.47,75.65"></polygon><polygon points="78.00,83.98 79.70,88.83 84.85,88.95 80.76,92.07 82.23,97.00 78.00,94.08 73.77,97.00 75.24,92.07 71.15,88.95 76.30,88.83"></polygon><polygon points="60.00,88.80 61.70,93.65 66.85,93.78 62.76,96.90 64.23,101.82 60.00,98.90 55.77,101.82 57.24,96.90 53.15,93.78 58.30,93.65"></polygon><polygon points="42.00,83.98 43.70,88.83 48.85,88.95 44.76,92.07 46.23,97.00 42.00,94.08 37.77,97.00 39.24,92.07 35.15,88.95 40.30,88.83"></polygon><polygon points="28.82,70.80 30.53,75.65 35.67,75.78 31.58,78.90 33.06,83.82 28.82,80.90 24.59,83.82 26.07,78.90 21.98,75.78 27.12,75.65"></polygon><polygon points="24.00,52.80 25.70,57.65 30.85,57.78 26.76,60.90 28.23,65.82 24.00,62.90 19.77,65.82 21.24,60.90 17.15,57.78 22.30,57.65"></polygon><polygon points="28.82,34.80 30.53,39.65 35.67,39.78 31.58,42.90 33.06,47.82 28.82,44.90 24.59,47.82 26.07,42.90 21.98,39.78 27.12,39.65"></polygon><polygon points="42.00,21.62 43.70,26.48 48.85,26.60 44.76,29.72 46.23,34.65 42.00,31.72 37.77,34.65 39.24,29.72 35.15,26.60 40.30,26.48"></polygon></g></svg>
+                <div class="eyebrow" style="color: var(--tmx-blue-m);">Pokrytie</div>
+                <div class="bc-title">Celá Európska únia za jeden paušál</div>
+                <div class="bc-text">10 € bez DPH mesačne za vozidlo, vo všetkých krajinách EÚ. Dátová SIM karta je súčasťou paušálu – žiadne roamingové príplatky.</div>
+                <div class="bignum">EÚ</div>
+            </div>
+            <div class="bc s5 bluefill fly-right" style="transition-delay: 0.08s;">
+                <div class="eyebrow" style="color: var(--tmx-blue-m);">Presnosť</div>
+                <div class="bc-title">4G a poloha každých 5 s</div>
+                <div class="bc-text">Na mape vidíte skutočnú trasu, nie iba body. Farba pri vozidle ukazuje, či ide, alebo stojí.</div>
+            </div>
+            <div class="bc s4 greenfill rev-anim" style="transition-delay: 0.12s;">
+                <div class="eyebrow">GPS jednotka</div>
+                <div class="bc-title" style="color: var(--tmx-green-cta);">99 €</div>
+                <div class="bc-text">Jednorazovo bez DPH. Napájanie 10–30 V, rozmery 8 × 5 × 2 cm.</div>
+            </div>
+            <div class="bc s4 rev-anim" style="transition-delay: 0.16s;">
+                <div class="eyebrow">Odborná inštalácia</div>
+                <div class="bc-title">49 €</div>
+                <div class="bc-text">Nie je v cene jednotky, do košíka sa pridá automaticky. Bez DPH, jednotka skrytá pod palubnou doskou, doprava technika osobitne.</div>
+            </div>
+            <div class="bc s4 bluefill rev-anim" style="transition-delay: 0.20s;">
+                <div class="eyebrow" style="color: var(--tmx-blue-m);">Kniha jázd</div>
+                <div class="bc-title">Automaticky</div>
+                <div class="bc-text">Firemné aj súkromné jazdy, export do PDF a XLSX jedným klikom.</div>
+                <div class="bignum">PDF</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--gray" aria-label="Čo hovoria zákazníci">
+    <div class="container">
+        <div class="eyebrow rev-anim">Hodnotenie obchodu na Heureke</div>
+        <h2 class="rev-anim">ČO HOVORIA ZÁKAZNÍCI</h2>
+    </div>
+    <div class="rev-rail-wrap rev-anim">
+        <div id="tmx-rev-rail-eut" class="rev-rail" tabindex="0" role="region" aria-label="Recenzie zákazníkov">
+                    <div class="rev-card">
+                        <div class="rev-stars" aria-hidden="true">★★★★<span class="off">★</span></div>
+                        <p class="rev-txt">„Veľká spokojnosť. Rýchle vybavenie objednávky a takisto aj jej dodanie. Odporúčam.“</p>
+                        <p class="rev-meta">Overený zákazník · Heureka.sk · 22. 7. 2026</p>
+                    </div>
+                    <div class="rev-card">
+                        <div class="rev-stars" aria-hidden="true">★★★★★</div>
+                        <p class="rev-txt">„Široký sortiment, kvalitné balenie, rýchle dodanie.“</p>
+                        <p class="rev-meta">Laci · Heureka.sk · 30. 4. 2025</p>
+                    </div>
+                    <div class="rev-card">
+                        <div class="rev-stars" aria-hidden="true">★★★★★</div>
+                        <p class="rev-txt">„Výborný.“</p>
+                        <p class="rev-meta">Elena · Heureka.sk · 9. 1. 2026</p>
+                    </div>
+                    <div class="rev-card">
+                        <div class="rev-stars" aria-hidden="true">★★★★★</div>
+                        <p class="rev-txt">„Spokojný.“</p>
+                        <p class="rev-meta">Jan · Heureka.sk · 20. 8. 2025</p>
+                    </div>
+                    <div class="rev-card">
+                        <div class="rev-stars" aria-hidden="true">★★★★<span class="off">★</span></div>
+                        <p class="rev-txt">„Super.“</p>
+                        <p class="rev-meta">Overený zákazník · Heureka.sk · 12. 10. 2025</p>
+                    </div>
+        </div>
+    </div>
+    <div class="container">
+        <p class="rev-note rev-anim">4,9 z 5 · 127 recenzií obchodu TRUCKMALL.sk na Heureke (hodnotenie celého obchodu) · <a href="https://obchody.heureka.sk/truckmall-sk/recenze/" target="_blank" rel="noopener">Všetky recenzie&nbsp;→</a></p>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Pre koho je EUTRACKER">
+    <div class="container">
+        <div class="g2 rev-anim">
+            <div class="tmx-media ord-2 tmx-opt">
+                <img src="//cdn.truckmall.sk/data/user-content/eutracker-dispecer.webp" alt="Dispečer sleduje vozidlá na mape EUTRACKER" loading="lazy" width="1448" height="1086" data-opt="1">
+            </div>
+            <div class="ord-1">
+                <div class="eyebrow">Použitie v praxi</div>
+                <h2>Sledovanie firemných vozidiel<br>pre celú firmu</h2>
+                <p>Jeden systém, štyria ľudia, ktorí ušetria čas. Prístup má každý podľa svojej roly – z kancelárie aj z ciest.</p>
+                <div class="feats">
+                    <div class="fi"><div class="fck"></div><span><strong>Dispečer</strong> – vidí všetky vozidlá na mape a zákazníkovi povie presný čas príchodu – bez telefonátov vodičom.</span></div>
+                    <div class="fi"><div class="fck"></div><span><strong>Účtovník</strong> – dostane knihu jázd v PDF alebo XLSX, prípadne mesačný výkaz rovno e-mailom. Bez ručného prepisovania.</span></div>
+                    <div class="fi"><div class="fck"></div><span><strong>Majiteľ firmy</strong> – má prehľad o využití vozidiel, trasách a zastávkach, aj z mobilu na cestách.</span></div>
+                    <div class="fi"><div class="fck"></div><span><strong>Zákazník a špedícia</strong> – dostane prístup k sledovaniu svojej zásielky. Vieme aj sledovanie pre DHL a DB Schenker.</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--gray" aria-label="Čo uvidíte v aplikácii EUTRACKER">
+    <div class="container">
+        <div class="rev-anim">
+            <div class="eyebrow">Aplikácia v praxi</div>
+            <h2>Online sledovanie vozidiel<br>v prehliadači aj v mobile</h2>
+            <p class="muted" style="max-width: 820px;">Žiadny program na inštaláciu – stačí prehliadač alebo aplikácia EUTracker zadarmo pre iOS a Android. Takto to vyzerá po prihlásení:</p>
+            <div class="store-qr" aria-label="Aplikácia EUTracker na stiahnutie"><div class="sq sq-app"><span class="app-nm">EUTracker</span><img class="app-ico" src="//cdn.truckmall.sk/data/user-content/eutracker-app-ikona.webp" alt="Ikona aplikácie EUTracker" width="116" height="116" loading="lazy"><span class="qr-cap">Zadarmo pre iOS a Android</span></div><div class="sq"><a href="https://apps.apple.com/sk/app/eutracker-v3/id6745245949" target="_blank" rel="noopener"><img src="//cdn.truckmall.sk/data/user-content/eutracker-badge-app-store.webp" alt="Stiahnuť aplikáciu EUTracker v App Store" width="142" height="48" loading="lazy"></a><span class="qr-tile"><img class="qr" src="//cdn.truckmall.sk/data/user-content/eutracker-qr-ios.webp" alt="QR kód – aplikácia EUTracker v App Store" width="116" height="116" loading="lazy"></span><span class="qr-cap">iPhone – naskenujte telefónom</span></div><div class="sq"><a href="https://play.google.com/store/apps/details?id=co.xxd.eutracker" target="_blank" rel="noopener"><img src="//cdn.truckmall.sk/data/user-content/eutracker-badge-google-play.webp" alt="Stiahnuť aplikáciu EUTracker na Google Play" width="142" height="48" loading="lazy"></a><span class="qr-tile"><img class="qr" src="//cdn.truckmall.sk/data/user-content/eutracker-qr-android.webp" alt="QR kód – aplikácia EUTracker na Google Play" width="116" height="116" loading="lazy"></span><span class="qr-cap">Android – naskenujte telefónom</span></div></div>
+            <div class="car" id="tmx-eut-car">
+                <div class="car-track">
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-mapa-trasa-graf-sk-v2.webp" alt="EUTRACKER – trasa vozidla na mape, zoznam jázd a graf rýchlosti" loading="lazy" width="1600" height="820"><div class="car-cap"><span class="t">História trás</span><span class="d">Kadiaľ vozidlo išlo, kde stálo a ako dlho. Pri každej jazde aj graf rýchlosti.</span></div></div>
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-mapa-vozidla-sk-v2.webp" alt="EUTRACKER – vozidlá na mape s aktuálnou rýchlosťou a časom" loading="lazy" width="1600" height="820"><div class="car-cap"><span class="t">Mapa online</span><span class="d">Všetky vozidlá na jednej mape s aktuálnou rýchlosťou a časom posledných dát. Mapa, satelit, terén aj nočný režim.</span></div></div>
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-kniha-jizd-nastaveni-sk-v2.webp" alt="EUTRACKER – vytvorenie knihy jázd za zvolené obdobie" loading="lazy" width="1600" height="820"><div class="car-cap"><span class="t">Kniha jázd</span><span class="d">Za dnešok, včerajšok, 7 dní, mesiac alebo vlastné obdobie – export do PDF a XLSX.</span></div></div>
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-poi-geofence-sk-v2.webp" alt="EUTRACKER – body záujmu, oblasti a geofence" loading="lazy" width="1600" height="820"><div class="car-cap"><span class="t">POI, oblasti a geofence</span><span class="d">Uložte si body záujmu a oblasti. Vjazd do oblasti sa prepíše rovno do knihy jázd.</span></div></div>
+                    <div class="car-card tmx-opt"><img src="//cdn.truckmall.sk/data/user-content/eutracker-mobil-upozorneni.webp" alt="Mobilná aplikácia EUTracker s upozornením" loading="lazy" width="1448" height="1086" data-opt="1" style="object-position: 62% 50%;"><div class="car-cap"><span class="t">Mobilná aplikácia</span><span class="d">Poloha, jazdy za posledný týždeň a upozornenia v telefóne, kdekoľvek ste.</span></div></div>
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-historie-trasy-sk-v2.webp" alt="EUTRACKER – história jázd a trasa vozidla na mape" loading="lazy" width="1600" height="820"><div class="car-cap"><span class="t">Zoznam jázd</span><span class="d">Každá jazda s časom, adresou začiatku a konca a rozdelením na firemnú a súkromnú.</span></div></div>
+                    <div class="car-card"><img src="//cdn.truckmall.sk/data/user-content/eutracker-kniha-jizd-souhrn.webp" alt="EUTRACKER – súhrn knihy jázd za obdobie" loading="lazy" width="1600" height="786"><div class="car-cap"><span class="t">Súhrn za obdobie</span><span class="d">Firemné a súkromné kilometre a časy za každý deň aj za celé obdobie, vrátane počtu zastávok.</span></div></div>
+                </div>
+            </div>
+            <div class="feats" style="margin-top: 28px;">
+                <div class="fi"><div class="fck"></div><span><strong>Plánovač trasy</strong> z bodu A do bodu B s prejazdovými bodmi a <strong>meranie vzdialenosti</strong> priamo na mape.</span></div>
+                <div class="fi"><div class="fck"></div><span><strong>Skupiny vozidiel</strong> – rozdeľte flotilu podľa pobočiek, zákaziek alebo typu vozidla. Každé vozidlo si farebne odlíšite.</span></div>
+                <div class="fi"><div class="fck"></div><span><strong>Správy vodičovi</strong> cez palubný terminál (voliteľný hardvér, informácie na <a href="tel:+421905190653">0905 190 653</a>).</span></div>
+                <div class="fi"><div class="fck"></div><span>Rozhranie v <strong>češtine, slovenčine, angličtine a maďarčine</strong>, pomocník, používateľský manuál a videonávod priamo v aplikácii.</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Elektronická kniha jázd">
+    <div class="container">
+        <div class="g2 rev-anim">
+            <div class="tmx-media ord-2">
+                <img src="//cdn.truckmall.sk/data/user-content/eutracker-kniha-jizd-detail.webp" alt="Ukážka elektronickej knihy jázd z EUTRACKER" loading="lazy" width="1600" height="818">
+            </div>
+            <div class="ord-1">
+                <div class="eyebrow">Bez ručného písania</div>
+                <h2>Elektronická kniha jázd, ktorá sa píše sama</h2>
+                <p>EUTRACKER je <strong>automatická elektronická kniha jázd s GPS</strong>. Každú jazdu zapíše GPS jednotka vo vozidle, vy len vyberiete obdobie a stiahnete hotovú knihu jázd – online v prehliadači na počítači (bez inštalácie programu) alebo v mobilnej aplikácii.</p>
+                <div class="feats">
+                    <div class="fi"><div class="fck"></div><span>Každá jazda <strong>automaticky</strong> – čas, adresa začiatku a konca, najazdené kilometre.</span></div>
+                    <div class="fi"><div class="fck"></div><span>Rozlíšenie jázd <strong>firemných a súkromných</strong> vrátane súčtov za obdobie.</span></div>
+                    <div class="fi"><div class="fck"></div><span>Export do <strong>Excelu (XLSX) aj PDF</strong> alebo <strong>mesačný výkaz e-mailom</strong> rovno účtovníkovi.</span></div>
+                    <div class="fi"><div class="fck"></div><span>Za príplatok <strong>výpočet stravného</strong> (pre sídlo firmy v ČR aj SR) a <strong>evidencia prechodov hraníc</strong>.</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--blue" aria-label="Upozornenia a stráženie vozidiel">
+    <div class="container">
+        <div class="rev-anim" style="max-width: 820px;">
+            <div class="eyebrow">Stráži za vás</div>
+            <h2>Upozornenia priamo do mobilu</h2>
+            <p>EUTRACKER nie je len mapa. V mobilnej aplikácii si nastavíte, o čom chcete vedieť hneď, a systém vám pripomenie aj termíny.</p>
+            <div class="store-badges" aria-label="Aplikácia EUTracker na stiahnutie"><img class="app-ico-s" src="//cdn.truckmall.sk/data/user-content/eutracker-app-ikona.webp" alt="Ikona aplikácie EUTracker" width="48" height="48" loading="lazy"><a href="https://apps.apple.com/sk/app/eutracker-v3/id6745245949" target="_blank" rel="noopener"><img src="//cdn.truckmall.sk/data/user-content/eutracker-badge-app-store.webp" alt="Stiahnuť aplikáciu EUTracker v App Store" width="142" height="48" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=co.xxd.eutracker" target="_blank" rel="noopener"><img src="//cdn.truckmall.sk/data/user-content/eutracker-badge-google-play.webp" alt="Stiahnuť aplikáciu EUTracker na Google Play" width="142" height="48" loading="lazy"></a></div>
+        </div>
+        <div class="alerts rev-anim">
+            <div class="alert"><span class="t">Prechod hraníc</span><span class="d">Správa vo chvíli, keď vozidlo prekročí hranicu štátu.</span></div>
+            <div class="alert"><span class="t">Prekročenie rýchlosti</span><span class="d">Nastavte rýchlostný limit a uvidíte, kedy bol prekročený.</span></div>
+            <div class="alert"><span class="t">Odťah vozidla</span><span class="d">Upozornenie, keď sa vozidlo pohybuje bez zapnutého motora.</span></div>
+            <div class="alert"><span class="t">Výmena oleja</span><span class="d">Pripomienka servisu, aby ste nemuseli strážiť kilometre.</span></div>
+            <div class="alert"><span class="t">Diaľničná známka</span><span class="d">Pripomienka konca platnosti ešte predtým, než vyprší.</span></div>
+            <div class="alert"><span class="t">Mesačný výkaz</span><span class="d">Kniha jázd za minulý mesiac automaticky na zvolený e-mail.</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Od dodávky po kamión">
+    <div class="container">
+        <div class="g2 rev-anim">
+            <div class="ord-1">
+                <div class="eyebrow">Jedno vozidlo aj celá flotila</div>
+                <h2>Od dodávky<br>po kamión</h2>
+                <p>EUTRACKER sa hodí pre jedno služobné auto rovnako ako pre flotilu desiatok vozidiel. Napájanie 10–30 V zvládne osobné, dodávkové aj nákladné vozidlá.</p>
+                <div class="feats">
+                    <div class="fi"><div class="fck"></div><span><strong>Firmy so služobnými vozidlami</strong> – kniha jázd pre účtovníctvo bez ručného písania.</span></div>
+                    <div class="fi"><div class="fck"></div><span><strong>Remeselníci a servis</strong> – viete, ktorý technik je najbližšie k zákazníkovi.</span></div>
+                    <div class="fi"><div class="fck"></div><span><strong>Dopravcovia a špedície</strong> – poloha v celej EÚ, zdieľanie so zákazníkom aj s DHL a DB Schenker.</span></div>
+                </div>
+                <div class="btn-row left" style="margin-top: 28px;">
+                    <a href="https://www.eutracker.cz/" class="btn-cta" target="_blank" rel="noopener">Vyskúšať demo zadarmo&nbsp;→</a>
+                </div>
+            </div>
+            <div class="tmx-media ord-2 tmx-opt">
+                <img src="//cdn.truckmall.sk/data/user-content/eutracker-flotila.webp" alt="Od dodávky po kamión" loading="lazy" width="1774" height="887" data-opt="1">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--gray" aria-label="Technické parametre GPS jednotky">
+    <div class="container">
+        <div class="g2 top rev-anim">
+            <div class="tmx-media ord-2 tmx-opt">
+                <img src="//cdn.truckmall.sk/data/user-content/eutracker-jednotka.webp" alt="GPS jednotka EUTRACKER s kabelážou" loading="lazy" width="1200" height="1200" data-opt="1">
+            </div>
+            <div class="ord-1">
+                <div class="eyebrow">Technická špecifikácia</div>
+                <h2>GPS jednotka do auta<br>bez prikrášľovania</h2>
+                <div class="specs">
+                    <div class="spec"><span class="sk">Platforma</span><span class="sv">Teltonika FMC920</span></div>
+                    <div class="spec"><span class="sk">Mobilná sieť</span><span class="sv">4G LTE Cat 1, záložná 2G</span></div>
+                    <div class="spec"><span class="sk">Antény</span><span class="sv">vnútorné GNSS a LTE</span></div>
+                    <div class="spec"><span class="sk">Záznam polohy</span><span class="sv">každých 5 s</span></div>
+                    <div class="spec"><span class="sk">Napájanie</span><span class="sv">10–30 V, pre 12 aj 24 V vozidlá</span></div>
+                    <div class="spec"><span class="sk">Záložná batéria</span><span class="sv">Li-ion 170 mAh</span></div>
+                    <div class="spec"><span class="sk">Rozmery a hmotnosť</span><span class="sv">8 × 5 × 2 cm, 54 g</span></div>
+                    <div class="spec"><span class="sk">Homologizácia</span><span class="sv">E-mark (E57), CE</span></div>
+                    <div class="spec"><span class="sk">Vhodné pre</span><span class="sv">osobné, dodávkové aj nákladné vozidlá</span></div>
+                    <div class="spec"><span class="sk">Dátová SIM</span><span class="sv">v paušále, celá EÚ</span></div>
+                    <div class="spec"><span class="sk">Prístup</span><span class="sv">web + aplikácia iOS a Android</span></div>
+                    <div class="spec"><span class="sk">Jazyky rozhrania</span><span class="sv">CZ, SK, EN, HU</span></div>
+                    <div class="spec"><span class="sk">Inštalácia</span><span class="sv">skryto, pod palubnou doskou</span></div>
+                    <div class="spec"><span class="sk">Výrobca a podpora</span><span class="sv">Truck Data Technology, s.r.o.</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" id="tmx-eut-cena" aria-label="Cena GPS sledovania vozidiel">
+    <div class="container">
+        <div class="rev-anim" style="text-align: center; max-width: 760px; margin: 0 auto;">
+            <div class="eyebrow">Cena a podmienky</div>
+            <h2>Elektronická kniha jázd:<br>cena bez prekvapení</h2>
+            <p class="muted">Jeden balíček, všetky funkcie. Žiadne tarify, v ktorých hľadáte, čo chýba.</p>
+        </div>
+        <div class="g2 top rev-anim" style="margin-top: 36px;">
+            <div class="pkg">
+                <div class="pkg-top tmx-opt"><img src="//cdn.truckmall.sk/data/user-content/eutracker-balicek.webp" alt="EUTRACKER – GPS sledovanie vozidiel v celej EÚ" loading="lazy" width="1774" height="887" data-opt="1"></div>
+                <div class="pkg-body">
+                    <div class="pkg-kicker">Kompletný balíček</div>
+                    <div class="pkg-name">EUTRACKER</div>
+                    <p class="pkg-desc">GPS sledovanie a elektronická kniha jázd pre jedno vozidlo aj celú flotilu, v celej EÚ.</p>
+                    <ul class="pkg-list">
+                        <li>Poloha vozidiel online každých 5 s</li>
+                        <li>Elektronická kniha jázd PDF a XLSX</li>
+                        <li>História trás a graf rýchlosti</li>
+                        <li>POI, oblasti a geofence</li>
+                        <li>Upozornenia do mobilu</li>
+                        <li>Zdieľanie s partnermi, DHL a DB Schenker</li>
+                        <li>Dátová SIM pre celú EÚ</li>
+                        <li class="opt">Výpočet stravného a prechodov hraníc – za príplatok</li>
+                        <li class="opt">Palubný terminál na správy vodičovi – za príplatok</li>
+                    </ul>
+                    <div class="pkg-price"><span class="big">10 €</span><span class="u">bez DPH / mesiac / vozidlo</span></div>
+                    <p class="pkg-note"><strong>Odborná inštalácia nie je v cene jednotky</strong> – stojí 49 € a do košíka sa pridá automaticky. + GPS jednotka 99 € jednorazovo. Ceny bez DPH, doprava technika osobitne.</p>
+                    <div class="btn-row">
+                        <button type="button" class="btn-cta tmx-buy">Kúpiť EUTRACKER</button>
+                        <a class="btn-line" href="tel:+421905190653">Nezáväzne dopytovať</a>
+                    </div>
+                </div>
+            </div>
+            <div class="side-stack">
+                <div class="tco" style="grid-template-columns: 1fr; margin: 0;">
+                    <div><span class="k">1. rok vrátane inštalácie</span><span class="v">268 €</span><span class="s">≈ 23 € mesačne · 0,75 € denne</span></div>
+                    <div><span class="k">3 roky celkom</span><span class="v">508 €</span><span class="s">jednotka, inštalácia aj prevádzka SIM</span></div>
+                    <div class="hl"><span class="k">Od 2. roka</span><span class="v">&lt; 0,35 € denne</span><span class="s">platíte už len paušál</span></div>
+                </div>
+                <div class="callout-green">
+                    <div class="eyebrow">Bez registrácie</div>
+                    <h2>Vyskúšajte demo zadarmo</h2>
+                    <p>Prihláste sa do <strong>demoverzie</strong> a uvidíte presne to, čo po nákupe – mapu, trasy aj knihu jázd.</p>
+                    <div class="demo-cred"><span>Používateľ: demo</span><span>Heslo: demo</span></div>
+                    <p style="margin-top: 10px;"><a href="https://www.eutracker.cz/" target="_blank" rel="noopener">Otvoriť demo na www.eutracker.cz&nbsp;→</a></p>
+                    <p style="margin-top: 12px;">Na prihlasovacej stránke stačí kliknúť na <strong>Vyskúšať demo verziu</strong>. Funguje v prehliadači aj v mobile.</p>
+                    <div class="cg-bg">EÚ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--gray rada-band" aria-label="Zavolajte nám">
+    <div class="container">
+        <div class="hero-tel-wrap hero-tel-wrap--horizontal rev-anim">
+            <div class="hero-tel-header">
+                <h3 class="hero-tel-headline">RADA ODBORNÍKA</h3>
+                <p class="hero-tel-prompt">Neviete si rady? Zavolajte nám, radi poradíme.</p>
+            </div>
+            <div class="hero-tel-row">
+                <div class="hero-tel-block" data-country="sk" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00">
+                    <a class="hero-tel-photo" href="tel:+421917212796" aria-label="Zavolať Tomášovi Gajdošovi +421 917 212 796">
+                        <img src="//cdn.truckmall.sk/data/user-content/TG.webp" alt="Tomáš Gajdoš – obchodný zástupca TRUCKMALL" width="120" height="120" loading="lazy" decoding="async">
+                    </a>
+                    <div class="hero-tel-info">
+                        <a class="hero-tel-link" href="tel:+421917212796" aria-label="Zavolať +421 917 212 796">+421&nbsp;917&nbsp;212&nbsp;796</a>
+                        <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítava sa…</span>
+                    </div>
+                </div>
+                <div class="hero-tel-block" data-country="sk" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00">
+                    <a class="hero-tel-photo" href="tel:+421915292319" aria-label="Zavolať Tomášovi Macskayovi +421 915 292 319">
+                        <img src="//cdn.truckmall.sk/data/user-content/TM.webp?v=2" alt="Tomáš Macskay – obchodný zástupca TRUCKMALL" width="120" height="120" loading="lazy" decoding="async">
+                    </a>
+                    <div class="hero-tel-info">
+                        <a class="hero-tel-link" href="tel:+421915292319" aria-label="Zavolať +421 915 292 319">+421&nbsp;915&nbsp;292&nbsp;319</a>
+                        <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítava sa…</span>
+                    </div>
+                </div>
+            </div>
+            <p class="hero-tel-email">
+                Alebo nám napíšte na
+                <a class="tmx-eml-tdt" data-u="obchod" data-d="tdt.sk" href="#">obchod​@tdt.sk</a>
+            </p>
+        </div>
+    </div>
+<script type="text/javascript">
+(function(){
+    var HOLIDAYS = {"2026-01-01": 1, "2026-01-06": 1, "2026-04-03": 1, "2026-04-06": 1, "2026-05-01": 1, "2026-07-05": 1, "2026-08-29": 1, "2026-11-01": 1, "2026-12-24": 1, "2026-12-25": 1, "2026-12-26": 1, "2027-01-01": 1, "2027-01-06": 1, "2027-03-26": 1, "2027-03-29": 1, "2027-05-01": 1, "2027-07-05": 1, "2027-08-29": 1, "2027-11-01": 1, "2027-12-24": 1, "2027-12-25": 1, "2027-12-26": 1}, TX = {"tomorrow": "zajtra", "days": ["v nedeľu", "v pondelok", "v utorok", "v stredu", "vo štvrtok", "v piatok", "v sobotu"], "from": "od", "tmpClosedCall": "Dočasne zatvorené, volajte", "tmpClosed": "Dočasne zatvorené", "holidayCall": "Pre sviatok volajte", "holiday": "Štátny sviatok", "call": "Volajte", "outside": "Mimo pracovného času", "closing": "Na príjme · ešte", "open": "Sme na príjme · do", "pause": "Krátka prestávka · späť o", "today": "Volajte dnes od"}, CLOSED_CUSTOM = {};
+    function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+    function dateKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function parseTime(s){ var p = s.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+    function formatTime(m){ return Math.floor(m / 60) + ':' + pad2(m % 60); }
+    function hoursFor(card, dow){
+        var attr = (dow >= 1 && dow <= 4) ? card.getAttribute('data-hours-mon-thu') : (dow === 5 ? card.getAttribute('data-hours-fri') : card.getAttribute(dow === 6 ? 'data-hours-sat' : 'data-hours-sun'));
+        if(!attr) return null;
+        var out = [], r = attr.split(',');
+        for(var i = 0; i < r.length; i++){ var p = r[i].trim().split('-'); if(p.length === 2) out.push([parseTime(p[0]), parseTime(p[1])]); }
+        return out;
+    }
+    function nextOpen(card, from){
+        for(var i = 1; i <= 14; i++){
+            var f = new Date(from); f.setDate(f.getDate() + i);
+            var k = dateKey(f);
+            if(HOLIDAYS[k] || CLOSED_CUSTOM[k]) continue;
+            var r = hoursFor(card, f.getDay());
+            if(!r || !r.length) continue;
+            var diff = Math.round((new Date(f.getFullYear(), f.getMonth(), f.getDate()) - new Date(from.getFullYear(), from.getMonth(), from.getDate())) / 86400000);
+            return { label: diff === 1 ? TX.tomorrow : TX.days[f.getDay()], minutes: r[0][0] };
+        }
+        return null;
+    }
+    function status(card, now){
+        var k = dateKey(now), m = now.getHours() * 60 + now.getMinutes(), n;
+        if(CLOSED_CUSTOM[k]){ n = nextOpen(card, now); return { state: 'closed', text: n ? TX.tmpClosedCall + ' ' + n.label + ' ' + TX.from + ' ' + formatTime(n.minutes) : TX.tmpClosed }; }
+        if(HOLIDAYS[k]){ n = nextOpen(card, now); return { state: 'closed', text: n ? TX.holidayCall + ' ' + n.label + ' ' + TX.from + ' ' + formatTime(n.minutes) : TX.holiday }; }
+        var r = hoursFor(card, now.getDay());
+        if(!r || !r.length){ n = nextOpen(card, now); return { state: 'closed', text: n ? TX.call + ' ' + n.label + ' ' + TX.from + ' ' + formatTime(n.minutes) : TX.outside }; }
+        for(var i = 0; i < r.length; i++){
+            if(m >= r[i][0] && m < r[i][1]){
+                var left = r[i][1] - m;
+                if(left <= 30) return { state: 'closing', text: TX.closing + ' ' + left + ' min' };
+                return { state: 'open', text: TX.open + ' ' + formatTime(r[i][1]) };
+            }
+        }
+        for(var j = 0; j < r.length - 1; j++){ if(m >= r[j][1] && m < r[j + 1][0]) return { state: 'break', text: TX.pause + ' ' + formatTime(r[j + 1][0]) }; }
+        if(m < r[0][0]) return { state: 'closed', text: TX.today + ' ' + formatTime(r[0][0]) };
+        n = nextOpen(card, now);
+        return { state: 'closed', text: n ? TX.call + ' ' + n.label + ' ' + TX.from + ' ' + formatTime(n.minutes) : TX.outside };
+    }
+    function update(){
+        var b = document.querySelectorAll('#tmx-prod-eut .hero-tel-block'), now = new Date();
+        for(var i = 0; i < b.length; i++){
+            var el = b[i].querySelector('.hero-tel-status');
+            if(!el) continue;
+            try { var s = status(b[i], now); el.setAttribute('data-state', s.state); el.textContent = s.text; } catch(e){}
+        }
+    }
+    function syncHours(){
+        try {
+            fetch('/kontakt/', { credentials: 'same-origin', cache: 'default' })
+                .then(function(r){ return r.ok ? r.text() : null; })
+                .then(function(html){
+                    if(!html) return;
+                    var s = new DOMParser().parseFromString(html, 'text/html').getElementById('tmx-rada-source');
+                    if(!s) return;
+                    var mt = s.getAttribute('data-hours-mon-thu'), fr = s.getAttribute('data-hours-fri');
+                    if(!mt || !fr) return;
+                    var b = document.querySelectorAll('#tmx-prod-eut .hero-tel-block[data-hours-mon-thu]');
+                    for(var i = 0; i < b.length; i++){ b[i].setAttribute('data-hours-mon-thu', mt); b[i].setAttribute('data-hours-fri', fr); }
+                    update();
+                })
+                .catch(function(){});
+        } catch(e){}
+    }
+    function boldTel(){
+        var l = document.querySelectorAll('#tmx-prod-eut .hero-tel-link');
+        for(var i = 0; i < l.length; i++){ l[i].style.fontWeight = '700'; l[i].style.fontSize = '19px'; }
+    }
+    function init(){ update(); syncHours(); boldTel(); setInterval(update, 60 * 1000); }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</section>
+
+<section class="tmx-band" aria-label="Porovnanie riešení">
+    <div class="container">
+        <div class="rev-anim">
+            <div class="eyebrow">Porovnanie</div>
+            <h2>Kniha jázd ručne, alebo s GPS?</h2>
+            <div class="cmp-wrap">
+                <table class="cmp">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th class="c-win"><span class="win-badge">Odporúčame</span>EUTRACKER</th>
+                            <th class="c-tacho">EUTRACKER PLUS</th>
+                            <th>Ručná kniha jázd</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pre koho</td><td class="c-win">Osobné a dodávkové vozidlá</td><td class="c-tacho">Vozidlá s tachografom</td><td>Občasné jazdy</td></tr>
+                        <tr><td>Kniha jázd</td><td class="c-win"><span class="yes">Automaticky</span>, PDF aj XLSX</td><td class="c-tacho"><span class="yes">Automaticky</span>, PDF aj XLSX</td><td><span class="no">Ručne</span>, chyby a dohľadávanie</td></tr>
+                        <tr><td>Poloha vozidiel online</td><td class="c-win"><span class="yes">Áno</span>, každých 5 s</td><td class="c-tacho"><span class="yes">Áno</span>, každých 5 s</td><td><span class="no">Nie</span></td></tr>
+                        <tr><td>Mobilná aplikácia a upozornenia</td><td class="c-win"><span class="yes">Áno</span></td><td class="c-tacho"><span class="yes">Áno</span></td><td><span class="no">Nie</span></td></tr>
+                        <tr><td>Diaľkové sťahovanie dát z tachografu</td><td class="c-win">–</td><td class="c-tacho"><span class="yes">Áno</span>, dáta do programu TAGRA</td><td><span class="no">Nie</span></td></tr>
+                        <tr><td>Náklady</td><td class="c-win">99 € + 10 €/mes.</td><td class="c-tacho">199 € + 13,99 €/mes.</td><td>Čas vodiča a účtovníka</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="muted" style="margin-top: 16px;">Ceny bez DPH. Jazdíte s vozidlami bez tachografu? Stačí <strong>EUTRACKER</strong>. Máte vo vozidle tachograf? Zvoľte <a href="https://www.truckmall.sk/monitoring-vozidiel-eutracker-plus-gps-a-dialkove-stahovanie-tachografu-p393143/"><strong>EUTRACKER PLUS</strong></a> – GPS aj diaľkové sťahovanie dát z tachografu v jednej jednotke.</p>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--blue" aria-label="Vozidlá s tachografom">
+    <div class="container">
+        <div class="g2 top rev-anim">
+            <div>
+                <div class="eyebrow">Máte tachograf?</div>
+                <h2>Poloha aj dáta z tachografu online</h2>
+                <p>EUTRACKER rieši, <strong>kde vozidlo je a kadiaľ išlo</strong>. Zákon pri vozidlách s tachografom ukladá ešte sťahovať dáta z tachografu (každých 90 dní) a z kariet vodičov (každých 28 dní), vyhodnocovať ich a archivovať.</p>
+                <p>Na to máme <a href="https://www.truckmall.sk/monitoring-vozidiel-eutracker-plus-gps-a-dialkove-stahovanie-tachografu-p393143/"><strong>EUTRACKER PLUS</strong></a> – jedna GPS jednotka, ktorá okrem polohy sťahuje aj dáta z tachografu priamo do <strong>programu TAGRA</strong>. Ten ich vyhodnotí podľa nariadenia (ES) č. 561/2006.</p>
+                <ul class="tmx-list">
+                    <li><a href="https://www.truckmall.sk/tachografy-pre-dodavky-nova-povinnost-od-jula-2026-a136/">Tachografy pre dodávky: nová povinnosť od júla 2026</a></li>
+                    <li><a href="https://www.truckmall.sk/program-tagra-na-vyhodnocovanie-tachografov-c5720/">Program TAGRA na vyhodnotenie dát z tachografu</a></li>
+                </ul>
+            </div>
+            <div class="warning-box" role="note" style="margin-top: 0;">
+                <span class="warning-badge">Odporúčame</span>
+                <span class="note-main">K GPS pridajte aj diaľkové sťahovanie tachografu</span>
+                <p>Poloha, kniha jázd aj dáta z tachografu z jedného zariadenia: <a href="https://www.truckmall.sk/monitoring-vozidiel-eutracker-plus-gps-a-dialkove-stahovanie-tachografu-p393143/"><strong>EUTRACKER PLUS</strong></a> za 199 € + 13,99 €/mes. bez DPH.</p>
+                <p>Potrebujete len diaľkové sťahovanie bez GPS sledovania? Zvoľte <a href="https://www.truckmall.sk/download-box-remote-p280923/">DOWNLOAD BOX REMOTE</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Ako začať s EUTRACKER">
+    <div class="container">
+        <div class="g2 rev-anim">
+            <div class="ord-1">
+                <div class="eyebrow">Aktivácia služby</div>
+                <h2>Ako začať</h2>
+                <div class="steps" style="grid-template-columns: 1fr; margin-top: 20px;">
+                    <div class="step"><div class="snum">01</div><h3>Objednávka</h3><p class="muted">Objednáte jednotku v e-shope a pošlete nám <strong>značku, model a rok výroby</strong> vozidla.</p></div>
+                    <div class="step"><div class="snum">02</div><h3>Odborná inštalácia</h3><p class="muted">Technik jednotku <strong>odborne nainštaluje</strong> a overí, že vozidlo je vidieť na mape. Prihlasovacie údaje dostanete od neho.</p></div>
+                    <div class="step"><div class="snum">03</div><h3>Prihlásenie</h3><p class="muted">Prihlásite sa na <a href="https://www.eutracker.cz/" target="_blank" rel="noopener">www.eutracker.cz</a> alebo v <strong>mobilnej aplikácii</strong> – vozidlo do nej pridáte naskenovaním QR kódu.</p></div>
+                </div>
+            </div>
+            <div class="tmx-media ord-2 tmx-opt">
+                <img src="//cdn.truckmall.sk/data/user-content/eutracker-instalace.webp" alt="Inštalácia GPS jednotky EUTRACKER technikom" loading="lazy" width="1600" height="1200" data-opt="1">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--gray" aria-label="Kto za EUTRACKER stojí">
+    <div class="container">
+        <div class="rev-anim" style="text-align: center; max-width: 760px; margin: 0 auto;">
+            <div class="eyebrow">Kto za produktom stojí</div>
+            <h2>Český výrobca<br>s 20 rokmi v doprave</h2>
+            <p style="margin-bottom: 32px;">EUTRACKER vyvíja a podporuje Truck Data Technology, s.r.o. – výrobca programu TAGRA a sťahovacích zariadení DOWNLOAD BOX. Inštaláciu aj technickú podporu zabezpečujeme sami, v Česku aj na Slovensku.</p>
+        </div>
+        <div class="rev-anim counters">
+            <div><div class="n"><span class="tmx-counter" data-target="20" data-suffix="+">0</span></div><div class="l">rokov skúseností<br>v doprave</div></div>
+            <div><div class="n"><span class="tmx-counter" data-target="6000" data-suffix="+" data-separator=" ">0</span></div><div class="l">zákazníkov<br>TRUCKMALL a TDT</div></div>
+            <div><div class="n g"><span class="tmx-counter" data-target="5" data-suffix=" s">0</span></div><div class="l">interval<br>záznamu polohy</div></div>
+            <div><div class="n"><span class="tmx-counter" data-target="27" data-suffix="">0</span></div><div class="l">krajín EÚ<br>v jednom paušále</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Odporúčané články">
+    <div class="container">
+        <div class="rev-anim">
+            <div class="eyebrow">Vzdelávajte sa</div>
+            <h2>Ďalšie čítanie</h2>
+            <div class="article-grid">
+                <a class="article-card" href="https://www.truckmall.sk/tachografy-pre-dodavky-nova-povinnost-od-jula-2026-a136/">
+                    <span class="article-eyebrow">Dodávky 2026</span>
+                    <span class="article-title">Tachografy pre dodávky: nová povinnosť od júla 2026</span>
+                    <span class="article-meta">Koho sa týka a čo musíte ako dopravca včas pripraviť.</span>
+                    <span class="article-chip">Prečítať&nbsp;→</span>
+                </a>
+                <a class="article-card" href="https://www.truckmall.sk/digitalny-tachograf-ako-spravne-stahovat-vyhodnocovat-a-archivovat-data-a139/">
+                    <span class="article-eyebrow">Sprievodca</span>
+                    <span class="article-title">Digitálny tachograf: sťahovanie, vyhodnocovanie a archivácia dát</span>
+                    <span class="article-meta">Čo musí splniť majiteľ vozidla s tachografom okrem sledovania polohy.</span>
+                    <span class="article-chip">Čítať sprievodcu&nbsp;→</span>
+                </a>
+                <a class="article-card" href="https://www.truckmall.sk/program-tagra-na-vyhodnocovanie-tachografov-c5720/">
+                    <span class="article-eyebrow">Program TAGRA</span>
+                    <span class="article-title">TAGRA – vyhodnotenie dát z tachografu</span>
+                    <span class="article-meta">Kontrola dôb jazdy a odpočinku, priestupky a archivácia dát.</span>
+                    <span class="article-chip">Zobraziť&nbsp;→</span>
+                </a>
+                <a class="article-card" href="https://www.linkedin.com/posts/ministerstvo-dopravy-sr_inform%C3%A1cia-pre-prev%C3%A1dzkovate%C4%BEov-dod%C3%A1vok-activity-7428132102983794688/" target="_blank" rel="noopener">
+                    <span class="article-eyebrow">Ministerstvo dopravy SR</span>
+                    <span class="article-title">Informácia MD SR pre prevádzkovateľov dodávok</span>
+                    <span class="article-meta">Oficiálne informácie o tachografoch v dodávkach nad 2,5&nbsp;t.</span>
+                    <span class="article-chip">Prečítať&nbsp;→</span>
+                </a>
+                <a class="article-card" href="https://www.tvnoviny.sk/slovensko/clanok/1014425" target="_blank" rel="noopener">
+                    <span class="article-eyebrow">TV Noviny</span>
+                    <span class="article-title">Dodávky a tachografy od roku 2026</span>
+                    <span class="article-meta">Čo nová povinnosť znamená pre dopravcov s dodávkami.</span>
+                    <span class="article-chip">Prečítať&nbsp;→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band tmx-band--blue" aria-label="Časté otázky k EUTRACKER">
+    <div class="container">
+        <div class="eyebrow rev-anim">Časté otázky</div>
+        <h2 class="rev-anim">FAQ</h2>
+        <div class="faq-block rev-anim">
+            <details>
+                <summary>Čo je elektronická kniha jázd?</summary>
+                <div class="faq-a">Elektronická kniha jázd je evidencia jázd firemného vozidla vedená digitálne namiesto papierového zošita. S GPS jednotkou EUTRACKER sa každá jazda zapíše sama – dátum, čas, miesto začiatku a konca jazdy, najazdené kilometre, stav počítadla kilometrov aj rozlíšenie firemnej a súkromnej jazdy. Hotovú knihu jázd si potom stiahnete do Excelu (XLSX) alebo PDF vo webovom prehliadači aj v mobilnej aplikácii.</div>
+            </details>
+            <details>
+                <summary>Čo sa mení v knihe jázd od 1. 1. 2026?</summary>
+                <div class="faq-a">Od 1. januára 2026 sa pri vozidlách, na ktoré sa vzťahuje režim podľa § 85n zákona o DPH, pri používaní na podnikanie aj na súkromné účely uplatňuje spravidla 50 % odpočet DPH. Na 100 % odpočet pri výlučnom používaní na podnikanie je spravidla potrebná podrobná evidencia v elektronicky spracovateľnej podobe a splnenie ďalších zákonných podmienok; zákon ustanovuje aj výnimky. Papierová kniha jázd ani samotné PDF na tento účel nestačia, vhodným formátom je napríklad Excel (XLSX). EUTRACKER export do XLSX podporuje – rozsah údajov a podmienky odpočtu si overte s účtovníkom alebo daňovým poradcom.</div>
+            </details>
+            <details>
+                <summary>Čo musí kniha jázd obsahovať?</summary>
+                <div class="faq-a">Podrobná elektronická evidencia na účely 100 % odpočtu DPH podľa § 85n musí obsahovať VIN, EČV, názov, typ a kategóriu vozidla a stav počítadla kilometrov na začiatku vedenia evidencie. Pri každej jazde sa uvádza poradové číslo, meno vodiča, dátum a čas začiatku a konca jazdy, konkrétny účel, miesto začiatku a konca, počet prejdených kilometrov a stav počítadla pred jazdou a po nej. Záznamy sa uchovávajú 10 rokov. EUTRACKER automaticky zaznamenáva čas, adresu začiatku a konca, prejdené kilometre aj stav počítadla; pred odovzdaním exportu XLSX skontrolujte najmä konkrétny účel každej jazdy a meno vodiča.</div>
+            </details>
+            <details>
+                <summary>Funguje kniha jázd aj v mobile?</summary>
+                <div class="faq-a">Áno. Aplikácia EUTracker pre Android a iPhone je zadarmo – v mobile uvidíte polohu vozidiel, jazdy aj knihu jázd a dostanete upozornenia. Na počítači vám stačí bežný webový prehliadač, žiadny program sa neinštaluje.</div>
+            </details>
+            <details>
+                <summary>Aký je rozdiel medzi aplikáciou na knihu jázd a GPS jednotkou?</summary>
+                <div class="faq-a">Mobilná aplikácia, ktorá meria polohu telefónom, zaznamená jazdu len vtedy, keď má vodič telefón pri sebe, nabitý a so zapnutou polohou. GPS jednotka EUTRACKER je napevno vo vozidle a zapisuje každú jazdu automaticky, bez ohľadu na telefón vodiča. Kniha jázd je preto úplná a vodič nemusí na nič myslieť.</div>
+            </details>
+            <details>
+                <summary>Čo dokáže GPS sledovanie vozidiel EUTRACKER?</summary>
+                <div class="faq-a">EUTRACKER zobrazuje <strong>polohu a trasy vozidiel v reálnom čase</strong>, automaticky vytvára <strong>elektronickú knihu jázd</strong> s exportom do PDF a XLSX, rozlišuje firemné a súkromné jazdy, podporuje body záujmu, oblasti a geofence, plánovač trasy a meranie vzdialenosti. V mobilnej aplikácii posiela upozornenia na prechod hraníc, prekročenie rýchlosti a odťah vozidla. Jednotka komunikuje cez sieť 4G a poloha sa zaznamenáva každých 5 sekúnd.</div>
+            </details>
+            <details>
+                <summary>Koľko stojí GPS sledovanie vozidiel EUTRACKER?</summary>
+                <div class="faq-a">GPS jednotka stojí <strong>99 €</strong>, odborná inštalácia technikom <strong>49 €</strong> plus doprava technika a mesačný paušál <strong>10 € za vozidlo</strong> (všetko bez DPH). Paušál platí pre celú EÚ a dátová SIM karta je v ňom zahrnutá. Prvý rok prevádzky jedného vozidla vyjde na 268 € bez DPH bez dopravy technika.</div>
+            </details>
+            <details>
+                <summary>Kto vykoná inštaláciu GPS jednotky?</summary>
+                <div class="faq-a">Inštaláciu vykonáva <strong>technik Truck Data Technology</strong> za 49 € bez DPH plus doprava technika. Jednotka sa skryje pod palubnú dosku alebo do technického priestoru vozidla. Termín si dohodnete na čísle <a href="tel:+421905190653">0905 190 653</a> alebo <a class="tmx-eml-tdt" href="#" data-u="obchod" data-d="tdt.sk">obchod​@tdt.sk</a>.</div>
+            </details>
+            <details>
+                <summary>Funguje EUTRACKER aj v zahraničí?</summary>
+                <div class="faq-a"><strong>Áno.</strong> Jednotka komunikuje cez sieť 4G (LTE), mesačný paušál 10 € bez DPH platí pre všetky krajiny EÚ a dátová SIM karta je jeho súčasťou.</div>
+            </details>
+            <details>
+                <summary>Je elektronická kniha jázd z EUTRACKER použiteľná pre účtovníctvo?</summary>
+                <div class="faq-a">Kniha jázd sa vytvára automaticky z GPS dát: <strong>čas, adresa začiatku a konca jazdy a najazdené kilometre</strong>, s rozlíšením firemných a súkromných jázd. Export do PDF a XLSX odovzdáte účtovníkovi jedným klikom. Za správnosť a úplnosť evidencie zodpovedá prevádzkovateľ vozidla, náležitosti na daňové účely odporúčame overiť s účtovníkom alebo daňovým poradcom.</div>
+            </details>
+            <details>
+                <summary>Dokáže EUTRACKER vypočítať stravné a prechody hraníc?</summary>
+                <div class="faq-a"><strong>Áno, za príplatok.</strong> Kniha jázd potom obsahuje aj výpočet stravného (diét) podľa sídla firmy v Českej alebo Slovenskej republike a evidenciu prechodov hraníc.</div>
+            </details>
+            <details>
+                <summary>Môžem si EUTRACKER pred nákupom vyskúšať?</summary>
+                <div class="faq-a"><strong>Áno.</strong> Na <a href="https://www.eutracker.cz/" target="_blank" rel="noopener">www.eutracker.cz</a> sa prihláste do demoverzie ako používateľ <strong>demo</strong> s heslom <strong>demo</strong>. Uvidíte mapu s vozidlami, históriu jázd aj knihu jázd rovnako ako po nákupe.</div>
+            </details>
+            <details>
+                <summary>Potrebujem k EUTRACKER inštalovať program do počítača?</summary>
+                <div class="faq-a"><strong>Nie.</strong> Stačí internetový prehliadač alebo mobilná aplikácia EUTracker zadarmo pre iOS a Android. Do mobilnej aplikácie si založíte vlastný účet a vozidlá pridáte naskenovaním QR kódu z nastavení vozidla.</div>
+            </details>
+            <details>
+                <summary>Vie EUTRACKER sťahovať dáta z tachografu?</summary>
+                <div class="faq-a">Samotný EUTRACKER sleduje polohu a trasy vozidiel a vedie knihu jázd. Pre vozidlá s tachografom ponúkame <a href="https://www.truckmall.sk/monitoring-vozidiel-eutracker-plus-gps-a-dialkove-stahovanie-tachografu-p393143/"><strong>EUTRACKER PLUS</strong></a> – jednotka okrem polohy diaľkovo sťahuje aj dáta z tachografu priamo do programu TAGRA. Ak chcete len diaľkové sťahovanie dát z tachografu bez GPS sledovania, zvoľte <a href="https://www.truckmall.sk/download-box-remote-p280923/">DOWNLOAD BOX REMOTE</a>.</div>
+            </details>
+            <details>
+                <summary>Je sledovanie firemných vozidiel v súlade so zákonom?</summary>
+                <div class="faq-a">Sledovanie firemných vozidiel je bežné, zamestnávateľ však musí mať <strong>oprávnený dôvod</strong>, zamestnancov <strong>vopred informovať</strong> a nastaviť pravidlá pre súkromné jazdy, napríklad v internej smernici. Konkrétne nastavenie odporúčame konzultovať s právnikom alebo zodpovednou osobou.</div>
+            </details>
+            <details>
+                <summary>Môžem zdieľať polohu vozidla so zákazníkom alebo špedíciou?</summary>
+                <div class="faq-a"><strong>Áno.</strong> Sledovanie môžete zdieľať obchodným partnerom a v nastavení vozidla možno zapnúť sledovanie pre DHL alebo DB Schenker.</div>
+            </details>
+            <details>
+                <summary>Koľko vozidiel môžem v EUTRACKER sledovať?</summary>
+                <div class="faq-a">Ľubovoľný počet. Každé vozidlo potrebuje vlastnú jednotku a mesačný paušál, vozidlá si v aplikácii rozdelíte do skupín. Pre väčšie flotily pripravíme ponuku na mieru na čísle <a href="tel:+421905190653">0905 190 653</a>.</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="tmx-band" aria-label="Výrobca a kontakt">
+    <div class="container">
+        <div class="eyebrow rev-anim">Výrobca a podpora</div>
+        <h2 class="rev-anim">Truck Data Technology, s.r.o.</h2>
+        <address class="rev-anim" style="font-style: normal; margin-top: 10px; line-height: 1.6;">
+            <strong>Obchod a inštalácia:</strong> <a href="tel:+421905190653">+421 905 190 653</a> · <a class="tmx-eml-tdt" href="#" data-u="obchod" data-d="tdt.sk">obchod​@tdt.sk</a><br>
+            <strong>Technická podpora EUTRACKER:</strong> <a href="tel:+420739544724">+420 739 544 724</a> · <a class="tmx-eml-tdt" href="#" data-u="support" data-d="tdt.cz">support​@tdt.cz</a> (Po – Pi 8–16 h)<br>
+            <strong>Web:</strong> <a href="https://www.tdt.sk" target="_blank" rel="noopener">www.tdt.sk</a>
+        </address>
+    </div>
+</section>
+
+</div>
+</div>
+
+<script type="text/javascript">
+(function(){
+
+    var pb = document.getElementById('tmx-scroll-progress-e');
+    if(pb){
+        window.addEventListener('scroll', function(){
+            var ws = document.body.scrollTop || document.documentElement.scrollTop;
+            var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            pb.style.width = (h > 0 ? (ws/h)*100 : 0) + '%';
+        }, {passive:true});
+    }
+
+    function unlockParents(){
+        try {
+            var wrap = document.getElementById('tmx-prod-wrap-eut');
+            if(!wrap) return;
+            wrap.style.setProperty('overflow','visible','important');
+            wrap.style.setProperty('clip-path','none','important');
+            wrap.style.setProperty('contain','none','important');
+            var el = wrap.parentElement;
+            while(el && el !== document.documentElement){
+                el.style.setProperty('overflow','visible','important');
+                el.style.setProperty('overflow-x','visible','important');
+                el.style.setProperty('overflow-y','visible','important');
+                el.style.setProperty('clip-path','none','important');
+                el.style.setProperty('contain','none','important');
+                el = el.parentElement;
+            }
+            document.body.style.setProperty('overflow-x','hidden','important');
+            document.documentElement.style.setProperty('overflow-x','hidden','important');
+        } catch(e){}
+    }
+
+    function fixSpaces(){
+        try {
+            var root = document.getElementById('tmx-prod-eut');
+            if(!root) return;
+            var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,CODE:1,PRE:1,TEXTAREA:1};
+            var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+            while((n = tw.nextNode())){
+                var p = n.parentNode, bl = false;
+                while(p && p.nodeType===1){ if(SKIP[p.tagName]){bl=true;break;} p=p.parentNode; }
+                if(bl) continue;
+                var o = n.nodeValue;
+                var v = o.replace(/[  -  ]+([.,;:!?])/g,'$1').replace(/[  -  ]+([\)\]\}])/g,'$1');
+                if(o!==v) n.nodeValue=v;
+            }
+        } catch(e){}
+    }
+
+    function initEmails(){
+        var emls = document.querySelectorAll('#tmx-prod-eut .tmx-eml-tdt');
+        for(var i=0;i<emls.length;i++){
+            var u = emls[i].getAttribute('data-u'), d = emls[i].getAttribute('data-d');
+            if(u && d){ emls[i].setAttribute('href', 'mailto:' + u + '@' + d); }
+        }
+    }
+
+    function initOptionalMedia(){
+        var imgs = document.querySelectorAll('#tmx-prod-eut img[data-opt]');
+        for(var i=0;i<imgs.length;i++){
+            (function(img){
+                function hide(){
+                    var box = img.closest ? img.closest('.tmx-opt') : null;
+                    if(box){
+                        box.style.display = 'none';
+                        if(box.parentNode && box.parentNode.classList) box.parentNode.classList.add('no-media');
+                    }
+                }
+                if(img.complete && img.naturalWidth === 0){ hide(); }
+                else { img.addEventListener('error', hide); }
+            })(imgs[i]);
+        }
+    }
+
+    function initCounters(){
+        var counters = document.querySelectorAll('#tmx-prod-eut .tmx-counter');
+        function render(el, val){
+            var sep = el.getAttribute('data-separator') || '';
+            var suf = el.getAttribute('data-suffix') || '';
+            var s = sep ? String(val).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(val);
+            el.textContent = s + suf;
+        }
+        if(!('IntersectionObserver' in window)){
+            for(var i=0;i<counters.length;i++){ render(counters[i], parseInt(counters[i].getAttribute('data-target'),10)); }
+            return;
+        }
+        var co = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if(!entry.isIntersecting) return;
+                co.unobserve(entry.target);
+                var el = entry.target;
+                var target = parseInt(el.getAttribute('data-target'),10);
+                var duration = 2400, startTime = null;
+                function easeOut(t){ return 1 - Math.pow(1-t, 4); }
+                function step(ts){
+                    if(!startTime) startTime = ts;
+                    var pr = Math.min((ts - startTime) / duration, 1);
+                    render(el, Math.round(easeOut(pr) * target));
+                    if(pr < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }, {threshold: 0.3});
+        for(var j=0;j<counters.length;j++) co.observe(counters[j]);
+    }
+
+    function setMeta(attr, key, val){
+        try {
+            var m = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+            if(!m){ m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); }
+            m.setAttribute('content', val);
+        } catch(e){}
+    }
+    function initMeta(){
+        var url = 'https://www.truckmall.sk/monitoring-vozidiel-eutracker-gps-sledovanie-a-elektronicka-kniha-jazd-p185413/';
+        var t = 'EUTRACKER – GPS sledovanie vozidiel a elektronická kniha jázd';
+        var d = 'Poloha vozidiel online každých 5 s, automatická kniha jázd v PDF a XLSX, aplikácia iOS a Android. Paušál 10 €/mes. pre celú EÚ vrátane SIM. Demo zadarmo.';
+        var img = 'https://cdn.truckmall.sk/data/user-content/eutracker-og.jpg';
+        setMeta('property','og:type','product');
+        setMeta('property','og:site_name','TRUCKMALL.sk');
+        setMeta('property','og:locale','sk_SK');
+        setMeta('property','og:url',url);
+        setMeta('property','og:title',t);
+        setMeta('property','og:description',d);
+        setMeta('property','og:image',img);
+        setMeta('name','twitter:card','summary_large_image');
+        setMeta('name','twitter:title',t);
+        setMeta('name','twitter:description',d);
+        setMeta('name','twitter:image',img);
+    }
+
+    function initRail(rail){
+        if(!rail || rail.getAttribute('data-rail') === '1') return;
+        rail.setAttribute('data-rail', '1');
+        var n = rail.children.length;
+        if(!n) return;
+        var content = rail.innerHTML; rail.innerHTML = content + content + content;
+        for(var c = n; c < rail.children.length; c++){ rail.children[c].setAttribute('aria-hidden', 'true'); }
+        var speed = 1.0, isInteracting = false, resumeTimeout, scrollPos = 0, isDown = false, startX, scrollLeft, visible = true;
+        function step(){
+            if(!isInteracting && visible){
+                scrollPos += speed;
+                if(scrollPos >= 1){ rail.scrollLeft += Math.floor(scrollPos); scrollPos -= Math.floor(scrollPos); }
+                if(rail.scrollLeft >= (rail.scrollWidth / 3)){ rail.scrollLeft = 0; }
+            }
+            window.requestAnimationFrame(step);
+        }
+        function stopSlider(){ isInteracting = true; clearTimeout(resumeTimeout); }
+        function resumeSlider(){ resumeTimeout = setTimeout(function(){ isInteracting = false; }, 2000); }
+        rail.addEventListener('mousedown', function(e){
+            isDown = true; isInteracting = true;
+            startX = e.pageX - rail.offsetLeft; scrollLeft = rail.scrollLeft; clearTimeout(resumeTimeout);
+        });
+        rail.addEventListener('mouseleave', function(){ isDown = false; resumeSlider(); });
+        rail.addEventListener('mouseup', function(){ isDown = false; resumeSlider(); });
+        rail.addEventListener('mousemove', function(e){
+            if(!isDown) return; e.preventDefault();
+            rail.scrollLeft = scrollLeft - ((e.pageX - rail.offsetLeft - startX) * 1.5);
+        });
+        rail.addEventListener('dragstart', function(e){ e.preventDefault(); });
+        rail.addEventListener('touchstart', stopSlider, {passive:true});
+        rail.addEventListener('touchend', resumeSlider, {passive:true});
+        if('IntersectionObserver' in window){
+            new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, {threshold: 0}).observe(rail);
+        }
+        step();
+    }
+    function initCarousel(){
+        initRail(document.querySelector('#tmx-eut-car .car-track'));
+        initRail(document.getElementById('tmx-rev-rail-eut'));
+    }
+
+    function initBuy(){
+        var btns = document.querySelectorAll('#tmx-prod-eut .tmx-buy');
+        for(var i=0;i<btns.length;i++){
+            btns[i].addEventListener('click', function(){
+                var box = document.querySelector('.PDAddToCart');
+                var main = (box && box.querySelector('[class*="xta_addToCart_"]')) || document.querySelector('[class*="xta_addToCart_"]');
+                if(main){
+                    try { main.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); return; } catch(e){}
+                }
+                if(box){ box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                else { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            });
+        }
+    }
+
+    function init(){
+        unlockParents();
+        fixSpaces();
+        initEmails();
+        initCarousel();
+        initOptionalMedia();
+        initCounters();
+        initMeta();
+        initBuy();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+    window.addEventListener('load', unlockParents);
+    var rt;
+    window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(unlockParents,100); });
+    var fixing=false;
+    if(window.MutationObserver){
+        new MutationObserver(function(){
+            if(fixing) return;
+            fixing=true;
+            setTimeout(function(){ unlockParents(); fixing=false; },150);
+        }).observe(document.body,{childList:true,subtree:true});
+    }
+
+    var anims = document.querySelectorAll('#tmx-prod-eut .rev-anim, #tmx-prod-eut .fly-left, #tmx-prod-eut .fly-right');
+    if('IntersectionObserver' in window){
+        var ro = new IntersectionObserver(function(entries){
+            entries.forEach(function(x){
+                if(x.isIntersecting){ x.target.classList.add('on'); ro.unobserve(x.target); }
+            });
+        },{threshold:0.1});
+        for(var i=0;i<anims.length;i++) ro.observe(anims[i]);
+    } else {
+        for(var k=0;k<anims.length;k++) anims[k].classList.add('on');
+    }
+
+})();
+</script>
+
+<style>
+#tmx-buybar { position: fixed; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); z-index: 850; background: linear-gradient(120deg, #0b2c4a 0%, #134a8e 55%, #1f5fa6 100%); box-shadow: 0 -8px 28px rgba(0,0,0,.22); transform: translateY(110%); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+#tmx-buybar.is-visible { transform: translateY(0); }
+#tmx-buybar { overflow: hidden; }
+#tmx-buybar .bb-eu { position: absolute; top: -130px; left: -130px; width: 260px; height: 260px; opacity: .95; filter: drop-shadow(0 0 10px rgba(255,204,0,.35)); pointer-events: none; }
+#tmx-buybar .bb-in { position: relative; z-index: 1; }
+@media (max-width: 1460px) { #tmx-buybar .bb-eu { display: none; } }
+#tmx-buybar .bb-in { max-width: 1308px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 18px; }
+#tmx-buybar .bb-name { color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto; min-width: 0; }
+#tmx-buybar .bb-avail { color: #cfe3a6; font-size: 13px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; }
+#tmx-buybar .bb-price { flex: 0 0 auto; text-align: right; line-height: 1.15; }
+#tmx-buybar .bb-novat { color: #fff; font-size: 20px; font-weight: 800; white-space: nowrap; }
+#tmx-buybar .bb-novat .u { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); margin-left: 5px; }
+#tmx-buybar .bb-vat { color: rgba(255,255,255,.72); font-size: 13px; white-space: nowrap; }
+#tmx-buybar .bb-btn { flex: 0 0 auto; border: 0; cursor: pointer; white-space: nowrap; background: linear-gradient(135deg, #6E9B12 0%, #5C820F 100%); color: #fff; font-size: 17px; font-weight: 700; padding: 12px 28px; border-radius: 99px; box-shadow: 0 6px 18px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.25) inset; transition: background .2s, box-shadow .2s, transform .12s; }
+#tmx-buybar .bb-btn:hover { background: linear-gradient(140deg, #79a517 0%, #527311 100%); transform: scale(1.03); box-shadow: 0 8px 22px rgba(0,0,0,.34); }
+#tmx-buybar .bb-btn:active { transform: scale(.99); }
+#tmx-buybar .bb-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#tmx-buybar .bb-close { background: none; border: 0; color: rgba(255,255,255,.62); font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 6px; flex: 0 0 auto; }
+#tmx-buybar .bb-close:hover { color: #fff; }
+#tmx-buybar .bb-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 720px) {
+    #tmx-buybar .bb-in { padding: 10px 14px; gap: 12px; }
+    #tmx-buybar .bb-name, #tmx-buybar .bb-avail { display: none; }
+    #tmx-buybar .bb-price { flex: 1 1 auto; text-align: left; }
+    #tmx-buybar .bb-novat { font-size: 19px; }
+    #tmx-buybar .bb-btn { font-size: 16px; padding: 13px 22px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { #tmx-buybar { transition: none; } }
+</style>
+
+<div id="tmx-buybar" role="complementary" aria-label="Rýchly nákup">
+    <svg class="bb-eu" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false"><g fill="#FFCC00"><polygon points="60.00,16.80 61.70,21.65 66.85,21.78 62.76,24.90 64.23,29.82 60.00,26.90 55.77,29.82 57.24,24.90 53.15,21.78 58.30,21.65"></polygon><polygon points="78.00,21.62 79.70,26.48 84.85,26.60 80.76,29.72 82.23,34.65 78.00,31.72 73.77,34.65 75.24,29.72 71.15,26.60 76.30,26.48"></polygon><polygon points="91.18,34.80 92.88,39.65 98.02,39.78 93.93,42.90 95.41,47.82 91.18,44.90 86.94,47.82 88.42,42.90 84.33,39.78 89.47,39.65"></polygon><polygon points="96.00,52.80 97.70,57.65 102.85,57.78 98.76,60.90 100.23,65.82 96.00,62.90 91.77,65.82 93.24,60.90 89.15,57.78 94.30,57.65"></polygon><polygon points="91.18,70.80 92.88,75.65 98.02,75.78 93.93,78.90 95.41,83.82 91.18,80.90 86.94,83.82 88.42,78.90 84.33,75.78 89.47,75.65"></polygon><polygon points="78.00,83.98 79.70,88.83 84.85,88.95 80.76,92.07 82.23,97.00 78.00,94.08 73.77,97.00 75.24,92.07 71.15,88.95 76.30,88.83"></polygon><polygon points="60.00,88.80 61.70,93.65 66.85,93.78 62.76,96.90 64.23,101.82 60.00,98.90 55.77,101.82 57.24,96.90 53.15,93.78 58.30,93.65"></polygon><polygon points="42.00,83.98 43.70,88.83 48.85,88.95 44.76,92.07 46.23,97.00 42.00,94.08 37.77,97.00 39.24,92.07 35.15,88.95 40.30,88.83"></polygon><polygon points="28.82,70.80 30.53,75.65 35.67,75.78 31.58,78.90 33.06,83.82 28.82,80.90 24.59,83.82 26.07,78.90 21.98,75.78 27.12,75.65"></polygon><polygon points="24.00,52.80 25.70,57.65 30.85,57.78 26.76,60.90 28.23,65.82 24.00,62.90 19.77,65.82 21.24,60.90 17.15,57.78 22.30,57.65"></polygon><polygon points="28.82,34.80 30.53,39.65 35.67,39.78 31.58,42.90 33.06,47.82 28.82,44.90 24.59,47.82 26.07,42.90 21.98,39.78 27.12,39.65"></polygon><polygon points="42.00,21.62 43.70,26.48 48.85,26.60 44.76,29.72 46.23,34.65 42.00,31.72 37.77,34.65 39.24,29.72 35.15,26.60 40.30,26.48"></polygon></g></svg>
+    <div class="bb-in">
+        <div class="bb-name" id="bb-name"></div>
+        <div class="bb-avail" id="bb-avail"></div>
+        <div class="bb-price">
+            <div class="bb-novat" id="bb-novat"></div>
+            <div class="bb-vat" id="bb-vat"></div>
+        </div>
+        <button type="button" class="bb-btn" id="bb-btn">Kúpiť</button>
+        <button type="button" class="bb-close" id="bb-close" aria-label="Skryť lištu">×</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+(function(){
+    'use strict';
+    var KEY = 'tmx-buybar-dismissed-eutracker';
+    var PAUSAL = '+ paušál 10 €/mes.';
+    var bar = document.getElementById('tmx-buybar');
+    if (!bar) return;
+
+    var cartBox = document.querySelector('.PDAddToCart');
+    var mainBtn = (cartBox && cartBox.querySelector('[class*="xta_addToCart_"]')) || document.querySelector('[class*="xta_addToCart_"]');
+    if (!cartBox || !mainBtn) { bar.parentNode.removeChild(bar); return; }
+
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch(e) {}
+    if (dismissed) { bar.parentNode.removeChild(bar); return; }
+
+    var pdt = document.getElementById('PDTable') || cartBox.parentNode;
+    function txt(sel, root){ var el = (root || document).querySelector(sel); return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+    var h1 = document.querySelector('h1');
+    document.getElementById('bb-name').textContent = h1 ? h1.textContent.replace(/\s+/g,' ').trim() : '';
+
+    var novat = txt('.price.novat .value', pdt);
+    var vat   = txt('.price.vat .value', pdt);
+    if (novat) { document.getElementById('bb-novat').innerHTML = novat + '<span class="u">bez DPH<\/span>'; }
+    else if (vat) { document.getElementById('bb-novat').textContent = vat; }
+    document.getElementById('bb-vat').textContent = (vat && novat ? vat + ' s DPH · ' : '') + PAUSAL;
+
+    var av = txt('.PDAvailabilityInfo');
+    if (av) { document.getElementById('bb-avail').textContent = av.split('·')[0].trim().slice(0,26); }
+
+    document.getElementById('bb-btn').addEventListener('click', function(){
+        try { mainBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window })); }
+        catch (e) { cartBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+
+    document.getElementById('bb-close').addEventListener('click', function(){
+        bar.classList.remove('is-visible');
+        try { sessionStorage.setItem(KEY, '1'); } catch(e) {}
+    });
+
+    function show(v){ bar.classList[v ? 'add' : 'remove']('is-visible'); }
+    function nearBottom(){
+        var top = document.documentElement.scrollTop || document.body.scrollTop;
+        return (window.innerHeight + top) >= (document.documentElement.scrollHeight - 120);
+    }
+    var seen = false, gone = false;
+    function sync(){ show(seen && gone && !nearBottom()); }
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+                if (en.isIntersecting) { seen = true; gone = false; }
+                else if (seen && en.boundingClientRect.top < 0) { gone = true; }
+                sync();
+            });
+        }, { threshold: 0 }).observe(cartBox);
+        window.addEventListener('scroll', sync, { passive: true });
+    }
+})();
+</script>

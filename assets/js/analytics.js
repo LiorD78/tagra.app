@@ -146,6 +146,9 @@
     var c = a.closest('[data-cta]');
     var v = c && c.getAttribute('data-cta');
     if (a.hasAttribute('data-bridge')) return 'bridge_' + a.getAttribute('data-bridge');
+    // .tsel: data-cta je šablona popisku tlačítka („Add {name} to cart“), ne pozice
+    var sel = a.closest('.tsel[data-tsel]');
+    if (sel) return 'selector_' + sel.getAttribute('data-tsel');
     if (v) return v;
     if (a.closest('header, nav')) return 'nav';
     if (a.closest('footer')) return 'footer';

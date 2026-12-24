@@ -1,0 +1,17 @@
+# d - stahne obrazky 193o do %TEMP%\i193 a overi sha256. Spusteni: powershell -ep bypass -f %TEMP%\d.ps1
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+$S=@{
+ 'california-vune-laguna-karta-v1.webp'='f915a4f3ed141a4dbfa6eba4a5e748ab76600c4756a342565ec794127c89a20f';
+ 'california-vune-laguna-l-v2.webp'='4e69445bb3f03c790ceb350d8f70a4bf9bc894cdf3ea4dcef4c733538391f485';
+ 'california-vune-laguna-r-v2.webp'='0f2a26a5388a5d028855c45ecd749f7385f8bb50868cd374b2e8a30146c3bd03';
+ 'poppy-mrizka-vune-new-car-karta-v1.webp'='94db5730cf1fb487ba895be7fd31685b142bb414767a1651890ea9a16923e69e';
+ 'poppy-mrizka-vune-new-car-l-v2.webp'='05d3fedd2e8555c5d1a0f2ecde5563004510f35d48fecd3a4668176da90e1cf3';
+ 'poppy-mrizka-vune-new-car-r-v2.webp'='aec562739b368f9d9ece9f6eea390c3bcd1ccb63db6c533d45ca49631ab9c48f'
+}
+try {
+ $d=Join-Path $env:TEMP 'i193'; New-Item -ItemType Directory -Force $d | Out-Null; $o=@()
+ foreach($f in $S.Keys){ $p=Join-Path $d $f; Invoke-WebRequest ("https://tagra.app/tools/bsadmin/i193/$f") -OutFile $p -UseBasicParsing; $h=(Get-FileHash $p -Algorithm SHA256).Hash.ToLower(); if($h -ne $S[$f]){ throw "sha $f" }; $o+="$f OK" }
+ Set-Clipboard -Value $d
+ [void]$ws.Popup(("OK $($o.Count) souboru v $d (cesta ve schrance)`n"+($o -join "`n")),0,'i193',64)
+} catch { [void]$ws.Popup("CHYBA "+$_.Exception.Message,0,'i193',16) }

@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -47,9 +47,9 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="TAGRA Trucker – Fahrtenschreiber-Software für Berufskraftfahrer" property="og:title"/>
 <meta content="TAGRA Trucker hilft Berufskraftfahrern, die EU-Tachographen-Vorschriften einzuhalten. Funktioniert mit einem Standard-USB-Kartenleser. Kostenlose 30-Tage-Testversion." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-trucker-box-en.jpg" property="og:image"/>
 <meta content="TAGRA Trucker – Tachographensoftware für Berufskraftfahrer mit einem USB-Kartenleser" property="og:image:alt"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" name="twitter:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-trucker-box-en.jpg" name="twitter:image"/>
 <meta content="TAGRA Trucker – Tachographensoftware für Berufskraftfahrer mit einem USB-Kartenleser" name="twitter:image:alt"/>
 <meta content="https://tagra.app/de/fahrer/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -167,6 +167,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── MAC STAGE ─────────────────────────────────────────────────── */
     .mac-stage { position: relative; width: 100%; line-height: 0; }
     .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); will-change: transform; }
+@media (max-width: 767px) { .mac-stage img { filter: none; backface-visibility: hidden; } }
     .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
 
     /* ─── NOTE BOX ──────────────────────────────────────────────────── */
@@ -229,13 +230,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   },
   "inLanguage": "de"
 }</script>
-<link href="/assets/css/core-sel.bundle.css?v=20261130a" rel="stylesheet"/>
+<link href="/assets/css/core-sel.bundle.css?v=20261211a" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/>
 
 
 
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
-<script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -305,78 +306,31 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <strong>Ihre Zeiten. Ihre Daten.</strong> Wissen Sie vor jeder Straßenkontrolle genau, was auf Ihrer <strong>Fahrerkarte</strong> gespeichert ist — Lenkzeiten, Pausen, Ruhezeiten und die Einhaltung der EU-Vorschriften. USB-Fahrerkartenleser inklusive — online bestellen und wir liefern ihn direkt zu Ihnen nach Hause, EU-weit.
     </p>
 <div class="anim-up" style="margin-bottom:16px;transition-delay:.15s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-<a class="btn-cta" href="/de/testen/?audience=driver" rel="noopener" target="_blank">30 Tage kostenlos testen</a>
-<a class="btn-outline" href="https://shop.tagra.app/de/tagra-trucker/">Mit Gratis-Leser bestellen — 49 € zzgl. MwSt.</a>
+<a class="btn-cta" href="https://shop.tagra.app/de/tagra-trucker/">Mit Gratis-Leser bestellen — 49&nbsp;€&nbsp;zzgl.&nbsp;MwSt.</a>
+<a class="btn-outline" href="/de/testen/?audience=driver" rel="noopener" target="_blank">30 Tage kostenlos testen</a>
 </div>
-<p class="tsel-t2line">Fahren Sie in Doppelbesatzung? <a href="#tagra-trucker-selector">TAGRA TRUCKER 2</a>: eine Lizenz für zwei Fahrer und 1 USB-Fahrerkartenleser, 89 € zzgl. MwSt.</p>
+<p class="tsel-t2line">Fahren Sie in Doppelbesatzung? <a href="https://shop.tagra.app/de/tagra-trucker-2/" rel="noopener" data-cta="buy-t2">TAGRA&nbsp;TRUCKER&nbsp;2</a>: eine Lizenz für zwei Fahrer und 1 USB-Fahrerkartenleser, 89&nbsp;€&nbsp;zzgl.&nbsp;MwSt.</p>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Kostenlose 30-Tage-Testversion · Für Fahrtenschreiber in Lkw und Transportern</p>
 <!-- Hero video -->
 <div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden">
-<video id="hero-vid" loop="" muted="" playsinline="" poster="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" preload="metadata" style="width:100%;display:block">
-<source src="https://cdn.truckmall.cz/data/user-content/tagra-trucker.webm" type="video/webm">
-</source></video>
-</div>
-</div>
-</section><section class="t3ai" id="ai-asistent" aria-label="KI-Assistent in TAGRA III"><div class="t3ai__wrap"><div class="t3ai__text"><div class="t3ai__eyebrow"><span class="t3ai__badge">Neu</span>TAGRA&nbsp;III · KI-Assistent</div><h2 class="t3p-h2 t3ai__h2">Ein KI-Assistent direkt in TAGRA&nbsp;III</h2><p class="t3ai__lead">TAGRA&nbsp;III ist die erste TAGRA-Version mit integriertem KI-Assistenten. Öffnen Sie ihn von jedem Bildschirm aus und fragen Sie in Ihren eigenen Worten – zur Programmbedienung, zu Lenkzeiten, Arbeitszeiten oder Tachographenvorschriften.</p><ul class="t3ai__feats"><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-obrazovka.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Hilfe passend zu Ihrem Bildschirm</strong><span>TAGRA&nbsp;III teilt dem Assistenten mit, aus welchem Fenster Sie ihn geöffnet haben. So passt die Antwort zu Ihrer aktuellen Aufgabe.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-predpisy.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Vorschriften einfach erklärt</strong><span>Lenk- und Ruhezeiten nach der Verordnung (EG) Nr. 561/2006 und dem AETR, Arbeitszeiten von Fahrern und Tachographenvorschriften nach der Verordnung (EU) Nr. 165/2014.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-jazyky.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>In Ihrer Programmsprache</strong><span>Der Assistent antwortet in der Sprache, die in TAGRA&nbsp;III eingestellt ist.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-chat.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Kein Support-Ticket nötig</strong><span>Fragen Sie jederzeit direkt im Chat. Wenn Sie persönliche Hilfe brauchen, ist unser Support-Team weiterhin für Sie da.</span></div></li></ul><div class="t3ai__cta"><a class="btn-cta" href="/de/testen/?audience=driver" rel="noopener" target="_blank">TAGRA III 30 Tage kostenlos testen</a><a class="btn-outline" href="https://shop.tagra.app/de/tagra-trucker/">Im Shop kaufen</a></div><p class="t3ai__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>TAGRA&nbsp;III sendet keine personenbezogenen Daten von Fahrern an den Assistenten. KI-Antworten können Fehler enthalten – prüfen Sie wichtige Entscheidungen anhand der Vorschriften oder mit unserem Support.</span></p></div><figure class="t3ai__chat" role="img" aria-label="Beispielgespräch mit dem KI-Assistenten in TAGRA III"><div class="t3ai__bar" aria-hidden="true"><span class="t3ai__dot"></span>TAGRA-Assistent<span class="t3ai__ctx">Geöffnet aus: Übersicht</span></div><div class="t3ai__body" aria-hidden="true"><p class="t3ai__msg t3ai__msg--u">Wann darf die tägliche Lenkzeit auf 10 Stunden verlängert werden?</p><div class="t3ai__msg t3ai__msg--b"><span class="t3ai__who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>TAGRA-Assistent</span>Höchstens zweimal pro Woche. Nach der Verordnung (EG) Nr. 561/2006 beträgt die tägliche Lenkzeit 9 Stunden und darf höchstens zweimal pro Woche auf 10 Stunden verlängert werden. Fahrtunterbrechungen und Ruhezeiten sind weiterhin einzuhalten.</div></div><div class="t3ai__input" aria-hidden="true">Stellen Sie eine Frage…<span class="t3ai__send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></figure></div></section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section class="band tg56-band" aria-label="Straßenkontrollen umfassen heute und die vorherigen 56 Tage"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Straßenkontrollen: heute +</span></h2>
-<div class="tg56-hero"><div class="tg56-num tg56-gt" aria-hidden="true"><span data-n>56</span></div><div class="tg56-pill">vorherige<br/>Tage</div></div>
-<div class="tg56-days" aria-hidden="true"></div>
-<div class="tg56-axis" aria-hidden="true"><span class="tg56-gt">56 vorherige Tage</span><span class="tg56-t">heute</span></div>
-<p class="tg56-claim"><span class="tg56-gt">TAGRA zeigt Verstöße, bevor eine Straßenkontrolle sie aufdeckt –</span></p>
-<div class="tg56-stamp">prüfen Sie Ihre Daten zuerst.</div>
-<p class="tg56-src">Seit dem 31. Dezember 2024 umfassen Straßenkontrollen den laufenden Tag und die vorausgehenden 56 Tage (Verordnung (EU) Nr. 165/2014, Art. 36).</p>
-</div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-
-<!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════════ -->
-<section aria-label="Hauptfunktionen" class="band">
-<div class="container">
-<div class="eyebrow anim-up">Hauptfunktionen</div>
-<h2 class="anim-up">Tachographen-Auswertung für Fahrerkarten —<br/>Verstöße frühzeitig erkennen</h2>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--green-brand)">Für</div>
-<div class="bc-title">1 Fahrer · Fahrerkarte</div>
-<div class="bc-text"><strong>Fahrerkarte auslesen</strong>, eigene Kartendaten auswerten und archivieren. Kennen Sie Ihre <strong>Lenk- und Ruhezeiten</strong>, bevor es ein Kontrolleur tut.</div>
-<div class="bignum">1</div>
-</div>
-<div class="bc s5 greenfill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--green-brand)">Kartenleser</div>
-<div class="bc-title">USB-Leser<br/>inklusive</div>
-<div class="bc-text">Jede Lizenz enthält einen kostenlosen USB-Fahrerkartenleser. Online bestellen und wir liefern ihn EU-weit direkt zu Ihnen nach Hause.</div>
-</div>
-<div class="bc s4 fly-left" style="transition-delay:.15s">
-<div class="eyebrow">Testzeitraum</div>
-<div class="bc-title">30 Tage kostenlos</div>
-<div class="bc-text">Herunterladen, installieren, testen. Keine Kreditkarte, keine Verpflichtung.</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">Ab Jahr 2</div>
-<div class="bc-title" style="color:var(--green-brand)">19 € / Jahr</div>
-<div class="bc-text">Jahreslizenzgebühr zzgl. MwSt. — inklusive Updates und Support.</div>
-</div>
-<div class="bc s4 greenfill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--green-brand)">Funktioniert</div>
-<div class="bc-title" style="color:var(--green-brand)">Offline</div>
-<div class="bc-text">Für den täglichen Gebrauch kein Internet erforderlich. Nur Ihr PC und Ihre Karte.</div>
-</div>
+<video id="hero-vid" loop="" muted="" playsinline="" poster="/assets/video/hero/tagra3-trucker-en-poster.webp?v=c" preload="metadata" style="width:100%;display:block"><source src="/assets/video/hero/tagra3-trucker-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-trucker-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script>
 </div>
 </div>
 </section>
+
+
+
 <!-- ═══ REVIEWS ════════════════════════════════════════════════════════ -->
 <section aria-label="Kundenbewertungen" class="band band--gray">
 <div class="container">
@@ -415,7 +369,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="media-frame" style="background:var(--bg-gray);border-radius:var(--radius);overflow:hidden">
-<img alt="TAGRA Trucker – Tachograph-Software mit USB-Lesegerät zum Auslesen der Fahrerkarte" height="600" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" style="object-fit:contain;width:100%;height:auto;" width="600"/>
+<img alt="TAGRA Trucker – Tachograph-Software mit USB-Lesegerät zum Auslesen der Fahrerkarte" height="600" loading="lazy" src="/assets/img/products/tagra-trucker-box-en.jpg" style="object-fit:contain;width:100%;height:auto;" width="600"/>
 </div>
 </div>
 </div>
@@ -425,7 +379,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Software-Vorschau" class="band" style="background:linear-gradient(180deg,var(--bg-apple-solid) 0%,#fff 74%);padding:60px 0">
 <div class="container">
 <div class="mac-stage">
-<img alt="TAGRA Trucker auf dem Laptop — Auslesen der Fahrerkarte und Überblick über EU-Lenk- und Ruhezeiten" height="2076" id="mac-img" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/Trucker_3_ntb.webp" width="3116"/>
+<img alt="TAGRA Trucker auf dem Laptop — Auslesen der Fahrerkarte und Überblick über EU-Lenk- und Ruhezeiten" height="1197" id="mac-img" loading="lazy" src="/assets/img/ntb/tagra3-notebooky-en-v2-2400.webp" srcset="/assets/img/ntb/tagra3-notebooky-en-v2-800.webp 800w, /assets/img/ntb/tagra3-notebooky-en-v2-1600.webp 1600w, /assets/img/ntb/tagra3-notebooky-en-v2-2400.webp 2400w" sizes="100vw" width="2400"/>
 </div>
 </div>
 </section>
@@ -458,46 +412,14 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="note-title">Die Pflicht zum Auslesen liegt beim Transportunternehmen – nicht beim Fahrer</div>
 <p>Nach EU-Recht liegt die Pflicht zum Herunterladen von Tachographen-Daten beim <strong>Transportunternehmen</strong> — dem Frachtführer oder Unternehmen, das das Fahrzeug betreibt (Verordnung (EU) Nr. 165/2014, Artikel 33). Die maximalen Intervalle sind <strong>mindestens alle 28 Tage für die Fahrerkarte</strong> und <strong>mindestens alle 90 Tage für das Fahrzeuggerät</strong>(Kommissionsverordnung (EU) Nr. 581/2010).</p>
 <p><strong>Wenn Sie für einen Arbeitgeber fahren</strong>, liegt die Verpflichtung bei diesem — aber Sie profitieren trotzdem davon, Ihre eigenen Kopien aufzubewahren. <strong>TAGRA Trucker</strong> liest die Daten Ihrer Fahrerkarte aus und archiviert sie, damit Sie Ihre eigenen Lenk- und Ruhezeiten überprüfen und Ihre Aufzeichnungen bereithalten können, falls Sie jemals den Arbeitgeber wechseln.</p>
-<p><strong>Wenn Sie selbstständiger Fahrer oder Inhaber-Betreiber sind</strong>, sind Sie auch das Transportunternehmen — daher sind Sie gesetzlich verpflichtet, Fahrerkarte-Daten <em>und</em> und Daten der Fahrzeugeinheit auszulesen. Dafür benötigen Sie mindestens <a href="/de/fuhrpark/" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a>, das sowohl Daten von Fahrerkarten als auch von Fahrzeugeinheiten für ein Fahrzeug ausliest. TAGRA Trucker allein ist in diesem Fall nicht ausreichend.</p>
+<p><strong>Wenn Sie selbstständiger Fahrer oder Inhaber-Betreiber sind</strong>, sind Sie auch das Transportunternehmen — daher sind Sie gesetzlich verpflichtet, Fahrerkarte-Daten <em>und</em> und Daten der Fahrzeugeinheit auszulesen. Dafür benötigen Sie mindestens <a href="/de/fuhrpark/" style="color:var(--blue-mid);font-weight:600">TAGRA&nbsp;1</a>, das sowohl Daten von Fahrerkarten als auch von Fahrzeugeinheiten für ein Fahrzeug ausliest. TAGRA Trucker allein ist in diesem Fall nicht ausreichend.</p>
 <p style="margin-bottom:0;font-size:15px"><strong>Neu hier?</strong> Lesen Sie unseren Leitfaden zu <a href="/de/ratgeber/tachographen-symbole/">Tachographen-Piktogrammen und ihrer Bedeutung</a> — die vier Aktivitäts-Piktogramme, die jeder Fahrer kennen muss.</p>
 </div>
 </div>
 </section>
-<!-- ═══ TRY IT ════════════════════════════════════════════════════════ -->
-<section aria-label="Kostenlose Testversion herunterladen" class="band" id="try">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:600px;margin:0 auto">
-<h2>TAGRA TRUCKER 30 TAGE KOSTENLOS TESTEN</h2>
-<p style="margin-top:8px;color:var(--text2)">Laden Sie die vollständige Software herunter, installieren und nutzen Sie sie. Keine Kreditkarte erforderlich.</p>
-<div style="margin-top:28px">
-<a class="btn-cta" href="/de/testen/?audience=driver" rel="noopener" target="_blank">Testversion herunterladen</a>
-</div>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Kostenlos · USB-Kartenleser in der Lizenz enthalten</p>
-</div>
-</div>
-</section>
-<!-- ═══ WHICH PATH FITS YOU ═══════════════════════════════════════════ -->
-<section aria-label="So starten Sie" class="band">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:640px;margin:0 auto 32px">
-<div class="eyebrow">Zwei Wege zum Start</div>
-<h2>Testen Sie mit eigenen Daten —<br/>oder starten Sie mit dem Kartenleser</h2>
-</div>
-<div class="path-split anim-up" style="transition-delay:.05s">
-<div class="path-card">
-<h3>Sie haben bereits Tachographendaten</h3>
-<p>Schon einmal eine <code>.DDD</code>- oder <code>.C1B</code>-Datei heruntergeladen — von Ihrem Arbeitgeber, einer Werkstatt oder einem anderen Kartenleser? Installieren Sie die Testversion und laden Sie die Datei. Volle Funktionalität, 30 Tage, keine Zahlung, keine Kartendaten.</p>
-<a class="btn-cta" href="/de/testen/?audience=driver">Kostenlose Testversion herunterladen →</a>
-</div>
-<div class="path-card path-card--buy">
-<h3>Sie können Ihre Karte nicht auslesen</h3>
-<p>Dann ist der Kartenleser das fehlende Puzzleteil. Jede TAGRA Trucker Lizenz (49 € zzgl. MwSt.) enthält einen kostenlosen USB-Kartenleser. Der Versand in alle EU-Länder ist kostenlos. Ein Lesegerät allein wertet jedoch nichts aus: Die Software erledigt diese Arbeit.</p>
-<a class="btn-cta" href="https://shop.tagra.app/de/tagra-trucker/">TAGRA Trucker bestellen — 49 € zzgl. MwSt. →</a>
-<p class="path-note">Wir bestätigen Ihre Bestellung und senden die Lizenz per E-Mail.</p>
-</div>
-</div>
-</div>
-</section>
+
+
+
 <!-- ═══ PRICING ════════════════════════════════════════════════════════ -->
 <section aria-label="Preise" class="band band--gray" id="pricing">
 <div class="container">
@@ -507,24 +429,24 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin:16px 0 24px">Bestellen Sie TAGRA Trucker online im <a href="https://shop.tagra.app/de/tagra-trucker/">TAGRA Shop</a>: Ihr kostenloser USB-Fahrerkartenleser ist inklusive und wird EU-weit direkt zu Ihnen geliefert. Oder starten Sie mit der kostenlosen 30-Tage-Testversion.</p>
 <div class="tsel-pricing">
 <!-- tsel:driver -->
-<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="{n} €" data-dec="," data-fee="1. Jahr inklusive · ab dem 2. Jahr: {fee} / Jahr" data-cta="{name} bestellen" role="group" aria-label="TAGRA TRUCKER für einen oder zwei Fahrer auswählen"><p class="tsel__t">Ein Fahrer oder Doppelbesatzung?</p><p class="tsel__q">Wie viele Fahrer nutzen TAGRA TRUCKER?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/de/tagra-trucker/" data-k="tr1" data-cap="Eine Lizenz für einen Fahrer · Gratis-USB-Fahrerkartenleser inklusive" aria-current="true"><b>1 Fahrer</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="https://shop.tagra.app/de/tagra-trucker-2/" data-k="tr2" data-cap="Eine Lizenz für zwei Fahrer an einem PC · 1 USB-Fahrerkartenleser inklusive"><b>2 Fahrer als Doppelbesatzung</b><small>TAGRA TRUCKER 2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Unsere Empfehlung für Sie</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Eine Lizenz für einen Fahrer · Gratis-USB-Fahrerkartenleser inklusive</span></div><p class="tsel__price"><span class="tsel__amt">49 €</span><span class="tsel__vat">zzgl. MwSt.</span></p><p class="tsel__fee">1. Jahr inklusive · ab dem 2. Jahr: 19 € / Jahr</p><p class="tsel__fee tsel__free"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>Kostenloser EU-Versand</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/de/tagra-trucker/" data-product="tagra-trucker">TAGRA TRUCKER bestellen</a></div></div></div>
+<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="{n} €" data-dec="," data-fee="1. Jahr inklusive · ab dem 2. Jahr: {fee} / Jahr" data-cta="{name} bestellen" role="group" aria-label="TAGRA TRUCKER für einen oder zwei Fahrer auswählen"><p class="tsel__t">Ein Fahrer oder Doppelbesatzung?</p><p class="tsel__q">Wie viele Fahrer nutzen TAGRA TRUCKER?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/de/tagra-trucker/" data-k="tr1" data-cap="Eine Lizenz für einen Fahrer · Gratis-USB-Fahrerkartenleser inklusive" aria-current="true"><b>1 Fahrer</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="https://shop.tagra.app/de/tagra-trucker-2/" data-k="tr2" data-cap="Eine Lizenz für zwei Fahrer an einem PC · 1 USB-Fahrerkartenleser inklusive"><b>2 Fahrer als Doppelbesatzung</b><small>TAGRA&nbsp;TRUCKER&nbsp;2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Unsere Empfehlung für Sie</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Eine Lizenz für einen Fahrer · Gratis-USB-Fahrerkartenleser inklusive</span></div><p class="tsel__price"><span class="tsel__amt">49&nbsp;€</span><span class="tsel__vat">zzgl. MwSt.</span></p><p class="tsel__fee">1. Jahr inklusive · ab dem 2. Jahr: 19&nbsp;€&nbsp;/&nbsp;Jahr</p><p class="tsel__fee tsel__free"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h13v11H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>Kostenloser EU-Versand</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/de/tagra-trucker/" data-product="tagra-trucker">TAGRA TRUCKER bestellen</a></div></div></div>
 <!-- /tsel:driver -->
 </div>
 <div style="background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:24px">
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Testzeitraum</span><span style="font-weight:600;color:var(--green-brand)">30 Tage kostenlos</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA Trucker</span><span style="font-weight:600">€49 zzgl. MwSt.</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA TRUCKER 2 (2 Fahrer, 1 Leser)</span><span style="font-weight:600">€89 zzgl. MwSt.</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA Trucker</span><span style="font-weight:600">€49&nbsp;zzgl.&nbsp;MwSt.</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA&nbsp;TRUCKER&nbsp;2 (2 Fahrer, 1 Leser)</span><span style="font-weight:600">€89&nbsp;zzgl.&nbsp;MwSt.</span></div>
 <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">USB-Fahrerkartenleser</span><span style="font-weight:600;color:var(--green-brand);text-align:right">Kostenlos enthalten</span></div>
 <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Versand (EU)</span><span style="font-weight:600;color:var(--green-brand);text-align:right">Kostenlos</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Jahreslizenz (ab dem 2. Jahr)</span><span style="font-weight:600">19 € / Jahr</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Jahreslizenz TAGRA TRUCKER 2 (ab dem 2. Jahr)</span><span style="font-weight:600">29 € / Jahr</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Jahreslizenz (ab dem 2. Jahr)</span><span style="font-weight:600">19&nbsp;€&nbsp;/&nbsp;Jahr</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Jahreslizenz TAGRA&nbsp;TRUCKER&nbsp;2 (ab dem 2. Jahr)</span><span style="font-weight:600">29&nbsp;€&nbsp;/&nbsp;Jahr</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Beinhaltet</span><span style="font-weight:600">Updates + Support</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px"><span style="color:var(--text2)">Zahlung</span><span style="font-weight:600">Online · QR-Code</span></div>
 </div>
+<p style="font-size:15px;margin-bottom:8px"><a href="/de/preise/">Vollständige Preisliste →</a></p>
 <p style="font-size:15px;color:var(--text2)">Fragen? <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px">
 <a class="btn-cta btn-cta--sm" href="/de/testen/?audience=driver" rel="noopener" target="_blank">Testversion herunterladen</a>
-<a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/de/tagra-trucker/">Im Shop kaufen</a>
 </div>
 </div>
 </div>
@@ -549,7 +471,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Wie oft sollte ich meine Karte auslesen?</summary>
-<div class="faq-a"><p>Nach EU-Recht obliegt die gesetzliche Pflicht zum Auslesen der Tachograph-Daten dem <strong>Transportunternehmen</strong>(Verordnung (EU) Nr. 165/2014, Artikel 33), nicht dem Fahrer. Die maximalen Intervalle betragen mindestens alle <strong>28 Tage für die Fahrerkarte</strong> und mindestens alle <strong>90 Tage für das Fahrzeuggerät</strong>(Kommissionsverordnung (EU) Nr. 581/2010).</p><p style="margin-top:10px"><strong>Als angestellter Fahrer</strong>, liegt die Verpflichtung bei Ihrem Arbeitgeber — aber das Auslesen Ihrer eigenen Karte mit TAGRA Trucker hilft Ihnen dennoch, den Überblick über Ihre Lenk- und Ruhezeiten zu behalten und persönliche Aufzeichnungen zu führen.</p><p style="margin-top:10px"><strong>Als selbstständiger Fahrer oder Einzelunternehmer</strong>, sind Sie das Transportunternehmen, sodass die Verpflichtung in dieser Rolle auf Sie fällt — und Sie benötigen eine Lösung, die sowohl Fahrerkarte als auch Fahrzeuggerätauslesungen verwaltet. In diesem Fall, <a href="/de/fuhrpark/">TAGRA 1</a> ist die Mindeststufe; TAGRA Trucker allein deckt nur die Fahrerkarte ab.</p></div>
+<div class="faq-a"><p>Nach EU-Recht obliegt die gesetzliche Pflicht zum Auslesen der Tachograph-Daten dem <strong>Transportunternehmen</strong>(Verordnung (EU) Nr. 165/2014, Artikel 33), nicht dem Fahrer. Die maximalen Intervalle betragen mindestens alle <strong>28 Tage für die Fahrerkarte</strong> und mindestens alle <strong>90 Tage für das Fahrzeuggerät</strong>(Kommissionsverordnung (EU) Nr. 581/2010).</p><p style="margin-top:10px"><strong>Als angestellter Fahrer</strong>, liegt die Verpflichtung bei Ihrem Arbeitgeber — aber das Auslesen Ihrer eigenen Karte mit TAGRA Trucker hilft Ihnen dennoch, den Überblick über Ihre Lenk- und Ruhezeiten zu behalten und persönliche Aufzeichnungen zu führen.</p><p style="margin-top:10px"><strong>Als selbstständiger Fahrer oder Einzelunternehmer</strong>, sind Sie das Transportunternehmen, sodass die Verpflichtung in dieser Rolle auf Sie fällt — und Sie benötigen eine Lösung, die sowohl Fahrerkarte als auch Fahrzeuggerätauslesungen verwaltet. In diesem Fall, <a href="/de/fuhrpark/">TAGRA&nbsp;1</a> ist die Mindeststufe; TAGRA Trucker allein deckt nur die Fahrerkarte ab.</p></div>
 </details>
 <details>
 <summary>Funktioniert TAGRA Trucker offline?</summary>
@@ -566,6 +488,8 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
+<!-- ═══ CLOSE CTA (UX audit kolo 3, 10. 12. 2026) -->
+<section class="band ux-close" style="text-align:center;padding:40px 0"><div class="container" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btn-cta" href="https://shop.tagra.app/de/tagra-trucker/">Mit Gratis-Leser bestellen — 49&nbsp;€&nbsp;zzgl.&nbsp;MwSt.</a><a class="btn-outline" href="/de/testen/?audience=driver" rel="noopener" target="_blank">30 Tage kostenlos testen</a></div></section>
 <!-- ═══ ALSO FOR COMPANIES ════════════════════════════════════════════ -->
 <section aria-label="TAGRA für Fuhrparkbetreiber" class="band">
 <div class="container">
@@ -573,7 +497,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div>
 <div class="eyebrow">Auch erhältlich</div>
 <p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA für Fuhrparkbetreiber</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">Sie verwalten Fahrzeuge für ein Unternehmen? TAGRA 1/2/4/6/MAX deckt Tachograph-Einheiten und Fahrerkarten für 1 bis unbegrenzt viele Fahrzeuge ab.</p>
+<p style="color:var(--text2);margin-top:6px;max-width:480px">Sie verwalten Fahrzeuge für ein Unternehmen? TAGRA&nbsp;1/2/4/6/MAX deckt Tachograph-Einheiten und Fahrerkarten für 1 bis unbegrenzt viele Fahrzeuge ab.</p>
 </div>
 <a class="btn-cta btn-cta--sm" href="/de/fuhrpark/" style="flex-shrink:0;background:var(--blue-mid)">Fuhrparklösung →</a>
 </div>
@@ -583,7 +507,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Herstellerinformationen" class="band band--gray">
 <div class="container">
 <div class="eyebrow anim-up">Entwickler &amp; Hersteller</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Hauptsitz &amp; Support:</strong> Tschechische Republik<br/>
 <strong>Telefon:</strong> <a href="tel:+420739005345">+420 739 005 345</a><br/>
@@ -609,6 +533,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/de/so-funktioniert-es/">So funktioniert es</a></li>
 <li><a href="/de/fuer-wen/">Für wen</a></li>
 <li><a href="/de/faq/">FAQ</a></li>
+<li><a href="/de/preise/">Vollständige Preisliste</a></li>
 <li><a href="https://shop.tagra.app/de/">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -618,6 +543,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/de/ratgeber/">Artikel</a></li><li><a href="/de/anleitungen/">Anleitungen</a></li>
 <li><a href="/de/ratgeber/tachographen-symbole/">Tachographen-Symbole</a></li>
 <li><a href="/de/schnittstellen/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/de/schnittstellen/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -682,12 +608,15 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
   /* MAC STAGE ZOOM */
   var macImg = document.getElementById('mac-img');
   if (macImg) {
-    var ticking = false;
-    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
-    function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    setTimeout(zoom, 150);
+    /* 10. 12. 2026: plynulé zvětšení i na iPhonu – cíl podle scrollu, vykreslení s dojezdem; na mobilu rozsah od 0,82 */
+    var mCur = -1, mTgt = 1, mRaf = 0;
+    function mTarget() { var r = macImg.getBoundingClientRect(); var vh = window.innerHeight; var dist = Math.abs(vh / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (vh * 0.7)); var e = Math.sin(prog * Math.PI / 2); var mob = window.innerWidth < 768; var mx = Math.min(mob ? 1.12 : 1.38, (document.documentElement.clientWidth * 0.98) / (macImg.offsetWidth || 1)); var mn = mob ? 0.82 : 1; return mn + e * (Math.max(mn, mx) - mn); }
+    function mFrame() { mTgt = mTarget(); if (mCur < 0) mCur = mTgt; mCur += (mTgt - mCur) * 0.2; if (Math.abs(mTgt - mCur) < 0.0008) mCur = mTgt; macImg.style.transform = 'translate3d(0,0,0) scale(' + mCur.toFixed(4) + ')'; mRaf = (mCur !== mTgt) ? requestAnimationFrame(mFrame) : 0; }
+    function mKick() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
+    window.addEventListener('scroll', mKick, { passive: true });
+    window.addEventListener('touchmove', mKick, { passive: true });
+    window.addEventListener('resize', mKick, { passive: true });
+    setTimeout(mKick, 150);
   }
   /* HERO VIDEO */
   var heroVid = document.getElementById('hero-vid');

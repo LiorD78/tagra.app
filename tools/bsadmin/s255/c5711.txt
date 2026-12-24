@@ -1,0 +1,3060 @@
+<!--EXPERTMODE-->
+<!-- 22.12.2026 (bal. 255 A): 4 tlacitka rozcesti (klic/ctecka, dalkove, TAGRA, vyhodnoceni za vas); "dodavky 2,5-3,5 t" -> "nad 2,5 t". Jinak beze zmeny. -->
+<!-- 30.11.2026 (bal. 2026-11-30-126b): +odkaz na a14 (kotva tachografy). Jinak beze zmeny. -->
+<!-- 23.11.2026 (bal. 2026-11-23-01b): +1 veta s odkazem na tdt.cz/cesky-program-tagra v karte Jak data vyhodnotit (polozka Program TAGRA). Jinak beze zmeny proti v2026-11-09-a153tip. -->
+<!-- 9.11.2026: box a153 tip (odkaz na clanek Data z tachografu na klic / Data z tachografu na kluc) -->
+<!-- v2_32_0 (26.10.2026): RADA ODBORNIKA - fotka Ivana mela useknutou hlavu (portret 550x600 + object-fit:cover) -> object-position: 50% 0 -->
+<!-- v2_31_0 (25.10.2026): KW mapa - odkaz na sluzbu vyhodnocovani dat (tdt.cz/service/vyhodnocovani-dat-z-tachografu) v boxu "Co z toho v praxi vyplyva" (sekce Legislativa) -->
+<!-- v2_30_0 (23.10.2026): statni svatky v telefonnim widgetu (Velikonoce 2027 26.3.+29.3., SK konsolidace, +2028), stav "zitra"/"zajtra" -->
+<!-- v2.29.0 (19.8.2026): crew review (GPT+Gemini) - "sankce hrozi" misto "riziko sankce nastava", "kontrole v podniku" dle EU 2006/22, "vztahuje se na" ve FAQ; budouci cas -> pritomny (povinnost 2,5-3,5 t ucinna od 1.7.2026); opraveny 301 slugy p280923 + p212480; G2v2 -> G2V2 -->
+<!-- v2.27.0 (4.8.2026): pridán band #sada-tip (odkaz na kategorii sad c6490) za sekci "Zařízení a programy pro tachografy a karty řidičů" -->
+<!-- v2.26.0 (3.6.2026): status zavreno = jen akcni pokyn (Volejte [den] od 8:00); fallback "Volejte v pracovni dny od 8:00" -->
+<!-- v2.25.0 (3.6.2026): RADA sync z /kontakt/ rozsiren o telefon + foto + jmeno(alt/aria) per data-rada-key = single source of truth; hardcoded zustava jako fallback -->
+<!-- v2.24.0 (3.6.2026): + HowTo JSON-LD pro postup stazeni karty ridice (AEO/LLM citace; Google HowTo rich result deprecated 2023 -> hodnota = AI + Bing + semantika) -->
+<!-- v2.23.0 (2.6.2026): rozbalovací tlačítko sjednoceno na ZOBRAZIT/SKRÝT PODROBNOSTI (po konzultaci GPT+Gemini) -->
+<!-- v2.22.0 (2.6.2026): 3 info rámečky bez prokliku — navigaci řeší CTA pod nimi (a→span, bez šipek) -->
+<!-- ══════════════════════════════════════════════════════════════
+     TRUCKMALL.CZ – KATEGORIE c5711 "STAHOVÁNÍ DAT Z TACHOGRAFU" v2.21.0
+     27.5.2026
+     v2.21.0 KONFIGURÁTOR PŘESUNUT NA SAMOSTATNOU STRÁNKU + AUTO-ADD HOOK:
+        - Embedded konfigurátor (sekce + ~1500 řádků CSS/HTML/JS + print template)
+          ODSTRANĚN — žije nyní na samostatné stránce /tagra-konfigurator/.
+        - Tlačítko "Otevřít konfigurátor" změněno z <label for="..."> (rozbalovací)
+          na <a href="/tagra-konfigurator/"> (link na samostatnou stránku).
+        - bindConfiguratorJump() JS funkce + její volání odstraněny (už nepotřebné).
+        - PŘIDÁN AUTO-ADD HOOK: detekuje #auto-add=ID,IDxN v URL hash, sekvenčně
+          dispatchne native MouseEvent na .xta_addToCart_NNN BSSHOP tlačítka,
+          po dokončení redirect na /objednat-krok1/.
+        - Konfigurátor /tagra-konfigurator/ generuje URL ve tvaru
+          /stahovani-dat-z-tachografu-c5711/#auto-add=212499,280923x4,185402
+          a redirektuje sem (1x TAGRA + 4x DBR + cteckar -> kosik presne).
+        - KLICOVE: $.trigger('click') a .click() NEFUNGUJI na BSSHOP ATC linkach,
+          jen native MouseEvent dispatch ano (BSSHOP rozlisuje user gesto).
+          Pauza 600ms mezi kliky (BSSHOP AJAX cooldown).
+        - DBR ma auto-attach na konektor + odbornou instalaci (BSSHOP logika).
+     v2.20.64 FIX SUBKATEGORIE/PRODUKTY ZMIZELY POD HERO:
+        - Po v2.20.26 (zúžení CSS resetu jen na .UserContentView) BSSHOP defaultní
+          `overflow: hidden` na #content / .ProductsMasterView začalo ořezávat
+          subkategorie a produkty pod hero sekcí.
+        - PŘÍČINA: hero/band sekce přečnívají přes ::before s `transform:translateX(-50%); width:100vw`
+          (full-width efekt přes celou obrazovku) — pokud nadřazený kontejner
+          (#content) má overflow:hidden, ořízne všechno pod ním.
+        - FIX (GPT konsenzus): vrátit `overflow: visible !important` na nejvyšší
+          BSSHOP kontejnery (#content, .ProductsMasterView, #CategoryUserContent,
+          .UserContentView) — ale BEZ `clip-path: none` a BEZ `contain: none`,
+          které v2.20.25 rozbily produktový grid.
+     v2.20.26 FIX ROZBITÝCH PRODUKTOVÝCH DLAŽDIC: zúžen CSS reset jen na .UserContentView, #CategoryUserContent.
+     v2.20.25 KRITICKÝ ROOT-CAUSE FIX BSSHOP – type="text/javascript" povinný.
+     v2.20.24 HERO COPY + ORP + KONFIGURÁTOR BEZ JS FALLBACK.
+     v2.20.23 KRITICKÝ FIX – BSSHOP JS sanitizer (unicode escape v JS stringech).
+     v2.20.22 LEGISLATIVNÍ FIX – NV 589/2006 místo obecného zákoníku práce.
+     v2.20.21 SYMETRICKÝ CTA LAYOUT – jednoduché tlačítka s labely.
+     v2.20.13 NEJSTE SI JISTÍ – přidán Martin Vojta vedle Ivana Szabóa.
+     v2.18 STATUS TEXT v8.18 – jedna věta, bez dvojverší.
+     v2.17 STATUS BADGE SJEDNOCENÍ s a146 v8.17.
+     v2.16: KLIKATELNÉ PILLS – Řidiči/Autoškoly/OSVČ → konkrétní produkty.
+     v2.15: COLLAPSE SCROLL FIX.
+     v2.14: MOBILE FIX (hero-split 1100px, need-steps 900px, CTA full-width).
+     v2.13: CTA PLNÝ GRADIENT (obě tlačítka zelený gradient).
+     v2.11: COLOR PSYCHOLOGY (ZOBRAZIT RÁDCE = modrá).
+     v2.10: Pokuta 2 000 000 Kč + RADA ODBORNÍKA full-width pod hero-split.
+     v2.9: UX PROVZDUŠNĚNÍ HERO (lead 2 řádky + 3 steps + CTA hierarchy + compliance).
+     ZACHOVÁNO:
+     - JSON-LD: CollectionPage, BreadcrumbList, ItemList, FAQPage (19 Q), VideoObject
+     - Toggle, Video API, mobile shorts, klikatelné pills, email obfuskace
+══════════════════════════════════════════════════════════════ -->
+<style>
+/* Safe BSSHOP overflow reset:
+   - overflow:visible je nutný na #content/.ProductsMasterView aby se neoříznul
+     full-width hero/band (přečnívá kvůli ::before s translateX(-50%);width:100vw)
+   - NETARGETOVAT clip-path:none ani contain:none — rozbije BSSHOP responsive grid
+     produktových dlaždic (texty padají pod obrázky)
+   - Cíleno jen na nejvyšší kontejnery, ne na vnořený grid */
+#content,
+#CategoryUserContent,
+.ProductsMasterView,
+.UserContentView {
+    overflow: visible !important;
+}
+
+:root {
+    --tmx-green-logo: #6E9B12;
+    --tmx-green-cta: #5C820F;
+    --tmx-text: #1d1d1f;
+    --tmx-text2: #515154;
+    --tmx-strong: #0b0b0c;
+    --tmx-muted: #515154;
+    --tmx-line: rgba(0,0,0,.10);
+    --bg-band: #f5f5f7;
+    --bg-blueband: #eff6ff;
+    --bg-blue: #eaf3fc;
+    --bg-green-soft: #f0f6e4;
+    --tmx-blue-l: #0b2c4a;
+    --tmx-blue-m: #134a8e;
+    --tmx-blue-r: #1f5fa6;
+    --tmx-maxw: 1240px;
+    --tmx-video-radius: 20px;
+}
+
+#tmxRoot5711.tmx-cat-wrap {
+    position: relative !important;
+    width: 100% !important;
+    background: transparent;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 0;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    z-index: 1;
+}
+
+#tmxRoot5711 .tmx-cat {
+    width: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--tmx-text);
+    line-height: 1.47059;
+    padding: 0;
+    overflow: visible;
+    -webkit-font-smoothing: antialiased;
+}
+
+#tmxRoot5711 .tmx-cat *,
+#tmxRoot5711 .tmx-cat *::before,
+#tmxRoot5711 .tmx-cat *::after {
+    box-sizing: border-box;
+}
+
+#tmxRoot5711 .tmx-container {
+    width: 100% !important;
+    max-width: var(--tmx-maxw) !important;
+    margin: 0 auto !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    position: relative;
+    z-index: 2;
+}
+
+#tmxRoot5711 .tmx-band--hero > .tmx-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#tmxRoot5711 .tmx-band {
+    width: 100%;
+    padding: 40px 0;
+    position: relative;
+    display: block;
+    overflow: visible;
+    isolation: isolate;
+}
+
+#tmxRoot5711 .tmx-band::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--tmx-band-bg, transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#tmxRoot5711 .tmx-band > .tmx-container {
+    position: relative;
+    z-index: 1;
+}
+
+#tmxRoot5711 .tmx-band--hero {
+    --tmx-band-bg: linear-gradient(180deg, rgba(31,95,166,.12) 0%, rgba(31,95,166,0) 70%), #ffffff;
+    padding-top: 40px;
+    padding-bottom: 32px;
+}
+
+#tmxRoot5711 .tmx-band--soft { --tmx-band-bg: var(--bg-band); }
+#tmxRoot5711 .tmx-band--white { --tmx-band-bg: #ffffff; }
+#tmxRoot5711 .tmx-band--blue { --tmx-band-bg: var(--bg-blueband); }
+#tmxRoot5711 .tmx-band--green-soft { --tmx-band-bg: var(--bg-green-soft); }
+
+#tmxRoot5711 .tmx-cat h2 {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+    background: linear-gradient(90deg, var(--tmx-blue-l), var(--tmx-blue-m), var(--tmx-blue-r));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--tmx-blue-m);
+    display: inline-block;
+    padding: 0.1em 0;
+}
+
+#tmxRoot5711 .tmx-mini-header {
+    background: linear-gradient(90deg, var(--tmx-blue-l), var(--tmx-blue-m));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--tmx-blue-m);
+    display: inline-block;
+    font-weight: 800;
+}
+
+#tmxRoot5711 .tmx-lead {
+    font-size: 19px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+    color: var(--tmx-text);
+}
+
+#tmxRoot5711 .tmx-cat p,
+#tmxRoot5711 .tmx-cat li {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+#tmxRoot5711 .tmx-cat ul,
+#tmxRoot5711 .tmx-cat ol {
+    padding-left: 22px;
+    margin: 0 0 16px;
+}
+
+#tmxRoot5711 .tmx-cat ul li::marker,
+#tmxRoot5711 .tmx-cat ol li::marker {
+    color: var(--tmx-blue-m);
+    font-weight: 700;
+}
+
+#tmxRoot5711 .tmx-note {
+    color: var(--tmx-muted);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ─── 3 KROKY: co potřebujete (Clarity insight - lidé kupují TAGRA bez HW) ─── */
+#tmxRoot5711 .tmx-need-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    margin-bottom: 4px;
+}
+#tmxRoot5711 .tmx-need-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 14px;
+    background: linear-gradient(135deg, rgba(110,155,18,.05) 0%, rgba(19,74,142,.04) 100%);
+    border: 1px solid rgba(110,155,18,.20);
+    border-radius: 12px;
+    text-decoration: none !important;
+    color: var(--tmx-text) !important;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#tmxRoot5711 a.tmx-need-step:hover,
+#tmxRoot5711 a.tmx-need-step:focus-visible {
+    border-color: var(--tmx-green-cta);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(110,155,18,.18);
+    text-decoration: none !important;
+    outline: none;
+}
+#tmxRoot5711 .tmx-need-step--info {
+    cursor: default;
+}
+#tmxRoot5711 .tmx-need-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--tmx-green-cta);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+#tmxRoot5711 .tmx-need-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+#tmxRoot5711 .tmx-need-body strong,
+#tmxRoot5711 a.tmx-need-step .tmx-need-body strong,
+#tmxRoot5711 .tmx-cat a.tmx-need-step .tmx-need-body strong {
+    font-size: 15px;
+    font-weight: 700 !important;
+    color: var(--tmx-blue-l);
+    line-height: 1.25;
+}
+#tmxRoot5711 .tmx-need-sub {
+    font-size: 13px;
+    color: var(--tmx-muted);
+    line-height: 1.35;
+}
+
+/* ─── CTA HIERARCHY: primary HW + secondary TAGRA s notou ─── */
+#tmxRoot5711 .cta--hierarchy {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+#tmxRoot5711 .cta--hierarchy a.cta-primary,
+#tmxRoot5711 .cta--hierarchy a.cta-secondary,
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform .22s cubic-bezier(.4,0,.2,1), box-shadow .25s ease, background .25s ease;
+    line-height: 1.25;
+    flex: 1 1 240px !important;
+    max-width: 360px !important;
+    min-width: 0;
+    min-height: 48px !important;
+    padding: 14px 26px !important;
+    background: linear-gradient(135deg, var(--tmx-green-logo) 0%, var(--tmx-green-cta) 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    border-radius: 9999px !important;
+    font-weight: 800 !important;
+    font-size: 14px !important;
+    text-align: center;
+    flex-wrap: nowrap;
+    gap: 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 18px rgba(110,155,18,0.30), 0 1px 0 rgba(255,255,255,0.25) inset;
+    position: relative;
+    overflow: hidden;
+}
+#tmxRoot5711 .cta--hierarchy a.cta-primary::before,
+#tmxRoot5711 .cta--hierarchy a.cta-secondary::before,
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.20), transparent 60%);
+    pointer-events: none;
+}
+#tmxRoot5711 .cta--hierarchy a.cta-primary:hover,
+#tmxRoot5711 .cta--hierarchy a.cta-primary:focus-visible,
+#tmxRoot5711 .cta--hierarchy a.cta-secondary:hover,
+#tmxRoot5711 .cta--hierarchy a.cta-secondary:focus-visible {
+    background: linear-gradient(140deg, #79a517 0%, #527311 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(110,155,18,0.45), 0 0 0 4px rgba(110,155,18,0.12), 0 1px 0 rgba(255,255,255,0.3) inset;
+    outline: none;
+}
+
+/* CTA tertiary — modrá varianta pro konfigurátor (odlišení od přímých nákupních cest 1+2) */
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary {
+    background: linear-gradient(135deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 100%) !important;
+    box-shadow: 0 6px 18px rgba(19,74,142,0.28), 0 1px 0 rgba(255,255,255,0.25) inset;
+}
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary:hover,
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary:focus-visible {
+    background: linear-gradient(140deg, #2a6dc4 0%, #134a8e 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(19,74,142,0.42), 0 0 0 4px rgba(19,74,142,0.12), 0 1px 0 rgba(255,255,255,0.3) inset;
+    outline: none;
+}
+
+/* ─── HERO CTA RESTRUCTURED — symetrická struktura ─── */
+#tmxRoot5711 .cta--hero-restructured {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+/* Společný row container pro obě sekce (konfigurátor / přímá cesta) */
+#tmxRoot5711 .cta-direct-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+#tmxRoot5711 .cta-direct-label {
+    font-size: 13px;
+    color: var(--tmx-text-soft);
+    font-weight: 500;
+    letter-spacing: 0.1px;
+}
+#tmxRoot5711 .cta-direct-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Kompaktní tlačítka (1+2 i konfigurátor) — stejná velikost */
+#tmxRoot5711 .cta--hierarchy a.cta-primary--compact,
+#tmxRoot5711 .cta--hierarchy a.cta-secondary--compact,
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary--with-badge {
+    flex: 0 1 auto !important;
+    max-width: none !important;
+    min-height: 42px !important;
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 12px rgba(110,155,18,0.22), 0 1px 0 rgba(255,255,255,0.22) inset;
+}
+#tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary--with-badge {
+    box-shadow: 0 4px 12px rgba(19,74,142,0.22), 0 1px 0 rgba(255,255,255,0.22) inset;
+    padding-right: 26px !important;
+}
+
+/* NOVÉ badge — drobný akcent na modrém tlačítku */
+#tmxRoot5711 .cta-badge-new {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    color: var(--tmx-blue-m);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    margin-left: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 1;
+    line-height: 1.4;
+}
+#tmxRoot5711 .cta-num {
+    font-weight: 800;
+    display: inline;
+    position: relative;
+    z-index: 1;
+}
+#tmxRoot5711 .cta-arrow {
+    font-size: 17px;
+    display: inline;
+    margin-left: 2px;
+    transition: transform .2s ease;
+    position: relative;
+    z-index: 1;
+}
+#tmxRoot5711 .cta--hierarchy a:hover .cta-arrow {
+    transform: translateX(3px);
+}
+
+/* ─── COMPLIANCE PROUŽEK (collapsed sankce + 28/90 + 2026) ─── */
+#tmxRoot5711 .tmx-compliance {
+    margin-top: 18px;
+    padding: 0;
+    background: rgba(19,74,142,.04);
+    border: 1px solid rgba(19,74,142,.14);
+    border-radius: 10px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(19,74,142,.14);
+}
+#tmxRoot5711 .tmx-compliance > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 40px 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--tmx-text);
+    user-select: none;
+}
+#tmxRoot5711 .tmx-compliance > summary::-webkit-details-marker { display: none; }
+#tmxRoot5711 .tmx-compliance > summary::marker { content: ""; display: none; }
+#tmxRoot5711 .tmx-compliance > summary::after {
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+}
+#tmxRoot5711 .tmx-compliance-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+}
+#tmxRoot5711 .tmx-compliance-summary {
+    flex: 1;
+    min-width: 0;
+}
+#tmxRoot5711 .tmx-compliance-detail {
+    padding: 0 16px 14px;
+    border-top: 1px solid rgba(19,74,142,.10);
+    margin-top: 0;
+}
+#tmxRoot5711 .tmx-compliance-detail p {
+    margin: 12px 0 0 !important;
+    font-size: 14.5px !important;
+    line-height: 1.5;
+    color: var(--tmx-text);
+}
+
+/* Mobile - 3 kroky pod sebou + CTA full-width (no overflow) */
+@media (max-width: 900px) {
+    #tmxRoot5711 .tmx-need-steps { grid-template-columns: 1fr !important; gap: 8px !important; }
+    #tmxRoot5711 .tmx-need-step { padding: 12px 14px !important; }
+    #tmxRoot5711 .cta--hierarchy {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    #tmxRoot5711 .cta--hierarchy a.cta-primary,
+    #tmxRoot5711 .cta--hierarchy a.cta-secondary,
+    #tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px 18px !important;
+        font-size: 13px !important;
+    }
+
+    /* Restructured layout — mobile */
+    #tmxRoot5711 .cta-direct-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    #tmxRoot5711 .cta--hierarchy a.cta-primary--compact,
+    #tmxRoot5711 .cta--hierarchy a.cta-secondary--compact,
+    #tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary--with-badge {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+        padding: 12px 16px !important;
+    }
+    #tmxRoot5711 .cta--hierarchy :is(a, label).cta-tertiary--with-badge {
+        padding-right: 16px !important;
+        justify-content: center !important;
+    }
+}
+
+#tmxRoot5711 .tmx-answer-box {
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid rgba(19,74,142,.14);
+    box-shadow: 0 12px 30px rgba(19,74,142,.07);
+}
+
+#tmxRoot5711 .tmx-answer-box p:last-child { margin-bottom: 0; }
+
+#tmxRoot5711 .tmx-cat a,
+#tmxRoot5711 .tmx-cat a strong,
+#tmxRoot5711 .tmx-cat a b {
+    color: var(--tmx-green-cta);
+    text-decoration: none;
+    font-weight: 400 !important;
+    transition: color 0.2s ease;
+    border-bottom: none !important;
+}
+
+#tmxRoot5711 .tmx-cat a:hover,
+#tmxRoot5711 .tmx-cat a:focus {
+    text-decoration: underline;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 2px;
+    color: #4A6B0A;
+}
+
+/* Pills — audience selector */
+#tmxRoot5711 .tmx-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 4px;
+}
+
+#tmxRoot5711 .tmx-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid rgba(19,74,142,.18);
+    color: var(--tmx-blue-l);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+#tmxRoot5711 .tmx-pill::before {
+    content: "✓";
+    color: var(--tmx-green-logo);
+    margin-right: 6px;
+    font-weight: 800;
+}
+
+/* Klikatelné pills (řidiči, autoškoly, OSVČ → konkrétní produkt) */
+#tmxRoot5711 a.tmx-pill--link {
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#tmxRoot5711 a.tmx-pill--link::after {
+    content: "→";
+    margin-left: 6px;
+    font-weight: 800;
+    color: var(--tmx-green-cta);
+    transition: transform .2s ease;
+    display: inline-block;
+}
+#tmxRoot5711 a.tmx-pill--link:hover,
+#tmxRoot5711 a.tmx-pill--link:focus-visible {
+    border-color: var(--tmx-green-cta) !important;
+    color: var(--tmx-green-cta) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(110,155,18,.18);
+    text-decoration: none !important;
+    outline: none;
+}
+#tmxRoot5711 a.tmx-pill--link:hover::after {
+    transform: translateX(3px);
+}
+
+/* Hero layout */
+#tmxRoot5711 .hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+    gap: 36px;
+    align-items: start;
+}
+
+/* MOBILE: hero-split jako 1 sloupec, video se přizpůsobí */
+@media (max-width: 1100px) {
+    #tmxRoot5711 .hero-split {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    #tmxRoot5711 .hero-video {
+        justify-content: center !important;
+    }
+    #tmxRoot5711 .video-landscape {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 100% !important;
+    }
+}
+
+#tmxRoot5711 .hero-text,
+#tmxRoot5711 .hero-video { min-width: 0; }
+
+#tmxRoot5711 .hero-video {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+#tmxRoot5711 .video-shorts {
+    display: block !important;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+#tmxRoot5711 .video-landscape { display: none !important; }
+
+@media (min-width: 600px) {
+    #tmxRoot5711 .video-shorts { display: none !important; }
+    #tmxRoot5711 .video-landscape {
+        display: block !important;
+        width: 100%;
+        max-width: 440px;
+        margin-left: auto;
+    }
+}
+
+/* Video frames */
+#tmxRoot5711 .tmx-video-frame {
+    position: relative;
+    width: 100%;
+    border-radius: var(--tmx-video-radius);
+    overflow: hidden;
+    border: 0 !important;
+    box-shadow: 0 18px 46px rgba(0,0,0,.10);
+    background: #000 !important;
+    line-height: 0;
+    font-size: 0;
+    cursor: pointer;
+}
+
+#tmxRoot5711 .tmx-video-frame--shorts {
+    aspect-ratio: 9 / 16;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+#tmxRoot5711 .tmx-video-frame--landscape {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+}
+
+#tmxRoot5711 .tmx-video-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.92;
+    transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+#tmxRoot5711 .tmx-video-frame--landscape .tmx-video-cover {
+    object-position: 50% 32%;
+    transform: scale(1.08);
+}
+
+#tmxRoot5711 .tmx-video-frame--landscape:hover .tmx-video-cover {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+#tmxRoot5711 .tmx-video-frame--shorts .tmx-video-cover {
+    object-position: center center;
+}
+
+#tmxRoot5711 .tmx-video-frame--shorts:hover .tmx-video-cover {
+    opacity: 1;
+    transform: scale(1.03);
+}
+
+#tmxRoot5711 .tmx-playbtn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 40px;
+    border-radius: 12px;
+    background: #ff0000;
+    box-shadow: 0 8px 28px rgba(0,0,0,.26);
+    pointer-events: none;
+    z-index: 3;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#tmxRoot5711 .tmx-video-frame:hover .tmx-playbtn {
+    background: #cc0000;
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+#tmxRoot5711 .tmx-playbtn::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-35%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid #ffffff;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+}
+
+#tmxRoot5711 .tmx-video-frame .tmx-yt-holder,
+#tmxRoot5711 .tmx-video-frame .tmx-yt-holder > div,
+#tmxRoot5711 .tmx-video-frame .tmx-yt-holder iframe,
+#tmxRoot5711 .tmx-video-frame .tmx-iframe-direct,
+#tmxRoot5711 .tmx-video-frame .tmx-iframe-direct iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #000 !important;
+}
+
+/* Mobile video shell */
+#tmxRoot5711 .tmx-mobile-video-shell {
+    display: grid;
+    grid-template-columns: minmax(150px, 50%) minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    transition: all .35s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell .tmx-video-frame--shorts {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+    transition: all .35s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell .tmx-playbtn {
+    width: 46px;
+    height: 32px;
+    border-radius: 10px;
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell .tmx-playbtn::before {
+    border-left-width: 12px;
+    border-top-width: 7px;
+    border-bottom-width: 7px;
+}
+
+#tmxRoot5711 .tmx-mobile-video-copy { min-width: 0; }
+#tmxRoot5711 .tmx-mobile-video-copy .tmx-mini-header { margin-bottom: 6px; }
+
+#tmxRoot5711 .tmx-mobile-video-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--tmx-muted);
+}
+
+#tmxRoot5711 .tmx-mobile-video-close {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 9999px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 8px 18px rgba(0,0,0,.14);
+    color: #0b0b0c;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 6;
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell.is-expanded {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell.is-expanded .tmx-mobile-video-copy { display: none; }
+
+#tmxRoot5711 .tmx-mobile-video-shell.is-expanded .tmx-video-frame--shorts {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 18px 46px rgba(0,0,0,.10);
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell.is-expanded .tmx-mobile-video-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#tmxRoot5711 .tmx-mobile-video-shell.is-expanded .tmx-playbtn { display: none; }
+
+/* CTA buttons */
+#tmxRoot5711 .cta {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 18px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+#tmxRoot5711 .cta a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 190px;
+    max-width: 280px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 18px;
+    border-radius: 9999px;
+    background: #ffffff !important;
+    color: var(--tmx-green-cta) !important;
+    border: 2px solid var(--tmx-green-cta) !important;
+    font-size: 14px;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    text-align: center;
+    white-space: normal;
+    transform: none !important;
+}
+
+#tmxRoot5711 .cta a:hover,
+#tmxRoot5711 .cta a:focus {
+    background: var(--tmx-green-cta) !important;
+    color: #ffffff !important;
+    border-color: var(--tmx-green-cta) !important;
+    transform: none !important;
+    text-decoration: none !important;
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RADA ODBORNÍKA BLOK – full-width pod hero-split (horizontální layout)
+   ───────────────────────────────────────────────────────────────── */
+#tmxRoot5711 .hero-tel-wrap {
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, rgba(19,74,142,.05) 0%, rgba(31,95,166,.03) 100%);
+    border: 1px solid rgba(19,74,142,.12);
+    border-radius: 14px;
+}
+#tmxRoot5711 .hero-tel-wrap--horizontal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 36px;
+    align-items: center;
+}
+#tmxRoot5711 .hero-tel-header {
+    grid-column: 1;
+    min-width: 0;
+}
+#tmxRoot5711 .hero-tel-headline {
+    font-size: 26px !important;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0 0 8px !important;
+    padding: 0.1em 0;
+    background-image: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 50%, var(--tmx-blue-r) 100%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--tmx-blue-m);
+    display: inline-block;
+    width: auto;
+}
+#tmxRoot5711 .hero-tel-prompt {
+    font-size: 15px !important;
+    font-weight: 500;
+    color: var(--tmx-text);
+    margin: 0 !important;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+    max-width: 480px;
+}
+
+/* Mobile - RADA stacked */
+@media (max-width: 900px) {
+    #tmxRoot5711 .hero-tel-wrap--horizontal {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    #tmxRoot5711 .hero-tel-wrap--horizontal .hero-tel-row {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+#tmxRoot5711 .hero-tel-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    grid-column: 2;
+    grid-row: 1;
+}
+#tmxRoot5711 .hero-tel-wrap--horizontal .hero-tel-email {
+    grid-column: 1 / -1;
+    margin-top: 4px !important;
+    padding-top: 14px;
+    border-top: 1px solid rgba(19,74,142,.10);
+}
+#tmxRoot5711 .hero-tel-block {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+#tmxRoot5711 .hero-tel-photo {
+    display: block;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-blue);
+    transition: transform .2s ease, box-shadow .2s ease;
+    line-height: 0;
+    box-shadow: 0 2px 8px rgba(19,74,142,.08);
+}
+#tmxRoot5711 .hero-tel-photo:hover,
+#tmxRoot5711 .hero-tel-photo:focus-visible {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(19,74,142,.22);
+    outline: none;
+}
+#tmxRoot5711 .hero-tel-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0; /* portrétní fotky (Ivan 550×600): hlava nahoře se neořízne */
+}
+#tmxRoot5711 .hero-tel-info {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+#tmxRoot5711 .hero-tel-link,
+#tmxRoot5711 .tmx-cat a.hero-tel-link,
+#tmxRoot5711 .hero-tel-wrap a.hero-tel-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    font-family: "PT Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--tmx-blue-m) !important;
+    line-height: 1.3 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    transition: color 0.2s ease;
+}
+#tmxRoot5711 .hero-tel-link:hover,
+#tmxRoot5711 .hero-tel-link:focus-visible {
+    color: var(--tmx-blue-r) !important;
+    text-decoration: underline !important;
+}
+#tmxRoot5711 .hero-tel-link::before {
+    content: "📞";
+    font-size: 19px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO TEL STATUS – SJEDNOCENO S a146 v8.17 (v2.17)
+   4 stavy: open / closing / break / closed
+   Barvy: zelená / oranžová / oranžová / červená
+   Pulse přes box-shadow (NIKOLIV transform scale)
+   Closed pulse 2.5s pomalý, ostatní 2s
+═══════════════════════════════════════════════════════════════ */
+#tmxRoot5711 .hero-tel-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--tmx-text2); /* fallback */
+    padding-left: 28px;
+    transition: opacity .3s ease;
+    margin-top: 2px;
+    position: relative;
+}
+#tmxRoot5711 .hero-tel-status::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+/* OPEN – zelená pulzující */
+#tmxRoot5711 .hero-tel-status[data-state="open"] {
+    color: #4a6b08;
+}
+#tmxRoot5711 .hero-tel-status[data-state="open"]::before {
+    background: var(--tmx-green-logo);
+    box-shadow: 0 0 0 3px rgba(110,155,18,0.18);
+    animation: tmx-pulse-status-green 2s ease-in-out infinite;
+}
+
+/* CLOSING – oranžová pulzující */
+#tmxRoot5711 .hero-tel-status[data-state="closing"] {
+    color: #9a5b08;
+}
+#tmxRoot5711 .hero-tel-status[data-state="closing"]::before {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.18);
+    animation: tmx-pulse-status-orange 2s ease-in-out infinite;
+}
+
+/* BREAK – oranžová pulzující (stejné jako closing) */
+#tmxRoot5711 .hero-tel-status[data-state="break"] {
+    color: #9a5b08;
+}
+#tmxRoot5711 .hero-tel-status[data-state="break"]::before {
+    background: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.18);
+    animation: tmx-pulse-status-orange 2s ease-in-out infinite;
+}
+
+/* CLOSED – červená pomalu pulzující (2.5s) */
+#tmxRoot5711 .hero-tel-status[data-state="closed"] {
+    color: #8a2a2a;
+}
+#tmxRoot5711 .hero-tel-status[data-state="closed"]::before {
+    background: #c83838;
+    box-shadow: 0 0 0 3px rgba(200,56,56,0.18);
+    animation: tmx-pulse-status-red 2.5s ease-in-out infinite;
+}
+
+@keyframes tmx-pulse-status-green {
+    0%,100% { box-shadow:0 0 0 3px rgba(110,155,18,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(110,155,18,0.0); }
+}
+@keyframes tmx-pulse-status-orange {
+    0%,100% { box-shadow:0 0 0 3px rgba(217,119,6,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(217,119,6,0.0); }
+}
+@keyframes tmx-pulse-status-red {
+    0%,100% { box-shadow:0 0 0 3px rgba(200,56,56,0.18); }
+    50%     { box-shadow:0 0 0 7px rgba(200,56,56,0.0); }
+}
+
+#tmxRoot5711 .hero-tel-email {
+    margin: 14px 0 0 !important;
+    font-size: 14px !important;
+    color: var(--tmx-text2);
+    line-height: 1.4;
+}
+#tmxRoot5711 .hero-tel-email a,
+#tmxRoot5711 a.tmx-eml-tdt {
+    color: var(--tmx-blue-m) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: color .2s ease;
+}
+#tmxRoot5711 .hero-tel-email a:hover,
+#tmxRoot5711 .hero-tel-email a:focus-visible,
+#tmxRoot5711 a.tmx-eml-tdt:hover,
+#tmxRoot5711 a.tmx-eml-tdt:focus-visible {
+    color: var(--tmx-blue-r) !important;
+    text-decoration: underline !important;
+}
+
+/* Footer varianta — stejná velikost jako hero (max 120px) */
+#tmxRoot5711 .hero-tel-wrap--footer {
+    margin-top: 32px;
+    padding-top: 22px;
+}
+#tmxRoot5711 .hero-tel-wrap--footer .hero-tel-photo {
+    width: 120px;
+    height: 120px;
+}
+/* Mezery mezi text (headline + prompt) a row s fotkami */
+#tmxRoot5711 .hero-tel-wrap--footer .hero-tel-headline {
+    margin-bottom: 10px;
+}
+#tmxRoot5711 .hero-tel-wrap--footer .hero-tel-prompt {
+    margin-bottom: 22px;
+}
+#tmxRoot5711 .hero-tel-wrap--footer .hero-tel-row {
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    #tmxRoot5711 .hero-tel-headline { font-size: 22px !important; }
+    #tmxRoot5711 .hero-tel-prompt { font-size: 15px !important; }
+    #tmxRoot5711 .hero-tel-photo { width: 72px; height: 72px; }
+    #tmxRoot5711 .hero-tel-block { gap: 14px; }
+    #tmxRoot5711 .hero-tel-row { gap: 16px 32px; }
+    #tmxRoot5711 .hero-tel-link { font-size: 17px !important; }
+    #tmxRoot5711 .hero-tel-link::before { font-size: 17px; }
+    #tmxRoot5711 .hero-tel-status { font-size: 13px !important; padding-left: 26px; }
+    #tmxRoot5711 .hero-tel-status::before { left: 7px; }
+    #tmxRoot5711 .hero-tel-wrap--footer .hero-tel-photo { width: 80px; height: 80px; }
+}
+@media (max-width: 480px) {
+    #tmxRoot5711 .hero-tel-headline { font-size: 19px !important; }
+    #tmxRoot5711 .hero-tel-photo { width: 60px; height: 60px; }
+    #tmxRoot5711 .hero-tel-block { gap: 12px; }
+    #tmxRoot5711 .hero-tel-link { font-size: 16px !important; }
+    #tmxRoot5711 .hero-tel-status { font-size: 12px !important; padding-left: 24px; }
+    #tmxRoot5711 .hero-tel-status::before { left: 6px; }
+    #tmxRoot5711 .hero-tel-email { font-size: 13px !important; }
+    #tmxRoot5711 .hero-tel-wrap--footer .hero-tel-photo { width: 64px; height: 64px; }
+}
+
+/* DEFAULT OPEN — invertovaný checkbox state */
+/* ─── APPLE-STYLE TOGGLE (eye-catching, sjednoceno c5711+c5719) ─── */
+#tmx-toggle-checkbox-5711 {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+#tmxRoot5711 .more-btn-wrap {
+    text-align: center;
+    margin-top: 18px;
+}
+
+#tmxRoot5711 label.more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 9999px;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 6px 18px rgba(19,74,142,0.28), 0 1px 0 rgba(255,255,255,0.25) inset;
+    transition: transform .22s cubic-bezier(.4,0,.2,1), box-shadow .25s ease, background .25s ease;
+    position: relative;
+    overflow: hidden;
+    animation: tmx-breathe 4.6s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#tmxRoot5711 label.more-btn::before,
+#tmxRoot5711 a.more-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.20), transparent 60%);
+    pointer-events: none;
+}
+
+#tmxRoot5711 label.more-btn:hover,
+#tmxRoot5711 a.more-btn:hover {
+    background: linear-gradient(140deg, #2a6dc4 0%, #134a8e 100%);
+    box-shadow: 0 10px 26px rgba(19,74,142,0.42), 0 0 0 4px rgba(19,74,142,0.12), 0 1px 0 rgba(255,255,255,0.3) inset;
+    transform: translateY(-1px);
+    animation: none;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+#tmxRoot5711 label.more-btn:active,
+#tmxRoot5711 a.more-btn:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow: 0 4px 12px rgba(110,155,18,0.30), 0 1px 0 rgba(255,255,255,0.25) inset;
+}
+
+#tmxRoot5711 label.more-btn:focus-visible,
+#tmxRoot5711 a.more-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 6px 18px rgba(110,155,18,0.30), 0 0 0 4px rgba(19,74,142,0.30), 0 1px 0 rgba(255,255,255,0.25) inset;
+}
+
+#tmxRoot5711 a.more-btn:visited {
+    color: #ffffff;
+}
+
+/* Arrow chevron (NAJÍT ŘEŠENÍ) — slide right on hover, no rotate */
+#tmxRoot5711 .more-btn-chevron--arrow {
+    transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
+}
+#tmxRoot5711 a.more-btn:hover .more-btn-chevron--arrow {
+    transform: translateX(4px);
+}
+
+#tmxRoot5711 .more-btn-chevron {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
+    color: #ffffff;
+}
+
+body:has(#tmx-toggle-checkbox-5711:checked) #tmxRoot5711 label.more-btn[for="tmx-toggle-checkbox-5711"]:not(.more-btn--collapse-only) .more-btn-chevron,
+body:has(#tmx-toggle-checkbox-5711:checked) #tmx-expandable-5711 label.more-btn--collapse-only .more-btn-chevron {
+    transform: rotate(180deg);
+}
+
+#tmxRoot5711 .more-btn-text-expand,
+#tmxRoot5711 .more-btn-text-collapse {
+    display: inline-block;
+    transition: opacity .2s ease;
+}
+#tmxRoot5711 .more-btn-text-collapse {
+    display: none;
+}
+body:has(#tmx-toggle-checkbox-5711:checked) #tmxRoot5711 .more-btn-text-expand {
+    display: none;
+}
+body:has(#tmx-toggle-checkbox-5711:checked) #tmxRoot5711 .more-btn-text-collapse {
+    display: inline-block;
+}
+
+body:has(#tmx-toggle-checkbox-5711:checked) #tmxRoot5711 label.more-btn[for="tmx-toggle-checkbox-5711"]:not(.more-btn--collapse-only) {
+    background: var(--tmx-muted);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: none;
+}
+body:has(#tmx-toggle-checkbox-5711:checked) #tmxRoot5711 label.more-btn[for="tmx-toggle-checkbox-5711"]:not(.more-btn--collapse-only):hover {
+    background: #6a6a6e;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.20);
+}
+
+#tmxRoot5711 label.more-btn--collapse-only {
+    background: linear-gradient(135deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 100%);
+    box-shadow: 0 6px 18px rgba(19,74,142,0.28), 0 1px 0 rgba(255,255,255,0.25) inset;
+    animation: none;
+    padding: 12px 28px;
+    font-size: 14px;
+}
+#tmxRoot5711 label.more-btn--collapse-only::before {
+    background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.20), transparent 60%);
+}
+#tmxRoot5711 label.more-btn--collapse-only:hover {
+    background: linear-gradient(140deg, #2A6DC4 0%, #134A8E 100%);
+    box-shadow: 0 10px 26px rgba(19,74,142,0.42), 0 0 0 4px rgba(19,74,142,0.12), 0 1px 0 rgba(255,255,255,0.30) inset;
+}
+
+@keyframes tmx-breathe {
+    0%, 100% {
+        box-shadow: 0 6px 18px rgba(19,74,142,0.28), 0 1px 0 rgba(255,255,255,0.25) inset;
+        filter: brightness(1);
+    }
+    50% {
+        box-shadow: 0 8px 24px rgba(19,74,142,0.42), 0 0 0 6px rgba(19,74,142,0.08), 0 1px 0 rgba(255,255,255,0.30) inset;
+        filter: brightness(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tmxRoot5711 label.more-btn { animation: none; }
+    #tmxRoot5711 .more-btn-chevron { transition: none; }
+    #tmxRoot5711 .hero-tel-status::before { animation: none !important; }
+}
+
+/* CSS-only collapse area */
+#tmxRoot5711 .tmx-hidden-content-area {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+#tmx-toggle-checkbox-5711:checked + #tmx-expandable-5711 {
+    max-height: 16000px;
+    opacity: 1;
+    overflow: visible;
+}
+
+html { overflow-anchor: auto; }
+#tmxRoot5711 { overflow-anchor: auto; }
+
+/* === FAQ STYLING (sjednoceno s c5719) === */
+#tmxRoot5711 .tmx-faq {
+    max-width: 900px;
+    margin: 0;
+}
+
+#tmxRoot5711 details {
+    border-bottom: 1px solid var(--tmx-line, rgba(0,0,0,.10));
+    padding: 18px 0;
+}
+
+#tmxRoot5711 summary {
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 30px;
+    font-size: 18px;
+    color: var(--tmx-blue-l, #0b2c4a);
+}
+
+#tmxRoot5711 summary::-webkit-details-marker {
+    display: none;
+}
+
+#tmxRoot5711 summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 26px;
+    color: var(--tmx-green-cta, #5C820F);
+    font-weight: 400;
+}
+
+#tmxRoot5711 details[open] summary::after {
+    content: "-";
+}
+
+#tmxRoot5711 details p {
+    font-size: 18px;
+    padding-top: 12px;
+    margin-bottom: 0;
+    color: var(--tmx-muted, #515154);
+}
+
+
+/* === KARTY 2-COL === */
+#tmxRoot5711 .tmx-cards-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+#tmxRoot5711 .tmx-card-info {
+    background: #fff;
+    border: 1px solid var(--tmx-line, rgba(0,0,0,.10));
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.04);
+}
+
+#tmxRoot5711 .tmx-card-info h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--tmx-blue-l, #0b2c4a);
+}
+
+#tmxRoot5711 .tmx-card-info p {
+    color: var(--tmx-muted, #515154);
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+#tmxRoot5711 .tmx-card-info ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+#tmxRoot5711 .tmx-card-info ul li {
+    font-size: 16px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+#tmxRoot5711 .tmx-callout-blue {
+    background: var(--bg-blueband, #eff6ff);
+    border-left: 4px solid var(--tmx-blue-m, #134a8e);
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+
+#tmxRoot5711 .tmx-callout-blue p {
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    #tmxRoot5711 .tmx-cards-2col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    #tmxRoot5711 .tmx-card-info {
+        padding: 20px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v2.19 — DESIGN SYSTEM FIX (Apple-style)
+   Doplnění chybějícího CSS pro: tmx-grid, tmx-card variants,
+   tmx-choice-list, expert-layout, expert-bottom-grid.
+   Princip: bílé karty s barevnou levou lištou (modrá/zelená),
+   hover lift, gradient titulky, žádné AI-feel generic look.
+═══════════════════════════════════════════════════════════════ */
+
+/* --- Expert layout wrapper (full-width) --- */
+#tmxRoot5711 .expert-layout {
+    width: 100%;
+    display: block;
+}
+#tmxRoot5711 .expert-text {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* --- Responsive grid (1→2→3 col) --- */
+#tmxRoot5711 .tmx-grid {
+    display: grid;
+    gap: 20px;
+    margin: 16px 0;
+    align-items: stretch;
+}
+#tmxRoot5711 .tmx-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#tmxRoot5711 .tmx-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* --- Card base (Apple-style) --- */
+#tmxRoot5711 .tmx-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--tmx-line);
+    border-radius: 18px;
+    padding: 24px 24px 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.03);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#tmxRoot5711 .tmx-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.07), 0 2px 6px rgba(0,0,0,.04);
+}
+#tmxRoot5711 .tmx-card > *:first-child { margin-top: 0; }
+#tmxRoot5711 .tmx-card > *:last-child { margin-bottom: 0; }
+
+/* Card variant: blue (pozadí + levá lišta) */
+#tmxRoot5711 .tmx-card--blue {
+    background: var(--bg-blueband);
+    border-color: rgba(19,74,142,.12);
+    padding-left: 32px;
+}
+#tmxRoot5711 .tmx-card--blue::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, var(--tmx-blue-l), var(--tmx-blue-m), var(--tmx-blue-r));
+    border-radius: 18px 0 0 18px;
+}
+
+/* Card variant: green (pozadí + levá lišta) */
+#tmxRoot5711 .tmx-card--green {
+    background: var(--bg-green-soft);
+    border-color: rgba(110,155,18,.18);
+    padding-left: 32px;
+}
+#tmxRoot5711 .tmx-card--green::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, var(--tmx-green-logo), var(--tmx-green-cta));
+    border-radius: 18px 0 0 18px;
+}
+
+/* Card title: bold gradient (modrý) */
+#tmxRoot5711 .tmx-card-title {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    background: linear-gradient(90deg, var(--tmx-blue-l), var(--tmx-blue-m), var(--tmx-blue-r));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--tmx-blue-m);
+    letter-spacing: 0.01em;
+}
+
+/* Lists inside cards: zarovnání + barva markeru */
+#tmxRoot5711 .tmx-card ul,
+#tmxRoot5711 .tmx-card ol {
+    padding-left: 22px;
+    margin: 0 0 8px;
+}
+#tmxRoot5711 .tmx-card ul li::marker,
+#tmxRoot5711 .tmx-card ol li::marker {
+    color: var(--tmx-blue-m);
+    font-weight: 700;
+}
+#tmxRoot5711 .tmx-card p:last-child,
+#tmxRoot5711 .tmx-card ul:last-child {
+    margin-bottom: 0;
+}
+
+/* ─── SEXY UPGRADE: tmx-choice-list ─── */
+/* Místo plochého ul s bullety: karty s zelenou levou lištou, hover lift, → on link hover */
+#tmxRoot5711 ul.tmx-choice-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 20px 0 24px !important;
+    display: grid;
+    gap: 14px;
+}
+#tmxRoot5711 ul.tmx-choice-list li {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--tmx-line);
+    border-radius: 14px;
+    padding: 18px 22px 18px 32px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--tmx-text);
+    box-shadow: 0 3px 10px rgba(0,0,0,.03);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+    margin-bottom: 0;
+}
+#tmxRoot5711 ul.tmx-choice-list li::marker {
+    content: "";
+    display: none;
+}
+#tmxRoot5711 ul.tmx-choice-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, var(--tmx-green-logo) 0%, var(--tmx-green-cta) 100%);
+    border-radius: 14px 0 0 14px;
+    transition: width .22s ease;
+}
+#tmxRoot5711 ul.tmx-choice-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(110,155,18,.10), 0 2px 6px rgba(0,0,0,.04);
+    border-color: rgba(110,155,18,.30);
+    background: linear-gradient(135deg, rgba(110,155,18,.025) 0%, rgba(19,74,142,.015) 100%);
+}
+#tmxRoot5711 ul.tmx-choice-list li:hover::before {
+    width: 7px;
+}
+#tmxRoot5711 ul.tmx-choice-list li strong {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--tmx-blue-l);
+    margin-bottom: 4px;
+    letter-spacing: 0.005em;
+}
+#tmxRoot5711 ul.tmx-choice-list li a {
+    color: var(--tmx-green-cta);
+    font-weight: 600 !important;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+#tmxRoot5711 ul.tmx-choice-list li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* --- Expert bottom grid (2-col karty pod choice-list) --- */
+#tmxRoot5711 .expert-bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+}
+#tmxRoot5711 .expert-bottom-grid .tmx-card {
+    height: 100%;
+}
+
+/* --- Mobile responsive --- */
+@media (max-width: 900px) {
+    #tmxRoot5711 .tmx-grid--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 768px) {
+    #tmxRoot5711 .tmx-grid,
+    #tmxRoot5711 .tmx-grid--2,
+    #tmxRoot5711 .tmx-grid--3,
+    #tmxRoot5711 .expert-bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    #tmxRoot5711 .tmx-card { padding: 20px 20px 18px; }
+    #tmxRoot5711 .tmx-card--blue,
+    #tmxRoot5711 .tmx-card--green { padding-left: 26px; }
+    #tmxRoot5711 .tmx-card-title { font-size: 18px; }
+    #tmxRoot5711 ul.tmx-choice-list li {
+        padding: 16px 18px 16px 28px;
+        font-size: 15.5px;
+    }
+    #tmxRoot5711 ul.tmx-choice-list li strong { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tmxRoot5711 .tmx-card,
+    #tmxRoot5711 ul.tmx-choice-list li,
+    #tmxRoot5711 ul.tmx-choice-list li::before {
+        transition: none !important;
+    }
+    #tmxRoot5711 .tmx-card:hover,
+    #tmxRoot5711 ul.tmx-choice-list li:hover {
+        transform: none !important;
+    }
+}
+
+
+#tmxRoot5711 .tmx-sady-tip{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+#tmxRoot5711 .tmx-sady-tip-text{flex:1 1 320px;min-width:260px;}
+#tmxRoot5711 .tmx-sady-tip-cta{flex:0 0 auto;background:var(--tmx-green-cta);color:#fff;font-weight:800;font-size:15px;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;}
+#tmxRoot5711 .tmx-sady-tip-cta:hover{filter:brightness(1.06);text-decoration:none;}
+</style>
+
+<script type="text/javascript">
+/* META PATCH - og:image + Twitter Card pro social sharing (FB/LinkedIn/Slack/WhatsApp/X) */
+(function(){
+  var isSK = location.hostname.indexOf('truckmall.sk') !== -1;
+  var ogImage = isSK 
+    ? 'https://cdn.truckmall.sk/data/user-content/bannery_detail/og-c5711-sk.jpg'
+    : 'https://cdn.truckmall.cz/data/user-content/bannery_detail/og-c5711-cz.jpg';
+  var siteName = isSK ? 'TRUCKMALL.sk' : 'TRUCKMALL.cz';
+  var altText = isSK 
+    ? 'Sťahovanie dát z tachografu - TRUCKMALL'
+    : 'Stahování dat z tachografu - TRUCKMALL';
+  
+  function setMeta(attr, name, content){
+    var m = document.querySelector('meta[' + attr + '="' + name + '"]');
+    if(!m){
+      m = document.createElement('meta');
+      m.setAttribute(attr, name);
+      document.head.appendChild(m);
+    }
+    m.setAttribute('content', content);
+  }
+  
+  setMeta('property', 'og:image', ogImage);
+  setMeta('property', 'og:image:width', '1200');
+  setMeta('property', 'og:image:height', '630');
+  setMeta('property', 'og:image:alt', altText);
+  setMeta('property', 'og:type', 'website');
+  setMeta('property', 'og:site_name', siteName);
+  setMeta('property', 'og:locale', isSK ? 'sk_SK' : 'cs_CZ');
+  
+  setMeta('name', 'twitter:card', 'summary_large_image');
+  setMeta('name', 'twitter:image', ogImage);
+  setMeta('name', 'twitter:image:alt', altText);
+  setMeta('name', 'twitter:site', isSK ? '@truckmall_sk' : '@truckmall_cz');
+})();
+</script>
+
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#collection", "url": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/", "name": "Stahování dat z tachografu a karet řidičů", "description": "Kategorie řešení pro stahování dat z digitálních tachografů a karet řidičů: DOWNLOAD BOX II S, DOWNLOAD BOX REMOTE, DOWNLOAD STATION, čtečka čipových karet, karta podniku a program TAGRA pro vyhodnocení a archivaci dat. Plná shoda s nařízeními 561/2006, 165/2014, 581/2010 a balíčkem mobility 2020/1054.", "inLanguage": "cs", "isPartOf": {"@type": "WebSite", "name": "TRUCKMALL.cz", "url": "https://www.truckmall.cz"}, "about": [{"@type": "Thing", "name": "stahování dat z tachografu"}, {"@type": "Thing", "name": "stahování karty řidiče"}, {"@type": "Thing", "name": "digitální tachograf"}, {"@type": "Thing", "name": "karta řidiče"}, {"@type": "Thing", "name": "karta podniku"}, {"@type": "Thing", "name": "čtečka čipových karet"}, {"@type": "Thing", "name": "vyhodnocování dat z tachografů"}, {"@type": "Thing", "name": "archivace dat z tachografu"}, {"@type": "Thing", "name": "tachografy pro dodávky"}, {"@type": "Thing", "name": "DOWNLOAD BOX II S"}, {"@type": "Thing", "name": "DOWNLOAD BOX REMOTE"}, {"@type": "Thing", "name": "DOWNLOAD STATION"}, {"@type": "Thing", "name": "program TAGRA"}, {"@type": "Thing", "name": "Nařízení 561/2006 (doby řízení a odpočinku)"}, {"@type": "Thing", "name": "Nařízení 165/2014 (tachografy)"}, {"@type": "Thing", "name": "Nařízení 581/2010 (intervaly stahování dat)"}, {"@type": "Thing", "name": "Balíček mobility 2020/1054"}, {"@type": "Thing", "name": "AETR"}, {"@type": "Thing", "name": "Zákon 111/1994 Sb. o silniční dopravě"}], "audience": [{"@type": "Audience", "audienceType": "Dopravci nad 3,5 t"}, {"@type": "Audience", "audienceType": "Dopravci s dodávkami nad 2,5 t (od července 2026)"}, {"@type": "Audience", "audienceType": "Autoškoly"}, {"@type": "Audience", "audienceType": "OSVČ s kartou řidiče"}], "publisher": {"@type": "Organization", "name": "TRUCKMALL.cz", "url": "https://www.truckmall.cz", "logo": {"@type": "ImageObject", "url": "https://www.truckmall.cz/data/user-content/footer/truckmall.png"}}}, {"@type": "BreadcrumbList", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TRUCKMALL.cz", "item": "https://www.truckmall.cz/"}, {"@type": "ListItem", "position": 2, "name": "Stahování dat z tachografu", "item": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/"}]}, {"@type": "ItemList", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#itemlist", "name": "Zařízení a programy pro stahování a vyhodnocování dat z tachografu a karet řidičů", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DOWNLOAD BOX II S", "url": "https://www.truckmall.cz/download-box-ii-s-stahovaci-klic-pro-tachografy-p230206/", "description": "Ruční stahovací klíč pro data z digitálního tachografu a karet řidičů."}, {"@type": "ListItem", "position": 2, "name": "DOWNLOAD BOX REMOTE", "url": "https://www.truckmall.cz/download-box-remote-dalkovy-stahovaci-klic-p280923/", "description": "Dálkové stahování dat z tachografu bez obcházení vozidel."}, {"@type": "ListItem", "position": 3, "name": "DOWNLOAD STATION", "url": "https://www.truckmall.cz/download-station-stahovaci-stanice-pro-tachografy-p212480/", "description": "Samoobslužná stanice pro stahování dat z karet řidičů."}, {"@type": "ListItem", "position": 4, "name": "Čtečka čipových karet", "url": "https://www.truckmall.cz/ctecka-cipovych-karet-p185402/", "description": "Čtečka pro práci s kartami řidiče a kartami podniku."}, {"@type": "ListItem", "position": 5, "name": "Program TAGRA", "url": "https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/", "description": "Program pro vyhodnocování, kontrolu a archivaci dat z tachografů a karet řidičů."}, {"@type": "ListItem", "position": 6, "name": "Vyhodnocení dat z tachografu jako služba", "url": "https://www.truckmall.cz/sluzba-vyhodnoceni-dat-z-tachografu-jak-na-to-jednoduse-a-bez-chyb-a137/", "description": "Služba pro dopravce, kteří nechtějí vyhodnocovat data z tachografů interně."}]}, {"@type": "FAQPage", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#faq", "mainEntity": [{"@type": "Question", "name": "Jaká je povinnost stahování dat z tachografu podle legislativy ČR a Ministerstva dopravy?", "acceptedAnswer": {"@type": "Answer", "text": "Podle platné legislativy EU (Nařízení Komise č. 581/2010) a v souladu s povinnostmi dopravce stanovenými Ministerstvem dopravy ČR (MDČR) a zákonem č. 111/1994 Sb. o silniční dopravě musí každý dopravce pravidelně stahovat data. Karta řidiče max. každých 28 dní, data z digitálního tachografu vozidla max. každých 90 dní. Data musí být následně archivována a vyhodnocována. Nesplnění hrozí pokuta až 350 000 Kč."}}, {"@type": "Question", "name": "Jak často se musí stahovat data z karty řidiče?", "acceptedAnswer": {"@type": "Answer", "text": "Data z karty řidiče se musí stáhnout nejpozději každých 28 dní. Doporučuje se nenechávat stahování na poslední den, protože karta může být mimo firmu nebo může dojít k technickému problému."}}, {"@type": "Question", "name": "Jak často se musí stahovat data z tachografu ve vozidle?", "acceptedAnswer": {"@type": "Answer", "text": "Data z digitálního tachografu ve vozidle se musí stáhnout nejpozději každých 90 dní. Tento interval se váže k vozidlu, ne ke konkrétnímu řidiči."}}, {"@type": "Question", "name": "Stačí data jen stáhnout?", "acceptedAnswer": {"@type": "Answer", "text": "Nestačí. Stažení dat je pouze první krok. Dopravce musí data také vyhodnocovat, archivovat a umět předložit při kontrole. K vyhodnocení slouží například program TAGRA."}}, {"@type": "Question", "name": "Podle jaké legislativy musím data z tachografu stahovat a vyhodnocovat?", "acceptedAnswer": {"@type": "Answer", "text": "Povinnost vychází z evropských nařízení 561/2006 (doby řízení a odpočinku, čl. 10 odst. 2 ukládá vyhodnocování), 165/2014 (tachografy v silniční dopravě), 581/2010 (intervaly stahování 28/90 dní) a balíčku mobility 2020/1054. V ČR doplňuje zákon č. 111/1994 Sb. o silniční dopravě (sankce až 350 000 Kč) a nařízení vlády č. 589/2006 Sb. o pracovní době řidičů (sankce za porušení až 2 000 000 Kč). Pro mezinárodní přepravu mimo EU platí dohoda AETR."}}, {"@type": "Question", "name": "Jaké sankce hrozí, když data nestahuji nebo nevyhodnocuji správně?", "acceptedAnswer": {"@type": "Answer", "text": "Pokud dopravce data z tachografu nebo karty řidiče nestáhne, nearchivuje nebo nepředloží při kontrole, může hrozit sankce až 350 000 Kč. U závažných porušení v oblasti pracovní doby může být sankce až 2 000 000 Kč."}}, {"@type": "Question", "name": "Co je karta podniku a kde ji získám?", "acceptedAnswer": {"@type": "Answer", "text": "Karta podniku je čipová karta, která dopravci slouží k autorizovanému přístupu k datům v tachografu vozidla. Bez ní data z tachografu nestáhnete. Pro práci s kartou v kanceláři potřebujete také čtečku čipových karet. O kartu podniku můžete požádat přes oficiální službu na portál.gov.cz. Karta je vázaná na konkrétní firmu a vydává se na 5 let."}}, {"@type": "Question", "name": "Potřebuji ke stažení z vozidla kartu podniku?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Karta podniku slouží k autorizaci přístupu k datům v tachografu a ke stažení dat z vozidla."}}, {"@type": "Question", "name": "Jaký je rozdíl mezi DOWNLOAD BOX II S a DOWNLOAD BOX REMOTE?", "acceptedAnswer": {"@type": "Answer", "text": "DOWNLOAD BOX II S je řešení pro ruční stahování dat přímo u vozidla. DOWNLOAD BOX REMOTE je řešení pro dálkové stahování bez obcházení vozidel, vhodné hlavně pro flotily nebo vozidla často mimo základnu."}}, {"@type": "Question", "name": "Co je DOWNLOAD STATION?", "acceptedAnswer": {"@type": "Answer", "text": "DOWNLOAD STATION je pevná stanice do kanceláře nebo na provozovnu. Řidiči mohou pohodlně stahovat data z karet řidičů."}}, {"@type": "Question", "name": "Podporují zařízení moderní digitální tachografy?", "acceptedAnswer": {"@type": "Answer", "text": "Ano, aktuální zařízení v nabídce jsou určena pro práci s moderními digitálními a inteligentními tachografy včetně G2V2 / Smart 2."}}, {"@type": "Question", "name": "V jakém formátu jsou stažená data?", "acceptedAnswer": {"@type": "Answer", "text": "Data se ukládají nejčastěji ve formátu .DDD, případně v dalších formátech podle typu tachografu a exportu. K jejich kontrole a vyhodnocení potřebujete specializovaný program, například program TAGRA."}}, {"@type": "Question", "name": "Týká se povinnost tachografů i dodávek?", "acceptedAnswer": {"@type": "Answer", "text": "Od 1. července 2026 se povinnost vztahuje na vybrané dodávky a soupravy nad 2,5 t v mezinárodní přepravě zboží za úplatu nebo při kabotáži. Přechodné období skončilo, povinnost už platí."}}, {"@type": "Question", "name": "Co když nechci vyhodnocování dělat sám?", "acceptedAnswer": {"@type": "Answer", "text": "Můžete využít vyhodnocení dat z tachografu jako službu. Data předáte a kontrolu přestupků, výstupy a přehledy za vás zpracuje odborník."}}, {"@type": "Question", "name": "Jak často se stahuje karta řidiče?", "acceptedAnswer": {"@type": "Answer", "text": "Karta řidiče se musí stáhnout nejpozději každých 28 dní podle Nařízení Komise (EU) č. 581/2010. V praxi doporučujeme stahovat každých 14-21 dní, abyste měli rezervu a karta nikdy nevypršela."}}, {"@type": "Question", "name": "Co potřebuji pro stahování dat z karty řidiče?", "acceptedAnswer": {"@type": "Answer", "text": "Pro stahování dat z karty řidiče potřebujete čtečku čipových karet (USB, standard ISO/IEC 7816) a program TAGRA pro stažení, vyhodnocení a archivaci dat ve formátu .DDD."}}, {"@type": "Question", "name": "Lze stahovat kartu řidiče dálkově?", "acceptedAnswer": {"@type": "Answer", "text": "Ano, dálkové stahování karet řidičů řeší DOWNLOAD BOX REMOTE - data se stáhnou přímo z karty vložené v tachografu vozidla bez nutnosti přistavovat vozidlo."}}, {"@type": "Question", "name": "Kde získám kartu řidiče pro digitální tachograf?", "acceptedAnswer": {"@type": "Answer", "text": "Kartu řidiče vydá obecní úřad obce s rozšířenou působností. Žádost lze podat online přes Portál dopravy gov.cz nebo osobně. Poplatek je 560 Kč + 100 Kč za doručení, lhůta vydání 15 pracovních dnů, platnost 5 let."}}, {"@type": "Question", "name": "Kde získám kartu podniku?", "acceptedAnswer": {"@type": "Answer", "text": "Kartu podniku vydává obecní úřad obce s rozšířenou působností osobně - službu nelze řešit poštou ani online. Žádost můžete podat na kterémkoliv obecním úřadě obce s rozšířenou působností v ČR. Poplatek 700 Kč, lhůta vydání 15 dnů, platnost 5 let. Karta se neváže ke konkrétnímu vozidlu - jedna karta pro celý vozový park."}}]}, {"@type": "VideoObject", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#video", "name": "Digitální tachograf: stahování, vyhodnocení a archivace dat", "description": "Video vysvětluje základní povinnosti dopravce při stahování dat z tachografu a karet řidičů, intervaly 28/90 dní, vyhodnocení a archivaci dat.", "thumbnailUrl": ["https://i.ytimg.com/vi/sBlhuauz84k/maxresdefault.jpg", "https://i.ytimg.com/vi/sBlhuauz84k/hqdefault.jpg"], "uploadDate": "2025-09-10T08:00:00+02:00", "contentUrl": "https://www.youtube.com/watch?v=sBlhuauz84k", "embedUrl": "https://www.youtube-nocookie.com/embed/sBlhuauz84k", "publisher": {"@type": "Organization", "name": "TRUCKMALL.cz", "logo": {"@type": "ImageObject", "url": "https://www.truckmall.cz/data/user-content/footer/truckmall.png"}}, "inLanguage": "cs"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "@id": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#howto", "name": "Jak stáhnout data z karty řidiče", "description": "Postup stažení dat z karty řidiče pomocí čtečky čipových karet a programu TAGRA do formátu .DDD pro vyhodnocení a archivaci.", "inLanguage": "cs", "image": "https://i.ytimg.com/vi/sBlhuauz84k/maxresdefault.jpg", "totalTime": "PT5M", "supply": [{"@type": "HowToSupply", "name": "Čtečka čipových karet"}, {"@type": "HowToSupply", "name": "Karta řidiče"}], "tool": [{"@type": "HowToTool", "name": "Program TAGRA"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Připojte čtečku a spusťte TAGRA", "text": "Připojte čtečku čipových karet k PC a spusťte program TAGRA.", "url": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#howto"}, {"@type": "HowToStep", "position": 2, "name": "Vložte kartu řidiče", "text": "Vložte kartu řidiče do čtečky čipem nahoru.", "url": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#howto"}, {"@type": "HowToStep", "position": 3, "name": "Stáhněte data", "text": "V programu TAGRA stiskněte Stáhnout – data ve formátu .DDD se uloží do archivu.", "url": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#howto"}, {"@type": "HowToStep", "position": 4, "name": "Zkontrolujte přestupky a vytvořte výkaz", "text": "Po stažení karty zkontrolujte přestupky a vygenerujte výkaz.", "url": "https://www.truckmall.cz/stahovani-dat-z-tachografu-c5711/#howto"}]}</script>
+
+<div id="tmxRoot5711" class="tmx-cat-wrap">
+    <div class="tmx-cat">
+        <section class="tmx-band tmx-band--hero" aria-label="Stahování dat z tachografu a karet řidičů">
+            <div class="tmx-container">
+                <div class="hero-split">
+                    <div class="hero-text">
+                        <p class="tmx-lead">
+                            <strong>Kompletní řešení pro zákonné stahování dat z tachografů a karet řidičů a jejich vyhodnocení.</strong> Pomůžeme vybrat zařízení i program TAGRA, abyste splnili intervaly stahování 28/90 dní, data vyhodnotili a díky tomu se vyhnuli pokutám až 2 000 000 Kč.
+                        </p>
+
+                        <!-- ── 3 KROKY: co potřebujete (Clarity insight: lidé kupují TAGRA bez HW) ── -->
+                        <div class="tmx-need-steps" aria-label="Co potřebujete ke stahování dat">
+                            <span class="tmx-need-step tmx-need-step--info">
+                                <span class="tmx-need-num">1</span>
+                                <span class="tmx-need-body">
+                                    <strong>Zařízení</strong>
+                                    <span class="tmx-need-sub">DOWNLOAD BOX – ruční nebo dálkový</span>
+                                </span>
+                            </span>
+                            <span class="tmx-need-step tmx-need-step--info">
+                                <span class="tmx-need-num">2</span>
+                                <span class="tmx-need-body">
+                                    <strong>Program TAGRA</strong>
+                                    <span class="tmx-need-sub">vyhodnocení a archivace dat</span>
+                                </span>
+                            </span>
+                            <span class="tmx-need-step tmx-need-step--info">
+                                <span class="tmx-need-num">3</span>
+                                <span class="tmx-need-body">
+                                    <strong>Karta podniku</strong>
+                                    <span class="tmx-need-sub">vydává obecní úřad obce s rozšířenou působností</span>
+                                </span>
+                            </span>
+                        </div>
+
+                        <nav class="cta cta--hierarchy cta--hero-restructured" aria-label="Hlavní akce">
+                            <!-- HLAVNÍ DOPORUČENÍ — konfigurátor -->
+                            <div class="cta-direct-row">
+                                <span class="cta-direct-label">Pro rychlé doporučení na míru:</span>
+                                <div class="cta-direct-buttons">
+                                    <a class="cta-tertiary cta-tertiary--with-badge" href="//www.truckmall.cz/tagra-konfigurator/" id="tmx-go-to-configurator-5711" aria-label="Otevřít konfigurátor a najít ideální řešení">
+                                        Otevřít konfigurátor <span class="cta-arrow" aria-hidden="true">→</span>
+                                        <span class="cta-badge-new" aria-label="Novinka">NOVÉ</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- ALTERNATIVA — vím přesně co chci -->
+                            <div class="cta-direct-row">
+                                <span class="cta-direct-label">nebo pokud víte, co přesně chcete:</span>
+                                <div class="cta-direct-buttons">
+                                    <a class="cta-primary cta-primary--compact" href="https://www.truckmall.cz/zarizeni-pro-stahovani-dat-z-tachografu-c5719/">
+                                        <span class="cta-num">1.</span> Stahovací klíč nebo čtečka <span class="cta-arrow" aria-hidden="true">→</span>
+                                    </a>
+                                    <a class="cta-secondary cta-secondary--compact" href="https://www.truckmall.cz/download-box-remote-dalkovy-stahovaci-klic-p280923/">
+                                        <span class="cta-num">2.</span> Stahování na dálku
+                                    </a>
+                                    <a class="cta-secondary cta-secondary--compact" href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">
+                                        <span class="cta-num">3.</span> Program TAGRA na vyhodnocení
+                                    </a>
+                                    <a class="cta-secondary cta-secondary--compact" href="https://www.tdt.cz/sluzby/vyhodnoceni-dat-z-tachografu" target="_blank" rel="noopener">
+                                        <span class="cta-num">4.</span> Vyhodnocení za vás
+                                    </a>
+                                </div>
+                            </div>
+                        </nav>
+
+                        <!-- ── Compliance proužek (sankce + intervaly + 2026 — collapsed by default) ── -->
+                        <details class="tmx-compliance">
+                            <summary>
+                                <span class="tmx-compliance-icon" aria-hidden="true">⚖</span>
+                                <span class="tmx-compliance-summary"><strong>Intervaly 28/90 dní</strong> dle EU 581/2010 · sankce až <strong>2 000 000 Kč</strong> · platí i pro dodávky nad 2,5 t</span>
+                            </summary>
+                            <div class="tmx-compliance-detail">
+                                <p><strong>Kartu řidiče</strong> musíte stahovat <strong>nejpozději každých 28 dní</strong> dle Nařízení Komise (EU) č. <strong>581/2010</strong>, <strong>data z tachografu</strong> <strong>každých 90 dní</strong>. Při nedodržení hrozí sankce až <strong>350 000 Kč</strong>, u závažných porušení pracovní doby až <strong>2 000 000 Kč</strong>.</p>
+                                <p><strong>Od 1. července 2026</strong> platí povinnost i pro <strong>dodávky nad 2,5 t</strong> v mezinárodní přepravě. Pokud tato vozidla dosud nemáte vybavená tachografem, sankce hrozí už při první kontrole. <a href="https://www.truckmall.cz/tachografy-pro-dodavky-nova-povinnost-od-cervence-2026-a136/">Přečtěte si, co to znamená.</a></p>
+                            </div>
+                        </details>
+
+                        <div class="tmx-pills" aria-label="Pro koho je kategorie určená">
+                            <span class="tmx-pill">Dopravci nad 3,5 t</span>
+                            <span class="tmx-pill">Dodávky nad 2,5 t</span>
+                            <a class="tmx-pill tmx-pill--link" href="https://www.truckmall.cz/tagra-trucker-vyhodnoceni-karty-ridice-ctecka-zdarma-p212497/">Řidiči</a>
+                            <a class="tmx-pill tmx-pill--link" href="https://www.truckmall.cz/tagra-trucker-edu-ctecka-cipovych-karet-p212498/">Autoškoly</a>
+                            <a class="tmx-pill tmx-pill--link" href="https://www.truckmall.cz/tagra-1-vyhodnoceni-dat-z-tachografu-p212499/">OSVČ</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-video">
+                        <div class="video-landscape">
+                            <div class="tmx-video-frame tmx-video-frame--landscape" data-yt="sBlhuauz84k" data-title="Digitální tachograf - stahování, vyhodnocení a archivace dat" data-mode="desktop">
+                                <img class="tmx-video-cover" src="https://i.ytimg.com/vi/sBlhuauz84k/maxresdefault.jpg" alt="Přehrát video o stahování dat z tachografu" loading="lazy" width="1280" height="720">
+                                <div class="tmx-playbtn" aria-hidden="true"></div>
+                            </div>
+                        </div>
+
+                        <div class="video-shorts">
+                            <div class="tmx-mobile-video-shell" data-mobile-shell="">
+                                <button class="tmx-mobile-video-close" type="button" aria-label="Zavřít video">×</button>
+                                <div class="tmx-video-frame tmx-video-frame--shorts" data-yt="ExwPEJfkJPw" data-title="Krátké video o stahování dat z tachografu" data-mode="mobile">
+                                    <img class="tmx-video-cover" src="https://i.ytimg.com/vi/ExwPEJfkJPw/hqdefault.jpg" alt="Přehrát krátké video o stahování dat z tachografu" loading="lazy" width="480" height="854">
+                                    <div class="tmx-playbtn" aria-hidden="true"></div>
+                                </div>
+                                <div class="tmx-mobile-video-copy">
+                                    <strong class="tmx-mini-header">Rychlé shrnutí</strong>
+                                    <p class="tmx-mobile-video-text">Podívejte se, proč nestačí data jen stáhnout a jak hlídat intervaly 28/90 dní.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── RADA ODBORNÍKA full-width pod hero-split (kompaktní, 2 telefony vedle sebe) ── -->
+                <div class="hero-tel-wrap hero-tel-wrap--horizontal">
+                    <div class="hero-tel-header">
+                        <h3 class="hero-tel-headline">RADA ODBORNÍKA</h3>
+                        <p class="hero-tel-prompt">Pomůžeme vybrat zařízení i program TAGRA podle vaší flotily.</p>
+                    </div>
+                    <div class="hero-tel-row">
+                        <div class="hero-tel-block" data-country="cz" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00" data-rada-key="ivan">
+                            <a class="hero-tel-photo" href="tel:+420739005345" aria-label="Zavolat Ivanu Szabóovi +420 739 005 345">
+                                <img src="//cdn.truckmall.cz/data/user-content/isnew.png" alt="Ivan Szabó – obchodní zástupce TRUCKMALL" width="120" height="120" loading="eager" decoding="async">
+                            </a>
+                            <div class="hero-tel-info">
+                                <a class="hero-tel-link" href="tel:+420739005345" aria-label="Zavolat +420 739 005 345">+420&nbsp;739&nbsp;005&nbsp;345</a>
+                                <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítání…</span>
+                            </div>
+                        </div>
+                        <div class="hero-tel-block" data-country="cz" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00" data-rada-key="martin">
+                            <a class="hero-tel-photo" href="tel:+420739544322" aria-label="Zavolat Martinu Vojtovi +420 739 544 322">
+                                <img src="//cdn.truckmall.cz/data/user-content/mv_1.png" alt="Martin Vojta – obchodní zástupce TRUCKMALL" width="120" height="120" loading="eager" decoding="async">
+                            </a>
+                            <div class="hero-tel-info">
+                                <a class="hero-tel-link" href="tel:+420739544322" aria-label="Zavolat +420 739 544 322">+420&nbsp;739&nbsp;544&nbsp;322</a>
+                                <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítání…</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hero-tel-email">
+                        Nebo nám napište na
+                        <a class="tmx-eml-tdt" data-u="obchod" data-d="tdt.cz" href="#">obchod​@tdt.cz</a>
+                    </p>
+                </div>
+
+                <div class="more-btn-wrap">
+                    <label id="tmx-toggle-label-5711" class="more-btn" role="button" for="tmx-toggle-checkbox-5711" aria-expanded="false">
+                        <span class="more-btn-text-expand">ZOBRAZIT PODROBNOSTI</span>
+                        <span class="more-btn-text-collapse">SKRÝT PODROBNOSTI</span>
+                        <svg class="more-btn-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <input id="tmx-toggle-checkbox-5711" type="checkbox">
+
+    <div id="tmx-expandable-5711" class="tmx-cat tmx-hidden-content-area" role="region" aria-labelledby="tmx-toggle-label-5711" aria-hidden="true">
+
+        <section class="tmx-band tmx-band--soft" aria-label="Krátká odpověď pro dopravce">
+            <div class="tmx-container">
+                <h2>Stahování dat z tachografu v praxi</h2>
+
+                <div class="tmx-answer-box">
+                    <strong class="tmx-mini-header">Krátká odpověď</strong>
+                    <p>
+                        Dopravce musí stahovat <strong>data z karty řidiče nejpozději každých 28 dní</strong> a <strong>data z digitálního tachografu nejpozději každých 90 dní.</strong> Stažené soubory musí být uložené, dohledatelné, archivované a pravidelně vyhodnocované kvůli kontrole dob řízení, přestávek a odpočinku. Pokud teprve začínáte, přečtěte si nejdřív, jak fungují <a href="https://www.truckmall.cz/tachograf-co-to-je-jak-funguje-a-kdo-ho-musi-mit-a14/">tachografy</a> a jaké typy existují.
+                    </p>
+                    <p>
+                        Nejjednodušší cesta je kombinace <strong>stahovacího zařízení DOWNLOAD BOX</strong>, <strong>programu TAGRA</strong>, <strong>karty podniku</strong> a <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">čtečky čipových karet</a>. Tím máte pod kontrolou stažení dat, vyhodnocení přestupků, archivaci i přípravu na kontrolu.
+                    </p>
+                </div>
+
+                <div class="tmx-grid tmx-grid--3" style="margin-top:24px;">
+                    <div class="tmx-card tmx-card--blue">
+                        <span class="tmx-card-title">1. Stáhnout data</span>
+                        <p>Ručním klíčem, samoobslužnou stanicí nebo dálkově bez obcházení vozidel.</p>
+                    </div>
+                    <div class="tmx-card tmx-card--green">
+                        <span class="tmx-card-title">2. Vyhodnotit</span>
+                        <p>V programu TAGRA zkontrolujete přestupky, doby řízení, přestávky a odpočinek.</p>
+                    </div>
+                    <div class="tmx-card">
+                        <span class="tmx-card-title">3. Archivovat</span>
+                        <p>Data musí být dohledatelná podle vozidla, řidiče a období, aby byla připravena na kontrolu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONFIGURATOR TAGRA: presunut na samostatnou stranku /tagra-konfigurator/ (v2.21.0, 27.5.2026) -->
+        <section class="tmx-band tmx-band--blue" aria-label="Řešení pro stahování, vyhodnocení a archivaci dat">
+            <div class="tmx-container">
+                <h2>Zařízení a programy pro tachografy a karty řidičů</h2>
+
+                <div class="tmx-grid tmx-grid--2">
+                    <div class="tmx-card">
+                        <span class="tmx-card-title">Jak data stáhnout</span>
+                        <ul>
+                            <li>
+                                <a href="https://www.truckmall.cz/download-box-ii-s-stahovaci-klic-pro-tachografy-p230206/">DOWNLOAD BOX II S</a> – ruční stahování dat z tachografu i karet řidičů.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/download-box-remote-dalkovy-stahovaci-klic-p280923/">DOWNLOAD BOX REMOTE</a> – dálkové stahování bez obcházení vozidel.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/download-station-stahovaci-stanice-pro-tachografy-p212480/">DOWNLOAD STATION</a> – stanice pro samoobslužné stahování karet řidičů ve firmě.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">Čtečka čipových karet</a> – pro práci s kartou řidiče a kartou podniku v kanceláři.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tmx-card tmx-card--green">
+                        <span class="tmx-card-title">Jak data vyhodnotit a archivovat</span>
+                        <ul>
+                            <li>
+                                <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">Program TAGRA</a> – hlavní program pro kontrolu dat z tachografů a karet řidičů. Podrobný popis funkcí najdete na stránce <a rel="noopener" target="_blank" href="https://www.tdt.cz/cesky-program-tagra">programu TAGRA od výrobce</a>.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/tagra-trucker-vyhodnoceni-karty-ridice-ctecka-zdarma-p212497/">TAGRA TRUCKER</a> – řešení pro vyhodnocování samotných karet řidičů.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/tagra-1-vyhodnoceni-dat-z-tachografu-p212499/">TAGRA 1</a>, <a href="https://www.truckmall.cz/tagra-2-vyhodnoceni-dat-z-tachografu-p212496/">TAGRA 2</a>, <a href="https://www.truckmall.cz/tagra-4-vyhodnoceni-dat-z-tachografu-p212495/">TAGRA 4</a> a <a href="https://www.truckmall.cz/tagra-6-vyhodnoceni-dat-z-tachografu-p212494/">TAGRA 6</a> – licence podle počtu vozidel.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/tagra-max-vyhodnoceni-dat-z-tachografu-p212493/">TAGRA MAX</a> – pro firmy s neomezeným počtem vozidel.
+                            </li>
+                            <li>
+                                <a href="https://www.truckmall.cz/sluzba-vyhodnoceni-dat-z-tachografu-jak-na-to-jednoduse-a-bez-chyb-a137/">Vyhodnocení dat jako služba</a> – když nechcete přestupky a výstupy řešit interně.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--green-soft" id="sada-tip" aria-label="Tip: zvýhodněné sady programu TAGRA + DOWNLOAD BOX II S">
+            <div class="tmx-container">
+                <div class="tmx-sady-tip">
+                    <div class="tmx-sady-tip-text">
+                        <strong class="tmx-mini-header">Kupujete program i stahovací klíč?</strong>
+                        <p style="margin:8px 0 0;">V sadě programu TAGRA + DOWNLOAD BOX II S <strong>ušetříte 690 Kč bez DPH</strong> oproti nákupu zvlášť. Sady pro 1, 2, 4, 6 i neomezený počet vozidel.</p>
+                    </div>
+                    <a class="tmx-sady-tip-cta" href="https://www.truckmall.cz/sady-programu-a-stahovacich-klicu-c6490/">Zobrazit sady →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--white" aria-label="Ruční a dálkové stahování dat">
+            <div class="tmx-container">
+                <h2>Ruční, samoobslužné nebo dálkové stahování?</h2>
+
+                <div class="tmx-grid tmx-grid--3">
+                    <div class="tmx-card">
+                        <span class="tmx-card-title">Ruční stahování</span>
+                        <p>Vhodné pro menší firmy, kde se vozidla pravidelně vracejí na základnu. Data stáhnete pomocí klíče DOWNLOAD BOX II S a vyhodnotíte v programu TAGRA.</p>
+                    </div>
+
+                    <div class="tmx-card tmx-card--blue">
+                        <span class="tmx-card-title">Samoobslužné stahování</span>
+                        <p>Řidiči mohou stahovat karty řidičů ve firmě přes DOWNLOAD STATION. Hodí se pro provozy, kde chcete jednoduchý proces bez administrativy navíc.</p>
+                    </div>
+
+                    <div class="tmx-card tmx-card--green">
+                        <span class="tmx-card-title">Dálkové stahování</span>
+                        <p>DOWNLOAD BOX REMOTE umožní stahovat data na dálku. Dává smysl u flotil, které jsou často mimo základnu nebo mají více vozidel.</p>
+                    </div>
+                </div>
+<style>
+/* a153 tip v1 (9. 11. 2026): odkaz na článek Data z tachografu na klíč */
+.tmx-a153tip{display:flex;gap:18px;align-items:center;margin:28px 0;padding:16px 20px;border-radius:16px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);border:1px solid rgba(31,95,166,.14);text-align:left}
+.tmx-a153tip .tmx-a153tip-img{flex:0 0 auto;display:block;width:128px;border-radius:10px;overflow:hidden;line-height:0}
+.tmx-a153tip .tmx-a153tip-img img{width:128px;height:80px;object-fit:cover;display:block}
+.tmx-a153tip p{margin:0!important;font-size:16px!important;line-height:1.55!important;color:#0b2c4a}
+.tmx-a153tip p a{font-weight:700;color:#134a8e!important;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:600px){.tmx-a153tip{flex-direction:column;align-items:flex-start}.tmx-a153tip .tmx-a153tip-img,.tmx-a153tip .tmx-a153tip-img img{width:100%;height:auto;aspect-ratio:16/10}}
+</style>
+<div class="tmx-a153tip"><a class="tmx-a153tip-img" href="https://www.truckmall.cz/na-data-z-tachografu-uz-nemusite-ani-sahnout-a153/" tabindex="-1" aria-hidden="true"><img src="https://www.truckmall.cz/data/user-content/truckmall-data-na-klic-600x375.jpg" alt="" width="600" height="375" loading="lazy" decoding="async"></a><p><strong>Nechcete řešit stahování ani vyhodnocení?</strong> S Download Box Remote stáhneme data za vás a pošleme vám hotové výkazy. <a href="https://www.truckmall.cz/na-data-z-tachografu-uz-nemusite-ani-sahnout-a153/">Stahování a vyhodnocení za vás →</a></p></div>
+
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--white" aria-label="Stahování karty řidiče">
+            <div class="tmx-container">
+                <h2>Stahování karty řidiče: postup, intervaly, doporučené nástroje</h2>
+
+                <p class="tmx-lead">
+                    <strong>Stahování dat z karty řidiče</strong> je povinnost dopravce podle Nařízení Komise (EU) č. <strong>581/2010</strong>. Karta řidiče se musí stáhnout <strong>nejpozději každých 28 dní</strong>, aby nedošlo k přepsání nejstarších záznamů a ztrátě dat.
+                </p>
+
+                <h3>Co potřebujete pro stahování karet řidičů</h3>
+                <ul>
+                    <li>
+                        <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/"><strong>Čtečka čipových karet</strong></a>
+                        – USB čtečka, do které vložíte kartu řidiče a data vyčtete do PC.
+                    </li>
+                    <li>
+                        <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/"><strong>Program TAGRA</strong></a>
+                        – stáhne data ve formátu .DDD, vyhodnotí přestupky, archivuje a připraví výkazy.
+                    </li>
+                    <li>
+                        Alternativa pro firmu: <a href="https://www.truckmall.cz/download-station-stahovaci-stanice-pro-tachografy-p212480/"><strong>DOWNLOAD STATION</strong></a>
+                        – pevná samoobslužná stanice, do které řidič vloží kartu sám.
+                    </li>
+                    <li>
+                        Pro dálkové stahování dat z karty řidiče přímo z vozidla: <a href="https://www.truckmall.cz/download-box-remote-dalkovy-stahovaci-klic-p280923/"><strong>DOWNLOAD BOX REMOTE</strong></a>.
+                    </li>
+                </ul>
+
+                <h3>Jak stáhnout data z karty řidiče krok za krokem</h3>
+                <ol>
+                    <li>Připojte <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">čtečku čipových karet</a> k PC a spusťte <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a>.</li>
+                    <li>Vložte kartu řidiče do čtečky čipem nahoru.</li>
+                    <li>V programu TAGRA stiskněte <strong>Stáhnout</strong> – data ve formátu .DDD se uloží do archivu.</li>
+                    <li>Po stažení karty zkontrolujte přestupky a vygenerujte výkaz.</li>
+                </ol>
+
+                <h3>Časté otázky ke stahování karet řidičů</h3>
+
+                <div class="tmx-faq">
+                    <details>
+                        <summary>Jak často se stahuje karta řidiče?</summary>
+                        <p>
+                            Karta řidiče se musí stáhnout nejpozději každých <strong>28 dní</strong>. V praxi doporučujeme stahovat každých 14–21 dní, abyste měli rezervu a karta nikdy nevypršela.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Kde si pořídím čtečku karty řidiče?</summary>
+                        <p>
+                            V nabídce TRUCKMALL je <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">USB čtečka čipových karet</a> kompatibilní se standardem ISO/IEC 7816. Připojí se k PC a po vložení karty s ní pracuje <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Co dělat, když řidič není ve firmě?</summary>
+                        <p>
+                            Stahování karet řidičů řeší dálkově <a href="https://www.truckmall.cz/download-box-remote-dalkovy-stahovaci-klic-p280923/">DOWNLOAD BOX REMOTE</a> – stáhne data přímo z karty vložené v tachografu vozidla. Vozidlo nemusíte přistavovat.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Jaké sankce hrozí za nestažení karty řidiče?</summary>
+                        <p>
+                            Za nesplnění povinnosti stáhnout, archivovat a vyhodnocovat data z karty řidiče hrozí pokuta až <strong>350 000 Kč</strong> podle zákona č. <strong>111/1994 Sb. o silniční dopravě</strong>.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--white" aria-label="Karty pro tachograf - jak je získat">
+            <div class="tmx-container">
+                <h2>Karty pro tachograf: jak je získat</h2>
+
+                <p class="tmx-lead">
+                    Pro práci s digitálním tachografem potřebujete <strong>dvě karty</strong> – kartu řidiče (osobní) a kartu podniku (firemní). 
+                    <strong>TRUCKMALL karty nevydává</strong> – jsme dodavatelem hardwaru a programu TAGRA pro stahování a vyhodnocení dat. 
+                    Vydání řeší <strong>obecní úřad obce s rozšířenou působností</strong> nebo online přes Portál dopravy gov.cz.
+                </p>
+
+                <div class="tmx-cards-2col">
+                    <div class="tmx-card-info">
+                        <h3>Karta řidiče</h3>
+                        <p>Osobní karta řidiče – nezbytná pro řízení vozidel s digitálním tachografem.</p>
+                        <ul>
+                            <li><strong>Kde žádat:</strong> online přes <a href="https://portal.gov.cz/sluzby-vs/vydani-karty-ridice-digitalniho-tachografu-S567" rel="noopener" target="_blank">Portál dopravy gov.cz</a> nebo osobně na obecním úřadě obce s rozšířenou působností.</li>
+                            <li><strong>Poplatek:</strong> 560 Kč + 100 Kč za doručení (online).</li>
+                            <li><strong>Lhůta vydání:</strong> 15 pracovních dnů.</li>
+                            <li><strong>Platnost:</strong> 5 let.</li>
+                            <li><strong>Co potřebujete:</strong> řidičský průkaz a doklad totožnosti, fotografii (z agendy MV nebo na místě).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tmx-card-info">
+                        <h3>Karta podniku</h3>
+                        <p>Firemní karta pro autorizaci stahování dat z tachografů provozovaných vozidel.</p>
+                        <ul>
+                            <li><strong>Kde žádat:</strong> osobně na obecním úřadě obce s rozšířenou působností (službu nelze řešit poštou ani online). <a href="https://portal.gov.cz/sluzby-vs/vydani-karty-podniku-S6634" rel="noopener" target="_blank">Detaily a formulář žádosti na gov.cz</a>.</li>
+                            <li><strong>Poplatek:</strong> 700 Kč.</li>
+                            <li><strong>Lhůta vydání:</strong> 15 dnů.</li>
+                            <li><strong>Platnost:</strong> 5 let.</li>
+                            <li><strong>Pro koho:</strong> dopravce s vozidly nad 3,5 t a autobusy sledované digitálním tachografem.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tmx-callout-blue" style="margin-top:24px;">
+                    <strong class="tmx-mini-header">Máte karty? Pojďte stahovat data:</strong>
+                    <p style="margin:8px 0 0;">
+                        Vyberte si <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">USB čtečku čipových karet</a> 
+                        nebo kompletní řešení – <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a> 
+                        pro vyhodnocení a archivaci dat z karty řidiče i tachografu.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<section class="tmx-band tmx-band--green-soft" aria-label="Proč vybrat TRUCKMALL a TAGRA">
+            <div class="tmx-container">
+                <h2>Proč řešení TRUCKMALL + TAGRA</h2>
+
+                <div class="tmx-grid tmx-grid--2">
+                    <div class="tmx-card">
+                        <ul>
+                            <li>kompletní sortiment pro stahování, vyhodnocování a archivaci dat,</li>
+                            <li>program TAGRA pro kontrolu přestupků a přípravu výstupů,</li>
+                            <li>ruční, samoobslužné i dálkové stahování dat,</li>
+                            <li>podpora moderních digitálních a inteligentních tachografů,</li>
+                            <li>odborná podpora po telefonu a možnost školení.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tmx-card tmx-card--blue">
+                        <span class="tmx-card-title">Povinnost platí i pro dodávky</span>
+                        <p>
+                            Od 1. července 2026 platí povinnost tachografů také pro vybrané dodávky a soupravy nad 2,5 t v mezinárodní přepravě zboží za úplatu nebo při kabotáži. Pokud provozujete dodávky přes hranice a data z tachografu zatím nestahujete, jste v prodlení – sankce hrozí už při první silniční kontrole nebo kontrole v podniku.
+                        </p>
+                        <p>
+                            Podrobnosti najdete v článku <a href="https://www.truckmall.cz/tachografy-pro-dodavky-nova-povinnost-od-cervence-2026-a136/">Tachografy pro dodávky: nová povinnost od července 2026</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--soft" aria-label="Legislativa pro stahování a vyhodnocování dat z tachografu">
+            <div class="tmx-container">
+                <h2>Legislativa, která se na vás vztahuje</h2>
+
+                <p class="tmx-lead">
+                    Stahování, vyhodnocování a archivace dat z tachografu nejsou volitelné. Povinnost vychází z evropské i české legislativy. Zde je přehled nejdůležitějších předpisů, které se týkají dopravců, řidičů a flotil.
+                </p>
+
+                <div class="tmx-grid tmx-grid--2">
+                    <div class="tmx-card tmx-card--blue">
+                        <span class="tmx-card-title">Evropské předpisy</span>
+                        <ul>
+                            <li>
+                                <strong>Nařízení (ES) č. 561/2006</strong> – doby řízení, přestávky a doba odpočinku. Článek 10 odst. 2 ukládá dopravcům povinnost pravidelně kontrolovat dodržování těchto pravidel a zajistit nápravu porušení.
+                            </li>
+                            <li>
+                                <strong>Nařízení (EU) č. 165/2014</strong> – tachografy v silniční dopravě. Stanovuje pravidla pro montáž, používání a kontrolu digitálních a inteligentních tachografů.
+                            </li>
+                            <li>
+                                <strong>Nařízení Komise (EU) č. 581/2010</strong> – stanovuje maximální časové úseky pro stahování dat: <strong>28 dní z karty řidiče</strong> a <strong>90 dní z tachografu</strong>.
+                            </li>
+                            <li>
+                                <strong>Nařízení (EU) 2020/1054</strong> – tzv. balíček mobility. Upravuje doby řízení a odpočinku, mimo jiné týdenní doby odpočinku a podmínky návratu řidiče do domovské země.
+                            </li>
+                            <li>
+                                <strong>AETR</strong> – Evropská dohoda o práci osádek vozidel v mezinárodní silniční dopravě. Vztahuje se na přepravy mimo EU.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tmx-card tmx-card--green">
+                        <span class="tmx-card-title">České předpisy</span>
+                        <ul>
+                            <li>
+                                <strong>Zákon č. 111/1994 Sb., o silniční dopravě</strong> – § 35 stanovuje sankci za závažné porušení povinností v oblasti tachografů a dob řízení až <strong>350 000 Kč</strong>.
+                            </li>
+                            <li>
+                                <strong>Nařízení vlády č. 589/2006 Sb.</strong> – odchylná úprava pracovní doby a doby odpočinku zaměstnanců v dopravě. Vychází z § 100 zákoníku práce (zákon č. 262/2006 Sb.) a stanovuje speciální limity pro řidiče (týdenní pracovní doba 60 h, průměrná 48 h, max. délka směny 13 h / 10 h v noci). Sankce za porušení pracovní doby řidičů až <strong>2 000 000 Kč</strong>. <a href="https://www.tdt.cz/blog/povinnosti-ridicu-podle-narizeni-vlady-c-5892006-sb">Podrobněji v článku na TDT.cz</a>.
+                            </li>
+                            <li>
+                                <strong>Vyhláška č. 153/2023 Sb.</strong> – schvalování technické způsobilosti vozidel. Ukládá povinnost ověření tachografu autorizovanou dílnou minimálně jednou za <strong>2 roky</strong>.
+                            </li>
+                        </ul>
+
+                        <p class="tmx-note" style="margin-top:14px;">
+                            Kompletní přehled legislativy najdete v článku <a href="https://www.tdt.cz/blog/digitalni-tachograf-povinnosti-dopravcu-podle-zakona-novinky-20252026">Digitální tachograf a povinnosti dopravců podle zákona</a> na TDT.cz.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tmx-answer-box" style="margin-top:24px;">
+                    <strong class="tmx-mini-header">Co z toho v praxi vyplývá</strong>
+                    <p>
+                        Dopravce musí <strong>stahovat data</strong> v intervalech 28/90 dní (581/2010), <strong>vyhodnocovat</strong> dodržování dob řízení a odpočinku (561/2006, čl. 10), <strong>archivovat</strong> je minimálně 1 rok (doporučujeme 3–5 let) a při kontrole je <strong>předložit</strong>. Za neplnění hrozí sankce až 350 000 Kč podle zákona o silniční dopravě, případně až 2 000 000 Kč podle zákoníku práce.
+                    </p>
+                    <p class="tmx-note" style="margin-top:10px;">
+                        Nechcete data vyhodnocovat sami? Využijte <a href="https://www.tdt.cz/sluzby/vyhodnoceni-dat-z-tachografu">službu vyhodnocování dat z tachografu</a>.
+                    </p>
+                    <p class="tmx-note" style="margin-top:10px;">
+                        Úplný přehled povinností, typů karet řidiče i podniku a všech termínů pro <strong>digitální tachograf</strong> najdete v hlavním průvodci <a href="https://www.truckmall.cz/digitalni-tachograf-2026-povinnosti-karty-a-terminy-a18/">Digitální tachograf 2026: povinnosti, karty a termíny</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--white" aria-label="Doporučené články ke stahování dat z tachografu">
+            <div class="tmx-container">
+                <h2>Další čtení</h2>
+
+                <ul>
+                    <li>
+                        <a href="https://www.truckmall.cz/digitalni-tachograf-2026-povinnosti-karty-a-terminy-a18/">Digitální tachograf 2026 — povinnosti, karty a všechny termíny</a> – hlavní průvodce, který shrnuje celý kontext.
+                    </li>
+                    <li>
+                        <a href="https://www.truckmall.cz/stahovani-dat-z-tachografu-2026-terminy-28-90-dni-a-archivace-a139/">Stahování dat z tachografu 2026: termíny 28/90 dní a archivace</a> – kompletní článek pro dopravce.
+                    </li>
+                    <li>
+                        <a href="https://www.truckmall.cz/dalkove-stahovani-dat-tagra-download-box-remote-a143/">Dálkové stahování dat: TAGRA + Download Box Remote</a> – řešení pro flotily a vozidla mimo základnu.
+                    </li>
+                    <li>
+                        <a href="https://www.truckmall.cz/sluzba-vyhodnoceni-dat-z-tachografu-jak-na-to-jednoduse-a-bez-chyb-a137/">Vyhodnocení dat z tachografu jako služba</a> – když nechcete vyhodnocování řešit interně.
+                    </li>
+                    <li>
+                        <a href="https://www.truckmall.cz/kdo-musi-vyhodnocovat-data-z-tachografu-od-roku-2026-a140/">Kdo musí vyhodnocovat data z tachografu od roku 2026</a> – přehled dopravních situací.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tmx-band tmx-band--blue" aria-label="Časté dotazy ke stahování dat z tachografu">
+            <div class="tmx-container">
+                <h2 style="display:block;text-align:left;">Časté dotazy (FAQ)</h2>
+
+                <div class="tmx-faq">
+                    <details>
+                        <summary>Jaká je povinnost stahování dat z tachografu podle legislativy ČR a Ministerstva dopravy?</summary>
+                        <p>
+                            Podle platné legislativy EU (Nařízení Komise č. <strong>581/2010</strong>) a v souladu s povinnostmi dopravce stanovenými <strong>Ministerstvem dopravy ČR (MDČR)</strong> a zákonem č. <strong>111/1994 Sb. o silniční dopravě</strong> musí každý dopravce pravidelně stahovat data. Konkrétně: <strong>karta řidiče</strong> max. každých <strong>28 dní</strong>, <strong>data z digitálního tachografu vozidla</strong> max. každých <strong>90 dní</strong>. Data musí být následně archivována a vyhodnocována. Nesplnění hrozí pokuta až <strong>350 000 Kč</strong>. Naše <a href="https://www.truckmall.cz/zarizeni-pro-stahovani-dat-z-tachografu-c5719/">zařízení DOWNLOAD BOX</a> a <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a> celý proces zjednoduší.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Jak často se musí stahovat data z karty řidiče?</summary>
+                        <p>
+                            Data z karty řidiče se musí stáhnout nejpozději každých <strong>28 dní.</strong> V praxi doporučujeme nenechávat stahování na poslední den, protože karta může být mimo firmu nebo může dojít k technickému problému.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Jak často se musí stahovat data z tachografu ve vozidle?</summary>
+                        <p>
+                            Data z digitálního tachografu ve vozidle se musí stáhnout nejpozději každých <strong>90 dní.</strong> Tento interval se váže k vozidlu, ne ke konkrétnímu řidiči.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Stačí data jen stáhnout?</summary>
+                        <p>
+                            Nestačí. Stažení dat je pouze první krok. Dopravce musí data také vyhodnocovat, archivovat a umět předložit při kontrole. K vyhodnocení slouží například <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Podle jaké legislativy musím data z tachografu stahovat a vyhodnocovat?</summary>
+                        <p>
+                            Povinnost vychází z evropských nařízení <strong>561/2006</strong> (doby řízení a odpočinku, čl. 10 odst. 2 ukládá vyhodnocování), <strong>165/2014</strong> (tachografy v silniční dopravě), <strong>581/2010</strong> (intervaly stahování 28/90 dní) a <strong>balíčku mobility 2020/1054</strong>. V ČR doplňuje zákon č. <strong>111/1994 Sb. o silniční dopravě</strong> (sankce až 350 000 Kč) a <strong>nařízení vlády č. 589/2006 Sb.</strong> upravující pracovní dobu řidičů (sankce za porušení až 2 000 000 Kč). Pro mezinárodní přepravu mimo EU platí dohoda <strong>AETR</strong>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Jaké sankce hrozí, když data nestahuji nebo nevyhodnocuji správně?</summary>
+                        <p>
+                            Pokud dopravce data z tachografu nebo karty řidiče nestáhne, nearchivuje nebo nepředloží při kontrole, může hrozit sankce až
+                            <strong>350 000 Kč.</strong>
+                            U závažných porušení v oblasti pracovní doby může být sankce až
+                            <strong>2 000 000 Kč.</strong>
+                            Proto nestačí data jen stáhnout – je potřeba je také vyhodnocovat, archivovat a mít připravené pro kontrolu.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Co je karta podniku a kde ji získám?</summary>
+                        <p>
+                            <strong>Karta podniku</strong> je čipová karta, která dopravci slouží k autorizovanému přístupu k datům v tachografu vozidla. Bez ní data z tachografu nestáhnete. Pro práci s kartou v kanceláři potřebujete také <a href="https://www.truckmall.cz/ctecka-cipovych-karet-p185402/">čtečku čipových karet</a>. O kartu podniku můžete požádat přes <a rel="noopener" target="_blank" href="https://portal.gov.cz/sluzby-vs/vydani-karty-podniku-S6634">oficiální službu na portál.gov.cz</a>. Karta je vázaná na konkrétní firmu a vydává se na 5 let.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Potřebuji ke stažení z vozidla kartu podniku?</summary>
+                        <p>
+                            Ano. Karta podniku slouží k autorizaci přístupu k datům v tachografu a ke stažení dat z vozidla. O vydání můžete požádat přes <a rel="noopener" target="_blank" href="https://portal.gov.cz/sluzby-vs/vydani-karty-podniku-S6634">oficiální službu karta podniku na gov.cz</a>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Jaký je rozdíl mezi DOWNLOAD BOX II S a DOWNLOAD BOX REMOTE?</summary>
+                        <p>
+                            DOWNLOAD BOX II S je řešení pro <strong>ruční stahování dat</strong> přímo u vozidla. DOWNLOAD BOX REMOTE je řešení pro <strong>dálkové stahování bez obcházení vozidel</strong>, vhodné hlavně pro flotily nebo vozidla často mimo základnu.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Co je DOWNLOAD STATION?</summary>
+                        <p>
+                            DOWNLOAD STATION je pevná stanice do kanceláře nebo na provozovnu. Řidiči mohou pohodlně stahovat data z karet řidičů, aniž by administrátor musel každou kartu řešit ručně.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Podporují zařízení moderní digitální tachografy?</summary>
+                        <p>
+                            Ano, aktuální zařízení v nabídce jsou určena pro práci s moderními digitálními a inteligentními tachografy (i G2V2 / Smart 2).
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>V jakém formátu jsou stažená data?</summary>
+                        <p>
+                            Data se ukládají nejčastěji ve formátu .DDD, případně v dalších formátech podle typu tachografu a exportu. K jejich kontrole a vyhodnocení potřebujete specializovaný program, například <a href="https://www.truckmall.cz/program-pro-vyhodnocovani-dat-z-tachografu-c5720/">program TAGRA</a>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Týká se povinnost tachografů i dodávek?</summary>
+                        <p>
+                            Od 1. července 2026 se povinnost vztahuje na vybrané dodávky a soupravy nad 2,5 t v mezinárodní přepravě zboží za úplatu nebo při kabotáži. Přechodné období skončilo, povinnost už platí. Podrobnosti najdete v článku <a href="https://www.truckmall.cz/tachografy-pro-dodavky-nova-povinnost-od-cervence-2026-a136/">Tachografy pro dodávky: nová povinnost od července 2026</a>.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Co když nechci vyhodnocování dělat sám?</summary>
+                        <p>
+                            Můžete využít <a href="https://www.truckmall.cz/sluzba-vyhodnoceni-dat-z-tachografu-jak-na-to-jednoduse-a-bez-chyb-a137/">vyhodnocení dat z tachografu jako službu</a>. Data předáte a kontrolu přestupků, výstupy a přehledy za vás zpracuje odborník.
+                        </p>
+                    </details>
+                </div>
+
+                <!-- ── RADA ODBORNÍKA V PATIČCE FAQ – plná velikost ── -->
+                <div class="hero-tel-wrap hero-tel-wrap--footer">
+                    <h3 class="hero-tel-headline">RADA ODBORNÍKA</h3>
+                    <p class="hero-tel-prompt">Máte další dotazy ke stahování, vyhodnocování nebo legislativě? Zavolejte — vysvětlíme vše konkrétně pro vaši situaci.</p>
+                    <div class="hero-tel-row">
+                        <div class="hero-tel-block" data-country="cz" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00" data-rada-key="ivan">
+                            <a class="hero-tel-photo" href="tel:+420739005345" aria-label="Zavolat Ivanu Szabóovi +420 739 005 345">
+                                <img src="//cdn.truckmall.cz/data/user-content/isnew.png" alt="Ivan Szabó – obchodní zástupce TRUCKMALL" width="120" height="120" loading="eager" decoding="async">
+                            </a>
+                            <div class="hero-tel-info">
+                                <a class="hero-tel-link" href="tel:+420739005345" aria-label="Zavolat +420 739 005 345">+420&nbsp;739&nbsp;005&nbsp;345</a>
+                                <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítání…</span>
+                            </div>
+                        </div>
+                        <div class="hero-tel-block" data-country="cz" data-hours-mon-thu="08:00-16:00" data-hours-fri="08:00-14:00" data-rada-key="martin">
+                            <a class="hero-tel-photo" href="tel:+420739544322" aria-label="Zavolat Martinu Vojtovi +420 739 544 322">
+                                <img src="//cdn.truckmall.cz/data/user-content/mv_1.png" alt="Martin Vojta – obchodní zástupce TRUCKMALL" width="120" height="120" loading="eager" decoding="async">
+                            </a>
+                            <div class="hero-tel-info">
+                                <a class="hero-tel-link" href="tel:+420739544322" aria-label="Zavolat +420 739 544 322">+420&nbsp;739&nbsp;544&nbsp;322</a>
+                                <span class="hero-tel-status" data-state="closed" aria-live="polite">Načítání…</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hero-tel-email">
+                        Nebo nám napište na
+                        <a class="tmx-eml-tdt" data-u="obchod" data-d="tdt.cz" href="#">obchod​@tdt.cz</a>
+                    </p>
+                </div>
+
+                <div style="text-align:center;margin-top:32px;">
+                    <label class="more-btn more-btn--collapse-only" role="button" for="tmx-toggle-checkbox-5711">
+                        <svg class="more-btn-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        ZABALIT ZPÁTKY
+                    </label>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script type="text/javascript">
+(function(){
+    var ytApiLoading = false;
+    var ytApiReady = false;
+    var ytInitQueue = [];
+    var bindVideosDone = false;
+    var fixing = false;
+    var prevYTReady = window.onYouTubeIframeAPIReady;
+    var players = {};
+    var PROPS = [
+        ['overflow', 'visible'],
+        ['overflow-x', 'visible'],
+        ['overflow-y', 'visible'],
+        ['clip-path', 'none'],
+        ['contain', 'none']
+    ];
+
+    /* ─── HERO TEL STATUS v8.18 (sjednoceno s a146 — 4 stavy, box-shadow pulse, jedna věta) ─── */
+    var HOLIDAYS_CZ = {
+        '2026-01-01':1,
+        '2026-04-03':1,
+        '2026-04-06':1,
+        '2026-05-01':1,
+        '2026-05-08':1,
+        '2026-07-05':1,
+        '2026-07-06':1,
+        '2026-09-28':1,
+        '2026-10-28':1,
+        '2026-11-17':1,
+        '2026-12-24':1,
+        '2026-12-25':1,
+        '2026-12-26':1,
+        '2027-01-01':1,
+        '2027-03-26':1,
+        '2027-03-29':1,
+        '2027-05-01':1,
+        '2027-05-08':1,
+        '2027-07-05':1,
+        '2027-07-06':1,
+        '2027-09-28':1,
+        '2027-10-28':1,
+        '2027-11-17':1,
+        '2027-12-24':1,
+        '2027-12-25':1,
+        '2027-12-26':1,
+        '2028-01-01':1,
+        '2028-04-14':1,
+        '2028-04-17':1,
+        '2028-05-01':1,
+        '2028-05-08':1,
+        '2028-07-05':1,
+        '2028-07-06':1,
+        '2028-09-28':1,
+        '2028-10-28':1,
+        '2028-11-17':1,
+        '2028-12-24':1,
+        '2028-12-25':1,
+        '2028-12-26':1
+    }; /* svatky 23.10.2026: Velikonoce 2027, SK konsolidace, +2028 */
+    var CLOSED_CUSTOM = {};
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function parseTime(s) { var p = s.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+    function formatTime(minutes) { var h = Math.floor(minutes / 60); var m = minutes % 60; return h + ':' + pad2(m); }
+
+    function getHoursForDay(card, dow) {
+        var attr;
+        if (dow >= 1 && dow <= 4) attr = card.getAttribute('data-hours-mon-thu');
+        else if (dow === 5) attr = card.getAttribute('data-hours-fri');
+        else attr = card.getAttribute(dow === 6 ? 'data-hours-sat' : 'data-hours-sun');
+        if (!attr) return null;
+        var ranges = attr.split(',');
+        var out = [];
+        for (var i = 0; i < ranges.length; i++) {
+            var p = ranges[i].trim().split('-');
+            if (p.length === 2) out.push([parseTime(p[0]), parseTime(p[1])]);
+        }
+        return out;
+    }
+
+    function nextOpenInfo(card, fromDate) {
+        for (var i = 1; i <= 14; i++) {
+            var future = new Date(fromDate);
+            future.setDate(future.getDate() + i);
+            var key = dateKey(future);
+            if (HOLIDAYS_CZ[key] || CLOSED_CUSTOM[key]) continue;
+            var dow = future.getDay();
+            var ranges = getHoursForDay(card, dow);
+            if (!ranges || !ranges.length) continue;
+            var labels = ['v neděli', 'v pondělí', 'v úterý', 've středu', 've čtvrtek', 'v pátek', 'v sobotu'];
+            var dayDiff = i; /* fix 23.10.2026: driv necele cislo -> nikdy nebylo "zitra" */
+            var label = (dayDiff === 1) ? 'zítra' : ((dayDiff < 7) ? labels[dow] : labels[dow]);
+            return { label: label, minutes: ranges[0][0] };
+        }
+        return null;
+    }
+
+    function computeStatus(card, now) {
+        var todayKey = dateKey(now);
+        var nowMinutes = now.getHours() * 60 + now.getMinutes();
+        if (CLOSED_CUSTOM[todayKey]) {
+            var nxtCC = nextOpenInfo(card, now);
+            return { state: 'closed', text: nxtCC ? 'Dočasně zavřeno, volejte ' + nxtCC.label + ' od ' + formatTime(nxtCC.minutes) : 'Dočasně zavřeno' };
+        }
+        if (HOLIDAYS_CZ[todayKey]) {
+            var nxt = nextOpenInfo(card, now);
+            return { state: 'closed', text: nxt ? 'Kvůli svátku volejte ' + nxt.label + ' od ' + formatTime(nxt.minutes) : 'Státní svátek' };
+        }
+        var dow = now.getDay();
+        var ranges = getHoursForDay(card, dow);
+        if (!ranges || !ranges.length) {
+            var nxt2 = nextOpenInfo(card, now);
+            return { state: 'closed', text: nxt2 ? 'Volejte ' + nxt2.label + ' od ' + formatTime(nxt2.minutes) : 'Volejte v pracovní dny od 8:00' };
+        }
+        for (var i = 0; i < ranges.length; i++) {
+            var r = ranges[i];
+            if (nowMinutes >= r[0] && nowMinutes < r[1]) {
+                var minsToClose = r[1] - nowMinutes;
+                if (minsToClose <= 30) return { state: 'closing', text: 'Na příjmu · ještě ' + minsToClose + ' min' };
+                return { state: 'open', text: 'Jsme na příjmu · do ' + formatTime(r[1]) };
+            }
+        }
+        for (var j = 0; j < ranges.length - 1; j++) {
+            if (nowMinutes >= ranges[j][1] && nowMinutes < ranges[j + 1][0]) {
+                return { state: 'break', text: 'Krátká pauza · zpět ve ' + formatTime(ranges[j + 1][0]) };
+            }
+        }
+        if (nowMinutes < ranges[0][0]) return { state: 'closed', text: 'Volejte dnes od ' + formatTime(ranges[0][0]) };
+        var nxt3 = nextOpenInfo(card, now);
+        return { state: 'closed', text: nxt3 ? 'Volejte ' + nxt3.label + ' od ' + formatTime(nxt3.minutes) : 'Volejte v pracovní dny od 8:00' };
+    }
+
+    var CONTACT_URL = '/kontakt/';
+
+    function applyRadaHours(mt, fr){
+        var b = document.querySelectorAll('.hero-tel-block[data-hours-mon-thu]');
+        for(var i = 0; i < b.length; i++){
+            b[i].setAttribute('data-hours-mon-thu', mt);
+            b[i].setAttribute('data-hours-fri', fr);
+        }
+        updateTelStatus();
+    }
+
+    function tmxTelDigits(t){ return (t||'').replace(/[^\d+]/g,''); }
+    function tmxTelValid(t){ return /^\+\d{11,13}$/.test(tmxTelDigits(t)); }
+    function tmxTelFmt(t){
+        var d=tmxTelDigits(t), cc=d.slice(0,4), rest=d.slice(4), g=[];
+        for(var i=0;i<rest.length;i+=3){ g.push(rest.slice(i,i+3)); }
+        return cc+'\u00A0'+g.join('\u00A0');
+    }
+    function applyRadaContacts(src){
+        var blocks=document.querySelectorAll('.hero-tel-block[data-rada-key]');
+        for(var i=0;i<blocks.length;i++){
+            var b=blocks[i], key=b.getAttribute('data-rada-key');
+            if(!key) continue;
+            var tel=src.getAttribute('data-tel-'+key);
+            var photo=src.getAttribute('data-photo-'+key);
+            var name=src.getAttribute('data-name-'+key);
+            if(!tmxTelValid(tel)) continue;            /* fail-safe: nech hardcoded */
+            var fmt=tmxTelFmt(tel);
+            var photoA=b.querySelector('.hero-tel-photo');
+            var img=b.querySelector('.hero-tel-photo img');
+            var linkA=b.querySelector('.hero-tel-link');
+            if(photoA){ photoA.setAttribute('href','tel:'+tel); photoA.setAttribute('aria-label', name?('Zavolat \u2013 '+name):('Zavolat '+fmt)); }
+            if(img){ if(photo) img.setAttribute('src',photo); if(name) img.setAttribute('alt',name); }
+            if(linkA){ linkA.setAttribute('href','tel:'+tel); linkA.setAttribute('aria-label','Zavolat '+fmt); linkA.textContent=fmt; }
+        }
+    }
+    function syncRadaHoursFromContact(){
+        try {
+            fetch(CONTACT_URL, { credentials: 'same-origin', cache: 'default' })
+                .then(function(r){ return r.ok ? r.text() : null; })
+                .then(function(html){
+                    if(!html) return;
+                    var d = new DOMParser().parseFromString(html, 'text/html');
+                    var s = d.getElementById('tmx-rada-source');
+                    if(!s) return;
+                    var mt = s.getAttribute('data-hours-mon-thu');
+                    var fr = s.getAttribute('data-hours-fri');
+                    if(mt && fr) applyRadaHours(mt, fr);
+                    applyRadaContacts(s);
+                })
+                .catch(function(){});
+        } catch(e){}
+    }
+
+    function updateTelStatus() {
+        var blocks = document.querySelectorAll('#tmxRoot5711 .hero-tel-block');
+        if (!blocks.length) return;
+        var now = new Date();
+        for (var i = 0; i < blocks.length; i++) {
+            var block = blocks[i];
+            var statusEl = block.querySelector('.hero-tel-status');
+            if (!statusEl) continue;
+            try {
+                var info = computeStatus(block, now);
+                statusEl.setAttribute('data-state', info.state);
+                statusEl.textContent = info.text;
+            } catch (e) {}
+        }
+    }
+
+    function forceBreakout(){
+        try {
+            var wrap = document.getElementById('tmxRoot5711');
+            if(!wrap) return;
+            var el = wrap.parentElement;
+            while(el && el !== document.documentElement){
+                var s = window.getComputedStyle(el);
+                for(var i = 0; i < PROPS.length; i++){
+                    var prop = PROPS[i][0];
+                    var val = PROPS[i][1];
+                    var cur = s.getPropertyValue(prop);
+                    if(cur && cur !== val && cur !== 'auto' && cur !== 'none' && cur !== 'visible'){
+                        el.style.setProperty(prop, val, 'important');
+                    }
+                }
+                el = el.parentElement;
+            }
+            document.documentElement.style.setProperty('overflow-x', 'hidden', 'important');
+            document.body.style.setProperty('overflow-x', 'hidden', 'important');
+        } catch(e){}
+    }
+
+    function fixSpaces(){
+        var root = document.getElementById('tmxRoot5711');
+        if(!root) return;
+        var SKIP = {SCRIPT:1, STYLE:1, NOSCRIPT:1, CODE:1, PRE:1, TEXTAREA:1};
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var node;
+        while((node = walker.nextNode())){
+            var parent = node.parentNode;
+            var blocked = false;
+            while(parent && parent.nodeType === 1){
+                if(SKIP[parent.tagName]){ blocked = true; break; }
+                parent = parent.parentNode;
+            }
+            if(blocked) continue;
+            var original = node.nodeValue;
+            var fixed = original
+                .replace(/[\s\u00A0\u2000-\u200B\u202F]+([.,;:!?])/g, '$1')
+                .replace(/[\s\u00A0\u2000-\u200B\u202F]+([\)\]\}])/g, '$1');
+            if(original !== fixed){ node.nodeValue = fixed; }
+        }
+    }
+
+    /* ─── EMAIL MAILTO POST-LOAD (anti-spam, chráněné tmx-eml-tdt) ─── */
+    function initEmailLinks(){
+        var emls = document.querySelectorAll('#tmxRoot5711 .tmx-eml-tdt');
+        for(var i = 0; i < emls.length; i++){
+            var el = emls[i];
+            var u = el.getAttribute('data-u');
+            var d = el.getAttribute('data-d');
+            if(u && d){
+                el.setAttribute('href', 'mailto:' + u + '@' + d);
+            }
+        }
+    }
+
+    function bindToggle(){
+        var cb = document.getElementById('tmx-toggle-checkbox-5711');
+        var expandable = document.getElementById('tmx-expandable-5711');
+        if(!cb) return;
+        var labels = document.querySelectorAll('label[for="tmx-toggle-checkbox-5711"]');
+        var topLabel = document.getElementById('tmx-toggle-label-5711');
+
+        function sync(){
+            for(var i = 0; i < labels.length; i++){
+                labels[i].setAttribute('aria-expanded', cb.checked ? 'true' : 'false');
+            }
+            if(expandable){
+                expandable.setAttribute('aria-hidden', cb.checked ? 'false' : 'true');
+            }
+        }
+
+        // Pokud uživatel klikne na "ZABALIT" (bottom collapse label),
+        // scrollujeme zpět nahoru na top toggle aby neviděl konec stránky
+        for(var i = 0; i < labels.length; i++){
+            var lbl = labels[i];
+            if(lbl.classList.contains('more-btn--collapse-only')){
+                lbl.addEventListener('click', function(){
+                    // Defer until checkbox actually toggled
+                    setTimeout(function(){
+                        if(!cb.checked && topLabel){
+                            // Scroll to top toggle (nikoli na konec stránky)
+                            var rect = topLabel.getBoundingClientRect();
+                            var targetY = window.pageYOffset + rect.top - 100; // 100px margin nad tlačítkem
+                            window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        }
+                    }, 20);
+                });
+            }
+        }
+
+        cb.addEventListener('change', sync);
+        sync();
+    }
+
+    function loadYouTubeApi(){
+        if(window.YT && window.YT.Player){ ytApiReady = true; return; }
+        if(ytApiLoading || ytApiReady) return;
+        ytApiLoading = true;
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        if(firstScriptTag && firstScriptTag.parentNode){
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        } else {
+            document.head.appendChild(tag);
+        }
+    }
+
+    window.onYouTubeIframeAPIReady = function(){
+        ytApiReady = true;
+        if(typeof prevYTReady === 'function'){ try { prevYTReady(); } catch(e){} }
+        while(ytInitQueue.length){
+            var fn = ytInitQueue.shift();
+            try { fn(); } catch(e){}
+        }
+    };
+
+    function isMobileShortsFrame(frame){ return frame && frame.getAttribute('data-mode') === 'mobile'; }
+
+    function rememberPlaceholder(frame){
+        if(!frame || frame.getAttribute('data-placeholder-ready') === '1') return;
+        frame.setAttribute('data-placeholder-html', frame.innerHTML);
+        frame.setAttribute('data-placeholder-ready', '1');
+    }
+
+    function expandMobileShell(frame){
+        var shell = frame && frame.closest ? frame.closest('[data-mobile-shell]') : null;
+        if(!shell) return;
+        shell.classList.add('is-expanded');
+    }
+
+    function collapseMobileShell(frame){
+        var shell = frame && frame.closest ? frame.closest('[data-mobile-shell]') : null;
+        if(shell) shell.classList.remove('is-expanded');
+    }
+
+    function destroyPlayerByFrame(frame){
+        if(!frame) return;
+        var playerId = frame.getAttribute('data-player-id');
+        if(playerId && players[playerId]){
+            try { players[playerId].destroy(); } catch(e){}
+            delete players[playerId];
+        }
+        frame.removeAttribute('data-player-id');
+    }
+
+    function resetMobileFrame(frame){
+        if(!frame) return;
+        destroyPlayerByFrame(frame);
+        var placeholder = frame.getAttribute('data-placeholder-html');
+        if(placeholder){ frame.innerHTML = placeholder; }
+        frame.setAttribute('data-loaded', '0');
+        collapseMobileShell(frame);
+    }
+
+    function buildApiPlayer(frame, videoId, options){
+        var holder = document.createElement('div');
+        holder.className = 'tmx-yt-holder';
+        var playerId = 'tmx-yt-' + Math.random().toString(36).slice(2, 10);
+        var mount = document.createElement('div');
+        mount.id = playerId;
+        holder.appendChild(mount);
+        frame.innerHTML = '';
+        frame.appendChild(holder);
+        frame.setAttribute('data-loaded', '1');
+        frame.setAttribute('data-player-id', playerId);
+
+        var initPlayer = function(){
+            players[playerId] = new YT.Player(playerId, {
+                videoId: videoId,
+                playerVars: {
+                    autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1,
+                    modestbranding: 1, origin: window.location.origin, fs: 1
+                },
+                events: {
+                    onReady: function(event){
+                        try {
+                            if(options && options.muted) event.target.mute();
+                            event.target.playVideo();
+                        } catch(e){}
+                    },
+                    onStateChange: function(event){
+                        if(options && typeof options.onStateChange === 'function'){
+                            options.onStateChange(event, frame);
+                        }
+                    }
+                }
+            });
+        };
+
+        if(ytApiReady && window.YT && window.YT.Player){ initPlayer(); }
+        else { ytInitQueue.push(initPlayer); loadYouTubeApi(); }
+    }
+
+    function buildMobilePlayer(frame, videoId){
+        rememberPlaceholder(frame);
+        expandMobileShell(frame);
+        buildApiPlayer(frame, videoId, {
+            muted: true,
+            onStateChange: function(event, activeFrame){
+                if(window.YT && event.data === YT.PlayerState.ENDED){
+                    setTimeout(function(){ resetMobileFrame(activeFrame); }, 180);
+                }
+            }
+        });
+    }
+
+    function buildDesktopPlayer(frame, videoId){ buildApiPlayer(frame, videoId, {}); }
+
+    function buildPlayer(frame){
+        if(!frame || frame.getAttribute('data-loaded') === '1') return;
+        var videoId = frame.getAttribute('data-yt');
+        if(!videoId) return;
+        if(isMobileShortsFrame(frame)){ buildMobilePlayer(frame, videoId); return; }
+        buildDesktopPlayer(frame, videoId);
+    }
+
+    function bindMobileClose(){
+        document.addEventListener('click', function(e){
+            var btn = e.target.closest ? e.target.closest('.tmx-mobile-video-close') : null;
+            if(!btn) return;
+            var shell = btn.closest('[data-mobile-shell]');
+            if(!shell) return;
+            var frame = shell.querySelector('.tmx-video-frame--shorts');
+            if(!frame) return;
+            resetMobileFrame(frame);
+        }, true);
+    }
+
+    function bindVideos(){
+        if(bindVideosDone) return;
+        bindVideosDone = true;
+
+        document.addEventListener('click', function(e){
+            var root = document.getElementById('tmxRoot5711');
+            var frame = e.target.closest ? e.target.closest('#tmxRoot5711 .tmx-video-frame') : null;
+            if(!frame || !root || !root.contains(frame)) return;
+            buildPlayer(frame);
+        }, true);
+
+        document.addEventListener('click', function(e){
+            var root = document.getElementById('tmxRoot5711');
+            var copy = e.target.closest ? e.target.closest('#tmxRoot5711 .tmx-mobile-video-copy') : null;
+            if(!copy || !root || !root.contains(copy)) return;
+            var shell = copy.closest('[data-mobile-shell]');
+            if(!shell) return;
+            var frame = shell.querySelector('.tmx-video-frame--shorts');
+            if(!frame) return;
+            buildPlayer(frame);
+        }, true);
+    }
+
+    function initMobilePlaceholders(){
+        var frames = document.querySelectorAll('#tmxRoot5711 .tmx-video-frame--shorts[data-mode="mobile"]');
+        for(var i = 0; i < frames.length; i++){
+            rememberPlaceholder(frames[i]);
+            frames[i].setAttribute('data-loaded', '0');
+        }
+    }
+
+    /* ─── FORCE BOLD TELEFONŮ (poslední záchrana proti BSSHOP override) ─── */
+    function forceBoldTel(){
+        var links = document.querySelectorAll('#tmxRoot5711 .hero-tel-link');
+        for(var i = 0; i < links.length; i++){
+            links[i].style.fontWeight = '700';
+            links[i].style.fontSize = '19px';
+        }
+    }
+    function init(){
+        forceBreakout();
+        fixSpaces();
+        initEmailLinks();
+        bindToggle();
+        initMobilePlaceholders();
+        bindVideos();
+        bindMobileClose();
+        updateTelStatus();
+        syncRadaHoursFromContact();
+        forceBoldTel();
+        setInterval(updateTelStatus, 60 * 1000);
+    }
+
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', init);
+    } else { init(); }
+
+    window.addEventListener('resize', forceBreakout);
+
+    if(window.MutationObserver){
+        new MutationObserver(function(){
+            if(fixing) return;
+            fixing = true;
+            setTimeout(function(){
+                forceBreakout();
+                fixSpaces();
+                fixing = false;
+            }, 150);
+        }).observe(document.body, {childList: true, subtree: true});
+    }
+
+    var t0 = Date.now();
+    var poll = setInterval(function(){
+        forceBreakout();
+        if(Date.now() - t0 > 30000){ clearInterval(poll); }
+    }, 500);
+})();
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════
+     AUTO-ADD TO CART HOOK v1.0 (27.5.2026)
+     Detekuje #auto-add=ID,IDxN,IDxM v URL hash a sekvenčně
+     dispatchne native MouseEvent na .xta_addToCart_NNN tlačítka.
+     Po dokončení redirect na /objednat-krok1/.
+
+     Konfigurátor /tagra-konfigurator/ generuje URL ve tvaru
+     /stahovani-dat-z-tachografu-c5711/#auto-add=212499,280923x4,185402
+     a redirektuje sem. BSSHOP add-to-cart vyžaduje fresh securityHash
+     z DOM, takže to musí proběhnout přímo zde.
+
+     Klíčové (ověřeno end-to-end přes Chrome MCP):
+     - $.trigger('click') a .click() NEFUNGUJÍ na BSSHOP ATC linkách
+     - native new MouseEvent('click',{bubbles:true,cancelable:true,view:window})
+       + el.dispatchEvent(ev) FUNGUJE (BSSHOP rozlišuje user gesto)
+     - Pauza 600ms mezi kliky (BSSHOP AJAX musí dokončit předchozí ATC)
+     - DBR má auto-attach na konektor + odbornou instalaci (BSSHOP logika)
+══════════════════════════════════════════════════════════════ -->
+<script type="text/javascript">
+(function(){
+  'use strict';
+
+  var HASH_PATTERN   = /#auto-add=([\w,x]+)/i;
+  var CLICK_GAP_MS   = 600;
+  var FINAL_DELAY_MS = 800;
+  var CART_URL       = '/objednat-krok1/';
+  var BANNER_ID      = 'tmx-auto-add-banner';
+
+  if (window.__tmxAutoAddRan) return;
+
+  function readHash(){
+    var m = (window.location.hash || '').match(HASH_PATTERN);
+    if (!m) return null;
+    var entries = m[1].split(',').map(function(part){
+      var em = part.match(/^(\d+)(?:x(\d+))?$/);
+      if (!em) return null;
+      var qty = parseInt(em[2] || '1', 10);
+      if (isNaN(qty) || qty < 1 || qty > 50) qty = 1;
+      return { id: em[1], qty: qty };
+    }).filter(Boolean);
+    return entries.length ? entries : null;
+  }
+
+  function showBanner(text){
+    var el = document.getElementById(BANNER_ID);
+    if (!el){
+      el = document.createElement('div');
+      el.id = BANNER_ID;
+      el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;' +
+        'background:linear-gradient(90deg,#0b2c4a 0%,#134a8e 100%);color:#fff;' +
+        'padding:14px 20px;text-align:center;' +
+        'font-family:-apple-system,BlinkMacSystemFont,sans-serif;' +
+        'font-size:15px;font-weight:600;' +
+        'box-shadow:0 4px 16px rgba(11,44,74,.25);letter-spacing:.01em;';
+      document.body.insertBefore(el, document.body.firstChild);
+    }
+    el.textContent = text;
+  }
+
+  function clickATC(productId){
+    var el = document.querySelector('.xta_addToCart_' + productId);
+    if (!el) return { ok: false, id: productId, err: 'not-found' };
+    try {
+      var ev = new MouseEvent('click', {
+        bubbles: true, cancelable: true, view: window
+      });
+      el.dispatchEvent(ev);
+      return { ok: true, id: productId };
+    } catch(e){
+      return { ok: false, id: productId, err: e.message };
+    }
+  }
+
+  function run(entries){
+    window.__tmxAutoAddRan = true;
+
+    var clicks = [];
+    entries.forEach(function(e){
+      for (var i = 0; i < e.qty; i++) clicks.push(e.id);
+    });
+    if (clicks.length === 0) return;
+
+    var totalCount = clicks.length;
+    var errors = [];
+
+    showBanner('Přidávám do košíku… (0 / ' + totalCount + ')');
+
+    var idx = 0;
+    function tick(){
+      if (idx >= clicks.length){
+        try {
+          history.replaceState(null, '',
+            window.location.pathname + window.location.search);
+        } catch(e){}
+        if (errors.length){
+          showBanner('Přidáno ' + (totalCount - errors.length) + ' / ' +
+            totalCount + ' položek. Některé se nepodařilo přidat.');
+        } else {
+          showBanner('Hotovo! Přesměrovávám do košíku…');
+        }
+        setTimeout(function(){
+          window.location.href = CART_URL;
+        }, FINAL_DELAY_MS);
+        return;
+      }
+      var id = clicks[idx++];
+      var result = clickATC(id);
+      if (!result.ok) errors.push(result);
+      showBanner('Přidávám do košíku… (' + idx + ' / ' + totalCount + ')');
+      setTimeout(tick, CLICK_GAP_MS);
+    }
+
+    setTimeout(tick, 400);
+  }
+
+  function init(){
+    var entries = readHash();
+    if (!entries) return;
+    run(entries);
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>

@@ -58,6 +58,7 @@ const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
 const { render, names } = require("../lib/tdt-email/render.js");
+const news = require("../lib/news/consent.js");   // nepovinný souhlas s novinkami; na e-maily zkušebky nemá vliv
 
 const RESEND_API    = "https://api.resend.com/emails";
 const LEAD_STORE    = "tdt-trial-leads";
@@ -103,6 +104,15 @@ function detectLang(payload, data) {
 
 function detectAudience(data) {
   return /trucker/i.test(String(data.referrer || "")) ? "driver" : "fleet";
+}
+
+/**
+ * 15. 12. 2026: tlačítko „Vyzkoušet TAGRA III“ na tdt.cz/tdt.sk vede z telefonu na formulář
+ * s ?verze=tagra-iii (ZIP je v telefonu k ničemu). Kdo přijde odtud, dostane odkaz na TAGRA III
+ * ({lang}-tagra3). Navazující #2/#3 jsou vlastní (email2-tagra3-*, email3-tagra3-*).
+ */
+function wantsTagra3(data) {
+  return /[?&]verze=tagra-iii\b/i.test(String(data.referrer || ""));
 }
 
 function subjectFromTemplate(html, fallback) {
@@ -199,7 +209,7 @@ async function notifyError(apiKey, subject, detail, data) {
       .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${escapeHtml(k)}</td><td>${escapeHtml(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`).join("");
     await resend(apiKey, "", "POST", {
       from: process.env.TDT_RESEND_FROM || FROM_DEFAULT,
-      to: (process.env.LEAD_NOTIFY_TO || NOTIFY_TO_DEFAULT).split(",").map((s) => s.trim()).filter(Boolean),
+      to: [NOTIFY_TO_DEFAULT],   // 14. 12. 2026: chyby jen Liborovi, ne na sales@tagra.app
       subject: `[chyba] tdt.cz zkušební verze · ${subject}`.replace(/[\r\n]+/g, " "),
       html: `<p>${escapeHtml(detail)}</p><table style="font:14px sans-serif">${rows}</table>`,
       tags: [{ name: "campaign", value: "tdt-trial-error" }],
@@ -300,7 +310,8 @@ exports.handler = async (event) => {
   if (!apiKey) { logError("RESEND_API_KEY missing"); return { statusCode: 200, body: "Not configured" }; }
 
   const lang = detectLang(payload, data);
-  const aud  = detectAudience(data);
+  const tagra3 = wantsTagra3(data);
+  const aud  = tagra3 ? "tagra3" : detectAudience(data);
   const key  = `${lang}-${normalizeEmailForKey(email)}`;
   const from = process.env.TDT_RESEND_FROM || FROM_DEFAULT;
 
@@ -310,7 +321,9 @@ exports.handler = async (event) => {
   const sinceLastMin = prev ? (now - Date.parse(prev.last_at)) / 60000 : Infinity;
   const count = prev ? (Number(prev.count) || 1) + 1 : 1;
 
-  if (prev && sinceLastMin < REPEAT_MIN) {
+  // Jiná verze programu (TAGRA III po původní TAGŘE) není opakování – odkaz musí odejít.
+  const newVersion = tagra3 && !(prev && (prev.audiences || []).includes("tagra3"));
+  if (prev && !newVersion && sinceLastMin < REPEAT_MIN) {
     logInfo(`repeat < ${REPEAT_MIN} min for ${email}, nothing sent`);
     await writeLead(store, key, { ...prev, last_at: prev.last_at, count });
     return { statusCode: 200, body: JSON.stringify({ situation: "repeat-throttled" }) };
@@ -319,7 +332,8 @@ exports.handler = async (event) => {
   const lic = await licenseStatus(email);
   const existing = !!lic.paid;
   const prevAudiences = prev ? prev.audiences || [] : [];
-  const scheduleSeq = !existing && !prevAudiences.includes(aud);
+  // TAGRA III má vlastní #2/#3 (Libor 15. 12.: e-maily ke zkušebce i jejímu konci chodí vždy); kdo už sekvenci má, druhou nedostane
+  const scheduleSeq = !(tagra3 && prevAudiences.length) && !existing && !prevAudiences.includes(aud);
 
   const tags = [
     { name: "site", value: `tdt-${lang}` },
@@ -327,10 +341,11 @@ exports.handler = async (event) => {
   ];
 
   // ── #1 ────────────────────────────────────────────────────────────
-  const tpl1 = existing ? `${lang}-existing-${aud}` : `${lang}-${aud}`;
+  const tpl1 = tagra3 ? `${lang}-tagra3` : existing ? `${lang}-existing-${aud}` : `${lang}-${aud}`;
   let welcomeId = null;
   try {
-    const html = await fetchTemplate(tpl1);
+    const newsConsent = await news.recordConsent(event, { data, email, lang, site: `tdt.${lang}` });
+    const html = news.insertConfirm(await fetchTemplate(tpl1), newsConsent);
     const sent = await resend(apiKey, "", "POST", {
       from,
       to: [email],
@@ -382,7 +397,7 @@ exports.handler = async (event) => {
     count,
     existing,
     licence_check_error: lic.error || undefined,
-    audiences: [...new Set([...prevAudiences, ...(existing ? [] : [aud])])],
+    audiences: [...new Set([...prevAudiences, ...(existing && !tagra3 ? [] : [aud])])],
     welcome_ids: [...(prev ? prev.welcome_ids || [] : []), welcomeId],
     scheduled: [...(prev ? prev.scheduled || [] : []), ...scheduled],
   });
@@ -393,4 +408,4 @@ exports.handler = async (event) => {
   };
 };
 
-exports._test = { detectLang, detectAudience, subjectFromTemplate, verifySignature };
+exports._test = { detectLang, detectAudience, wantsTagra3, subjectFromTemplate, verifySignature };

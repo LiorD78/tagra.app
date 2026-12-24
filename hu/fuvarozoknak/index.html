@@ -29,11 +29,11 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Digitális menetíró-szoftver flottáknak – TAGRA III</title>
+<title>Digitális menetíró-szoftver flottáknak – TAGRA&nbsp;III</title>
 <meta content="TAGRA III menetíró-szoftver flottáknak: kártya- és járműadatok, jogsértések jogszabályhivatkozással, uniós vezetési idők. Ingyenes 30 napos próba." name="description"/>
 <meta content="#0b2c4a" name="theme-color"/>
 <link href="/manifest.json" rel="manifest"/>
@@ -434,6 +434,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
         justify-content: flex-start;
       }
       .price-table td:first-child::before { content: none; }
+      /* tlačítko do košíku přes celou šířku karty – robot chatu vpravo dole ho nepřekryje (crew 3/3, 11. 12. 2026) */
+      .price-table td:last-child::before { content: none; }
+      /* cena a „netto“ u sebe vpravo (dřív je flex rozhodil do tří sloupců) */
+      .price-table td[data-label] { justify-content: flex-end; }
+      .price-table td[data-label]::before { margin-right: auto; }
+      .price-table td:last-child > a { display: block; width: 100%; text-align: center; box-sizing: border-box; }
     }
     /* ─── TAGRA III: HERO WINDOW ───────────────────────────────── */
     .t3-window{margin:44px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 30px 70px rgba(11,44,74,.16),0 6px 18px rgba(11,44,74,.08)}
@@ -497,12 +503,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   "inLanguage": "hu"
 }</script>
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
-<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/base.css?v=20261210h" rel="stylesheet"/>
 <link href="/assets/css/components.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/><link href="/assets/css/hu.css?v=20261104" rel="stylesheet"/>
-<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -544,12 +550,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="nav-inner">
 <a aria-label="TAGRA Company – Kezdőlap" class="nav-logo" href="/hu/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/><span class="nav-logo-variant">Company</span></a>
 <ul class="nav-links" id="nav-links">
-<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a aria-current="page" href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA III</span></a></li><li><a href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a aria-current="page" href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA&nbsp;III</span></a></li><li><a href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
 <li><a href="/hu/letolto-eszkozok/">Letöltő eszközök</a></li>
 <li><a href="/hu/gps-nyomkovetes/">GPS-nyomkövetés</a></li>
 <li><a href="/hu/tachograf-adatkiertekeles/">Adatkiértékelés</a></li>
 <li><a href="/hu/cikkek/">Cikkek</a></li>
-<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA&nbsp;III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
 <li><a href="/hu/kapcsolat/">Kapcsolat</a></li>
 <li class="nav-shop-li"><a aria-label="TAGRA Shop" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/hu/">Shop</a></li>
 <li class="nav-cta-li"><a class="nav-cta" href="/hu/ingyenes-probaverzio/?audience=fleet">Próbálja ki 30 napig ingyen</a></li>
@@ -567,84 +573,50 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
 <section aria-label="TAGRA áttekintés" class="band band--hero band--hero--blue tsel-hero" id="main-content">
 <div class="container">
-<div class="eyebrow anim-up"><span class="t3-badge">Új</span>TAGRA III · Flottaüzemeltetőknek</div>
+<div class="eyebrow anim-up"><span class="t3-badge">Új</span>TAGRA&nbsp;III · Flottaüzemeltetőknek</div>
 <h1 class="anim-up" style="transition-delay:.05s">Tachográfadatok kiértékelése,<br/>amely megelőzi az ellenőrzést</h1>
 <p class="lead anim-up" style="transition-delay:.1s">
-<strong>A TAGRA III a flották számára készült digitális menetíró-szoftverünk új generációja.</strong> Egyetlen áttekintés mutatja meg, mire kell Önnek figyelnie – jogsértések, kártya- és járműadat-letöltések, lejáró kártyák és kalibrálások –, még mielőtt egy ellenőrzés feltárná ezeket. Minden jogsértéshez jogszabályhivatkozás és ajánlás tartozik. Egy járműtől korlátlan számú járműig használható.
+<strong>A TAGRA&nbsp;III a flották számára készült digitális menetíró-szoftverünk új generációja.</strong> Egyetlen áttekintés mutatja meg, mire kell Önnek figyelnie – jogsértések, kártya- és járműadat-letöltések, lejáró kártyák és kalibrálások –, még mielőtt egy ellenőrzés feltárná ezeket. Minden jogsértéshez jogszabályhivatkozás és ajánlás tartozik. Egy járműtől korlátlan számú járműig használható.
     </p>
 <!-- tsel:fleet-hero -->
-<div aria-label="Válasszon TAGRA-verziót a járművek száma alapján" class="tsel tsel--hero" data-cta="{name} vásárlása a TAGRA Shopban" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Hány tachográfos járművel rendelkezik?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 jármű" data-k="t1" href="https://shop.tagra.app/hu/tagra-1/"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 jármű" data-k="t2" href="https://shop.tagra.app/hu/tagra-2/"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 jármű" data-k="t4" href="https://shop.tagra.app/hu/tagra-4/"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 jármű" data-k="t6" href="https://shop.tagra.app/hu/tagra-6/"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Korlátlan jármű" data-k="max" href="https://shop.tagra.app/hu/tagra-max/"><b>7+</b><small>TAGRA MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 jármű</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 79 € / év</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/hu/tagra-1/">TAGRA 1 vásárlása a TAGRA Shopban</a></div></div></div>
+<div aria-label="Válasszon TAGRA-verziót a járművek száma alapján" class="tsel tsel--hero" data-cta="{name} vásárlása a TAGRA Shopban" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Hány tachográfos járművel rendelkezik?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 jármű" data-k="t1" href="https://shop.tagra.app/hu/tagra-1/"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 jármű" data-k="t2" href="https://shop.tagra.app/hu/tagra-2/"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 jármű" data-k="t4" href="https://shop.tagra.app/hu/tagra-4/"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 jármű" data-k="t6" href="https://shop.tagra.app/hu/tagra-6/"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Korlátlan jármű" data-k="max" href="https://shop.tagra.app/hu/tagra-max/"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 jármű</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 79&nbsp;€&nbsp;/&nbsp;év</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/hu/tagra-1/">TAGRA&nbsp;1 kosárba</a></div></div></div>
 <!-- /tsel:fleet-hero -->
 <div class="anim-up tsel-hero__cta" style="margin-bottom:16px;transition-delay:.15s">
 <a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=fleet" rel="noopener" target="_blank">Próbálja ki ingyen 30 napig</a>
 </div>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Ingyenes, 30 napos próbaverzió · Teherautókhoz és 2,5 tonna feletti kisteherautókhoz</p>
-<!-- Hero: TAGRA III screenshot -->
-<div class="t3-window anim-up" style="transition-delay:.25s">
-<picture>
-<source height="643" media="(max-width: 620px)" sizes="100vw" srcset="/assets/img/tagra3/tagra3-overview-480.webp 480w, /assets/img/tagra3/tagra3-overview-768.webp 768w, /assets/img/tagra3/tagra3-overview-960.webp 960w" type="image/webp" width="960"/>
-<img alt="TAGRA III – járművezető kiértékelése: tevékenységdiagram Országok és műszakok sávval, a jogsértés részletei az 561/2006/EK rendeletre hivatkozva és tevékenységösszesítések" decoding="async" fetchpriority="high" height="1140" sizes="(max-width: 1000px) 100vw, 1100px" src="/assets/img/tagra3/tagra3-evaluation.webp" srcset="/assets/img/tagra3/tagra3-evaluation-960.webp 960w, /assets/img/tagra3/tagra3-evaluation.webp 1920w" width="1920"/>
-</picture>
-</div>
+<!-- Hero: dispatcher video (TAGRA III) -->
+<div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden"><video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-dispecer-en-poster.webp?v=d" aria-label="TAGRA III – járművezető kiértékelése: tevékenységdiagram Országok és műszakok sávval, a jogsértés részletei az 561/2006/EK rendeletre hivatkozva és tevékenységösszesítések" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-dispecer-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-dispecer-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script></div>
 </div>
 </section>
 <!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════ -->
-<section aria-label="Főbb funkciók" class="band">
+<section aria-label="Főbb funkciók" class="band ux-kf">
 <div class="container">
 <div class="eyebrow anim-up">Főbb funkciók</div>
 <h2 class="anim-up">Tachográf szoftver flottáknak —<br/>letöltés, kiértékelés, archiválás</h2>
-<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">A TAGRA röviden</strong>A TAGRA a csehországi Truck Data Technology Windows 10/11 rendszerre készült programja, amely letölti, kiértékeli és archiválja a járművezetői kártyák és digitális tachográfok adatait (.DDD-fájlok), valamint az 561/2006/EK rendelet alapján ellenőrzi a vezetési időket, szüneteket és pihenőidőket. A program nyelvei: angol, német, olasz, francia, lengyel, cseh és szlovák. Cégeknek: TAGRA 1-től MAX-ig, egyszeri 149–749 € + áfa, az első évet is beleértve, ezt követően éves licencdíj fizetendő. Járművezetőknek: TAGRA TRUCKER, 49 € + áfa. Ingyenes, 30 napos próbaverzió.</div>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--blue-mid)">Járművek</div>
-<div class="bc-title">1-től korlátlan számú járműig</div>
-<div class="bc-text">Digitális tachográfok és sofőrkártyák kiértékelése és archiválása. Válassza ki az Ön flottájához illő verziót — az egyéni vállalkozóktól a nagy üzemeltetőkig.</div>
-<div class="bignum">∞</div>
-</div>
-<div class="bc s5 bluefill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--blue-mid)">Próbaidőszak</div>
-<div class="bc-title">30 nap ingyen</div>
-<div class="bc-text">Töltse le, telepítse, próbálja ki. Nincs hitelkártya, nincs kötelezettség.</div>
-</div>
-<div class="bc s4 greenfill fly-left" style="transition-delay:.15s">
-<div class="eyebrow">2. évtől</div>
-<div class="bc-title" style="color:var(--green-brand)">79 €/évtől</div>
-<div class="bc-text">Éves licencdíj ÁFA nélkül — tartalmazza az összes szoftverfrissítést és a dedikált műszaki támogatást. 19 € (TAGRA Trucker), 29 € (TAGRA TRUCKER 2), 79 € (TAGRA 1–2), 99 € (TAGRA 4–6), 149 € (TAGRA MAX).</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">Készen áll a</div>
-<div class="bc-title">kisteherautókra</div>
-<div class="bc-text">Teljes mértékben megfelel a könnyű haszongépjárművekre vonatkozó, 2026 júliusa óta hatályos tachográf-kötelezettségnek.</div>
-</div>
-<div class="bc s4 bluefill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--blue-mid)">Jogszabályok</div>
-<div class="bc-title" style="color:var(--blue-mid)">EU vezetési idők<br/>és AETR</div>
-<div class="bc-text">Kiértékeli az <strong>uniós vezetési időket</strong> (561/2006/EK rendelet, AETR).</div>
-</div>
-</div>
+<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">A TAGRA röviden</strong>A TAGRA a csehországi Truck Data Technology Windows 10/11 rendszerre készült programja, amely letölti, kiértékeli és archiválja a járművezetői kártyák és digitális tachográfok adatait (.DDD-fájlok), valamint az 561/2006/EK rendelet alapján ellenőrzi a vezetési időket, szüneteket és pihenőidőket. A program nyelvei: angol, német, olasz, francia, lengyel, cseh és szlovák. Cégeknek: TAGRA 1-től MAX-ig, egyszeri 149–749&nbsp;€ + áfa, az első évet is beleértve, ezt követően éves licencdíj fizetendő. Járművezetőknek: TAGRA TRUCKER, 49&nbsp;€ + áfa. Ingyenes, 30 napos próbaverzió.</div>
+
 </div>
 </section>
-<!-- ═══ ALSO FOR DRIVERS ═══════════════════════════════════════════ -->
-<section aria-label="TAGRA Trucker egyéni sofőröknek" class="band band--gray">
-<div class="container">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:16px 0">
-<div>
-<div class="eyebrow">Szintén elérhető</div>
-<p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA Trucker — professzionális sofőröknek</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">Ön alkalmazott, hivatásos sofőr, aki saját kártyanyilvántartást szeretne vezetni? A TAGRA Trucker egyéni sofőrkártya-letöltésre és archiválásra készült — USB-kártyaolvasóval a csomagban.</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px;font-size:14.5px"><strong>Egyéni vállalkozó vagy cégtulajdonos?</strong> Ön a fuvarozó is — olyan csomagra van szüksége, amely letölti <strong>mind a(z)</strong> sofőrkártya, mind a járműegység adatait. <a href="#tagra-pricing" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a> ez a minimum.</p>
-</div>
-<a class="btn-cta btn-cta--sm" href="/hu/soforoknek/" style="flex-shrink:0">Ismerje meg a TAGRA TRUCKER →</a>
-</div>
-</div>
-</section>
+
 <!-- ═══ WHAT TAGRA III DOES ════════════════════════════════════════ -->
 <section aria-label="A TAGRA III funkciói" class="band" id="tagra-iii">
 <div class="container">
 <div class="anim-up">
-<div class="eyebrow">Mit tud a TAGRA III?</div>
+<div class="eyebrow">Mit tud a TAGRA&nbsp;III?</div>
 <h2>Több mint egyszerű<br/>adatletöltés</h2>
-<p style="max-width:760px">A puszta <strong>járművezetői kártya adatainak letöltése</strong> nem elegendő – a jogszabály előírja a rendszeres <strong>digitális menetírókészülék-adatelemzést</strong> és archiválást. A TAGRA III az uniós és nemzeti szabályok alapján értékeli a járművezetői kártya és a járműegység adatait, és megmutatja Önnek, mivel foglalkozzon először.</p>
+<p style="max-width:760px">A puszta <strong>járművezetői kártya adatainak letöltése</strong> nem elegendő – a jogszabály előírja a rendszeres <strong>digitális menetírókészülék-adatelemzést</strong> és archiválást. A TAGRA&nbsp;III az uniós és nemzeti szabályok alapján értékeli a járművezetői kártya és a járműegység adatait, és megmutatja Önnek, mivel foglalkozzon először.</p>
 </div>
 <div class="t3-grid anim-up" style="transition-delay:.05s">
 <div class="t3-card"><span class="t3-card__n">01</span><h3>Járművezetői kártyák és menetíró készülékek adatai</h3><p>Olvassa ki a járművezetői kártyát intelligenskártya-olvasóval, és dolgozza fel a járművezetői kártyákról és járműegységekről letöltött adatokat.</p></div>
@@ -667,8 +639,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="container">
 <div class="anim-up">
 <div class="eyebrow">Tekintse meg működés közben</div>
-<h2>TAGRA III, képernyőről képernyőre</h2>
-<p style="max-width:760px">A mai feladatok áttekintésétől a járművezetőnek átadott jelentésig – valódi képernyőképek a TAGRA III programból. A képernyőképeken szereplő személyes adatokat mintaadatokkal helyettesítettük.</p>
+<h2>TAGRA&nbsp;III, képernyőről képernyőre</h2>
+<p style="max-width:760px">A mai feladatok áttekintésétől a járművezetőnek átadott jelentésig – valódi képernyőképek a TAGRA&nbsp;III programból. A képernyőképeken szereplő személyes adatokat mintaadatokkal helyettesítettük.</p>
 <p style="max-width:760px;margin-top:10px;font-size:15px;color:var(--text2)">A képernyőképeken a program angol nyelvű változata látható.</p>
 </div>
 <div class="anim-up" style="transition-delay:.05s">
@@ -757,32 +729,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ WHY (OBLIGATION) ══════════════════════════════════════════ -->
-<section aria-label="Jogi kötelezettségek" class="band band--blue">
-<div class="container">
-<div class="eyebrow">Miért fontos</div>
-<h2 class="anim-up">Önmagában a letöltés<br/>nem elég</h2>
-<p class="anim-up" style="max-width:580px;margin-bottom:32px;transition-delay:.05s">A törvény előírja az üzemeltetők számára a tachográfadatok rendszeres kiértékelését és archiválását. Megfelelő archiválás <strong>digitális tachográfadatok kiértékelését</strong> nélkül bírságot kockáztat — még akkor is, ha az adatokat már letöltötték.</p>
-<div class="bento anim-up" style="margin-top:0;transition-delay:.1s">
-<div class="bc s6">
-<div class="eyebrow">Sofőrkártyák</div>
-<p>A kártyákat legalább minden <strong>28 naponta le kell tölteni.</strong> A TAGRA figyelmezteti Önt a határidők előtt.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Tachográf egység</div>
-<p>Az egységeket legalább minden <strong>90 nap.</strong> Archiválás minimum 1 évig kötelező.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Mit ellenőriznek az ellenőrök?</div>
-<p>Nem csak az adatokat magukat, hanem az <strong>egész kiértékelési folyamatot.</strong> A TAGRA olyan kimutatásokat készít, amelyeket az ellenőrző hatóságok teljes mértékben elfogadnak.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Kisteherautók</div>
-<p><strong>2026 júliusa óta</strong> a kötelezettség a nemzetközi fuvarozásban részt vevő 2,5 t feletti járművekre is vonatkozik. Készen állunk.</p>
-</div>
-</div>
-</div>
-</section>
+
 <!-- ═══ TRUSTED BY AUTHORITIES ════════════════════════════════════ -->
 <section class="band">
 <div class="container">
@@ -792,128 +739,98 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section aria-label="A közúti ellenőrzések a mai napra és az azt megelőző 56 napra terjednek ki" class="band tg56-band"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Közúti ellenőrzés: a mai nap +</span></h2>
-<div class="tg56-hero"><div aria-hidden="true" class="tg56-num tg56-gt"><span data-n="">56</span></div><div class="tg56-pill">megelőző<br/>nap</div></div>
-<div aria-hidden="true" class="tg56-days"></div>
-<div aria-hidden="true" class="tg56-axis"><span class="tg56-gt">56 megelőző nap</span><span class="tg56-t">ma</span></div>
-<p class="tg56-claim"><span class="tg56-gt">A TAGRA még a közúti ellenőrzés előtt kimutatja járművezetőinek jogsértéseit –</span></p>
-<div class="tg56-stamp">ellenőrizze előbb az adatait.</div>
-<p class="tg56-src">2024. december 31-től a közúti ellenőrzések a folyó napra és az azt megelőző 56 napra terjednek ki (165/2014/EU rendelet, 36. cikk).</p>
+
+
+
+<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
+<section aria-label="Árak és szolgáltatások" class="band" id="tagra-pricing">
+<div class="container">
+<div class="anim-up">
+<!-- Pricing -->
+<div class="callout callout--plain">
+<div class="eyebrow">Ár és feltételek</div>
+<h2 style="text-transform:none">Átlátható árazás.<br/>Nincs rejtett díj.</h2>
+<p style="margin:16px 0 24px">Kezdje az ingyenes próbaverzióval. Ha készen áll, válassza ki a verzióját közvetlenül a szoftveren belül, és fizessen online — a licencét azonnal kiállítjuk.</p>
+<div class="tsel-pricing">
+<!-- tsel:fleet -->
+<div aria-label="Válasszon TAGRA-verziót a járművek száma alapján" class="tsel tsel--fleet" data-cta="{name} vásárlása a TAGRA Shopban" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-fmt="{n} €" data-note-box="Tartalmazza a DOWNLOAD BOX II S letöltőkulcsot. Az EU minden országába ingyenes a szállítás." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Melyik TAGRA illik a flottájához?</p><p class="tsel__q">Hány tachográfos járművel rendelkezik?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 jármű" data-k="t1" href="https://shop.tagra.app/hu/tagra-1/"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 jármű" data-k="t2" href="https://shop.tagra.app/hu/tagra-2/"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 jármű" data-k="t4" href="https://shop.tagra.app/hu/tagra-4/"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 jármű" data-k="t6" href="https://shop.tagra.app/hu/tagra-6/"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Korlátlan jármű" data-k="max" href="https://shop.tagra.app/hu/tagra-max/"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><p class="tsel__q">Adatletöltő eszköz</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/hu/tagra-1/"><b>Csak a program</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/hu/tagra-1-download-box-ii-s/"><b>Program + DOWNLOAD BOX II S</b><small data-save="csomagban · megtakarítás: {save}">csomagban · megtakarítás: 49&nbsp;€</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 jármű</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 79&nbsp;€&nbsp;/&nbsp;év</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/hu/tagra-1/">TAGRA&nbsp;1 kosárba</a></div><p class="tsel__more">Csak saját sofőrkártyát tölt le? <a href="/hu/soforoknek/">TAGRA&nbsp;TRUCKER&nbsp;1 sofőrnek vagy négykezes járatra →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Mit fizet</p><ul class="tsel__pay-l"><li>Az első évet a licenc ára tartalmazza.</li><li>A második évtől éves licencdíjat kell fizetnie (lásd a fenti árat). A megújítást közvetlenül a programban intézheti.</li><li>A díj tartalmazza a programfrissítéseket, beleértve a jogszabályok által előírt módosításokat, valamint a műszaki támogatást.</li><li>Ha a licencdíjat nem fizetik be, a program nem működik tovább.</li><li>Egy licenc egy számítógépen használható. A licenc átvihető másik számítógépre: műszaki támogatásunk (support@tagra.app) inaktiválja a licencet a jelenlegi számítógépen, és aktiválja az újon.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – a vásárlás jóváhagyásához szükséges adatok" data-url="https://tagra.app/hu/fuvarozoknak/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20a%20v%C3%A1s%C3%A1rl%C3%A1s%20j%C3%B3v%C3%A1hagy%C3%A1s%C3%A1hoz%20sz%C3%BCks%C3%A9ges%20adatok&amp;body=https%3A%2F%2Ftagra.app%2Fhu%2Ffuvarozoknak%2Fapproval%2F%3Fk%3Dtagra1">Vásárlási részletek elküldése egy kollégának</a></p></div></div>
+<!-- /tsel:fleet -->
 </div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-<!-- ═══ COMPARISON TABLE ══════════════════════════════════════════ -->
-<section aria-label="Megoldások összehasonlítása" class="band">
-<div class="container anim-up">
-<div class="eyebrow">Összehasonlítás</div>
-<h2>Hogyan viszonyul a TAGRA?</h2>
-<div class="compare-wrap">
-<table class="compare-table">
+<!-- Version price table -->
+<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
+<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
 <thead>
-<tr>
-<th style="width:34%"></th>
-<th style="width:33%">Standard tachográf szoftver</th>
-<th class="col-blue" style="width:33%">
-<span class="winner-badge">Legjobb ár-érték arány</span>
-<span style="font-size:20px;font-weight:900;display:block;margin-top:4px">TAGRA III</span>
-</th>
+<tr style="border-bottom:2px solid var(--border)">
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Verzió</th>
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Járművek</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Vételár</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">2. évtől</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Éves költség</td>
-<td><div class="tc-val no-icon">Változó (gyakran modulok vagy extra díjak)</div></td>
-<td class="col-blue"><div class="tc-val no-icon">79 €/év-től (2. évtől) · TAGRA MAX: 149 €/év</div></td>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">A TAGRA Trucker</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">1 sofőr</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">49&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19&nbsp;€/év</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;TRUCKER&nbsp;2</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">2 sofőr</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">89&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29&nbsp;€/év</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;1</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">1</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">149&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€/év</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;2</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">2</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">299&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€/év</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;4</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">4</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">399&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€/év</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;6</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">6</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">549&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€/év</td>
 </tr>
 <tr>
-<td style="font-weight:700;color:var(--text-strong)">EU vezetési és pihenőidők ((EU) rendelet 561/2006)</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Igen</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Igen</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">AETR-megállapodás</td>
-<td><div class="tc-val no-icon">Megoldásfüggő</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Igen – beleértve a műszakokat, túlórákat, éjszakai munkát</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Szabálysértés észlelése</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Igen</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Igen, áttekinthető kimutatásokkal</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Hivatkozott jogszabály és ajánlás minden jogsértésnél</td>
-<td><div class="tc-val no-icon">Ritkán</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Igen — cikk, szöveg és teendők</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Feladatok áttekintése (letöltések, kártyalejárat, kalibrálás)</td>
-<td><div class="tc-val no-icon">Megoldástól függ</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Igen — a kezdőképernyőn</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Kézi erőfeszítés szükséges</td>
-<td><div class="tc-val no-icon">Gyakran sok kézi lépés</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Jelentősen csökkentett</div></td>
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;MAX</td>
+<td data-label="Járművek" style="padding:12px;color:var(--text2)">Korlátlan</td>
+<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">749&nbsp;€ <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
+<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149&nbsp;€/év</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p style="font-size:13px;color:var(--text2);margin-top:12px;line-height:1.5">* Az összehasonlítás a tipikus piaci megoldások hatókörén alapul. Az egyes funkciók verziónként és konfigurációnként eltérőek lehetnek.</p>
-<div aria-label="Jogi kötelezettség értesítés" class="note-box anim-up" role="note">
-<span class="note-badge">Jogi kötelezettség</span>
-<div class="note-title">A tachográfadatok kiértékelése és archiválása kötelező</div>
-<p>Az 561/2006/EK rendelet 10. cikkének (2) bekezdése előírja a szállítási vállalkozások számára, hogy szervezzék meg a járművezetők munkáját, adjanak nekik megfelelő utasításokat, és rendszeresen ellenőrizzék a vezetési időre, a megszakításokra és a pihenőidőre vonatkozó szabályok betartását. A 165/2014/EU rendelet 33. cikke előírja számukra a menetíró készülékek adatainak letöltését és ellenőrzés céljából történő rendelkezésre tartását.</p>
-<p style="margin-bottom:0"><strong>Az adatok letöltése önmagában nem elegendő.</strong> Rendszeres kiértékelés nélkül Ön bírság kiszabását kockáztatja – akkor is, ha az adatokat már letöltötték. A bírságok összege az adott ország jogszabályaitól függ.</p>
+<div class="specs" style="margin:0 0 24px">
+<div class="spec"><span class="sk">Próbaidőszak</span><span class="sv" style="color:var(--green-brand)">30 nap ingyen</span></div>
+<div class="spec"><span class="sk">1. évi licencdíj</span><span class="sv" style="color:var(--green-brand)">Benne van a vételárban</span></div>
+<div class="spec"><span class="sk">Tartalmazza</span><span class="sv">Frissítések + támogatás</span></div>
+<div class="spec"><span class="sk">Fizetés</span><span class="sv">Online · QR kód</span></div>
+</div>
+<p style="margin-top:12px">Kérdése van?<a href="tel:+36304742540">+36 30 474 2540</a> · <a href="mailto:rukon@rukon.hu">rukon@rukon.hu</a></p>
+<div style="margin-top:24px">
+<a class="btn-cta btn-cta--sm" href="/hu/ingyenes-probaverzio/?audience=fleet" rel="noopener" target="_blank">Próbaverzió letöltése</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-<!-- ═══ TRY IT ════════════════════════════════════════════════════ -->
-<section class="band band--gray">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:680px;margin:0 auto 48px">
-<h2>PRÓBÁLJA KI A TAGRA-T INGYEN 30 NAPIG</h2>
-<p style="font-size:19px;color:var(--text2);margin-top:8px">Töltse le, telepítse és használja a teljes szoftvert – hitelkártya és kötelezettségvállalás nélkül.</p>
-</div>
-<!-- How it works: 3-step flow -->
-<div class="three-col anim-up" style="transition-delay:.05s;max-width:900px;margin:0 auto 40px">
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">1</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Letöltés és telepítés</div>
-<p style="font-size:16px;color:var(--text2)">Töltse le a telepítőt, és futtassa a TAGRA-t Windows alatt. A próbaverzió teljes szoftvert biztosít Önnek – korlátozások nélkül.</p>
-</div>
-<div style="text-align:center;padding:28px 20px;border-left:1px solid var(--border);border-right:1px solid var(--border)">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">2</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Próbálja ki akár 30 napig</div>
-<p style="font-size:16px;color:var(--text2)">Használja a TAGRA-t valós adataival. Válassza ki, hány járműre van szüksége – 1, 2, 4, 6 vagy korlátlan. A szoftver végigvezeti Önt.</p>
-</div>
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">3</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">A licenc aktiválása</div>
-<p style="font-size:16px;color:var(--text2)">Ha készen áll, válassza ki a verzióját a szoftverben, és fizessen online. Licencét azonnal kiállítjuk – Ön ugyanabban a környezetben folytathatja.</p>
-</div>
-</div>
-<div class="anim-up" style="text-align:center;transition-delay:.1s">
-<a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=fleet" rel="noopener" target="_blank">Próbaverzió letöltése</a>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Ingyenes · Bankkártya nélkül</p>
-</div>
-</div>
-</section>
-<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
 <!--  DKV LIVE INTEGRATION CALLOUT (added 2026-05-11)  -->
-<section aria-label="DKV LIVE telematikai integráció" class="band band--gray" style="padding-bottom:80px">
+<section aria-label="DKV LIVE telematikai integráció" class="band band--gray ux-dkv" style="padding-bottom:80px">
 <div class="container">
 <div class="g2 top">
 <div class="anim-up">
@@ -922,6 +839,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin-bottom:16px">Ha már használja a <strong>DKV LIVE®</strong> a <strong>tachográf távoli letöltéshez</strong> akkor a TAGRA közvetlenül a DKV biztonságos SFTP-szerveréről tölti le az adatokat – kézi fájlátvitel és a járművek körüli járkálás nélkül.</p>
 <p style="margin-bottom:24px">Egyszer állítsa be az ütemezést (naponta, óránként, ahogy Önnek megfelelő), és minden sofőrkártya- és járműadatfájl a TAGRA-ba kerül, készen a kiértékelésre és archiválásra.</p>
 <a class="btn-cta btn-cta--sm" href="/hu/integraciok/dkv-live/">Lásd a DKV LIVE beállítási útmutatót</a>
+<p data-tachosync style="margin-top:20px">Teltonika nyomkövetők működnek a járműveiben? <a href="/hu/integraciok/teltonika-tachosync/">A TAGRA a Teltonika TachoSync felületéről is importál</a></p>
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="note-box">
@@ -958,7 +876,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Kompatibilis minden digitális tachográffal, beleértve a G2V2-t is.</span></div>
 </div>
 <a href="/hu/letoltokulcs/" style="display:inline-block;margin-top:24px">DOWNLOAD BOX II S megtekintése →</a>
-<a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/hu/download-box-ii-s/" style="display:inline-block;margin:24px 0 0 16px">Vásárlás a webáruházban</a>
+<a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/hu/download-box-ii-s/" style="display:inline-block;margin:24px 0 0 16px">Kosárba</a>
 </div>
 </div>
 <div aria-label="Üzembentartói kártya értesítés" class="note-box anim-up" role="note" style="margin-top:72px">
@@ -969,91 +887,6 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
-<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
-<section aria-label="Árak és szolgáltatások" class="band" id="tagra-pricing">
-<div class="container">
-<div class="anim-up">
-<!-- Pricing -->
-<div class="callout callout--plain">
-<div class="eyebrow">Ár és feltételek</div>
-<h2 style="text-transform:none">Átlátható árazás.<br/>Nincs rejtett díj.</h2>
-<p style="margin:16px 0 24px">Kezdje az ingyenes próbaverzióval. Ha készen áll, válassza ki a verzióját közvetlenül a szoftveren belül, és fizessen online — a licencét azonnal kiállítjuk.</p>
-<div class="tsel-pricing">
-<!-- tsel:fleet -->
-<div aria-label="Válasszon TAGRA-verziót a járművek száma alapján" class="tsel tsel--fleet" data-cta="{name} vásárlása a TAGRA Shopban" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-fmt="{n} €" data-note-box="Tartalmazza a DOWNLOAD BOX II S letöltőkulcsot. Az EU minden országába ingyenes a szállítás." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Melyik TAGRA illik a flottájához?</p><p class="tsel__q">Hány tachográfos járművel rendelkezik?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 jármű" data-k="t1" href="https://shop.tagra.app/hu/tagra-1/"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 jármű" data-k="t2" href="https://shop.tagra.app/hu/tagra-2/"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 jármű" data-k="t4" href="https://shop.tagra.app/hu/tagra-4/"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 jármű" data-k="t6" href="https://shop.tagra.app/hu/tagra-6/"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Korlátlan jármű" data-k="max" href="https://shop.tagra.app/hu/tagra-max/"><b>7+</b><small>TAGRA MAX</small></a></div><p class="tsel__q">Adatletöltő eszköz</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/hu/tagra-1/"><b>Csak a program</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/hu/tagra-1-download-box-ii-s/"><b>Program + DOWNLOAD BOX II S</b><small data-save="csomagban · megtakarítás: {save}">csomagban · megtakarítás: 49 €</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 jármű</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 79 € / év</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/hu/tagra-1/">TAGRA 1 vásárlása a TAGRA Shopban</a></div><p class="tsel__more">Csak saját sofőrkártyát tölt le? <a href="/hu/soforoknek/">TAGRA TRUCKER 1 sofőrnek vagy négykezes járatra →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Mit fizet</p><ul class="tsel__pay-l"><li>Az első évet a licenc ára tartalmazza.</li><li>A második évtől éves licencdíjat kell fizetnie (lásd a fenti árat). A megújítást közvetlenül a programban intézheti.</li><li>A díj tartalmazza a programfrissítéseket, beleértve a jogszabályok által előírt módosításokat, valamint a műszaki támogatást.</li><li>Ha a licencdíjat nem fizetik be, a program nem működik tovább.</li><li>Egy licenc egy számítógépen használható. A licenc átvihető másik számítógépre: műszaki támogatásunk (support@tagra.app) inaktiválja a licencet a jelenlegi számítógépen, és aktiválja az újon.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – a vásárlás jóváhagyásához szükséges adatok" data-url="https://tagra.app/hu/fuvarozoknak/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20a%20v%C3%A1s%C3%A1rl%C3%A1s%20j%C3%B3v%C3%A1hagy%C3%A1s%C3%A1hoz%20sz%C3%BCks%C3%A9ges%20adatok&amp;body=https%3A%2F%2Ftagra.app%2Fhu%2Ffuvarozoknak%2Fapproval%2F%3Fk%3Dtagra1">Vásárlási részletek elküldése egy kollégának</a></p></div></div>
-<!-- /tsel:fleet -->
-</div>
-<!-- Version price table -->
-<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
-<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
-<thead>
-<tr style="border-bottom:2px solid var(--border)">
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Verzió</th>
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Járművek</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Vételár</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">2. évtől</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">A TAGRA Trucker</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">1 sofőr</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">49 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19 €/év</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA TRUCKER 2</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">2 sofőr</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">89 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29 €/év</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 1</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">1</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">149 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 €/év</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 2</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">2</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">299 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 €/év</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 4</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">4</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">399 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 €/év</td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 6</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">6</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">549 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 €/év</td>
-</tr>
-<tr>
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA MAX</td>
-<td data-label="Járművek" style="padding:12px;color:var(--text2)">Korlátlan</td>
-<td data-label="Vételár" style="padding:12px;text-align:right;font-weight:600">749 € <span style="font-size:13px;color:var(--text2)">ÁFA nélkül</span></td>
-<td data-label="2. évtől" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149 €/év</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="specs" style="margin:0 0 24px">
-<div class="spec"><span class="sk">Próbaidőszak</span><span class="sv" style="color:var(--green-brand)">30 nap ingyen</span></div>
-<div class="spec"><span class="sk">1. évi licencdíj</span><span class="sv" style="color:var(--green-brand)">Benne van a vételárban</span></div>
-<div class="spec"><span class="sk">Tartalmazza</span><span class="sv">Frissítések + támogatás</span></div>
-<div class="spec"><span class="sk">Fizetés</span><span class="sv">Online · QR kód</span></div>
-</div>
-<p style="margin-top:12px">Kérdése van?<a href="tel:+36304742540">+36 30 474 2540</a> · <a href="mailto:rukon@rukon.hu">rukon@rukon.hu</a></p>
-<div style="margin-top:24px">
-<a class="btn-cta btn-cta--sm" href="/hu/ingyenes-probaverzio/?audience=fleet" rel="noopener" target="_blank">Próbaverzió letöltése</a>
-</div>
-</div>
-</div>
-</div>
-</section>
 <!-- ═══ FAQ ════════════════════════════════════════════════════════ -->
 <section aria-label="Gyakran ismételt kérdések" class="band band--blue">
 <div class="container">
@@ -1061,16 +894,16 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <h2 class="anim-up">GYIK</h2>
 <div class="faq anim-up" style="transition-delay:.05s">
 <details>
-<summary>Mi a TAGRA III?</summary>
-<div class="faq-a">A TAGRA III a flották számára készült TAGRA menetíró szoftver új generációja. Betölti a járművezetői kártyák és a járműegységek adatait, kiértékeli azokat az 561/2006/EK rendelet és az AETR-megállapodás alapján, és egyetlen áttekintésben mutatja meg, mire kell figyelmet fordítani: jogsértések, elszámolatlan idő, kártya- és járműadatok letöltése, kártyák érvényessége és a menetíró készülékek kalibrálása.</div>
+<summary>Mi a TAGRA&nbsp;III?</summary>
+<div class="faq-a">A TAGRA&nbsp;III a flották számára készült TAGRA menetíró szoftver új generációja. Betölti a járművezetői kártyák és a járműegységek adatait, kiértékeli azokat az 561/2006/EK rendelet és az AETR-megállapodás alapján, és egyetlen áttekintésben mutatja meg, mire kell figyelmet fordítani: jogsértések, elszámolatlan idő, kártya- és járműadatok letöltése, kártyák érvényessége és a menetíró készülékek kalibrálása.</div>
 </details>
 <details>
-<summary>Mely szabályok alapján értékel a TAGRA III?</summary>
+<summary>Mely szabályok alapján értékel a TAGRA&nbsp;III?</summary>
 <div class="faq-a">Vezetési idők, szünetek és pihenőidők az <strong>561/2006/EK rendelet</strong> és az <strong>AETR</strong>-megállapodás alapján, adatrögzítés a 165/2014/EU rendelet alapján. Minden jogsértésnél megjelenik a hivatkozott cikk, a jogszabály szövege és egy ajánlás.</div>
 </details>
 <details>
 <summary>Hol tárolódnak az adataim?</summary>
-<div class="faq-a">A TAGRA III egy Windows-alkalmazás, amely az Ön saját számítógépén fut. A járművezetői és járműadatok helyben tárolódnak, nem az általunk üzemeltetett felhőben.</div>
+<div class="faq-a">A TAGRA&nbsp;III egy Windows-alkalmazás, amely az Ön saját számítógépén fut. A járművezetői és járműadatok helyben tárolódnak, nem az általunk üzemeltetett felhőben.</div>
 </details>
 <details>
 <summary>Milyen nyelvek érhetők el?</summary>
@@ -1078,11 +911,11 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Hogyan vásárolhatom meg a TAGRA-t a próba után?</summary>
-<div class="faq-a">Minden közvetlenül a szoftverben történik. A próba végén — vagy amikor készen áll — nyissa meg a licenc menüt, válassza ki a járművei számának megfelelő verziót (TAGRA 1, 2, 4, 6 vagy MAX), és fizessen online. A fizetés QR-kóddal vagy online átutalással történik. A licencét azonnal kiállítjuk és aktiváljuk — továbbra is ugyanabban a környezetben dolgozhat, minden adata sértetlen marad.</div>
+<div class="faq-a">Minden közvetlenül a szoftverben történik. A próba végén — vagy amikor készen áll — nyissa meg a licenc menüt, válassza ki a járművei számának megfelelő verziót (TAGRA&nbsp;1, 2, 4, 6 vagy MAX), és fizessen online. A fizetés QR-kóddal vagy online átutalással történik. A licencét azonnal kiállítjuk és aktiváljuk — továbbra is ugyanabban a környezetben dolgozhat, minden adata sértetlen marad.</div>
 </details>
 <details>
 <summary>Kinek készült a TAGRA?</summary>
-<div class="faq-a">A TAGRA egy <strong>tachográfadat-kiértékelő szoftver</strong>, amely olyan fuvarozók számára készült, akiknek el kell végezniük a <strong>sofőrkártya-letöltést</strong>, a kiértékelést és az archiválást – az egyjárműves egyéni vállalkozóktól a több száz járművel rendelkező nagy flottákig. Válassza ki a járművei számának megfelelő verziót: TAGRA 1, 2, 4, 6 vagy MAX (korlátlan).</div>
+<div class="faq-a">A TAGRA egy <strong>tachográfadat-kiértékelő szoftver</strong>, amely olyan fuvarozók számára készült, akiknek el kell végezniük a <strong>sofőrkártya-letöltést</strong>, a kiértékelést és az archiválást – az egyjárműves egyéni vállalkozóktól a több száz járművel rendelkező nagy flottákig. Válassza ki a járművei számának megfelelő verziót: TAGRA&nbsp;1, 2, 4, 6 vagy MAX (korlátlan).</div>
 </details>
 <details>
 <summary>Hogyan juttathatom be az adatokat a szoftverbe?</summary>
@@ -1098,7 +931,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Mit tartalmaz az éves licencdíj?</summary>
-<div class="faq-a">Az éves díj magában foglalja a folyamatos licencelést, a szoftverfrissítéseket és a technikai támogatást. Az első év benne van a vételárban; a 2. évtől a díj <strong>19 €/év</strong> (TAGRA Trucker), <strong>29 €/év</strong> (TAGRA TRUCKER 2),<strong>79 €/év</strong> (TAGRA 1–2),<strong>99 €/év</strong> (TAGRA 4–6), vagy<strong>149 €/év</strong> (TAGRA MAX), mind ÁFA nélkül.</div>
+<div class="faq-a">Az éves díj magában foglalja a folyamatos licencelést, a szoftverfrissítéseket és a technikai támogatást. Az első év benne van a vételárban; a 2. évtől a díj <strong>19&nbsp;€/év</strong> (TAGRA Trucker), <strong>29&nbsp;€/év</strong> (TAGRA&nbsp;TRUCKER&nbsp;2),<strong>79&nbsp;€/év</strong> (TAGRA&nbsp;1–2),<strong>99&nbsp;€/év</strong> (TAGRA&nbsp;4–6), vagy<strong>149&nbsp;€/év</strong> (TAGRA&nbsp;MAX), mind ÁFA nélkül.</div>
 </details>
 <details>
 <summary>Felkészült a TAGRA a 2026 júliusa óta hatályos kisteherautó-kötelezettségre?</summary>
@@ -1110,13 +943,13 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Telepíthető a TAGRA több számítógépre?</summary>
-<div class="faq-a">Minden licenc egy adott számítógéphez kötött. Ha a szoftvert másik gépre szeretné áthelyezni, vegye fel a kapcsolatot a Truck Data Technology gyártóval a licenc átruházásának megszervezéséhez. A hálózati verziók (TAGRA 4, 6, MAX) több munkaállomást is támogatnak, amelyek egy központi adatbázist osztanak meg – vegye fel velünk a kapcsolatot a részletekért.</div>
+<div class="faq-a">Minden licenc egy adott számítógéphez kötött. Ha a szoftvert másik gépre szeretné áthelyezni, vegye fel a kapcsolatot a Truck Data Technology gyártóval a licenc átruházásának megszervezéséhez. A hálózati verziók (TAGRA&nbsp;4, 6, MAX) több munkaállomást is támogatnak, amelyek egy központi adatbázist osztanak meg – vegye fel velünk a kapcsolatot a részletekért.</div>
 </details>
 </div>
 </div>
 </section>
 <!-- ═══ FURTHER READING ═══════════════════════════════════════════ -->
-<section aria-label="Kapcsolódó útmutatók és cikkek" class="band band--gray">
+<section aria-label="Kapcsolódó útmutatók és cikkek" class="band band--gray ux-read">
 <div class="container anim-up">
 <div class="eyebrow">Tudjon meg többet</div>
 <h2>További olvasnivalók</h2>
@@ -1158,7 +991,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Gyártói információk" class="band">
 <div class="container">
 <div class="eyebrow anim-up">Fejlesztő és gyártó</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Székhely és támogatás:</strong> Csehország<br/>
 <strong>Telefon:</strong> <a href="tel:+36304742540">+36 30 474 2540</a><br/>
@@ -1169,7 +1002,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </section>
 <section class="band"><div class="container"><p style="font-size:17px;margin:0"><a data-ctx="tachograf-adatkiertekeles" href="/hu/tachograf-adatkiertekeles/">Hogyan működik az adatkiértékelés mint szolgáltatás →</a></p></div></section>
 <!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
-<section class="band"><div class="container"><p style="text-align:center;margin:0">Tudjon meg többet: <a href="/hu/digitalis-tachograf-szoftver/">Digitális tachográf szoftver</a></p></div></section><footer class="site-footer" role="contentinfo">
+<section class="band"><div class="container"><p style="text-align:center;margin:0">Tudjon meg többet: <a href="/hu/digitalis-tachograf-szoftver/">Digitális tachográf szoftver</a> · <a href="/hu/arak/">Árlista</a></p></div></section><footer class="site-footer" role="contentinfo">
 <div class="footer-inner">
 <div>
 <div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
@@ -1192,6 +1025,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/hu/cikkek/">Cikkek</a></li><li><a href="/hu/kezikonyvek/">Kézikönyvek</a></li><li><a href="/hu/letoltesek/">Letöltések</a></li>
 <li><a href="/hu/cikkek/tachograf-szimbolumok/">Tachográf szimbólumok</a></li>
 <li><a href="/hu/integraciok/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/hu/integraciok/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">

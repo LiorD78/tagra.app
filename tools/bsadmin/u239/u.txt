@@ -1,0 +1,21 @@
+# u - prepise 1 odkaz na kartu USB-C (po prejmenovani v Pohode) ve schrance. Spusteni: powershell -ep bypass -f %TEMP%\u.ps1 <klic>
+param($k)
+$ws=New-Object -ComObject WScript.Shell
+$M=@{
+ 'c212497'=@('https://www.truckmall.cz/tagra-trucker-program-pro-vyhodnocovani-dat-z-karty-ridice-ctecka-usb-c-zdarma-p393355/','https://www.truckmall.cz/tagra-trucker-vyhodnoceni-karty-ridice-ctecka-usb-c-zdarma-p393355/');
+ 'c393179'=@('https://www.truckmall.cz/tagra-trucker-2-jedna-licence-pro-dva-ridice-a-jedna-ctecka-usb-c-p393356/','https://www.truckmall.cz/tagra-trucker-2-vyhodnoceni-karet-2-ridicu-ctecka-usb-c-zdarma-p393356/');
+ 'c212498'=@('https://www.truckmall.cz/tagra-trucker-edu-ctecka-cipovych-karet-usb-c-p393357/','https://www.truckmall.cz/tagra-trucker-edu-vyhodnoceni-karet-ridicu-pro-autoskoly-ctecka-usb-c-zdarma-p393357/');
+ 's212497'=@('https://www.truckmall.sk/tagra-trucker-program-pre-vyhodnocovanie-dat-z-karty-vodica-citacka-zadarmo-p393355/','https://www.truckmall.sk/tagra-trucker-vyhodnocovanie-dat-z-karty-vodica-citacka-usb-c-zadarmo-p393355/');
+ 's393179'=@('https://www.truckmall.sk/tagra-trucker-2-jedna-licencia-pre-dvoch-vodicov-a-jedna-citacka-p393356/','https://www.truckmall.sk/tagra-trucker-2-vyhodnocovanie-dat-z-kariet-2-vodicov-citacka-usb-c-zadarmo-p393356/')
+}
+try {
+ if(-not $M.ContainsKey($k)){ throw "neznamy klic $k" }
+ $t=Get-Clipboard -Raw; if(-not $t){ throw 'schranka prazdna' }
+ $d=Join-Path $env:TEMP 'u239'; New-Item -ItemType Directory -Force $d | Out-Null; $enc=New-Object System.Text.UTF8Encoding($false)
+ [IO.File]::WriteAllText((Join-Path $d ((Get-Date -Format 'HHmmss')+"-$k-zaloha.html")),$t,$enc)
+ $a=$M[$k][0]; $b=$M[$k][1]; $n=([regex]::Matches($t,[regex]::Escape($a))).Count
+ if($n -ne 1){ throw "stary odkaz nalezen $n x (ocekavano 1)" }
+ if(-not $t.StartsWith('<!--EXPERTMODE-->') -and -not $t.StartsWith('<')){ throw 'vstup nevypada jako HTML' }
+ $u=$t.Replace($a,$b); Set-Clipboard -Value $u
+ [void]$ws.Popup("OK $k - 1 odkaz prepsan, delka $($t.Length) -> $($u.Length)",0,"u239 $k",64)
+} catch { [void]$ws.Popup("CHYBA - schranka NEZMENENA. "+$_.Exception.Message,0,"u239 $k",16) }

@@ -1,0 +1,14 @@
+# n - nazvy 239 B5 do schranky. Spusteni: powershell -ep bypass -f %TEMP%\n239.ps1 <klic>
+param($k)
+$T=@{
+ 'cz1'='TAGRA TRUCKER \u2013 vyhodnocen\u00ed karty \u0159idi\u010de + \u010dte\u010dka USB-C zdarma';
+ 'cz2'='TAGRA TRUCKER 2 \u2013 vyhodnocen\u00ed karet 2 \u0159idi\u010d\u016f + \u010dte\u010dka USB-C zdarma';
+ 'cz3'='TAGRA TRUCKER EDU \u2013 vyhodnocen\u00ed karet \u0159idi\u010d\u016f pro auto\u0161koly + \u010dte\u010dka USB-C zdarma';
+ 'sk1'='TAGRA TRUCKER \u2013 vyhodnocovanie d\u00e1t z karty vodi\u010da + \u010d\u00edta\u010dka USB-C zadarmo';
+ 'sk2'='TAGRA TRUCKER 2 \u2013 vyhodnocovanie d\u00e1t z kariet 2 vodi\u010dov + \u010d\u00edta\u010dka USB-C zadarmo';
+ 'sk3'='TAGRA TRUCKER EDU \u2013 vyhodnocovanie d\u00e1t z kariet vodi\u010dov pre auto\u0161koly + \u010d\u00edta\u010dka USB-C zadarmo'
+}
+$ws=New-Object -ComObject WScript.Shell
+if(-not $T.ContainsKey($k)){ [void]$ws.Popup("neznamy klic $k",0,'239',16); exit 1 }
+$v=[regex]::Unescape($T[$k]); Set-Clipboard -Value $v
+[void]$ws.Popup("OK ve schrance ($($v.Length) zn.): $v",0,"239 $k",64)

@@ -29,12 +29,12 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Software per tachigrafi digitali per flotte – TAGRA III</title>
-<meta content="TAGRA III: dati carte conducente e veicoli, infrazioni con norme citate, tempi di guida e di riposo UE (561/2006 e AETR) per flotte. Prova gratuita di 30 giorni." name="description"/>
+<title>Software per tachigrafi digitali per flotte – TAGRA&nbsp;III</title>
+<meta content="TAGRA III: dati carte conducente e veicoli, infrazioni con norme citate, tempi di guida e riposo UE (561/2006 e AETR) per flotte. Prova gratuita di 30 giorni." name="description"/>
 <meta content="#0b2c4a" name="theme-color"/>
 <link href="/manifest.json" rel="manifest"/>
 <link href="https://tagra.app/it/per-aziende/" rel="canonical"/>
@@ -429,6 +429,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
         justify-content: flex-start;
       }
       .price-table td:first-child::before { content: none; }
+      /* tlačítko do košíku přes celou šířku karty – robot chatu vpravo dole ho nepřekryje (crew 3/3, 11. 12. 2026) */
+      .price-table td:last-child::before { content: none; }
+      /* cena a „netto“ u sebe vpravo (dřív je flex rozhodil do tří sloupců) */
+      .price-table td[data-label] { justify-content: flex-end; }
+      .price-table td[data-label]::before { margin-right: auto; }
+      .price-table td:last-child > a { display: block; width: 100%; text-align: center; box-sizing: border-box; }
     }
     /* ─── TAGRA III: HERO WINDOW ───────────────────────────────── */
     .t3-window{margin:44px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 30px 70px rgba(11,44,74,.16),0 6px 18px rgba(11,44,74,.08)}
@@ -496,12 +502,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 }
 </script>
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
-<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/base.css?v=20261210h" rel="stylesheet"/>
 <link href="/assets/css/components.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/><link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/>
-<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -565,84 +571,50 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
 <section id="main-content" aria-label="Panoramica TAGRA" class="band band--hero band--hero--blue tsel-hero">
 <div class="container">
-<div class="eyebrow anim-up"><span class="t3-badge">Novità</span>TAGRA III · Per i gestori di flotte</div>
+<div class="eyebrow anim-up"><span class="t3-badge">Novità</span>TAGRA&nbsp;III · Per i gestori di flotte</div>
 <h1 class="anim-up" style="transition-delay:.05s">Analisi del cronotachigrafo che individua<br/>le infrazioni per prima</h1>
 <p class="lead anim-up" style="transition-delay:.1s">
-<strong>TAGRA III è l'ultima generazione del collaudato programma TAGRA per le flotte.</strong> Un'unica panoramica mostra ciò che richiede la Sua attenzione — infrazioni, scaricamenti dalle carte e dai veicoli, carte in scadenza e tarature — prima che emerga durante un controllo. Ogni infrazione è accompagnata dal riferimento normativo e da una raccomandazione. Gestisce da 1 a un numero illimitato di veicoli.
+<strong>TAGRA&nbsp;III è l'ultima generazione del collaudato programma TAGRA per le flotte.</strong> Un'unica panoramica mostra ciò che richiede la Sua attenzione — infrazioni, scaricamenti dalle carte e dai veicoli, carte in scadenza e tarature — prima che emerga durante un controllo. Ogni infrazione è accompagnata dal riferimento normativo e da una raccomandazione. Gestisce da 1 a un numero illimitato di veicoli.
     </p>
 <!-- tsel:fleet-hero -->
-<div class="tsel tsel--hero" data-tsel="fleet" data-fmt="{n} €" data-dec="," data-fee="1° anno incluso · dal 2° anno: {fee} / anno" data-cta="Acquisti {name} in TAGRA Shop" role="group" aria-label="Scelga la versione di TAGRA in base al numero di veicoli"><p class="tsel__q">Quanti veicoli sono dotati di tachigrafo?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-k="t1" data-cap="1 veicolo" aria-current="true" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-2/" data-k="t2" data-cap="2 veicoli" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-4/" data-k="t4" data-cap="3–4 veicoli" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-6/" data-k="t6" data-cap="5–6 veicoli" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-max/" data-k="max" data-cap="Veicoli illimitati" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Consigliato per Lei</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 veicolo</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">IVA esclusa</span></p><p class="tsel__fee">1° anno incluso · dal 2° anno: 79 € / anno</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/it/tagra-1/" data-product="tagra-1" hreflang="en">Acquisti TAGRA 1 in TAGRA Shop</a></div></div></div>
+<div class="tsel tsel--hero" data-tsel="fleet" data-fmt="{n} €" data-dec="," data-fee="1° anno incluso · dal 2° anno: {fee} / anno" data-cta="Aggiungi {name} al carrello" role="group" aria-label="Scelga la versione di TAGRA in base al numero di veicoli"><p class="tsel__q">Quanti veicoli sono dotati di tachigrafo?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-k="t1" data-cap="1 veicolo" aria-current="true" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-2/" data-k="t2" data-cap="2 veicoli" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-4/" data-k="t4" data-cap="3–4 veicoli" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-6/" data-k="t6" data-cap="5–6 veicoli" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-max/" data-k="max" data-cap="Veicoli illimitati" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Consigliato per Lei</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 veicolo</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">IVA esclusa</span></p><p class="tsel__fee">1° anno incluso · dal 2° anno: 79&nbsp;€&nbsp;/&nbsp;anno</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/it/tagra-1/" data-product="tagra-1" hreflang="en">Aggiungi TAGRA&nbsp;1 al carrello</a></div></div></div>
 <!-- /tsel:fleet-hero -->
 <div class="anim-up tsel-hero__cta" style="margin-bottom:16px;transition-delay:.15s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
 <a class="btn-cta" href="/it/prova-gratuita/?audience=fleet" rel="noopener" target="_blank">Prova gratis per 30 giorni</a>
 </div>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Prova gratuita di 30 giorni · Per autocarri e furgoni oltre 2,5 t</p>
-<!-- Hero: TAGRA III screenshot -->
-<div class="t3-window anim-up" style="transition-delay:.25s">
-<picture>
-<source media="(max-width: 620px)" sizes="100vw" srcset="/assets/img/tagra3/tagra3-overview-480.webp 480w, /assets/img/tagra3/tagra3-overview-768.webp 768w, /assets/img/tagra3/tagra3-overview-960.webp 960w" type="image/webp" width="960" height="643"/>
-<img alt="TAGRA III – valutazione del conducente: grafico delle attività con fascia Paesi e turni, dettaglio dell'infrazione con riferimento al regolamento (CE) n. 561/2006 e totali delle attività" decoding="async" fetchpriority="high" height="1140" sizes="(max-width: 1000px) 100vw, 1100px" src="/assets/img/tagra3/tagra3-evaluation.webp" srcset="/assets/img/tagra3/tagra3-evaluation-960.webp 960w, /assets/img/tagra3/tagra3-evaluation.webp 1920w" width="1920"/>
-</picture>
-</div>
+<!-- Hero: dispatcher video (TAGRA III) -->
+<div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden"><video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-dispecer-en-poster.webp?v=d" aria-label="TAGRA III – valutazione del conducente: grafico delle attività con fascia Paesi e turni, dettaglio dell'infrazione con riferimento al regolamento (CE) n. 561/2006 e totali delle attività" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-dispecer-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-dispecer-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script></div>
 </div>
 </section>
 <!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════ -->
-<section aria-label="Caratteristiche principali" class="band">
+<section aria-label="Caratteristiche principali" class="band ux-kf">
 <div class="container">
 <div class="eyebrow anim-up">Caratteristiche principali</div>
 <h2 class="anim-up">Software per cronotachigrafo per flotte —<br/>scarica, analizza, archivia</h2>
-<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">TAGRA in breve</strong>TAGRA è un programma per Windows 10/11 di Truck Data Technology (Repubblica Ceca) che scarica, analizza e archivia i dati delle carte conducente e dei tachigrafi digitali (file .DDD) e verifica i tempi di guida, le interruzioni e i periodi di riposo ai sensi del regolamento (CE) n. 561/2006. Lingue del programma: inglese, tedesco, italiano, francese, polacco, ceco e slovacco. Per le aziende: da TAGRA 1 a MAX, 149–749 € IVA esclusa con pagamento una tantum comprensivo del primo anno, poi un canone di licenza annuale. Per i conducenti: TAGRA TRUCKER a 49 € IVA esclusa. Prova gratuita di 30 giorni.</div>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--blue-mid)">Veicoli</div>
-<div class="bc-title">Da 1 a un numero illimitato di veicoli</div>
-<div class="bc-text">Valutazione e archiviazione per cronotachigrafi digitali e carte conducente. Scelga la versione adatta alla Sua flotta — da lavoratori autonomi a grandi operatori.</div>
-<div class="bignum">∞</div>
-</div>
-<div class="bc s5 bluefill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--blue-mid)">Periodo di prova</div>
-<div class="bc-title">30 giorni gratis</div>
-<div class="bc-text">Scarica, installa, prova. Nessuna carta di credito, nessun impegno.</div>
-</div>
-<div class="bc s4 greenfill fly-left" style="transition-delay:.15s">
-<div class="eyebrow">Dal 2° anno</div>
-<div class="bc-title" style="color:var(--green-brand)">da 79 € / anno</div>
-<div class="bc-text">Quota di rinnovo annuale IVA esclusa — include tutti gli aggiornamenti software e assistenza tecnica dedicata. 19 € (TAGRA Trucker), 29 € (TAGRA TRUCKER 2), 79 € (TAGRA 1–2), 99 € (TAGRA 4–6), 149 € (TAGRA MAX).</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">Pronto per</div>
-<div class="bc-title">Furgoni oltre 2,5 t</div>
-<div class="bc-text">Pienamente conforme all'obbligo del tachigrafo per veicoli commerciali leggeri in vigore da luglio 2026.</div>
-</div>
-<div class="bc s4 bluefill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--blue-mid)">Normativa</div>
-<div class="bc-title" style="color:var(--blue-mid)">Tempi di guida UE<br/>e di riposo</div>
-<div class="bc-text">Valuta i <strong>periodi di guida, le interruzioni e i periodi di riposo previsti dalle norme UE</strong> (regolamento (CE) n. 561/2006, AETR).</div>
-</div>
-</div>
+<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">TAGRA in breve</strong>TAGRA è un programma per Windows 10/11 di Truck Data Technology (Repubblica Ceca) che scarica, analizza e archivia i dati delle carte conducente e dei tachigrafi digitali (file .DDD) e verifica i tempi di guida, le interruzioni e i periodi di riposo ai sensi del regolamento (CE) n. 561/2006. Lingue del programma: inglese, tedesco, italiano, francese, polacco, ceco e slovacco. Per le aziende: da TAGRA&nbsp;1 a MAX, 149–749&nbsp;€&nbsp;IVA&nbsp;esclusa con pagamento una tantum comprensivo del primo anno, poi un canone di licenza annuale. Per i conducenti: TAGRA TRUCKER a 49&nbsp;€&nbsp;IVA&nbsp;esclusa. Prova gratuita di 30 giorni.</div>
+
 </div>
 </section>
-<!-- ═══ ALSO FOR DRIVERS ═══════════════════════════════════════════ -->
-<section aria-label="TAGRA Trucker per autisti individuali" class="band band--gray">
-<div class="container">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:16px 0">
-<div>
-<div class="eyebrow">Disponibile anche</div>
-<p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA Trucker — per autisti professionisti</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">È un autista dipendente che vuole tenere i propri dati della carta? TAGRA Trucker è pensato per il download e l'archiviazione della carta conducente individuale — con un comune lettore di carte USB. Include un lettore di carte USB gratuito, consegnato a domicilio.</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px;font-size:14.5px"><strong>È un lavoratore autonomo o titolare-conducente?</strong> È anche l'impresa di autotrasporto — Le serve un livello che scarichi <strong>sia</strong> sia i dati della carta conducente sia quelli dell'unità di bordo. <a href="#tagra-pricing" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a> è il minimo.</p>
-</div>
-<a class="btn-cta btn-cta--sm" href="/it/per-autisti/" style="flex-shrink:0">Scopri TAGRA Trucker →</a>
-</div>
-</div>
-</section>
+
 <!-- ═══ WHAT TAGRA III DOES ════════════════════════════════════════ -->
 <section aria-label="Funzionalità di TAGRA III" class="band" id="tagra-iii">
 <div class="container">
 <div class="anim-up">
-<div class="eyebrow">Cosa fa TAGRA III</div>
+<div class="eyebrow">Cosa fa TAGRA&nbsp;III</div>
 <h2>Molto più del semplice<br/>scaricamento dei dati</h2>
-<p style="max-width:760px">Il semplice <strong>scaricamento dei dati dalla carta del conducente</strong> non basta: la legge richiede una regolare <strong>analisi dei dati del tachigrafo digitale</strong> e la loro archiviazione. TAGRA III valuta i dati della carta del conducente e dell'unità elettronica di bordo in base alle norme UE e nazionali e Le mostra cosa affrontare per primo.</p>
+<p style="max-width:760px">Il semplice <strong>scaricamento dei dati dalla carta del conducente</strong> non basta: la legge richiede una regolare <strong>analisi dei dati del tachigrafo digitale</strong> e la loro archiviazione. TAGRA&nbsp;III valuta i dati della carta del conducente e dell'unità elettronica di bordo in base alle norme UE e nazionali e Le mostra cosa affrontare per primo.</p>
 </div>
 <div class="t3-grid anim-up" style="transition-delay:.05s">
 <div class="t3-card"><span class="t3-card__n">01</span><h3>Dati della carta del conducente e del tachigrafo</h3><p>Legga la carta del conducente con un lettore di smart card ed elabori i dati scaricati dalle carte del conducente e dalle unità di bordo.</p></div>
@@ -665,8 +637,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="container">
 <div class="anim-up">
 <div class="eyebrow">Lo veda in azione</div>
-<h2>TAGRA III, schermata per schermata</h2>
-<p style="max-width:760px">Dalla panoramica delle attività da svolgere oggi al rapporto da consegnare al conducente: schermate reali di TAGRA III. I dati personali nelle schermate sono stati sostituiti con valori di esempio.</p>
+<h2>TAGRA&nbsp;III, schermata per schermata</h2>
+<p style="max-width:760px">Dalla panoramica delle attività da svolgere oggi al rapporto da consegnare al conducente: schermate reali di TAGRA&nbsp;III. I dati personali nelle schermate sono stati sostituiti con valori di esempio.</p>
 <p style="max-width:760px;margin-top:10px;font-size:15px;color:var(--text2)">Le schermate mostrano la versione inglese del programma.</p>
 </div>
 <div class="anim-up" style="transition-delay:.05s">
@@ -754,32 +726,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ WHY (OBLIGATION) ══════════════════════════════════════════ -->
-<section aria-label="Obblighi legali" class="band band--blue">
-<div class="container">
-<div class="eyebrow">Perché è importante</div>
-<h2 class="anim-up">Il solo download<br/>non basta</h2>
-<p class="anim-up" style="max-width:580px;margin-bottom:32px;transition-delay:.05s">La legge impone agli operatori di valutare e archiviare regolarmente i dati del tachigrafo. Senza un'adeguata <strong>analisi del cronotachigrafo digitale</strong> rischi sanzioni — anche se hai già scaricato i dati.</p>
-<div class="bento anim-up" style="margin-top:0;transition-delay:.1s">
-<div class="bc s6">
-<div class="eyebrow">Carte conducente</div>
-<p>Le carte devono essere scaricate almeno ogni <strong>28 giorni.</strong> TAGRA La avvisa prima delle scadenze.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Unità del tachigrafo</div>
-<p>Le unità devono essere scaricate almeno ogni <strong>90 giorni.</strong> L'archiviazione è richiesta per almeno 1 anno.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Cosa controllano gli ispettori</div>
-<p>Non solo i dati in sé, ma l'<strong>intero processo di valutazione.</strong> TAGRA genera output pienamente accettati dagli enti di controllo.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Furgoni</div>
-<p>Da <strong>luglio 2026</strong> questo si applica ai veicoli oltre 2,5 t nel trasporto internazionale. Siamo pronti.</p>
-</div>
-</div>
-</div>
-</section>
+
 <!-- ═══ TRUSTED BY AUTHORITIES ════════════════════════════════════ -->
 <section class="band">
 <div class="container">
@@ -789,131 +736,108 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section class="band tg56-band" aria-label="I controlli su strada riguardano oggi e i 56 giorni precedenti"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Controlli su strada: oggi +</span></h2>
-<div class="tg56-hero"><div class="tg56-num tg56-gt" aria-hidden="true"><span data-n>56</span></div><div class="tg56-pill">giorni<br/>precedenti</div></div>
-<div class="tg56-days" aria-hidden="true"></div>
-<div class="tg56-axis" aria-hidden="true"><span class="tg56-gt">56 giorni precedenti</span><span class="tg56-t">oggi</span></div>
-<p class="tg56-claim"><span class="tg56-gt">TAGRA mostra le infrazioni dei tuoi conducenti prima che le rilevi un controllo su strada –</span></p>
-<div class="tg56-stamp">verifica prima i tuoi dati.</div>
-<p class="tg56-src">Dal 31 dicembre 2024 i controlli su strada riguardano la giornata in corso e i 56 giorni precedenti (regolamento (UE) n. 165/2014, art. 36).</p>
+
+
+
+
+<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
+<section aria-label="Prezzi e servizi" class="band" id="tagra-pricing">
+<div class="container">
+<div class="anim-up">
+<!-- Pricing -->
+<div class="callout callout--plain">
+<div class="eyebrow">Prezzo e condizioni</div>
+<h2 style="text-transform:none">Prezzi trasparenti.<br/>Nessun costo nascosto.</h2>
+<p style="margin:16px 0 24px">Inizi con la prova gratuita. Quando è pronto, selezioni la Sua versione direttamente nel software e paghi online — la Sua licenza viene emessa immediatamente. Vuole iniziare? Ordini subito online nel nuovo <a href="https://shop.tagra.app/it/tagra-software/" hreflang="en">TAGRA Shop</a>.</p>
+<div class="tsel-pricing">
+<!-- tsel:fleet -->
+<div class="tsel tsel--fleet" data-tsel="fleet" id="tagra-selector" data-fmt="{n} €" data-dec="," data-fee="1° anno incluso · dal 2° anno: {fee} / anno" data-note-box="Include la chiavetta di scaricamento DOWNLOAD BOX II S. La spedizione in tutti i paesi dell’UE è gratuita." data-cta="Aggiungi {name} al carrello" role="group" aria-label="Scelga la versione di TAGRA in base al numero di veicoli"><p class="tsel__t">Quale versione di TAGRA è adatta alla Sua flotta?</p><p class="tsel__q">Quanti veicoli sono dotati di tachigrafo?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-k="t1" data-cap="1 veicolo" aria-current="true" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-2/" data-k="t2" data-cap="2 veicoli" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-4/" data-k="t4" data-cap="3–4 veicoli" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-6/" data-k="t6" data-cap="5–6 veicoli" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-max/" data-k="max" data-cap="Veicoli illimitati" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><p class="tsel__q">Dispositivo di scaricamento</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-dev="none" aria-current="true" hreflang="en"><b>Solo programma</b></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-1-download-box-ii-s/" data-dev="box" hreflang="en"><b>Programma + DOWNLOAD BOX II S</b><small data-save="pacchetto · risparmia {save}">pacchetto · risparmia 49&nbsp;€</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Consigliato per Lei</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 veicolo</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">IVA esclusa</span></p><p class="tsel__fee">1° anno incluso · dal 2° anno: 79&nbsp;€&nbsp;/&nbsp;anno</p><p class="tsel__note" hidden></p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/it/tagra-1/" data-product="tagra-1" hreflang="en">Aggiungi TAGRA&nbsp;1 al carrello</a></div><p class="tsel__more">Solo la Sua carta del conducente? <a href="/it/per-autisti/">TAGRA TRUCKER per 1 autista o doppio equipaggio →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Cosa paga</p><ul class="tsel__pay-l"><li>Il primo anno è incluso nel prezzo della licenza.</li><li>Dal secondo anno si paga un canone di licenza annuale (vedi prezzo sopra). Il rinnovo si effettua direttamente nel programma.</li><li>Il canone comprende gli aggiornamenti del programma, incluse le modifiche richieste dalla normativa, e l’assistenza tecnica.</li><li>Se il canone di licenza non viene pagato, il programma smette di funzionare.</li><li>Una licenza funziona su un solo computer. È possibile trasferirla su un altro computer: la nostra assistenza tecnica (support@tagra.app) disattiva la licenza sul computer attuale e la attiva su quello nuovo.</li></ul><p class="tsel__col"><a class="tsel__col-a" href="mailto:?subject=TAGRA%20%E2%80%93%20dettagli%20per%20l%E2%80%99approvazione%20dell%E2%80%99acquisto&amp;body=https%3A%2F%2Ftagra.app%2Fit%2Fper-aziende%2Fapproval%2F%3Fk%3Dtagra1" data-url="https://tagra.app/it/per-aziende/approval/" data-title="TAGRA – dettagli per l’approvazione dell’acquisto">Invia i dettagli dell’acquisto a un collega</a></p></div></div>
+<!-- /tsel:fleet -->
 </div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-<!-- ═══ COMPARISON TABLE ══════════════════════════════════════════ -->
-<section aria-label="Confronto delle soluzioni" class="band">
-<div class="container anim-up">
-<div class="eyebrow">Confronto</div>
-<h2>Come si confronta TAGRA</h2>
-<div class="compare-wrap">
-<table class="compare-table">
+<!-- Version price table -->
+<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
+<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
 <thead>
-<tr>
-<th style="width:34%"></th>
-<th style="width:33%">Software per cronotachigrafo standard</th>
-<th class="col-blue" style="width:33%">
-<span class="winner-badge">Miglior valore</span>
-<span style="font-size:20px;font-weight:900;display:block;margin-top:4px">TAGRA III</span>
-</th>
+<tr style="border-bottom:2px solid var(--border)">
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Versione</th>
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Veicoli</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Prezzo d'acquisto</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Dal 2° anno</th>
+<th style="padding:10px 12px"></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Costo annuale</td>
-<td><div class="tc-val no-icon">Variabile (spesso moduli o costi extra)</div></td>
-<td class="col-blue"><div class="tc-val no-icon">da 79 € / anno (dal 2° anno) · TAGRA MAX: 149 €/anno</div></td>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">incl. lettore USB gratis</span></td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">1 autista</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">49&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-trucker/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;TRUCKER&nbsp;2<span class="t3p-rownote">per doppio equipaggio · 1 lettore USB</span></td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">2 autisti</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">89&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-trucker-2/" style="white-space:nowrap">Aggiungi al carrello</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;1</td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">1</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">149&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-1/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;2</td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">2</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">299&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-2/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;4</td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">4</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">399&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-4/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;6</td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">6</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">549&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-6/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
 </tr>
 <tr>
-<td style="font-weight:700;color:var(--text-strong)">Tempi di guida UE (Regolamento (CE) n. 561/2006)</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Accordo AETR</td>
-<td><div class="tc-val no-icon">Dipende dalla soluzione</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì — incl. turni, straordinari, lavoro notturno</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Rilevamento infrazioni</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì, con report chiari</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Normativa citata e raccomandazione per ogni infrazione</td>
-<td><div class="tc-val no-icon">Raramente</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì — articolo, testo e indicazioni su cosa fare</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Panoramica delle attività da svolgere (scaricamenti, scadenza delle carte, taratura)</td>
-<td><div class="tc-val no-icon">Dipende dalla soluzione</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Sì — nella schermata iniziale</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Sforzo manuale richiesto</td>
-<td><div class="tc-val no-icon">Spesso molti passaggi manuali</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Notevolmente ridotto</div></td>
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;MAX</td>
+<td data-label="Veicoli" style="padding:12px;color:var(--text2)">Illimitati</td>
+<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">749&nbsp;€ <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
+<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149&nbsp;€&nbsp;/&nbsp;anno</td>
+<td style="padding:12px;text-align:right"><a aria-label="Aggiungi al carrello: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-max/" hreflang="en" style="white-space:nowrap">Aggiungi al carrello</a></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p style="font-size:13px;color:var(--text2);margin-top:12px;line-height:1.5">* Confronto basato sull'ambito tipico delle soluzioni comuni sul mercato. Le funzionalità specifiche possono variare in base alla versione e alla configurazione.</p>
-<div aria-label="Legal obligation notice" class="note-box anim-up" role="note">
-<span class="note-badge">Obbligo legale</span>
-<div class="note-title">La valutazione e l'archiviazione dei dati del cronotachigrafo sono obbligatorie</div>
-<p>L’articolo 10, paragrafo 2, del regolamento (CE) n. 561/2006 impone alle imprese di trasporto di organizzare il lavoro dei conducenti, fornire loro istruzioni appropriate e verificare regolarmente il rispetto delle norme sui periodi di guida, sulle interruzioni e sui periodi di riposo. L’articolo 33 del regolamento (UE) n. 165/2014 impone loro di scaricare i dati dei tachigrafi e di tenerli a disposizione per i controlli.</p>
-<p style="margin-bottom:0"><strong>Il solo scaricamento dei dati non è sufficiente.</strong> Senza un’analisi regolare si rischiano sanzioni pecuniarie, anche se i dati sono già stati scaricati. Gli importi dipendono dalla normativa di ciascun paese.</p>
+<p class="pricing-link" style="margin:-8px 0 20px"><a href="/it/prezzi/">Listino prezzi completo →</a></p>
+<div class="specs" style="margin:0 0 24px">
+<div class="spec"><span class="sk">Periodo di prova</span><span class="sv" style="color:var(--green-brand)">30 giorni gratis</span></div>
+<div class="spec"><span class="sk">Costo 1° anno</span><span class="sv" style="color:var(--green-brand)">Incluso nel prezzo d'acquisto</span></div>
+<div class="spec"><span class="sk">Include</span><span class="sv">Aggiornamenti + assistenza</span></div>
+<div class="spec"><span class="sk">Pagamento</span><span class="sv">Online · Codice QR</span></div>
+</div>
+<p style="margin-top:12px">Domande? <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
+<div style="margin-top:24px">
+<a class="btn-cta btn-cta--sm" href="/it/prova-gratuita/?audience=fleet" rel="noopener" target="_blank">Scarica la versione di prova</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-
-<!-- ═══ TRY IT ════════════════════════════════════════════════════ -->
-<section class="band band--gray">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:680px;margin:0 auto 48px">
-<h2>PROVA TAGRA GRATIS PER 30 GIORNI</h2>
-<p style="font-size:19px;color:var(--text2);margin-top:8px">Scarichi, installi e usi il software completo — nessuna carta di credito, nessun impegno.</p>
-</div>
-<!-- How it works: 3-step flow -->
-<div class="three-col anim-up" style="transition-delay:.05s;max-width:900px;margin:0 auto 40px">
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">1</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Scarica e installa</div>
-<p style="font-size:16px;color:var(--text2)">Scarichi l'installer ed esegua TAGRA su Windows. La prova Le dà accesso al software completo — senza limitazioni.</p>
-</div>
-<div style="text-align:center;padding:28px 20px;border-left:1px solid var(--border);border-right:1px solid var(--border)">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">2</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Prova fino a 30 giorni</div>
-<p style="font-size:16px;color:var(--text2)">Usi TAGRA con i Suoi dati reali. Scelga quanti veicoli Le servono — 1, 2, 4, 6 o illimitati. Il software La guida passo passo.</p>
-</div>
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">3</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Attivi la Sua licenza</div>
-<p style="font-size:16px;color:var(--text2)">Quando è pronto, selezioni la Sua versione nel software e paghi online. La Sua licenza viene emessa immediatamente — continua nello stesso ambiente.</p>
-</div>
-</div>
-<div class="anim-up" style="text-align:center;transition-delay:.1s">
-<a class="btn-cta" href="/it/prova-gratuita/?audience=fleet" rel="noopener" target="_blank">
-        Scarica la versione di prova
-      </a>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Gratis · Nessuna carta di credito</p>
-</div>
-</div>
-</section>
-<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
 <!--  DKV LIVE INTEGRATION CALLOUT (added 2026-05-11)  -->
-<section aria-label="Integrazione telematica DKV LIVE" class="band band--gray" style="padding-bottom:80px">
+<section aria-label="Integrazione telematica DKV LIVE" class="band band--gray ux-dkv" style="padding-bottom:80px">
 <div class="container">
 <div class="g2 top">
 <div class="anim-up">
@@ -922,6 +846,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin-bottom:16px">Se usi già <strong>DKV LIVE®</strong> per il <strong>download remoto del tachigrafo</strong>, TAGRA preleva i dati direttamente dal server SFTP sicuro di DKV — nessun trasferimento manuale di file, nessun giro tra i veicoli.</p>
 <p style="margin-bottom:24px">Imposta la pianificazione una volta (giornaliera, oraria, come preferisci) e ogni file dati di carta conducente e veicolo arriva in TAGRA, pronto per la valutazione e l'archiviazione.</p>
 <a class="btn-cta btn-cta--sm" href="/it/integrazioni/dkv-live/">Vedi la guida di configurazione DKV LIVE</a>
+<p data-tachosync style="margin-top:20px">I Suoi veicoli sono dotati di localizzatori Teltonika? <a href="/it/integrazioni/teltonika-tachosync/">TAGRA importa anche da Teltonika TachoSync</a></p>
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="note-box">
@@ -957,7 +882,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Compatto, portatile — funziona nel veicolo o in ufficio</span></div>
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Compatibile con tutti i cronotachigrafi digitali incl. G2V2</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/it/download-box-ii-s/" hreflang="en">Acquista nello shop (EN)</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/software-device-bundles/" hreflang="en">Pacchetti TAGRA + DOWNLOAD BOX II S (EN)</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/it/download-box-ii-s/" hreflang="en">Aggiungi al carrello</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/software-device-bundles/" hreflang="en">Pacchetti TAGRA + DOWNLOAD BOX II S</a></div>
 <a href="mailto:sales@tagra.app" style="display:inline-block;margin-top:24px">Chiedi disponibilità →</a>
 </div>
 </div>
@@ -969,154 +894,26 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
-<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
-<section aria-label="Prezzi e servizi" class="band" id="tagra-pricing">
-<div class="container">
-<div class="anim-up">
-<!-- Pricing -->
-<div class="callout callout--plain">
-<div class="eyebrow">Prezzo e condizioni</div>
-<h2 style="text-transform:none">Prezzi trasparenti.<br/>Nessun costo nascosto.</h2>
-<p style="margin:16px 0 24px">Inizi con la prova gratuita. Quando è pronto, selezioni la Sua versione direttamente nel software e paghi online — la Sua licenza viene emessa immediatamente. Vuole iniziare? Ordini subito online nel nuovo <a href="https://shop.tagra.app/it/tagra-software/" hreflang="en">TAGRA Shop (EN)</a>.</p>
-<div class="tsel-pricing">
-<!-- tsel:fleet -->
-<div class="tsel tsel--fleet" data-tsel="fleet" id="tagra-selector" data-fmt="{n} €" data-dec="," data-fee="1° anno incluso · dal 2° anno: {fee} / anno" data-note-box="Include la chiavetta di scaricamento DOWNLOAD BOX II S. La spedizione in tutti i paesi dell’UE è gratuita." data-cta="Acquisti {name} in TAGRA Shop" role="group" aria-label="Scelga la versione di TAGRA in base al numero di veicoli"><p class="tsel__t">Quale versione di TAGRA è adatta alla Sua flotta?</p><p class="tsel__q">Quanti veicoli sono dotati di tachigrafo?</p><div class="tsel__row tsel__row--5"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-k="t1" data-cap="1 veicolo" aria-current="true" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-2/" data-k="t2" data-cap="2 veicoli" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-4/" data-k="t4" data-cap="3–4 veicoli" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-6/" data-k="t6" data-cap="5–6 veicoli" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-max/" data-k="max" data-cap="Veicoli illimitati" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><p class="tsel__q">Dispositivo di scaricamento</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/it/tagra-1/" data-dev="none" aria-current="true" hreflang="en"><b>Solo programma</b></a><a class="tsel__o" href="https://shop.tagra.app/it/tagra-1-download-box-ii-s/" data-dev="box" hreflang="en"><b>Programma + DOWNLOAD BOX II S</b><small data-save="pacchetto · risparmia {save}">pacchetto · risparmia 49 €</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Consigliato per Lei</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 veicolo</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">IVA esclusa</span></p><p class="tsel__fee">1° anno incluso · dal 2° anno: 79 € / anno</p><p class="tsel__note" hidden></p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/it/tagra-1/" data-product="tagra-1" hreflang="en">Acquisti TAGRA 1 in TAGRA Shop</a></div><p class="tsel__more">Solo la Sua carta del conducente? <a href="/it/per-autisti/">TAGRA TRUCKER per 1 autista o doppio equipaggio →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Cosa paga</p><ul class="tsel__pay-l"><li>Il primo anno è incluso nel prezzo della licenza.</li><li>Dal secondo anno si paga un canone di licenza annuale (vedi prezzo sopra). Il rinnovo si effettua direttamente nel programma.</li><li>Il canone comprende gli aggiornamenti del programma, incluse le modifiche richieste dalla normativa, e l’assistenza tecnica.</li><li>Se il canone di licenza non viene pagato, il programma smette di funzionare.</li><li>Una licenza funziona su un solo computer. È possibile trasferirla su un altro computer: la nostra assistenza tecnica (support@tagra.app) disattiva la licenza sul computer attuale e la attiva su quello nuovo.</li></ul><p class="tsel__col"><a class="tsel__col-a" href="mailto:?subject=TAGRA%20%E2%80%93%20dettagli%20per%20l%E2%80%99approvazione%20dell%E2%80%99acquisto&amp;body=https%3A%2F%2Ftagra.app%2Fit%2Fper-aziende%2Fapproval%2F%3Fk%3Dtagra1" data-url="https://tagra.app/it/per-aziende/approval/" data-title="TAGRA – dettagli per l’approvazione dell’acquisto">Invia i dettagli dell’acquisto a un collega</a></p></div></div>
-<!-- /tsel:fleet -->
-</div>
-<!-- Version price table -->
-<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
-<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
-<thead>
-<tr style="border-bottom:2px solid var(--border)">
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Versione</th>
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Veicoli</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Prezzo d'acquisto</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Dal 2° anno</th>
-<th style="padding:10px 12px"></th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">incl. lettore USB gratis</span></td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">1 autista</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">49 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-trucker/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA TRUCKER 2<span class="t3p-rownote">per doppio equipaggio · 1 lettore USB</span></td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">2 autisti</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">89 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="/go/tagra-trucker-2/" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 1</td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">1</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">149 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-1/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 2</td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">2</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">299 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-2/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 4</td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">4</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">399 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-4/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 6</td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">6</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">549 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-6/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-<tr>
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA MAX</td>
-<td data-label="Veicoli" style="padding:12px;color:var(--text2)">Illimitati</td>
-<td data-label="Prezzo d'acquisto" style="padding:12px;text-align:right;font-weight:600">749 € <span style="font-size:13px;color:var(--text2)">IVA esclusa</span></td>
-<td data-label="Dal 2° anno" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149 € / anno</td>
-<td style="padding:12px;text-align:right"><a aria-label="Acquista nello shop: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/it/tagra-max/" hreflang="en" style="white-space:nowrap">Acquista nello shop (EN)</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="pricing-link" style="margin:-8px 0 20px"><a href="/it/prezzi/">Listino prezzi completo →</a></p>
-<div class="specs" style="margin:0 0 24px">
-<div class="spec"><span class="sk">Periodo di prova</span><span class="sv" style="color:var(--green-brand)">30 giorni gratis</span></div>
-<div class="spec"><span class="sk">Costo 1° anno</span><span class="sv" style="color:var(--green-brand)">Incluso nel prezzo d'acquisto</span></div>
-<div class="spec"><span class="sk">Include</span><span class="sv">Aggiornamenti + assistenza</span></div>
-<div class="spec"><span class="sk">Pagamento</span><span class="sv">Online · Codice QR</span></div>
-</div>
-<p style="margin-top:12px">Domande? <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
-<div style="margin-top:24px">
-<a class="btn-cta btn-cta--sm" href="/it/prova-gratuita/?audience=fleet" rel="noopener" target="_blank">Scarica la versione di prova</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══ TAGRA SHOP (order online) ═══ -->
-<section aria-label="TAGRA Shop" class="t3p-shop" id="tagra-shop">
-<div class="t3p-wrap">
-<div class="t3p-head">
-<div class="eyebrow t3p-eyebrow"><span class="t3-badge">Novità</span>TAGRA Shop</div>
-<h2 class="t3p-h2">Ora disponibile online: ordini TAGRA in pochi clic</h2>
-<p class="t3p-lead">Ordini licenze TAGRA III, pacchetti convenienza e dispositivi di scarico nel nuovissimo TAGRA Shop. Prezzi in EUR IVA esclusa; inversione contabile (reverse charge) per aziende titolari di partita IVA. Le licenze arrivano via e-mail. La spedizione in tutti i paesi dell’UE è gratuita.</p>
-</div>
-<div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/it/tagra-software/" hreflang="en"><strong class="t3p-tile__t">Licenze TAGRA III</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 e MAX: da 1 veicolo a un numero illimitato di veicoli. Primo anno incluso.</span><span class="t3p-tile__p">da 149 € IVA esclusa</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/it/software-device-bundles/" hreflang="en"><span class="t3p-tile__badge">Risparmi 49 €</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Acquisti insieme il programma e la chiave di download. Risparmi 49 € rispetto all'acquisto separato.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/it/download-box-ii-s/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Chiave di download per tutti i cronotachigrafi digitali, incluso G2V2. Lettore di carte conducente integrato, nessun canone annuo, 24 mesi di garanzia.</span><span class="t3p-tile__p">299 € IVA esclusa</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/it/download-station/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Stazione a parete con serratura per lo scarico autonomo delle carte conducente in sede. Disponibile anche come DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">da 366 € IVA esclusa</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/it/smart-card-reader/" hreflang="en"><strong class="t3p-tile__t">Lettore di smart card</strong><span class="t3p-tile__d">Lettore USB per carte conducente e carte azienda.</span><span class="t3p-tile__p">33 € IVA esclusa</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Per autisti professionisti. Lettore USB gratuito per carta del conducente incluso, spedito a domicilio.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/it/tagra-trucker/" hreflang="en"><span><b>1 autista</b> TAGRA TRUCKER</span><strong>49 €</strong></a><a class="t3p-duo__o" href="/go/tagra-trucker-2/"><span><b>2 autisti in coppia</b> TAGRA TRUCKER 2</span><strong>89 €</strong></a></span><span class="t3p-duo__vat">IVA esclusa</span></div>
-</div>
-<div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/it/" hreflang="en">Ordini online su TAGRA Shop (EN)</a><a class="btn-outline" href="https://shop.tagra.app/it/download-devices/" hreflang="en">Veda i dispositivi di scarico (EN)</a></div>
-<p class="t3p-note">Domande? Scriva a <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
-</div>
-</section>
+
 
 <!-- ═══ FAQ ════════════════════════════════════════════════════════ -->
-<!-- tp160:start (bal. 160, dvě cesty + náklady 3 roky) -->
-<style>.tp160{padding:56px 0;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%)}.tp160 .tp160-w{max-width:1080px;margin:0 auto;padding:0 16px}.tp160-ey{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#134a8e;text-align:center;margin:0 0 6px}.tp160 h2{font-size:36px;font-weight:800;line-height:1.15;color:#0b2c4a;text-align:center;margin:0 0 28px}.tp160-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tp160-c{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(11,44,74,.08);display:flex;flex-direction:column}.tp160-c h3{font-size:20px;font-weight:800;color:#0b2c4a;margin:0 0 8px}.tp160-c p{margin:0 0 12px;color:#3a3a3c;line-height:1.5}.tp160-pr{font-weight:700;color:#0b2c4a}.tp160-b{margin-top:auto;display:inline-block;text-align:center;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}.tp160-b--a{background:#fff;color:#134a8e;border:2px solid #134a8e}.tp160-b--b{background:#5C820F;color:#fff}.tp160-t{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin:0 0 12px}.tp160-t th,.tp160-t td{padding:12px 16px;text-align:left;border-bottom:1px solid #eaf3f8}.tp160-t th{color:#0b2c4a;font-size:14px}.tp160-t td small{display:block;color:#6e6e73;font-size:13px}.tp160-t td:last-child{font-weight:800;color:#0b2c4a;white-space:nowrap}.tp160-lead,.tp160-sub,.tp160-note{text-align:center;max-width:720px;margin:0 auto 16px;color:#3a3a3c}.tp160-note{font-size:13px;color:#6e6e73}.tp160-cost{margin-top:48px}@media(max-width:720px){.tp160-g{grid-template-columns:1fr}.tp160 h2{font-size:28px}}</style>
-<section class="tp160" aria-label="Scegli il percorso adatto a te"><div class="tp160-w">
-<p class="tp160-ey">Da dove parti?</p><h2>Scegli il percorso adatto a te</h2>
-<div class="tp160-g">
-<div class="tp160-c"><h3>Ho già file .DDD o un dispositivo di scarico dati</h3><p>Inizia la prova gratuita di 30 giorni e carica i tuoi file. Ti aiuteremo con la prima analisi – per telefono in inglese o via e-mail nella tua lingua.</p><a class="tp160-b tp160-b--a" href="/it/prova-gratuita/#trialForm" onclick="window.gtag&&gtag('event','path_choice',{choice:'have_files',page_type:'fleet'})">Inizia la prova gratuita</a></div>
-<div class="tp160-c"><h3>Non ho ancora un dispositivo</h3><p>Senza dati, la prova resta vuota. Acquista il programma TAGRA insieme a DOWNLOAD BOX II S, che scarica i dati dal tachigrafo e dalle carte conducente.</p><p class="tp160-pr">Kit da 399 € IVA esclusa, spedizione gratuita nell’UE.</p><a class="tp160-b tp160-b--b" href="https://shop.tagra.app/it/software-device-bundles/" data-cta="two-paths-b" onclick="window.gtag&&gtag('event','path_choice',{choice:'no_device',page_type:'fleet'})">Vedi i kit programma + dispositivo</a></div>
-</div>
-<div class="tp160-cost"><p class="tp160-ey">Costo su 3 anni</p><h2>Licenza con acquisto una tantum anziché abbonamento mensile</h2><p class="tp160-lead">Paghi la licenza TAGRA una sola volta, poi un canone di licenza annuale. Nessun pagamento mensile per conducente o veicolo.</p>
-<table class="tp160-t"><thead><tr><th>Licenza</th><th>Totale per 3 anni</th></tr></thead><tbody>
-<tr><td>TRUCKER – 1 conducente<small>49 € + 2 × 19 € (licenza + 2 × canone di licenza annuale)</small></td><td>87 €</td></tr>
-<tr><td>TAGRA 6 – fino a 6 veicoli<small>549 € + 2 × 99 € (licenza + 2 × canone di licenza annuale)</small></td><td>747 €</td></tr>
-<tr><td>TAGRA MAX – nessun limite di veicoli<small>749 € + 2 × 149 € (licenza + 2 × canone di licenza annuale)</small></td><td>1.047 €</td></tr>
-</tbody></table><p class="tp160-sub">Un abbonamento tipico costa 4–15 € per conducente o veicolo al mese – per 6 veicoli sono 864–3.240 € in 3 anni.</p><p class="tp160-note">Prezzi IVA esclusa.</p></div>
-</div></section>
-<!-- tp160:end -->
+
 <section aria-label="Domande frequenti" class="band band--blue">
 <div class="container">
 <div class="eyebrow anim-up">Domande frequenti</div>
 <h2 class="anim-up">FAQ</h2>
 <div class="faq anim-up" style="transition-delay:.05s">
 <details>
-<summary>Che cos'è TAGRA III?</summary>
-<div class="faq-a">TAGRA III è la nuova generazione del software TAGRA per tachigrafi destinato alle flotte. Carica i dati delle carte del conducente e delle unità di bordo, li valuta ai sensi del regolamento (CE) n. 561/2006 e dell'accordo AETR e mostra in un'unica panoramica ciò che richiede attenzione: infrazioni, tempo non giustificato, scaricamenti dalle carte e dai veicoli, validità delle carte e taratura dei tachigrafi.</div>
+<summary>Che cos'è TAGRA&nbsp;III?</summary>
+<div class="faq-a">TAGRA&nbsp;III è la nuova generazione del software TAGRA per tachigrafi destinato alle flotte. Carica i dati delle carte del conducente e delle unità di bordo, li valuta ai sensi del regolamento (CE) n. 561/2006 e dell'accordo AETR e mostra in un'unica panoramica ciò che richiede attenzione: infrazioni, tempo non giustificato, scaricamenti dalle carte e dai veicoli, validità delle carte e taratura dei tachigrafi.</div>
 </details>
 <details>
-<summary>Quali norme applica TAGRA III nella valutazione?</summary>
+<summary>Quali norme applica TAGRA&nbsp;III nella valutazione?</summary>
 <div class="faq-a">Tempi di guida, interruzioni e periodi di riposo ai sensi del <strong>regolamento (CE) n. 561/2006</strong> e dell'accordo <strong>AETR</strong>, registrazioni ai sensi del regolamento (UE) n. 165/2014. Per ogni infrazione vengono mostrati l'articolo di riferimento, il testo della norma e una raccomandazione.</div>
 </details>
 <details>
 <summary>Dove vengono memorizzati i miei dati?</summary>
-<div class="faq-a">TAGRA III è un'applicazione Windows che viene eseguita sul Suo computer. I dati dei conducenti e dei veicoli vengono memorizzati localmente, non in un cloud gestito da noi.</div>
+<div class="faq-a">TAGRA&nbsp;III è un'applicazione Windows che viene eseguita sul Suo computer. I dati dei conducenti e dei veicoli vengono memorizzati localmente, non in un cloud gestito da noi.</div>
 </details>
 <details>
 <summary>Quali lingue sono disponibili?</summary>
@@ -1124,11 +921,11 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Come acquisto TAGRA dopo la prova?</summary>
-<div class="faq-a">Tutto avviene direttamente nel software. Alla fine della prova — o quando è pronto — apra il menu delle licenze, selezioni la versione corrispondente al Suo numero di veicoli (TAGRA 1, 2, 4, 6 o MAX) e paghi online. Il pagamento avviene tramite codice QR o bonifico online. La Sua licenza viene emessa e attivata immediatamente — continua a lavorare nello stesso ambiente con tutti i Suoi dati intatti. Novità: ora può ordinare licenze, dispositivi di scarico e pacchetti convenienza direttamente online su <a href="https://shop.tagra.app/it/" hreflang="en">TAGRA Shop (EN)</a>.</div>
+<div class="faq-a">Tutto avviene direttamente nel software. Alla fine della prova — o quando è pronto — apra il menu delle licenze, selezioni la versione corrispondente al Suo numero di veicoli (TAGRA&nbsp;1, 2, 4, 6 o MAX) e paghi online. Il pagamento avviene tramite codice QR o bonifico online. La Sua licenza viene emessa e attivata immediatamente — continua a lavorare nello stesso ambiente con tutti i Suoi dati intatti. Novità: ora può ordinare licenze, dispositivi di scarico e pacchetti convenienza direttamente online su <a href="https://shop.tagra.app/it/" hreflang="en">TAGRA Shop</a>.</div>
 </details>
 <details>
 <summary>A chi è rivolto TAGRA?</summary>
-<div class="faq-a">TAGRA è un <strong>software di analisi del cronotachigrafo</strong> pensato per qualsiasi operatore di trasporto tenuto a eseguire il <strong>download della carta conducente</strong>, la valutazione e l'archiviazione — dai lavoratori autonomi con un veicolo alle grandi flotte con centinaia di veicoli. Scelga la versione corrispondente al Suo numero di veicoli: TAGRA 1, 2, 4, 6 o MAX (illimitato).</div>
+<div class="faq-a">TAGRA è un <strong>software di analisi del cronotachigrafo</strong> pensato per qualsiasi operatore di trasporto tenuto a eseguire il <strong>download della carta conducente</strong>, la valutazione e l'archiviazione — dai lavoratori autonomi con un veicolo alle grandi flotte con centinaia di veicoli. Scelga la versione corrispondente al Suo numero di veicoli: TAGRA&nbsp;1, 2, 4, 6 o MAX (illimitato).</div>
 </details>
 <details>
 <summary>Come inserisco i dati nel software?</summary>
@@ -1144,7 +941,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Cosa copre la quota di rinnovo annuale?</summary>
-<div class="faq-a">La quota di rinnovo annuale copre la licenza continuativa, gli aggiornamenti software e l'assistenza tecnica. Il primo anno è incluso nel prezzo d'acquisto; dal 2° anno il rinnovo è <strong>19 €/anno</strong> (TAGRA Trucker), <strong>29 €/anno</strong> (TAGRA TRUCKER 2), <strong>79 €/anno</strong> (TAGRA 1–2), <strong>99 €/anno</strong> (TAGRA 4–6), o <strong>149 €/anno</strong> (TAGRA MAX), tutti IVA esclusa.</div>
+<div class="faq-a">La quota di rinnovo annuale copre la licenza continuativa, gli aggiornamenti software e l'assistenza tecnica. Il primo anno è incluso nel prezzo d'acquisto; dal 2° anno il rinnovo è <strong>19&nbsp;€/anno</strong> (TAGRA Trucker), <strong>29&nbsp;€/anno</strong> (TAGRA&nbsp;TRUCKER&nbsp;2), <strong>79&nbsp;€/anno</strong> (TAGRA&nbsp;1–2), <strong>99&nbsp;€/anno</strong> (TAGRA&nbsp;4–6), o <strong>149&nbsp;€/anno</strong> (TAGRA&nbsp;MAX), tutti IVA esclusa.</div>
 </details>
 <details>
 <summary>TAGRA è pronto per l'obbligo furgoni in vigore da luglio 2026?</summary>
@@ -1156,13 +953,13 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>TAGRA può essere installato su più computer?</summary>
-<div class="faq-a">Ogni licenza è vincolata a un computer specifico. Se ha bisogno di spostare il software su un'altra macchina, contatti il produttore Truck Data Technology per organizzare il trasferimento della licenza. Le versioni di rete (TAGRA 4, 6, MAX) supportano più postazioni di lavoro che condividono un database centrale — ci contatti per i dettagli.</div>
+<div class="faq-a">Ogni licenza è vincolata a un computer specifico. Se ha bisogno di spostare il software su un'altra macchina, contatti il produttore Truck Data Technology per organizzare il trasferimento della licenza. Le versioni di rete (TAGRA&nbsp;4, 6, MAX) supportano più postazioni di lavoro che condividono un database centrale — ci contatti per i dettagli.</div>
 </details>
 </div>
 </div>
 </section>
 <!-- ═══ FURTHER READING ═══════════════════════════════════════════ -->
-<section aria-label="Guide e articoli correlati" class="band band--gray">
+<section aria-label="Guide e articoli correlati" class="band band--gray ux-read">
 <div class="container anim-up">
 <div class="eyebrow">Scopri di più</div>
 <h2>Approfondimenti</h2>
@@ -1204,7 +1001,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Informazioni sul produttore" class="band">
 <div class="container">
 <div class="eyebrow anim-up">Sviluppatore e produttore</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Sede e assistenza:</strong> Repubblica Ceca<br/>
 <strong>Telefono:</strong> <a href="tel:+420739005345">+420 739 005 345</a><br/>
@@ -1230,6 +1027,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/it/come-funziona/">Come funziona</a></li>
 <li><a href="/it/a-chi-si-rivolge/">A chi si rivolge</a></li>
 <li><a href="/it/faq/">FAQ</a></li>
+<li><a href="/it/prezzi/">Listino prezzi completo</a></li>
 <li><a href="https://shop.tagra.app/it/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -1239,6 +1037,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/it/articoli/">Articoli</a></li><li><a href="/it/manuali/">Manuali</a></li>
 <li><a href="/it/articoli/simboli-cronotachigrafo/">Simboli del cronotachigrafo</a></li>
 <li><a href="/it/integrazioni/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/it/integrazioni/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">

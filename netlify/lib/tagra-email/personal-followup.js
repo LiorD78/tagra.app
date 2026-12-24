@@ -1,6 +1,7 @@
 /**
  * Osobní e-mail od Ivana 24 h po stažení zkušebky (jen audience=fleet). Issue truckmall-ops#478, 30. 11. 2026.
  * Texty: followup-fleet-texty.json (EN master + crew překlady; klíče a_subject, a_body).
+ * 13. 12. 2026: volitelný odkaz ke stažení (a_download) a odeslání ráno v pracovní den (viz trial-email.js).
  * E-mail A je PLAIN TEXT (žádné HTML, obrázky ani sledovací pixely), aby působil osobně.
  */
 const { safeFirstName } = require("./safe-name.js");
@@ -37,7 +38,7 @@ const CLOSING = {
 };
 
 /** @returns {{subject:string, text:string, textLang:string}} */
-function buildPersonalFollowup(lang, fullName) {
+function buildPersonalFollowup(lang, fullName, dlLink) {
   const tl = textLang(lang);
   const first = safeFirstName(fullName); // 132/E: jen písmena, max. 30 znaků
   const greeting = GREETING[tl][first ? 0 : 1].replace("{NAME}", first);
@@ -45,6 +46,13 @@ function buildPersonalFollowup(lang, fullName) {
   if (!body.startsWith("{first_line_greeting}")) throw new Error(`a_body (${tl}) nezačíná {first_line_greeting}`);
   body = body.replace("{first_line_greeting}", greeting);
   if (tl !== "cs") body = body.replace(/\nBest regards\n/, `\n${CLOSING[tl]}\n`);
+  // 13. 12. 2026 (Libor + crew 3:0): odkaz ke stažení i v osobním e-mailu – zájemci z Meta Instant Form
+  // (mobil) uvítací e-mail na počítači neotevřou. Vkládá se jako samostatný odstavec před výzvu k odpovědi.
+  if (dlLink && TEXTS[tl].a_download) {
+    const paras = body.split("\n\n");
+    paras.splice(Math.min(3, paras.length - 1), 0, TEXTS[tl].a_download.replace("{DL_LINK}", dlLink));
+    body = paras.join("\n\n");
+  }
   return { subject: TEXTS[tl].a_subject, text: body, textLang: tl };
 }
 

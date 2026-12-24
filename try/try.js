@@ -25,6 +25,11 @@
  *    middle of the screen (not under the fixed header).
  * 11. (30. 11. 2026, #485) Select `vehicles` (jen fleet; jinak disabled) a skryté
  *    `product` (trucker/company/control z audience, ?product= má přednost).
+ * 13. (21. 12. 2026) Volba enforcement (kontrolní orgán) je vidět jen při příchodu
+ *    ze stránky pro kontrolní orgány (?audience=enforcement nebo referrer /enforcement/).
+ * 12. (15. 12. 2026) Links to #trialForm ("Start the free trial" in the two-paths
+ *    section) scroll to the form that is really visible: on mobile the full
+ *    form is hidden (.tms-on), so they go to the short #mobileSend box.
  * 10. (9. 11. 2026) After a valid submit the thank-you URL + audience are
  *    stored in localStorage (tagra_trial_v1, no personal data); nav.js shows
  *    returning visitors a "Download again" box instead of the form.
@@ -66,6 +71,22 @@
   if (audience) {
     const radio = document.querySelector('input[name="audience"][value="' + audience + '"]');
     if (radio) radio.checked = true;
+  }
+
+  // ─── 1a. (21. 12. 2026) „Kontrolní orgán“ jen pro příchozí ze stránek pro kontrolní orgány ───
+  // V obecném formuláři si tuto volbu od 7/2026 zvolilo 8 zájemců a ani jeden nebyl z úřadu:
+  // dopravci si ji vykládají jako „kontrolu svých řidičů“ (případ Bardoul FR → licence Control).
+  // Volbu proto ukážeme jen tomu, kdo přišel z /enforcement/ nebo s ?audience=enforcement
+  // (odkazy z lokalizovaných stránek pro kontrolní orgány). Ostatním ji skryjeme a vypneme
+  // (vypnuté pole formulář neodešle).
+  if (audience !== 'enforcement') {
+    const enf = document.querySelector('input[name="audience"][value="enforcement"]');
+    if (enf) {
+      enf.checked = false;
+      enf.disabled = true;
+      const opt = enf.closest('label');
+      if (opt) { opt.hidden = true; opt.style.display = 'none'; }
+    }
   }
 
   // ─── 1b. Company field — hidden for drivers (they don't have one) ───
@@ -248,11 +269,31 @@
   // vypínáme, protože dál si chyby zvýrazňujeme sami (.has-error).
   form.setAttribute('novalidate', '');
 
+  // 13. (15. 12. 2026) Přísnější tvar e-mailu než type=email (a@b, diakritika, dvě tečky…), viz assets/js/email-check.js
+  const emailEl = form.querySelector('input[type="email"]');
+  const EC = window.tagraEmail;
+  const syncEmail = () => { if (emailEl && EC) emailEl.setCustomValidity(!emailEl.value.trim() || EC.valid(emailEl.value) ? '' : 'x'); };
+  if (emailEl) emailEl.addEventListener('input', syncEmail);
+
   form.addEventListener('submit', function (e) {
+    syncEmail();
     const firstInvalid = validate();
     if (firstInvalid) {
       e.preventDefault();
       showFirst(firstInvalid);
+      return;
+    }
+    // Překlep v doméně / neexistující doména: ověřit a teprve pak odeslat (jen jednou pro danou adresu)
+    if (emailEl && EC && form.__emailOk !== emailEl.value.trim()) {
+      e.preventDefault();
+      if (form.__emailBusy) return;
+      form.__emailBusy = true;
+      EC.guard(emailEl).then((ok) => {
+        form.__emailBusy = false;
+        if (!ok) return;
+        form.__emailOk = emailEl.value.trim();
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      });
       return;
     }
 
@@ -383,16 +424,19 @@ var tagraGuessCountry = (function () {
 
 /* ─── 7. Mobile "e-mail me the link for my PC" (7. 11. 2026) ───
  * Program runs on Windows, mobile visitors (≈ 85 % of organic traffic) had
- * 0 leads in 28 days. Short box: role + e-mail + consent. POST to Netlify
+ * 0 leads in 28 days. Short box: e-mail + consent (role removed 15. 12. 2026). POST to Netlify
  * form `tagra-trial` (fields identical to the full form, so trial-email.js
- * sends the usual welcome mail with the download link). Texts reuse the
- * localized quick-mail strings from the error-code articles; role labels,
- * legend and consent text are cloned from the page's own full form. */
+ * sends the welcome mail {lang}-both.html with two links, driver and company).
+ * Texts reuse the localized quick-mail strings from the error-code articles;
+ * consent text is cloned from the page's own full form. */
 (function () {
   'use strict';
   var form = document.getElementById('trialForm');
   if (!form || !window.matchMedia || !window.fetch) return;
-  if (!window.matchMedia('(max-width: 720px)').matches) return;
+  // 15. 12. 2026: i tablet a telefon na šířku (program tam nejde nainstalovat) – .is-mob v main.css
+  var mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+  if (!mob && !window.matchMedia('(max-width: 720px)').matches) return;
+  if (mob) document.documentElement.classList.add('is-mob');
   var section = document.querySelector('.try-form-section');
   if (!section || document.getElementById('mobileSend')) return;
 
@@ -441,14 +485,10 @@ var tagraGuessCountry = (function () {
     'background:linear-gradient(120deg,var(--blue-dark,#0b2c4a),var(--blue-mid,#134a8e) 62%,var(--blue-light,#1f5fa6));box-shadow:0 8px 24px rgba(16,42,74,.18)}' +
     '.tms form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;margin:0}' +
     '.tms__lead{margin:0;font-weight:600;font-size:17px;line-height:1.4;color:#fff}' +
-    '.tms__role{border:0;margin:0;padding:0;min-width:0;min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}' +
-    '.tms__role legend{font-size:13px;opacity:.85;margin-bottom:6px;padding:0}' +
-    '.tms__role label{display:flex;align-items:center;gap:8px;min-width:0;box-sizing:border-box;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;line-height:1.25;cursor:pointer}' +
-    '.tms__role input{width:18px;height:18px;flex:0 0 auto;margin:0}' +
-    '.tms__role span{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}' +
     '.tms input[type="email"]{width:100%;max-width:100%;margin:0;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:#fff;color:#1d1d1f}' +
     '.tms__gdpr{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}' +
     '.tms__gdpr input{margin-top:2px;width:18px;height:18px;flex:0 0 auto}' +
+    '.tms__info{margin:0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}' +
     '.tms__gdpr a{color:#fff;text-decoration:underline}.tms__gdpr em{font-style:normal}' +
     '.tms button{box-sizing:border-box;margin:0;display:inline-flex;justify-content:center;align-items:center;width:100%;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:16px;padding:13px 24px;border-radius:99px;color:#fff;' +
     'background:linear-gradient(135deg,var(--green-brand,#6E9B12) 0%,var(--green-cta,#5C820F) 100%);box-shadow:0 6px 18px rgba(110,155,18,.30),0 1px 0 rgba(255,255,255,.25) inset}' +
@@ -456,7 +496,7 @@ var tagraGuessCountry = (function () {
     '.tms__msg{margin:0;font-weight:600;color:#fff}.tms__msg:empty{display:none}.tms__msg a{color:#fff;text-decoration:underline}' +
     '.tms .is-err{outline:3px solid #f5a623;outline-offset:2px}' +
     '.tms.is-done form>*:not(.tms__msg){display:none}' +
-    '@media(min-width:721px){.tms{display:none}}';
+    '@media(min-width:721px){html:not(.is-mob) .tms{display:none}}';
 
   var wrap = el('div', { 'class': 'tms', id: 'mobileSend' });
   var box = el('div', { 'class': 'tms__box' });
@@ -478,22 +518,9 @@ var tagraGuessCountry = (function () {
   hp.appendChild(el('input', { name: 'bot-field', tabindex: '-1', autocomplete: 'off' }));
   f.appendChild(hp);
 
-  // Role: fleet / driver, labels and legend cloned from the full form
-  var fs = el('fieldset', { 'class': 'tms__role' });
-  var lg = form.querySelector('.audience-picker legend');
-  fs.appendChild(el('legend', {}, lg ? lg.textContent.trim() : ''));
-  var pre = form.querySelector('input[name="audience"]:checked');
-  ['fleet', 'driver'].forEach(function (v) {
-    var src = form.querySelector('input[name="audience"][value="' + v + '"]');
-    var strong = src ? src.closest('label') && src.closest('label').querySelector('strong') : null;
-    var lab = el('label', {});
-    var r = el('input', { type: 'radio', name: 'audience', value: v, required: '' });
-    if (pre && pre.value === v) r.checked = true;
-    lab.appendChild(r);
-    lab.appendChild(el('span', {}, strong ? strong.textContent.trim() : v));
-    fs.appendChild(lab);
-  });
-  f.appendChild(fs);
+  // 15. 12. 2026 (Libor): jen e-mail, bez volby řidič/firma. Uvítací mail nese oba odkazy
+  // a publikum se pozná podle kliknutí (audience=both → trial-email.js, runTrialChoices).
+  f.appendChild(hidden('audience', 'both'));
 
   var em = el('input', { type: 'email', name: 'email', required: '', autocomplete: 'email', inputmode: 'email', placeholder: t.ph, 'aria-label': t.ph });
   f.appendChild(em);
@@ -507,10 +534,21 @@ var tagraGuessCountry = (function () {
   gl.appendChild(gs);
   f.appendChild(gl);
 
+  // 15. 12. 2026: nepovinný souhlas s novinkami (e-maily ke zkušební verzi chodí i bez něj) + věta, co během zkušebky pošleme
+  var ns = form.querySelector('.news-check span');
+  if (ns) {
+    var nl = el('label', { 'class': 'tms__gdpr' });
+    nl.appendChild(el('input', { type: 'checkbox', name: 'news_consent', value: 'yes' }));
+    nl.appendChild(el('span', {}, ns.textContent));
+    f.appendChild(nl);
+  }
+
   var btn = el('button', { type: 'submit' }, t.btn);
   f.appendChild(btn);
   var msg = el('p', { 'class': 'tms__msg', role: 'status', 'aria-live': 'polite' });
   f.appendChild(msg);
+  var ti = form.querySelector('.trial-info');
+  if (ti) f.appendChild(el('p', { 'class': 'tms__info' }, ti.textContent));
 
   box.appendChild(f);
   wrap.appendChild(css);
@@ -541,24 +579,29 @@ var tagraGuessCountry = (function () {
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var bad = null;
-    if (!f.querySelector('input[name="audience"]:checked')) bad = fs;
-    else if (!em.checkValidity()) bad = em;
-    else if (!gc.checked) bad = gl;
-    if (bad) {
-      bad.classList.add('is-err');
-      if (bad.focus) try { bad.focus(); } catch (x) { /* fieldset */ }
+    if (f.__busy) return;
+    if (!window.tagraEmail) {
+      if (!em.checkValidity()) { em.classList.add('is-err'); em.focus(); return; }
+    } else if (f.__ok !== em.value.trim()) {
+      f.__busy = true;
+      window.tagraEmail.guard(em).then(function (ok) {
+        f.__busy = false;
+        if (!ok) return;
+        f.__ok = em.value.trim();
+        f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      });
       return;
     }
+    if (!gc.checked) { gl.classList.add('is-err'); try { gc.focus(); } catch (x) { /* label */ } return; }
     var l = landing();
     var srcVal = new URLSearchParams(location.search).get('src') || l.p || '';
     srcFld.value = srcVal;
     srcUrl.value = (document.referrer || '(direct)') + ' → ' + location.href.split('#')[0] +
       (l.p ? ' | landing: ' + l.p + (l.s ? ' src=' + l.s : '') + ' via ' + (l.r || '(direct/internal)') + ' @' + l.t : '') +
       (srcVal ? ' | src: ' + srcVal : '') + ' | method: mobile_send';
-    var aud = f.querySelector('input[name="audience"]:checked').value;
+    var aud = 'both';
     var urlProd = (new URLSearchParams(location.search).get('product') || '').toLowerCase();
-    prodFld.value = ['trucker', 'company', 'control'].indexOf(urlProd) !== -1 ? urlProd : ({ driver: 'trucker', fleet: 'company', enforcement: 'control' }[aud] || '');
+    prodFld.value = ['trucker', 'company', 'control'].indexOf(urlProd) !== -1 ? urlProd : '';
     btn.disabled = true;
     btn.textContent = t.sending;
     fetch('/', {
@@ -608,4 +651,42 @@ var tagraGuessCountry = (function () {
       msg.appendChild(document.createTextNode('.'));
     });
   });
+})();
+
+/* ─── 12. Odkazy na #trialForm (15. 12. 2026) ───
+ * Na mobilu je celý formulář skrytý (.tms-on) a místo něj je box #mobileSend, takže kotva
+ * #trialForm neměla kam skočit. nav.js navíc k odkazu doplní ?src=…, a klik tak stránku jen
+ * znovu načetl a vrátil nahoru. Tady se vždy posune na formulář, který je opravdu vidět,
+ * bez nového načtení (platí i pro desktop). Měření trial_cta_click v nav.js běží dál. */
+(function () {
+  'use strict';
+  function visible(e) { return !!(e && e.getClientRects().length); }
+  function target() {
+    var form = document.getElementById('trialForm');
+    if (visible(form)) return form;
+    var box = document.getElementById('mobileSend');
+    if (visible(box)) return box;
+    return document.getElementById('trialRemembered') || null;   // „zkušební verzi už máte“ místo formuláře
+  }
+  function go(smooth) {
+    var t = target();
+    if (!visible(t)) return false;
+    var nav = document.querySelector('.site-nav');
+    var top = t.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 64) - 16;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+    catch (x) { window.scrollTo(0, Math.max(0, top)); }
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="#trialForm"]') : null;
+    if (!a || a.hash !== '#trialForm' || a.pathname !== location.pathname || a.host !== location.host) return;
+    if (go(true)) e.preventDefault();
+  });
+  // Příchod rovnou na …#trialForm (odkaz z jiné stránky, uložená adresa)
+  if (location.hash === '#trialForm') {
+    if (document.readyState === 'complete') go(false);
+    else window.addEventListener('load', function () { go(false); });
+  }
 })();

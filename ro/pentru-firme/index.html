@@ -29,11 +29,11 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Program pentru tahografe digitale și flote – TAGRA III</title>
+<title>Program pentru tahografe digitale și flote – TAGRA&nbsp;III</title>
 <meta content="TAGRA III: program pentru tahografe. Date de pe carduri și vehicule, încălcări cu temei legal, durate de conducere și timp de lucru. Test gratuit 30 de zile." name="description"/>
 <meta content="#0b2c4a" name="theme-color"/>
 <link href="/manifest.json" rel="manifest"/>
@@ -434,6 +434,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
         justify-content: flex-start;
       }
       .price-table td:first-child::before { content: none; }
+      /* tlačítko do košíku přes celou šířku karty – robot chatu vpravo dole ho nepřekryje (crew 3/3, 11. 12. 2026) */
+      .price-table td:last-child::before { content: none; }
+      /* cena a „netto“ u sebe vpravo (dřív je flex rozhodil do tří sloupců) */
+      .price-table td[data-label] { justify-content: flex-end; }
+      .price-table td[data-label]::before { margin-right: auto; }
+      .price-table td:last-child > a { display: block; width: 100%; text-align: center; box-sizing: border-box; }
     }
     /* ─── TAGRA III: HERO WINDOW ───────────────────────────────── */
     .t3-window{margin:44px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 30px 70px rgba(11,44,74,.16),0 6px 18px rgba(11,44,74,.08)}
@@ -501,12 +507,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 }
 </script>
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
-<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/base.css?v=20261210h" rel="stylesheet"/>
 <link href="/assets/css/components.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/><link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/>
-<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -570,84 +576,50 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
 <section aria-label="Prezentare generală TAGRA" class="band band--hero band--hero--blue tsel-hero" id="main-content">
 <div class="container">
-<div class="eyebrow anim-up"><span class="t3-badge">Nou</span>TAGRA III · Pentru operatorii de flote</div>
+<div class="eyebrow anim-up"><span class="t3-badge">Nou</span>TAGRA&nbsp;III · Pentru operatorii de flote</div>
 <h1 class="anim-up" style="transition-delay:.05s">Analiza tahografului care identifică mai întâi<br/>contravențiile</h1>
 <p class="lead anim-up" style="transition-delay:.1s">
-<strong>TAGRA III este cea mai nouă generație a programului consacrat TAGRA pentru flote.</strong> O singură vedere de ansamblu arată ce necesită atenția dumneavoastră — încălcări, descărcări de pe carduri și vehicule, carduri și calibrări care expiră — înainte ca un control să le depisteze. Fiecare încălcare este însoțită de o trimitere la regulament și de o recomandare. Se adaptează de la un vehicul la un număr nelimitat de vehicule.
+<strong>TAGRA&nbsp;III este cea mai nouă generație a programului consacrat TAGRA pentru flote.</strong> O singură vedere de ansamblu arată ce necesită atenția dumneavoastră — încălcări, descărcări de pe carduri și vehicule, carduri și calibrări care expiră — înainte ca un control să le depisteze. Fiecare încălcare este însoțită de o trimitere la regulament și de o recomandare. Se adaptează de la un vehicul la un număr nelimitat de vehicule.
     </p>
 <!-- tsel:fleet-hero -->
-<div aria-label="Alegeți versiunea TAGRA după numărul de vehicule" class="tsel tsel--hero" data-cta="Cumpărați {name} din TAGRA Shop" data-dec="," data-fee="Primul an inclus · din anul 2: {fee} / an" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Câte vehicule sunt echipate cu tahograf?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 vehicul" data-k="t1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 vehicule" data-k="t2" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 vehicule" data-k="t4" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 vehicule" data-k="t6" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Vehicule nelimitate" data-k="max" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Recomandat pentru dvs.</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 vehicul</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">fără TVA</span></p><p class="tsel__fee">Primul an inclus · din anul 2: 79 € / an</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en">Cumpărați TAGRA 1 din TAGRA Shop</a></div></div></div>
+<div aria-label="Alegeți versiunea TAGRA după numărul de vehicule" class="tsel tsel--hero" data-cta="Cumpărați {name} din TAGRA Shop" data-dec="," data-fee="Primul an inclus · din anul 2: {fee} / an" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Câte vehicule sunt echipate cu tahograf?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 vehicul" data-k="t1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 vehicule" data-k="t2" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 vehicule" data-k="t4" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 vehicule" data-k="t6" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Vehicule nelimitate" data-k="max" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Recomandat pentru dvs.</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 vehicul</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">fără TVA</span></p><p class="tsel__fee">Primul an inclus · din anul 2: 79&nbsp;€&nbsp;/&nbsp;an</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en">Adaugă TAGRA&nbsp;1 în coș</a></div></div></div>
 <!-- /tsel:fleet-hero -->
 <div class="anim-up tsel-hero__cta" style="margin-bottom:16px;transition-delay:.15s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
 <a class="btn-cta" href="/ro/incercare-gratuita/?audience=fleet" rel="noopener" target="_blank">Încercați gratuit timp de 30 de zile</a>
 </div>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Perioadă de probă gratuită de 30 de zile · Pentru camioane și autoutilitare de peste 2,5 t</p>
-<!-- Hero: TAGRA III screenshot -->
-<div class="t3-window anim-up" style="transition-delay:.25s">
-<picture>
-<source height="643" media="(max-width: 620px)" sizes="100vw" srcset="/assets/img/tagra3/tagra3-overview-480.webp 480w, /assets/img/tagra3/tagra3-overview-768.webp 768w, /assets/img/tagra3/tagra3-overview-960.webp 960w" type="image/webp" width="960"/>
-<img alt="TAGRA III – evaluarea conducătorului auto: grafic de activitate cu banda Țări și schimburi, detalii despre încălcare cu trimitere la Regulamentul (CE) nr. 561/2006 și totaluri pe activități" decoding="async" fetchpriority="high" height="1140" sizes="(max-width: 1000px) 100vw, 1100px" src="/assets/img/tagra3/tagra3-evaluation.webp" srcset="/assets/img/tagra3/tagra3-evaluation-960.webp 960w, /assets/img/tagra3/tagra3-evaluation.webp 1920w" width="1920"/>
-</picture>
-</div>
+<!-- Hero: dispatcher video (TAGRA III) -->
+<div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden"><video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-dispecer-en-poster.webp?v=d" aria-label="TAGRA III – evaluarea conducătorului auto: grafic de activitate cu banda Țări și schimburi, detalii despre încălcare cu trimitere la Regulamentul (CE) nr. 561/2006 și totaluri pe activități" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-dispecer-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-dispecer-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script></div>
 </div>
 </section>
 <!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════ -->
-<section aria-label="Funcții principale" class="band">
+<section aria-label="Funcții principale" class="band ux-kf">
 <div class="container">
 <div class="eyebrow anim-up">Funcții principale</div>
 <h2 class="anim-up">Software pentru tahografe destinat flotelor —<br/>descărcare, analiză, arhivare</h2>
-<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">TAGRA pe scurt</strong>TAGRA este un program pentru Windows 10/11 dezvoltat de Truck Data Technology (Cehia), care descarcă, analizează și arhivează datele de pe cardurile șoferilor și din tahografele digitale (fișiere .DDD) și verifică timpii de conducere, pauzele și perioadele de repaus conform Regulamentului (CE) nr. 561/2006. Limbile programului: engleză, germană, italiană, franceză, poloneză, cehă și slovacă. Pentru firme: de la TAGRA 1 la MAX, 149–749 € fără TVA, plată unică ce include primul an, apoi se achită o taxă anuală de licență. Pentru șoferi: TAGRA TRUCKER la 49 € fără TVA. Versiune de probă gratuită pentru 30 de zile.</div>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--blue-mid)">Vehicule</div>
-<div class="bc-title">De la 1 la un număr nelimitat de vehicule</div>
-<div class="bc-text">Evaluare și arhivare a datelor pentru tahografe digitale și carduri de conducător auto. Alegeți versiunea potrivită pentru flota dumneavoastră — de la persoane fizice autorizate la operatori mari.</div>
-<div class="bignum">∞</div>
-</div>
-<div class="bc s5 bluefill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--blue-mid)">Perioada de probă</div>
-<div class="bc-title">30 de zile gratuite</div>
-<div class="bc-text">Descărcați, instalați, încercați. Fără card de credit, fără obligații.</div>
-</div>
-<div class="bc s4 greenfill fly-left" style="transition-delay:.15s">
-<div class="eyebrow">Începând din anul 2</div>
-<div class="bc-title" style="color:var(--green-brand)">de la 79 € / an</div>
-<div class="bc-text">Taxă anuală de licență fără TVA — include toate actualizările software și asistență tehnică dedicată. 19 € (TAGRA Trucker), 29 € (TAGRA TRUCKER 2), 79 € (TAGRA 1–2), 99 € (TAGRA 4–6), 149 € (TAGRA MAX).</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">Pregătit pentru</div>
-<div class="bc-title">Autoutilitare 2026</div>
-<div class="bc-text">Pe deplin conform cu obligația privind tahografele pentru vehicule comerciale ușoare, în vigoare din iulie 2026.</div>
-</div>
-<div class="bc s4 bluefill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--blue-mid)">Legislație</div>
-<div class="bc-title" style="color:var(--blue-mid)">Timpii de conducere UE<br/>&amp; Timp de lucru</div>
-<div class="bc-text">Evaluează <strong>duratele de conducere în UE</strong> (Regulamentul (CE) nr. 561/2006, AETR).</div>
-</div>
-</div>
+<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">TAGRA pe scurt</strong>TAGRA este un program pentru Windows 10/11 dezvoltat de Truck Data Technology (Cehia), care descarcă, analizează și arhivează datele de pe cardurile șoferilor și din tahografele digitale (fișiere .DDD) și verifică timpii de conducere, pauzele și perioadele de repaus conform Regulamentului (CE) nr. 561/2006. Limbile programului: engleză, germană, italiană, franceză, poloneză, cehă și slovacă. Pentru firme: de la TAGRA&nbsp;1 la MAX, 149–749&nbsp;€&nbsp;fără&nbsp;TVA, plată unică ce include primul an, apoi se achită o taxă anuală de licență. Pentru șoferi: TAGRA TRUCKER la 49&nbsp;€&nbsp;fără&nbsp;TVA. Versiune de probă gratuită pentru 30 de zile.</div>
+
 </div>
 </section>
-<!-- ═══ ALSO FOR DRIVERS ═══════════════════════════════════════════ -->
-<section aria-label="TAGRA Trucker pentru conducători auto individuali" class="band band--gray">
-<div class="container">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:16px 0">
-<div>
-<div class="eyebrow">De asemenea disponibil</div>
-<p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA Trucker — pentru conducători auto profesioniști</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">Sunteți conducător auto profesionist angajat și doriți să păstrați propriile înregistrări de pe card? TAGRA Trucker este conceput pentru descărcarea datelor de pe cardul individual de conducător auto. &amp; și arhivare — utilizând un cititor de carduri USB standard. Include un cititor de carduri USB gratuit, livrat la ușa dumneavoastră.</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px;font-size:14.5px"><strong>Sunteți persoană fizică autorizată sau proprietar-conducător auto?</strong> Sunteți și întreprindere de transport — aveți nevoie de o versiune care descarcă <strong>atât</strong> atât datele de pe cardul de conducător auto, cât și pe cele din unitatea montată pe vehicul (UMV). <a href="#tagra-pricing" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a> este minimul necesar.</p>
-</div>
-<a class="btn-cta btn-cta--sm" href="/ro/pentru-conducatori/" style="flex-shrink:0">Aflați mai multe despre TAGRA Trucker →</a>
-</div>
-</div>
-</section>
+
 <!-- ═══ WHAT TAGRA III DOES ════════════════════════════════════════ -->
 <section aria-label="Funcțiile TAGRA III" class="band" id="tagra-iii">
 <div class="container">
 <div class="anim-up">
-<div class="eyebrow">Ce face TAGRA III</div>
+<div class="eyebrow">Ce face TAGRA&nbsp;III</div>
 <h2>Mai mult decât simpla<br/>descărcare a datelor</h2>
-<p style="max-width:760px">Simpla operațiune de <strong>descărcare a datelor de pe cardul de conducător auto</strong> nu este suficientă — legea impune efectuarea periodică a <strong>analizei datelor tahografului digital</strong> și arhivarea acestora. TAGRA III evaluează datele de pe cardul de conducător auto și din unitatea montată pe vehicul în raport cu normele UE și cele naționale și vă arată ce trebuie să rezolvați mai întâi.</p>
+<p style="max-width:760px">Simpla operațiune de <strong>descărcare a datelor de pe cardul de conducător auto</strong> nu este suficientă — legea impune efectuarea periodică a <strong>analizei datelor tahografului digital</strong> și arhivarea acestora. TAGRA&nbsp;III evaluează datele de pe cardul de conducător auto și din unitatea montată pe vehicul în raport cu normele UE și cele naționale și vă arată ce trebuie să rezolvați mai întâi.</p>
 </div>
 <div class="t3-grid anim-up" style="transition-delay:.05s">
 <div class="t3-card"><span class="t3-card__n">01</span><h3>Date de pe cardul de conducător auto și din tahograf</h3><p>Citiți cardul de conducător auto cu un cititor de carduri inteligente și prelucrați datele descărcate de pe cardurile de conducător auto și din unitățile montate pe vehicul.</p></div>
@@ -670,8 +642,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="container">
 <div class="anim-up">
 <div class="eyebrow">Vedeți cum funcționează</div>
-<h2>TAGRA III, ecran cu ecran</h2>
-<p style="max-width:760px">De la prezentarea generală a sarcinilor de astăzi până la raportul pe care îl înmânați conducătorului auto — ecrane reale din TAGRA III. Datele cu caracter personal din capturile de ecran au fost înlocuite cu valori demonstrative.</p>
+<h2>TAGRA&nbsp;III, ecran cu ecran</h2>
+<p style="max-width:760px">De la prezentarea generală a sarcinilor de astăzi până la raportul pe care îl înmânați conducătorului auto — ecrane reale din TAGRA&nbsp;III. Datele cu caracter personal din capturile de ecran au fost înlocuite cu valori demonstrative.</p>
 <p style="max-width:760px;margin-top:10px;font-size:15px;color:var(--text2)">Capturile de ecran prezintă versiunea în limba engleză a programului.</p>
 </div>
 <div class="anim-up" style="transition-delay:.05s">
@@ -759,32 +731,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ WHY (OBLIGATION) ══════════════════════════════════════════ -->
-<section aria-label="Obligații legale" class="band band--blue">
-<div class="container">
-<div class="eyebrow">De ce este important</div>
-<h2 class="anim-up">Doar descărcarea<br/>nu este suficientă</h2>
-<p class="anim-up" style="max-width:580px;margin-bottom:32px;transition-delay:.05s">Legea impune operatorilor să evalueze și să arhiveze în mod regulat datele tahografului. Fără o soluție <strong>analiză a tahografului digital</strong> corespunzătoare, riscați amenzi — chiar dacă ați descărcat deja datele.</p>
-<div class="bento anim-up" style="margin-top:0;transition-delay:.1s">
-<div class="bc s6">
-<div class="eyebrow">Carduri de conducător auto</div>
-<p>Cardurile trebuie descărcate cel puțin o dată la fiecare <strong>28 de zile.</strong> TAGRA vă avertizează înainte de termenele-limită.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Unitate de tahograf</div>
-<p>Unitățile trebuie descărcate cel puțin o dată la fiecare <strong>90 de zile.</strong> Arhivarea este obligatorie pentru o perioadă de minimum 1 an.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Ce verifică inspectorii</div>
-<p>Nu doar datele în sine, ci întregul <strong>proces de evaluare.</strong> TAGRA generează rezultate acceptate integral de autoritățile de control.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Autoutilitare</div>
-<p>Din <strong>iulie 2026</strong>, acest lucru se aplică și vehiculelor de peste 2,5 t utilizate în transportul internațional. Suntem pregătiți.</p>
-</div>
-</div>
-</div>
-</section>
+
 <!-- ═══ TRUSTED BY AUTHORITIES ════════════════════════════════════ -->
 <section class="band">
 <div class="container">
@@ -794,130 +741,107 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section aria-label="Controalele rutiere acoperă ziua de azi și cele 56 de zile anterioare" class="band tg56-band"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Controale rutiere: azi +</span></h2>
-<div class="tg56-hero"><div aria-hidden="true" class="tg56-num tg56-gt"><span data-n="">56</span></div><div class="tg56-pill">de zile<br/>anterioare</div></div>
-<div aria-hidden="true" class="tg56-days"></div>
-<div aria-hidden="true" class="tg56-axis"><span class="tg56-gt">56 de zile anterioare</span><span class="tg56-t">azi</span></div>
-<p class="tg56-claim"><span class="tg56-gt">TAGRA afișează încălcările șoferilor dumneavoastră înainte ca un control rutier să le descopere –</span></p>
-<div class="tg56-stamp">verificați mai întâi datele.</div>
-<p class="tg56-src">Începând cu 31 decembrie 2024, controalele rutiere acoperă ziua în curs și cele 56 de zile anterioare (Regulamentul (UE) nr. 165/2014, art. 36).</p>
+
+
+
+<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
+<section aria-label="Prețuri și servicii" class="band" id="tagra-pricing">
+<div class="container">
+<div class="anim-up">
+<!-- Pricing -->
+<div class="callout callout--plain">
+<div class="eyebrow">Preț &amp; condiții</div>
+<h2 style="text-transform:none">Prețuri transparente.<br/>Fără taxe ascunse.</h2>
+<p style="margin:16px 0 24px">Începeți cu perioada de probă gratuită. Când sunteți gata, selectați versiunea direct din software și plătiți online — licența dumneavoastră este emisă instantaneu. Sunteți gata să începeți? Comandați online acum în noul <a href="https://shop.tagra.app/ro/tagra-software/" hreflang="en">TAGRA Shop</a>.</p>
+<div class="tsel-pricing">
+<!-- tsel:fleet -->
+<div aria-label="Alegeți versiunea TAGRA după numărul de vehicule" class="tsel tsel--fleet" data-cta="Cumpărați {name} din TAGRA Shop" data-dec="," data-fee="Primul an inclus · din anul 2: {fee} / an" data-fmt="{n} €" data-note-box="Include cheia de descărcare DOWNLOAD BOX II S. Livrarea în toate țările UE este gratuită." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Ce versiune TAGRA se potrivește flotei dvs.?</p><p class="tsel__q">Câte vehicule sunt echipate cu tahograf?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 vehicul" data-k="t1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 vehicule" data-k="t2" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 vehicule" data-k="t4" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 vehicule" data-k="t6" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Vehicule nelimitate" data-k="max" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><p class="tsel__q">Dispozitiv de descărcare</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>Doar programul</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/ro/tagra-1-download-box-ii-s/" hreflang="en"><b>Program + DOWNLOAD BOX II S</b><small data-save="pachet · economisiți {save}">pachet · economisiți 49&nbsp;€</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Recomandat pentru dvs.</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 vehicul</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">fără TVA</span></p><p class="tsel__fee">Primul an inclus · din anul 2: 79&nbsp;€&nbsp;/&nbsp;an</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en">Adaugă TAGRA&nbsp;1 în coș</a></div><p class="tsel__more">Doar pentru propriul card de conducător auto? <a href="/ro/pentru-conducatori/">TAGRA TRUCKER pentru 1 conducător auto sau un echipaj de doi →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Ce plătiți</p><ul class="tsel__pay-l"><li>Primul an este inclus în prețul licenței.</li><li>Începând cu al doilea an, plătiți o taxă de licență anuală (consultați prețul de mai sus). Reînnoirea se face direct din program.</li><li>Taxa acoperă actualizările programului, inclusiv modificările impuse de legislație, precum și asistența tehnică.</li><li>Dacă taxa de licență nu este achitată, programul nu mai funcționează.</li><li>O licență permite utilizarea programului pe un singur calculator. Transferul pe alt calculator este posibil: echipa noastră de asistență tehnică (support@tagra.app) dezactivează licența pe calculatorul actual și o activează pe cel nou.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – detalii pentru aprobarea achiziției" data-url="https://tagra.app/ro/pentru-firme/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20detalii%20pentru%20aprobarea%20achizi%C8%9Biei&amp;body=https%3A%2F%2Ftagra.app%2Fro%2Fpentru-firme%2Fapproval%2F%3Fk%3Dtagra1">Trimiteți detaliile achiziției unui coleg</a></p></div></div>
+<!-- /tsel:fleet -->
 </div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-<!-- ═══ COMPARISON TABLE ══════════════════════════════════════════ -->
-<section aria-label="Comparație soluții" class="band">
-<div class="container anim-up">
-<div class="eyebrow">Comparație</div>
-<h2>Cum se compară TAGRA</h2>
-<div class="compare-wrap">
-<table class="compare-table">
+<!-- Version price table -->
+<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
+<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
 <thead>
-<tr>
-<th style="width:34%"></th>
-<th style="width:33%">Software standard pentru tahografe</th>
-<th class="col-blue" style="width:33%">
-<span class="winner-badge">Cel mai bun raport calitate-preț</span>
-<span style="font-size:20px;font-weight:900;display:block;margin-top:4px">TAGRA III</span>
-</th>
+<tr style="border-bottom:2px solid var(--border)">
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Versiune</th>
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Vehicule</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Preț de achiziție</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Începând din anul 2</th>
+<th style="padding:10px 12px"></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Cost anual</td>
-<td><div class="tc-val no-icon">Variază (adesea module sau taxe suplimentare)</div></td>
-<td class="col-blue"><div class="tc-val no-icon">de la 79 € / an (din anul 2) · TAGRA MAX: 149 €/an</div></td>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">cu cititor USB gratuit inclus</span></td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">1 conducător auto</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€49 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-trucker/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;TRUCKER&nbsp;2<span class="t3p-rownote">pentru echipaj de doi · 1 cititor USB</span></td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">2 conducători auto</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€89 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-trucker-2/" style="white-space:nowrap">Adaugă în coș</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;1</td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">1</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">149&nbsp;€ <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;2</td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">2</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">299&nbsp;€ <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;4</td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">4</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">399&nbsp;€ <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;6</td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">6</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">549&nbsp;€ <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
 </tr>
 <tr>
-<td style="font-weight:700;color:var(--text-strong)">Duratele de conducere și repaus din UE (Regulamentul 561/2006)</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Acordul AETR</td>
-<td><div class="tc-val no-icon">Depinde de soluție</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da — inclusiv ture, ore suplimentare, muncă de noapte</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Detectarea contravențiilor</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da, cu rapoarte clare</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Actul normativ invocat și recomandarea pentru fiecare încălcare</td>
-<td><div class="tc-val no-icon">Rareori</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da — articolul, textul și ce trebuie făcut</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Prezentarea generală a sarcinilor (descărcări, expirarea cardurilor, calibrare)</td>
-<td><div class="tc-val no-icon">Depinde de soluție</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Da — pe ecranul principal</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Este necesar efort manual</td>
-<td><div class="tc-val no-icon">Adesea, numeroși pași manuali</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Redus semnificativ</div></td>
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;MAX</td>
+<td data-label="Vehicule" style="padding:12px;color:var(--text2)">Nelimitat</td>
+<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€749 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
+<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">€149&nbsp;/&nbsp;an</td>
+<td style="padding:12px;text-align:right"><a aria-label="Adaugă în coș: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en" style="white-space:nowrap">Adaugă în coș</a></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p style="font-size:13px;color:var(--text2);margin-top:12px;line-height:1.5">* Comparație bazată pe domeniul tipic al soluțiilor comune de pe piață. Funcțiile specifice pot varia în funcție de versiune și configurare.</p>
-<div aria-label="Informare privind obligația legală" class="note-box anim-up" role="note">
-<span class="note-badge">Obligație legală</span>
-<div class="note-title">Evaluarea și arhivarea datelor tahografului sunt obligatorii</div>
-<p>Articolul 10 alineatul (2) din Regulamentul (CE) nr. 561/2006 obligă întreprinderile de transport să organizeze activitatea conducătorilor auto, să le ofere instrucțiuni corespunzătoare și să verifice periodic respectarea normelor privind duratele de conducere, pauzele și perioadele de repaus. Articolul 33 din Regulamentul (UE) nr. 165/2014 le obligă să descarce datele din tahografe și să le păstreze la dispoziție pentru control.</p>
-<p style="margin-bottom:0"><strong>Simpla descărcare nu este suficientă.</strong> Fără o analiză periodică, riscați amenzi – chiar dacă datele au fost deja descărcate. Cuantumul amenzilor depinde de legislația fiecărei țări.</p>
+<p class="pricing-link" style="margin:-8px 0 20px"><a href="/ro/preturi/">Lista completă de prețuri →</a></p>
+<div class="specs" style="margin:0 0 24px">
+<div class="spec"><span class="sk">Perioada de probă</span><span class="sv" style="color:var(--green-brand)">30 de zile gratuite</span></div>
+<div class="spec"><span class="sk">Taxă de licență pentru primul an</span><span class="sv" style="color:var(--green-brand)">Inclusă în prețul de achiziție</span></div>
+<div class="spec"><span class="sk">Include</span><span class="sv">Actualizări + asistență</span></div>
+<div class="spec"><span class="sk">Plată</span><span class="sv">Online · cod QR</span></div>
+</div>
+<p style="margin-top:12px">Întrebări? <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
+<div style="margin-top:24px">
+<a class="btn-cta btn-cta--sm" href="/ro/incercare-gratuita/?audience=fleet" rel="noopener" target="_blank">Descărcați versiunea de probă</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-<!-- ═══ TRY IT ════════════════════════════════════════════════════ -->
-<section class="band band--gray">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:680px;margin:0 auto 48px">
-<h2>ÎNCERCAȚI TAGRA GRATUIT TIMP DE 30 DE ZILE</h2>
-<p style="font-size:19px;color:var(--text2);margin-top:8px">Descărcați, instalați și utilizați software-ul complet — fără card de credit, fără obligații.</p>
-</div>
-<!-- How it works: 3-step flow -->
-<div class="three-col anim-up" style="transition-delay:.05s;max-width:900px;margin:0 auto 40px">
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">1</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Descărcați &amp; instalați</div>
-<p style="font-size:16px;color:var(--text2)">Descărcați programul de instalare și rulați TAGRA pe Windows. Versiunea de probă vă oferă software-ul complet — fără limitări.</p>
-</div>
-<div style="text-align:center;padding:28px 20px;border-left:1px solid var(--border);border-right:1px solid var(--border)">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">2</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Încercați timp de până la 30 de zile</div>
-<p style="font-size:16px;color:var(--text2)">Utilizați TAGRA cu datele dumneavoastră reale. Alegeți de câte vehicule aveți nevoie — 1, 2, 4, 6 sau nelimitat. Software-ul vă ghidează pe parcurs.</p>
-</div>
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">3</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Activați-vă licența</div>
-<p style="font-size:16px;color:var(--text2)">Când sunteți pregătit, selectați versiunea în cadrul software-ului și plătiți online. Licența dumneavoastră este emisă instantaneu — continuați în același mediu.</p>
-</div>
-</div>
-<div class="anim-up" style="text-align:center;transition-delay:.1s">
-<a class="btn-cta" href="/ro/incercare-gratuita/?audience=fleet" rel="noopener" target="_blank">
-        Descărcați versiunea de probă
-      </a>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Gratuit · Fără card de credit</p>
-</div>
-</div>
-</section>
-<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
 <!--  DKV LIVE INTEGRATION CALLOUT (added 2026-05-11)  -->
-<section aria-label="Integrare telematică DKV LIVE" class="band band--gray" style="padding-bottom:80px">
+<section aria-label="Integrare telematică DKV LIVE" class="band band--gray ux-dkv" style="padding-bottom:80px">
 <div class="container">
 <div class="g2 top">
 <div class="anim-up">
@@ -926,6 +850,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin-bottom:16px">Dacă utilizați deja <strong>DKV LIVE®</strong> pentru <strong>descărcare de la distanță a datelor tahografului</strong>, TAGRA extrage datele direct de pe serverul SFTP securizat al DKV — fără transferuri manuale de fișiere, fără deplasări între vehicule.</p>
 <p style="margin-bottom:24px">Setați programarea o singură dată (zilnic, orar sau după cum vi se potrivește), iar fiecare fișier de date de pe cardul de conducător auto și din vehicul ajunge în TAGRA, gata pentru evaluare și arhivare.</p>
 <a class="btn-cta btn-cta--sm" href="/ro/integrari/dkv-live/">Consultați ghidul de configurare DKV LIVE</a>
+<p data-tachosync style="margin-top:20px">Vehiculele dumneavoastră au dispozitive GPS Teltonika? <a href="/ro/integrari/teltonika-tachosync/">TAGRA importă date și din Teltonika TachoSync</a></p>
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="note-box">
@@ -961,7 +886,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Compact, portabil — funcționează în vehicul sau la birou</span></div>
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Compatibil cu toate tahografele digitale, inclusiv G2V2</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/ro/download-box-ii-s/" hreflang="en">Cumpărați în magazin (EN)</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/software-device-bundles/" hreflang="en">Pachete TAGRA + DOWNLOAD BOX II S (EN)</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/ro/download-box-ii-s/" hreflang="en">Adaugă în coș</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/software-device-bundles/" hreflang="en">Pachete TAGRA + DOWNLOAD BOX II S</a></div>
 <a href="mailto:sales@tagra.app" style="display:inline-block;margin-top:24px">Întrebați despre disponibilitate →</a>
 </div>
 </div>
@@ -973,153 +898,25 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
-<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
-<section aria-label="Prețuri și servicii" class="band" id="tagra-pricing">
-<div class="container">
-<div class="anim-up">
-<!-- Pricing -->
-<div class="callout callout--plain">
-<div class="eyebrow">Preț &amp; condiții</div>
-<h2 style="text-transform:none">Prețuri transparente.<br/>Fără taxe ascunse.</h2>
-<p style="margin:16px 0 24px">Începeți cu perioada de probă gratuită. Când sunteți gata, selectați versiunea direct din software și plătiți online — licența dumneavoastră este emisă instantaneu. Sunteți gata să începeți? Comandați online acum în noul <a href="https://shop.tagra.app/ro/tagra-software/" hreflang="en">TAGRA Shop (EN)</a>.</p>
-<div class="tsel-pricing">
-<!-- tsel:fleet -->
-<div aria-label="Alegeți versiunea TAGRA după numărul de vehicule" class="tsel tsel--fleet" data-cta="Cumpărați {name} din TAGRA Shop" data-dec="," data-fee="Primul an inclus · din anul 2: {fee} / an" data-fmt="{n} €" data-note-box="Include cheia de descărcare DOWNLOAD BOX II S. Livrarea în toate țările UE este gratuită." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Ce versiune TAGRA se potrivește flotei dvs.?</p><p class="tsel__q">Câte vehicule sunt echipate cu tahograf?</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 vehicul" data-k="t1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 vehicule" data-k="t2" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 vehicule" data-k="t4" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 vehicule" data-k="t6" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Vehicule nelimitate" data-k="max" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><p class="tsel__q">Dispozitiv de descărcare</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en"><b>Doar programul</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/ro/tagra-1-download-box-ii-s/" hreflang="en"><b>Program + DOWNLOAD BOX II S</b><small data-save="pachet · economisiți {save}">pachet · economisiți 49 €</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Recomandat pentru dvs.</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 vehicul</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">fără TVA</span></p><p class="tsel__fee">Primul an inclus · din anul 2: 79 € / an</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en">Cumpărați TAGRA 1 din TAGRA Shop</a></div><p class="tsel__more">Doar pentru propriul card de conducător auto? <a href="/ro/pentru-conducatori/">TAGRA TRUCKER pentru 1 conducător auto sau un echipaj de doi →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Ce plătiți</p><ul class="tsel__pay-l"><li>Primul an este inclus în prețul licenței.</li><li>Începând cu al doilea an, plătiți o taxă de licență anuală (consultați prețul de mai sus). Reînnoirea se face direct din program.</li><li>Taxa acoperă actualizările programului, inclusiv modificările impuse de legislație, precum și asistența tehnică.</li><li>Dacă taxa de licență nu este achitată, programul nu mai funcționează.</li><li>O licență permite utilizarea programului pe un singur calculator. Transferul pe alt calculator este posibil: echipa noastră de asistență tehnică (support@tagra.app) dezactivează licența pe calculatorul actual și o activează pe cel nou.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – detalii pentru aprobarea achiziției" data-url="https://tagra.app/ro/pentru-firme/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20detalii%20pentru%20aprobarea%20achizi%C8%9Biei&amp;body=https%3A%2F%2Ftagra.app%2Fro%2Fpentru-firme%2Fapproval%2F%3Fk%3Dtagra1">Trimiteți detaliile achiziției unui coleg</a></p></div></div>
-<!-- /tsel:fleet -->
-</div>
-<!-- Version price table -->
-<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
-<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
-<thead>
-<tr style="border-bottom:2px solid var(--border)">
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Versiune</th>
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Vehicule</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Preț de achiziție</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Începând din anul 2</th>
-<th style="padding:10px 12px"></th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">cu cititor USB gratuit inclus</span></td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">1 conducător auto</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€49 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-trucker/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA TRUCKER 2<span class="t3p-rownote">pentru echipaj de doi · 1 cititor USB</span></td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">2 conducători auto</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€89 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="/go/tagra-trucker-2/" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 1</td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">1</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">149 € <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-1/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 2</td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">2</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">299 € <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-2/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 4</td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">4</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">399 € <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-4/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 6</td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">6</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">549 € <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-6/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-<tr>
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA MAX</td>
-<td data-label="Vehicule" style="padding:12px;color:var(--text2)">Nelimitat</td>
-<td data-label="Preț de achiziție" style="padding:12px;text-align:right;font-weight:600">€749 <span style="font-size:13px;color:var(--text2)">fără TVA</span></td>
-<td data-label="Începând din anul 2" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">€149 / an</td>
-<td style="padding:12px;text-align:right"><a aria-label="Cumpărați în magazin: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/ro/tagra-max/" hreflang="en" style="white-space:nowrap">Cumpărați în magazin (EN)</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="pricing-link" style="margin:-8px 0 20px"><a href="/ro/preturi/">Lista completă de prețuri →</a></p>
-<div class="specs" style="margin:0 0 24px">
-<div class="spec"><span class="sk">Perioada de probă</span><span class="sv" style="color:var(--green-brand)">30 de zile gratuite</span></div>
-<div class="spec"><span class="sk">Taxă de licență pentru primul an</span><span class="sv" style="color:var(--green-brand)">Inclusă în prețul de achiziție</span></div>
-<div class="spec"><span class="sk">Include</span><span class="sv">Actualizări + asistență</span></div>
-<div class="spec"><span class="sk">Plată</span><span class="sv">Online · cod QR</span></div>
-</div>
-<p style="margin-top:12px">Întrebări? <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
-<div style="margin-top:24px">
-<a class="btn-cta btn-cta--sm" href="/ro/incercare-gratuita/?audience=fleet" rel="noopener" target="_blank">Descărcați versiunea de probă</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══ TAGRA SHOP (order online) ═══ -->
-<section aria-label="TAGRA Shop" class="t3p-shop" id="tagra-shop">
-<div class="t3p-wrap">
-<div class="t3p-head">
-<div class="eyebrow t3p-eyebrow"><span class="t3-badge">Nou</span>TAGRA Shop</div>
-<h2 class="t3p-h2">Acum disponibil online: comandați TAGRA în doar câteva clicuri</h2>
-<p class="t3p-lead">Comandați licențe TAGRA III, pachete avantajoase și dispozitive de descărcare din noul TAGRA Shop. Prețuri în EUR fără TVA; taxare inversă pentru firmele înregistrate în scopuri de TVA. Licențele se trimit prin e-mail. Livrarea în toate țările UE este gratuită.</p>
-</div>
-<div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/ro/tagra-software/" hreflang="en"><strong class="t3p-tile__t">Licențe TAGRA III</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 și MAX: de la 1 vehicul până la un număr nelimitat de vehicule. Primul an inclus.</span><span class="t3p-tile__p">de la 149 € fără TVA</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/ro/software-device-bundles/" hreflang="en"><span class="t3p-tile__badge">Economisiți 49 €</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Cumpărați programul împreună cu cheia de descărcare. Economisiți 49 € față de achiziția separată.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/ro/download-box-ii-s/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Cheie de descărcare pentru toate tahografele digitale, inclusiv G2V2. Cititor de carduri de șofer integrat, fără taxe anuale, garanție 24 de luni.</span><span class="t3p-tile__p">299 € fără TVA</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/ro/download-station/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Stație de perete cu încuietoare pentru descărcarea autonomă a cardurilor de șofer la sediu. Disponibilă și ca DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">de la 366 € fără TVA</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/ro/smart-card-reader/" hreflang="en"><strong class="t3p-tile__t">Cititor de carduri cu cip</strong><span class="t3p-tile__d">Cititor USB pentru cardurile de șofer și de întreprindere.</span><span class="t3p-tile__p">33 € fără TVA</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Pentru șoferi profesioniști. Cititor USB gratuit de card de conducător auto inclus, livrat la ușa dumneavoastră.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/ro/tagra-trucker/" hreflang="en"><span><b>1 conducător auto</b> TAGRA TRUCKER</span><strong>49 €</strong></a><a class="t3p-duo__o" href="/go/tagra-trucker-2/"><span><b>2 conducători auto în echipaj</b> TAGRA TRUCKER 2</span><strong>89 €</strong></a></span><span class="t3p-duo__vat">fără TVA</span></div>
-</div>
-<div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/ro/" hreflang="en">Comandați online în TAGRA Shop (EN)</a><a class="btn-outline" href="https://shop.tagra.app/ro/download-devices/" hreflang="en">Vedeți dispozitivele de descărcare (EN)</a></div>
-<p class="t3p-note">TAGRA Shop este momentan în limba engleză. Aveți întrebări? Scrieți-ne la <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
-</div>
-</section>
+
 <!-- ═══ FAQ ════════════════════════════════════════════════════════ -->
-<!-- tp160:start (bal. 160, dvě cesty + náklady 3 roky) -->
-<style>.tp160{padding:56px 0;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%)}.tp160 .tp160-w{max-width:1080px;margin:0 auto;padding:0 16px}.tp160-ey{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#134a8e;text-align:center;margin:0 0 6px}.tp160 h2{font-size:36px;font-weight:800;line-height:1.15;color:#0b2c4a;text-align:center;margin:0 0 28px}.tp160-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tp160-c{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(11,44,74,.08);display:flex;flex-direction:column}.tp160-c h3{font-size:20px;font-weight:800;color:#0b2c4a;margin:0 0 8px}.tp160-c p{margin:0 0 12px;color:#3a3a3c;line-height:1.5}.tp160-pr{font-weight:700;color:#0b2c4a}.tp160-b{margin-top:auto;display:inline-block;text-align:center;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}.tp160-b--a{background:#fff;color:#134a8e;border:2px solid #134a8e}.tp160-b--b{background:#5C820F;color:#fff}.tp160-t{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin:0 0 12px}.tp160-t th,.tp160-t td{padding:12px 16px;text-align:left;border-bottom:1px solid #eaf3f8}.tp160-t th{color:#0b2c4a;font-size:14px}.tp160-t td small{display:block;color:#6e6e73;font-size:13px}.tp160-t td:last-child{font-weight:800;color:#0b2c4a;white-space:nowrap}.tp160-lead,.tp160-sub,.tp160-note{text-align:center;max-width:720px;margin:0 auto 16px;color:#3a3a3c}.tp160-note{font-size:13px;color:#6e6e73}.tp160-cost{margin-top:48px}@media(max-width:720px){.tp160-g{grid-template-columns:1fr}.tp160 h2{font-size:28px}}</style>
-<section aria-label="Alegeți varianta potrivită" class="tp160"><div class="tp160-w">
-<p class="tp160-ey">De unde porniți?</p><h2>Alegeți varianta potrivită</h2>
-<div class="tp160-g">
-<div class="tp160-c"><h3>Am deja fișiere .DDD sau un dispozitiv de descărcare</h3><p>Începeți perioada de probă gratuită de 30 de zile și încărcați fișierele. Vă ajutăm cu prima analiză – telefonic în engleză sau prin e-mail în limba dumneavoastră.</p><a class="tp160-b tp160-b--a" href="/ro/incercare-gratuita/#trialForm" onclick="window.gtag&amp;&amp;gtag('event','path_choice',{choice:'have_files',page_type:'fleet'})">Începeți perioada de probă gratuită</a></div>
-<div class="tp160-c"><h3>Nu am încă un dispozitiv</h3><p>Fără date, versiunea de probă rămâne goală. Achiziționați programul TAGRA împreună cu DOWNLOAD BOX II S, care descarcă datele din tahograf și de pe cardurile de conducător auto.</p><p class="tp160-pr">Pachete de la 399 € fără TVA, livrare gratuită în UE.</p><a class="tp160-b tp160-b--b" data-cta="two-paths-b" href="https://shop.tagra.app/ro/software-device-bundles/" onclick="window.gtag&amp;&amp;gtag('event','path_choice',{choice:'no_device',page_type:'fleet'})">Vedeți pachetele program + dispozitiv</a></div>
-</div>
-<div class="tp160-cost"><p class="tp160-ey">Costuri pe 3 ani</p><h2>Licență cu plată unică în locul unui abonament lunar</h2><p class="tp160-lead">Plătiți licența TAGRA o singură dată, apoi o taxă anuală de licență. Fără plăți lunare per șofer sau vehicul.</p>
-<table class="tp160-t"><thead><tr><th>Licență</th><th>Total pentru 3 ani</th></tr></thead><tbody>
-<tr><td>TRUCKER – 1 șofer<small>49 € + 2 × 19 € (licență + 2 × taxa anuală de licență)</small></td><td>87 €</td></tr>
-<tr><td>TAGRA 6 – până la 6 vehicule<small>549 € + 2 × 99 € (licență + 2 × taxa anuală de licență)</small></td><td>747 €</td></tr>
-<tr><td>TAGRA MAX – fără limită de vehicule<small>749 € + 2 × 149 € (licență + 2 × taxa anuală de licență)</small></td><td>1.047 €</td></tr>
-</tbody></table><p class="tp160-sub">Un abonament obișnuit costă 4–15 € per șofer sau vehicul pe lună – pentru 6 vehicule, înseamnă 864–3.240 € în 3 ani.</p><p class="tp160-note">Prețuri fără TVA.</p></div>
-</div></section>
-<!-- tp160:end -->
+
 <section aria-label="Întrebări frecvente" class="band band--blue">
 <div class="container">
 <div class="eyebrow anim-up">Întrebări frecvente</div>
 <h2 class="anim-up">Întrebări frecvente</h2>
 <div class="faq anim-up" style="transition-delay:.05s">
 <details>
-<summary>Ce este TAGRA III?</summary>
-<div class="faq-a">TAGRA III este noua generație de software TAGRA pentru tahografe, destinată flotelor. Încarcă date din cardurile de conducător auto și din unitățile montate pe vehicul, le evaluează conform Regulamentului (CE) nr. 561/2006, Acordului AETR și arată într-o singură vedere de ansamblu ce necesită atenție — încălcări, timp nejustificat, descărcări de date din carduri și vehicule, valabilitatea cardurilor și calibrarea tahografelor.</div>
+<summary>Ce este TAGRA&nbsp;III?</summary>
+<div class="faq-a">TAGRA&nbsp;III este noua generație de software TAGRA pentru tahografe, destinată flotelor. Încarcă date din cardurile de conducător auto și din unitățile montate pe vehicul, le evaluează conform Regulamentului (CE) nr. 561/2006, Acordului AETR și arată într-o singură vedere de ansamblu ce necesită atenție — încălcări, timp nejustificat, descărcări de date din carduri și vehicule, valabilitatea cardurilor și calibrarea tahografelor.</div>
 </details>
 <details>
-<summary>Pe baza căror norme efectuează TAGRA III evaluarea?</summary>
+<summary>Pe baza căror norme efectuează TAGRA&nbsp;III evaluarea?</summary>
 <div class="faq-a">Perioade de conducere, pauze și perioade de repaus conform <strong>Regulamentului (CE) nr. 561/2006</strong> și Acordului <strong>AETR</strong>, înregistrări conform Regulamentului (UE) nr. 165/2014. Pentru fiecare încălcare sunt afișate articolul citat, textul reglementării și o recomandare.</div>
 </details>
 <details>
 <summary>Unde sunt stocate datele mele?</summary>
-<div class="faq-a">TAGRA III este o aplicație Windows care rulează pe propriul dumneavoastră calculator. Datele conducătorilor auto și ale vehiculelor sunt stocate local — nu într-un cloud administrat de noi.</div>
+<div class="faq-a">TAGRA&nbsp;III este o aplicație Windows care rulează pe propriul dumneavoastră calculator. Datele conducătorilor auto și ale vehiculelor sunt stocate local — nu într-un cloud administrat de noi.</div>
 </details>
 <details>
 <summary>Ce limbi sunt disponibile?</summary>
@@ -1127,11 +924,11 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Cum cumpărați TAGRA după perioada de probă?</summary>
-<div class="faq-a">Totul se desfășoară direct în software. La finalul perioadei de probă — sau oricând sunteți pregătit — deschideți meniul de licențe, selectați versiunea corespunzătoare numărului dumneavoastră de vehicule (TAGRA 1, 2, 4, 6 sau MAX) și plătiți online. Plata se efectuează prin cod QR sau transfer online. Licența dumneavoastră este emisă și activată imediat — continuați să lucrați în același mediu, cu toate datele intacte. Nou: acum puteți comanda licențe, dispozitive de descărcare și pachete avantajoase direct online în <a href="https://shop.tagra.app/ro/" hreflang="en">TAGRA Shop (EN)</a>.</div>
+<div class="faq-a">Totul se desfășoară direct în software. La finalul perioadei de probă — sau oricând sunteți pregătit — deschideți meniul de licențe, selectați versiunea corespunzătoare numărului dumneavoastră de vehicule (TAGRA&nbsp;1, 2, 4, 6 sau MAX) și plătiți online. Plata se efectuează prin cod QR sau transfer online. Licența dumneavoastră este emisă și activată imediat — continuați să lucrați în același mediu, cu toate datele intacte. Nou: acum puteți comanda licențe, dispozitive de descărcare și pachete avantajoase direct online în <a href="https://shop.tagra.app/ro/" hreflang="en">TAGRA Shop</a>.</div>
 </details>
 <details>
 <summary>Pentru cine este conceput TAGRA?</summary>
-<div class="faq-a">TAGRA este <strong>software de analiză a tahografului</strong> conceput pentru orice operator de transport rutier care trebuie să efectueze <strong>descărcarea datelor de pe cardul de conducător auto</strong>, evaluare și arhivare — de la persoane fizice autorizate cu un singur vehicul până la flote mari cu sute de vehicule. Alegeți versiunea corespunzătoare numărului dumneavoastră de vehicule: TAGRA 1, 2, 4, 6 sau MAX (nelimitat).</div>
+<div class="faq-a">TAGRA este <strong>software de analiză a tahografului</strong> conceput pentru orice operator de transport rutier care trebuie să efectueze <strong>descărcarea datelor de pe cardul de conducător auto</strong>, evaluare și arhivare — de la persoane fizice autorizate cu un singur vehicul până la flote mari cu sute de vehicule. Alegeți versiunea corespunzătoare numărului dumneavoastră de vehicule: TAGRA&nbsp;1, 2, 4, 6 sau MAX (nelimitat).</div>
 </details>
 <details>
 <summary>Cum introduc datele în software?</summary>
@@ -1147,7 +944,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Ce acoperă taxa anuală de licență?</summary>
-<div class="faq-a">Taxa anuală acoperă menținerea licenței, actualizările software și asistența tehnică. Primul an este inclus în prețul de achiziție; începând cu anul 2, taxa este de <strong>€19/an</strong> (TAGRA Trucker), <strong>€29/an</strong> (TAGRA TRUCKER 2), <strong>€79/an</strong> (TAGRA 1–2), <strong>€99/an</strong> (TAGRA 4–6) sau <strong>€149/an</strong> (TAGRA MAX), toate fără TVA.</div>
+<div class="faq-a">Taxa anuală acoperă menținerea licenței, actualizările software și asistența tehnică. Primul an este inclus în prețul de achiziție; începând cu anul 2, taxa este de <strong>€19/an</strong> (TAGRA Trucker), <strong>€29/an</strong> (TAGRA&nbsp;TRUCKER&nbsp;2), <strong>€79/an</strong> (TAGRA&nbsp;1–2), <strong>€99/an</strong> (TAGRA&nbsp;4–6) sau <strong>€149/an</strong> (TAGRA&nbsp;MAX), toate fără TVA.</div>
 </details>
 <details>
 <summary>Este TAGRA pregătit pentru obligația privind autoutilitarele, în vigoare din iulie 2026?</summary>
@@ -1159,13 +956,13 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>TAGRA poate fi instalat pe mai multe computere?</summary>
-<div class="faq-a">Fiecare licență este asociată unui anumit calculator. Dacă trebuie să mutați software-ul pe un alt echipament, contactați producătorul Truck Data Technology pentru a organiza transferul licenței. Versiunile de rețea (TAGRA 4, 6, MAX) acceptă mai multe stații de lucru care utilizează o bază de date centrală comună — contactați-ne pentru detalii.</div>
+<div class="faq-a">Fiecare licență este asociată unui anumit calculator. Dacă trebuie să mutați software-ul pe un alt echipament, contactați producătorul Truck Data Technology pentru a organiza transferul licenței. Versiunile de rețea (TAGRA&nbsp;4, 6, MAX) acceptă mai multe stații de lucru care utilizează o bază de date centrală comună — contactați-ne pentru detalii.</div>
 </details>
 </div>
 </div>
 </section>
 <!-- ═══ FURTHER READING ═══════════════════════════════════════════ -->
-<section aria-label="Ghiduri și articole conexe" class="band band--gray">
+<section aria-label="Ghiduri și articole conexe" class="band band--gray ux-read">
 <div class="container anim-up">
 <div class="eyebrow">Aflați mai multe</div>
 <h2>Lecturi suplimentare</h2>
@@ -1207,7 +1004,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Informații despre producător" class="band">
 <div class="container">
 <div class="eyebrow anim-up">Dezvoltator &amp; producător</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Sediu central &amp; asistență:</strong> Republica Cehă<br/>
 <strong>Telefon:</strong> <a href="tel:+420739005345">+420 739 005 345</a><br/>
@@ -1232,6 +1029,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/ro/cum-functioneaza/">Cum funcționează</a></li>
 <li><a href="/ro/pentru-cine/">Pentru cine</a></li>
 <li><a href="/ro/intrebari-frecvente/">Întrebări frecvente</a></li>
+<li><a href="/ro/preturi/">Lista completă de prețuri</a></li>
 <li><a href="https://shop.tagra.app/ro/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
@@ -1241,6 +1039,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/ro/articole/">Articole</a></li><li><a href="/ro/manuale/">Manuale</a></li>
 <li><a href="/ro/articole/simboluri-tahograf-digital/">Simboluri tahograf</a></li>
 <li><a href="/ro/integrari/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/ro/integrari/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">

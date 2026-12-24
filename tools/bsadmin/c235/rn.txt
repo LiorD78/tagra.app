@@ -1,0 +1,24 @@
+# rn - spusti patch skript (f235d1|f235d2) nad schrankou. Spusteni: powershell -ep bypass -f %TEMP%\rn.ps1 <skript> <cz|sk>
+param($n,$l)
+$ErrorActionPreference='Stop'
+$ws=New-Object -ComObject WScript.Shell
+function Say($t,$i){ [void]$ws.Popup($t,0,"$n $l",$i) }
+try {
+ if(@('f235d1','f235d2') -notcontains $n){ throw "neznamy skript $n" }
+ $d=Join-Path $env:TEMP 'c235'; New-Item -ItemType Directory -Force $d | Out-Null; Set-Location $d
+ Invoke-WebRequest ("https://tagra.app/tools/bsadmin/c235/$n.txt") -OutFile "$n.ps1" -UseBasicParsing
+ $enc=New-Object System.Text.UTF8Encoding($false)
+ $ts=Get-Date -Format 'HHmmss'
+ $in=Join-Path $d "$ts-$n-$l-zaloha.html"
+ $c=Get-Clipboard -Raw
+ if(-not $c){ throw 'schranka prazdna' }
+ [IO.File]::WriteAllText($in,$c.Replace("`r`n","`n").TrimEnd(),$enc)
+ $o = & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $d "$n.ps1") $l $in 2>&1 | Out-String
+ $code=$LASTEXITCODE
+ if($code -ne 0){ throw ("exit $code`n" + $o.Trim()) }
+ $f=Get-ChildItem (Join-Path $d $n) -Filter *.html | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+ $t=[IO.File]::ReadAllText($f.FullName,$enc)
+ if(-not $t.StartsWith('<!--EXPERTMODE-->')){ throw 'vystup bez EXPERTMODE' }
+ Set-Clipboard -Value $t
+ Say ("OK - vysledek ve schrance ($($f.Name), delka $($t.Length))`n" + $o.Trim()) 64
+} catch { Say ("CHYBA - schranka NEZMENENA, nic nevkladat.`n" + $_.Exception.Message) 16 }

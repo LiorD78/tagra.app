@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer src="/assets/js/consent.js?v=20261130a"></script>
+<script defer src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -47,9 +47,9 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="TAGRA Trucker – tachográf szoftver sofőröknek" property="og:title"/>
 <meta content="Sofőrkártya kiértékelés a következő ellenőrzés előtt: vezetési és pihenőidő, AETR szabálysértések. Bármely USB kártyaolvasóval működik. 30 napig ingyen." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-trucker-box-en.jpg" property="og:image"/>
 <meta content="TAGRA Trucker – tachográf szoftver sofőröknek USB kártyaolvasóval" property="og:image:alt"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" name="twitter:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-trucker-box-en.jpg" name="twitter:image"/>
 <meta content="TAGRA Trucker – tachográf szoftver sofőröknek USB kártyaolvasóval" name="twitter:image:alt"/>
 <meta content="https://tagra.app/hu/soforoknek/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -167,6 +167,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     /* ─── MAC STAGE ─────────────────────────────────────────────────── */
     .mac-stage { position: relative; width: 100%; line-height: 0; }
     .mac-stage img { width: 100%; display: block; object-fit: contain; transform-origin: center center; filter: drop-shadow(0 30px 70px rgba(0,0,0,.16)); will-change: transform; }
+@media (max-width: 767px) { .mac-stage img { filter: none; backface-visibility: hidden; } }
     .mac-stage::after { content: ""; position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); width: 80%; height: 60px; background: radial-gradient(50% 50%,rgba(0,0,0,.16) 0%,transparent 70%); filter: blur(15px); opacity: .6; pointer-events: none; z-index: -1; }
 
     /* ─── NOTE BOX ──────────────────────────────────────────────────── */
@@ -230,13 +231,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
   "inLanguage": "hu"
 }</script>
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
-<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/base.css?v=20261210h" rel="stylesheet"/>
 <link href="/assets/css/components.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/><link href="/assets/css/hu.css?v=20261104" rel="stylesheet"/>
 <link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<link rel="stylesheet" href="/assets/css/t3-ai.css?v=20261125a"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -278,12 +279,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="nav-inner">
 <a aria-label="TAGRA Trucker – Kezdőlap" class="nav-logo" href="/hu/"><img alt="TAGRA" height="32" src="/assets/img/logo-light.svg?v=20260513zh" style="display:block;height:32px;width:auto;" width="140"/><span class="nav-logo-variant">Trucker</span></a>
 <ul class="nav-links" id="nav-links">
-<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA III</span></a></li><li><a aria-current="page" href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/fuvarozoknak/">TAGRA program</a><ul class="sub"><li><a href="/hu/fuvarozoknak/"><strong>Fuvarozóknak és cégeknek</strong><span>1 járműtől korlátlan flottáig – az új TAGRA&nbsp;III</span></a></li><li><a aria-current="page" href="/hu/soforoknek/"><strong>Sofőröknek</strong><span>TAGRA TRUCKER a saját sofőrkártyához</span></a></li><li><a href="/hu/hatosagoknak/"><strong>Hatóságoknak</strong><span>TAGRA Control rendőrségnek, ellenőrző hatóságoknak</span></a></li><li><a href="/hu/tagra-oktatas-cegeknek/"><strong>TAGRA-oktatás</strong><span>Munkatársainak – online vagy az Ön telephelyén</span></a></li></ul></li>
 <li><a href="/hu/letolto-eszkozok/">Letöltő eszközök</a></li>
 <li><a href="/hu/gps-nyomkovetes/">GPS-nyomkövetés</a></li>
 <li><a href="/hu/tachograf-adatkiertekeles/">Adatkiértékelés</a></li>
 <li><a href="/hu/cikkek/">Cikkek</a></li>
-<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
+<li class="has-sub"><a href="/hu/letoltesek/">Ügyfeleinknek</a><ul class="sub"><li><a href="/hu/letoltesek/"><strong>Letöltések</strong><span>TAGRA, TAGRA&nbsp;III, illesztőprogramok és távsegítség</span></a></li><li><a href="/hu/kezikonyvek/"><strong>Kézikönyvek</strong><span>Útmutatók lépésről lépésre</span></a></li><li><a href="/hu/gyakori-kerdesek/"><strong>GYIK</strong><span>Válaszok a leggyakoribb kérdésekre</span></a></li><li><a href="/hu/letoltesek/#licenc"><strong>Licencek</strong><span>Licenc aktiválása, megújítása és bővítése</span></a></li></ul></li>
 <li><a href="/hu/kapcsolat/">Kapcsolat</a></li>
 <li class="nav-shop-li"><a class="nav-shop" data-cta="nav" href="https://shop.tagra.app/hu/" aria-label="TAGRA Shop">Shop</a></li>
 <li class="nav-cta-li"><a class="nav-cta" href="/hu/ingyenes-probaverzio/?audience=driver">Próbálja ki 30 napig ingyen</a></li>
@@ -308,75 +309,28 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="anim-up" style="margin-bottom:16px;transition-delay:.15s">
 <a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=driver" rel="noopener" target="_blank">Próbálja ki ingyen 30 napig</a>
 </div>
-<p class="tsel-t2line">Négykezes járatban vezetnek? <a href="#tagra-trucker-selector">TAGRA TRUCKER 2</a>: egy licenc két sofőrnek és 1 db USB kártyaolvasó, 89 € ÁFA nélkül.</p>
+<p class="tsel-t2line">Négykezes járatban vezetnek? <a href="https://shop.tagra.app/hu/tagra-trucker-2/" rel="noopener" data-cta="buy-t2">TAGRA&nbsp;TRUCKER&nbsp;2</a>: egy licenc két sofőrnek és 1 db USB kártyaolvasó, 89&nbsp;€&nbsp;ÁFA&nbsp;nélkül.</p>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Ingyenes 30 napos próbaverzió · Teherautók és kisteherautók tachográfjaihoz</p>
 <!-- Hero video -->
 <div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden">
-<video id="hero-vid" loop="" muted="" playsinline="" poster="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" preload="metadata" style="width:100%;display:block">
-<source src="https://cdn.truckmall.cz/data/user-content/tagra-trucker.webm" type="video/webm">
-</source></video>
-</div>
-</div>
-</section><section class="t3ai" id="ai-asistent" aria-label="MI-asszisztens a TAGRA III-ban"><div class="t3ai__wrap"><div class="t3ai__text"><div class="t3ai__eyebrow"><span class="t3ai__badge">Új</span>TAGRA&nbsp;III · MI-asszisztens</div><h2 class="t3p-h2 t3ai__h2">MI-asszisztens közvetlenül a TAGRA&nbsp;III-ba építve</h2><p class="t3ai__lead">A TAGRA&nbsp;III az első TAGRA-verzió beépített MI-asszisztenssel. Nyissa meg bármelyik képernyőről, és kérdezzen a saját szavaival — a program használatáról, a vezetési időkről, a munkaidőről vagy a tachográfokra vonatkozó szabályokról.</p><ul class="t3ai__feats"><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-obrazovka.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Az aktuális képernyőhöz igazodó segítség</strong><span>A TAGRA&nbsp;III jelzi az asszisztensnek, hogy melyik ablakból nyitotta meg, így a válasz igazodik ahhoz, amit éppen csinál.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-predpisy.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Szabályok közérthetően</strong><span>Vezetési és pihenőidők az 561/2006/EK rendelet és az AETR alapján, a járművezetők munkaideje, valamint a tachográfokra vonatkozó szabályok a 165/2014/EU rendelet alapján.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-jazyky.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>A program nyelvén</strong><span>Az asszisztens a TAGRA&nbsp;III-ban beállított nyelven válaszol.</span></div></li><li><span class="t3ai__ico t3ai__ico--img"><img src="/assets/img/icons/ai-chat.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><strong>Nincs szükség támogatási jegyre</strong><span>Kérdezzen bármikor, közvetlenül a csevegésben. Ha személyes segítségre van szüksége, ügyfélszolgálatunk továbbra is rendelkezésére áll.</span></div></li></ul><div class="t3ai__cta"><a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=driver">Próbálja ki ingyen a TAGRA III-at</a></div><p class="t3ai__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>A TAGRA&nbsp;III nem küldi el a járművezetők személyes adatait az asszisztensnek. Az MI válaszai hibákat tartalmazhatnak — fontos döntések előtt ellenőrizze a vonatkozó rendeletet, vagy egyeztessen ügyfélszolgálatunkkal.</span></p></div><figure class="t3ai__chat" role="img" aria-label="Példabeszélgetés a TAGRA III MI-asszisztensével"><div class="t3ai__bar" aria-hidden="true"><span class="t3ai__dot"></span>TAGRA-asszisztens<span class="t3ai__ctx">Megnyitva innen: Áttekintés</span></div><div class="t3ai__body" aria-hidden="true"><p class="t3ai__msg t3ai__msg--u">Mikor hosszabbítható meg a napi vezetési idő 10 órára?</p><div class="t3ai__msg t3ai__msg--b"><span class="t3ai__who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>TAGRA-asszisztens</span>Hetente legfeljebb kétszer. Az 561/2006/EK rendelet szerint a napi vezetési idő 9 óra, amely hetente legfeljebb kétszer 10 órára hosszabbítható meg. A megszakításokra és a pihenőidőkre vonatkozó előírásokat továbbra is be kell tartani.</div></div><div class="t3ai__input" aria-hidden="true">Tegyen fel egy kérdést…<span class="t3ai__send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></figure></div></section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section class="band tg56-band" aria-label="A közúti ellenőrzések a mai napra és az azt megelőző 56 napra terjednek ki"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Közúti ellenőrzés: a mai nap +</span></h2>
-<div class="tg56-hero"><div class="tg56-num tg56-gt" aria-hidden="true"><span data-n>56</span></div><div class="tg56-pill">megelőző<br/>nap</div></div>
-<div class="tg56-days" aria-hidden="true"></div>
-<div class="tg56-axis" aria-hidden="true"><span class="tg56-gt">56 megelőző nap</span><span class="tg56-t">ma</span></div>
-<p class="tg56-claim"><span class="tg56-gt">A TAGRA még a közúti ellenőrzés előtt kimutatja a jogsértéseket –</span></p>
-<div class="tg56-stamp">ellenőrizze előbb az adatait.</div>
-<p class="tg56-src">2024. december 31-től a közúti ellenőrzések a folyó napra és az azt megelőző 56 napra terjednek ki (165/2014/EU rendelet, 36. cikk).</p>
-</div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-
-<!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════════ -->
-<section aria-label="Főbb funkciók" class="band">
-<div class="container">
-<div class="eyebrow anim-up">Főbb funkciók</div>
-<h2 class="anim-up">Tachográf-kiértékelés sofőrkártyákhoz —<br/>fedezze fel a szabálysértéseket időben</h2>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--green-brand)">Már</div>
-<div class="bc-title">1 sofőr · sofőrkártya</div>
-<div class="bc-text"><strong>Sofőrkártya letöltés</strong>, saját kártyaadatainak kiértékelése és archiválása. Ismerje meg <strong>vezetési óráit</strong> mielőtt egy ellenőr tenné.</div>
-<div class="bignum">1</div>
-</div>
-<div class="bc s5 greenfill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--green-brand)">Kártyaolvasó</div>
-<div class="bc-title">USB-kártyaolvasó<br/>a csomagban</div>
-<div class="bc-text">Csatlakoztassa, helyezze be a kártyáját, kész. Még nincs olvasója? Ajánlunk egy modellt.</div>
-</div>
-<div class="bc s4 fly-left" style="transition-delay:.15s">
-<div class="eyebrow">Próbaidőszak</div>
-<div class="bc-title">30 nap ingyen</div>
-<div class="bc-text">Töltse le, telepítse, próbálja ki. Nincs hitelkártya, nincs kötelezettség.</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">2. évtől</div>
-<div class="bc-title" style="color:var(--green-brand)">19&nbsp;€/év</div>
-<div class="bc-text">Éves licencdíj ÁFA nélkül — tartalmazza a frissítéseket és a támogatást.</div>
-</div>
-<div class="bc s4 greenfill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--green-brand)">Működik</div>
-<div class="bc-title" style="color:var(--green-brand)">Offline</div>
-<div class="bc-text">Nincs szükség internetre a napi használathoz. Csak az Ön számítógépére és kártyájára.</div>
-</div>
+<video id="hero-vid" loop="" muted="" playsinline="" poster="/assets/video/hero/tagra3-trucker-en-poster.webp?v=c" preload="metadata" style="width:100%;display:block"><source src="/assets/video/hero/tagra3-trucker-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-trucker-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script>
 </div>
 </div>
 </section>
+
+
+
 <!-- ═══ REVIEWS ════════════════════════════════════════════════════════ -->
 <section aria-label="Vásárlói vélemények" class="band band--gray">
 <div class="container">
@@ -400,7 +354,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="anim-up">
 <div class="eyebrow">Amit a TAGRA Trucker tud</div>
 <h2>Az Ön kártyája.<br/>Az Ön adatai. Az Ön nyugalma.</h2>
-<p style="margin-bottom:24px">Könnyűsúlyú <strong>tachográfadatok kiértékelése szoftver</strong> egy sofőr számára. Bármikor pontosan tudhatja, mi van az Ön sofőrkártyáján — és felkészülhet bármilyen közúti ellenőrzésre.</p>
+<p style="margin-bottom:24px">Könnyű <strong>tachográf-kiértékelő szoftver</strong> egyetlen sofőr számára. Bármikor pontosan tudhatja, mi van az Ön sofőrkártyáján — és felkészülhet bármilyen közúti ellenőrzésre.</p>
 <div class="feats">
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span><strong>USB-kártyaolvasó a csomagban</strong> — csatlakoztassa, olvassa be sofőrkártyáját, kész</span></div>
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span><strong>EU vezetési idők</strong> Kiértékelés az 561/2006/EU rendelet és az AETR alapján — vezetési idő, szünetek és pihenőidők</span></div>
@@ -415,7 +369,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="media-frame" style="background:var(--bg-gray);border-radius:var(--radius);overflow:hidden">
-<img alt="TAGRA Trucker – tachográfszoftver sofőrkártya-letöltéshez USB-kártyaolvasóval" height="600" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_TRUCKER_wh.jpg" style="object-fit:contain;width:100%;height:auto;" width="600"/>
+<img alt="TAGRA Trucker – tachográfszoftver sofőrkártya-letöltéshez USB-kártyaolvasóval" height="600" loading="lazy" src="/assets/img/products/tagra-trucker-box-en.jpg" style="object-fit:contain;width:100%;height:auto;" width="600"/>
 </div>
 </div>
 </div>
@@ -425,7 +379,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Szoftver előnézet" class="band" style="background:linear-gradient(180deg,var(--bg-apple-solid) 0%,#fff 74%);padding:60px 0">
 <div class="container">
 <div class="mac-stage">
-<img alt="TAGRA Trucker laptopon – sofőrkártya-letöltés és EU-s vezetési idők áttekintése" height="2076" id="mac-img" loading="lazy" src="https://cdn.truckmall.cz/data/user-content/Trucker_3_ntb.webp" width="3116"/>
+<img alt="TAGRA Trucker laptopon – sofőrkártya-letöltés és EU-s vezetési idők áttekintése" height="1197" id="mac-img" loading="lazy" src="/assets/img/ntb/tagra3-notebooky-en-v2-2400.webp" srcset="/assets/img/ntb/tagra3-notebooky-en-v2-800.webp 800w, /assets/img/ntb/tagra3-notebooky-en-v2-1600.webp 1600w, /assets/img/ntb/tagra3-notebooky-en-v2-2400.webp 2400w" sizes="100vw" width="2400"/>
 </div>
 </div>
 </section>
@@ -458,46 +412,14 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="note-title">A letöltési kötelezettség a fuvarozón van — nem a sofőrön</div>
 <p>Az uniós jog értelmében a tachográfadatok letöltésének kötelezettsége a <strong>fuvarozón</strong> — azt a fuvarozót vagy vállalkozást terheli, amely a járművet üzemelteti ((EU) 165/2014 rendelet, 33. cikk). A maximális időközök:<strong>legalább 28 naponta a sofőrkártyára</strong> és <strong>legalább 90 naponta a járműegységre</strong> (581/2010 (EU) bizottsági rendelet).</p>
 <p><strong>Ha munkáltatónak vezet</strong>, a kötelezettség őt terheli — de Ön továbbra is profitálhat abból, ha saját másolatokat őriz meg. <strong>A TAGRA Trucker</strong> letöltheti és archiválhatja sofőrkártya-adatait, így Ön ellenőrizheti saját vezetési idejét, és naprakészen tarthatja nyilvántartásait, ha valaha munkáltatót vált.</p>
-<p><strong>Ha Ön önálló vállalkozó sofőr vagy tulajdonos-üzemeltető</strong>, Ön egyben a fuvarozó is — tehát jogilag köteles letölteni a sofőrkártya-adatokat <em>és</em> és a járműegység-adatokat. Ehhez legalább <a href="/hu/fuvarozoknak/" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a> szükség van olyan megoldásra, amely egy jármű esetében kezeli mind a sofőrkártya-, mind a járműegység-letöltéseket. A TAGRA Trucker önmagában nem elegendő ebben az esetben.</p>
+<p><strong>Ha Ön önálló vállalkozó sofőr vagy tulajdonos-üzemeltető</strong>, Ön egyben a fuvarozó is — tehát jogilag köteles letölteni a sofőrkártya-adatokat <em>és</em> és a járműegység-adatokat. Ehhez legalább <a href="/hu/fuvarozoknak/" style="color:var(--blue-mid);font-weight:600">TAGRA&nbsp;1</a> szükség van olyan megoldásra, amely egy jármű esetében kezeli mind a sofőrkártya-, mind a járműegység-letöltéseket. A TAGRA Trucker önmagában nem elegendő ebben az esetben.</p>
 <p style="margin-bottom:0;font-size:15px"><strong>Új itt?</strong> Olvassa el referenciakézikönyvünket a <a href="/hu/cikkek/tachograf-szimbolumok/">tachográf szimbólumokról és jelentésükről</a> — a négy tevékenységi ikonról, amelyet minden sofőrnek ismernie kell.</p>
 </div>
 </div>
 </section>
-<!-- ═══ TRY IT ════════════════════════════════════════════════════════ -->
-<section aria-label="Próbaverzió letöltése" class="band" id="try">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:600px;margin:0 auto">
-<h2>PRÓBÁLJA KI A TAGRA TRUCKER-T INGYEN 30 NAPIG</h2>
-<p style="margin-top:8px;color:var(--text2)">Töltse le, telepítse és használja a teljes szoftvert. Nincs szükség bankkártyára.</p>
-<div style="margin-top:28px">
-<a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=driver" rel="noopener" target="_blank">Próbaverzió letöltése</a>
-</div>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Ingyenes · Standard USB kártyaolvasóval működik</p>
-</div>
-</div>
-</section>
-<!-- ═══ WHICH PATH FITS YOU ═══════════════════════════════════════════ -->
-<section aria-label="Hogyan kezdje" class="band">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:640px;margin:0 auto 32px">
-<div class="eyebrow">Két út a kezdéshez</div>
-<h2>Tesztelje saját adatokkal —<br/>vagy kezdje a kártyaolvasóval</h2>
-</div>
-<div class="path-split anim-up" style="transition-delay:.05s">
-<div class="path-card">
-<h3>Már van tachográf adata</h3>
-<p>Töltött már le <code>.DDD</code> vagy <code>.C1B</code> fájlt — a munkáltatójától, egy szerviztől vagy egy másik kártyaolvasóból? Telepítse a próbaverziót, és töltse be. Teljes funkcionalitás 30 napig, fizetés és kártyaadatok megadása nélkül.</p>
-<a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=driver">Ingyenes próbaverzió letöltése →</a>
-</div>
-<div class="path-card path-card--buy">
-<h3>Nincs mivel beolvasnia a kártyát</h3>
-<p>Akkor a kártyaolvasó a hiányzó darab. Minden TAGRA Trucker licenc (nettó 49 €) tartalmaz egy ingyenes USB kártyaolvasót. Az EU minden országába ingyenes a szállítás. Maga az olvasó azonban nem értékel ki semmit: a szoftver végzi el a munkát.</p>
-<a class="btn-cta" href="https://shop.tagra.app/hu/tagra-trucker/">TAGRA Trucker megrendelése — 49&nbsp;€ + áfa →</a>
-<p class="path-note">E-mailben visszaigazoljuk a megrendelést, és elküldjük a licencet.</p>
-</div>
-</div>
-</div>
-</section>
+
+
+
 <!-- ═══ PRICING ════════════════════════════════════════════════════════ -->
 <section aria-label="Árazás" class="band band--gray" id="pricing">
 <div class="container">
@@ -507,15 +429,15 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin:16px 0 24px">Kezdje az ingyenes próbaverzióval. Amikor készen áll, válassza ki licencét közvetlenül a szoftverben, és fizessen online.</p>
 <div class="tsel-pricing">
 <!-- tsel:driver -->
-<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="{n} €" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-cta="{name} megrendelése" role="group" aria-label="TAGRA TRUCKER kiválasztása egy vagy két sofőr részére"><p class="tsel__t">Egy sofőr vagy négykezes járat?</p><p class="tsel__q">Hány sofőr használja majd a TAGRA TRUCKER programot?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/hu/tagra-trucker/" data-k="tr1" data-cap="Egy licenc egy sofőrnek · ajándék USB kártyaolvasóval" data-note="Az EU minden országába ingyenes a szállítás." aria-current="true"><b>1 sofőr</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="https://shop.tagra.app/hu/tagra-trucker-2/" data-k="tr2" data-cap="Egy licenc két sofőrnek közös PC-n · 1 db USB kártyaolvasóval" data-note="Az EU minden országába ingyenes a szállítás."><b>2 sofőr (négykezes)</b><small>TAGRA TRUCKER 2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Egy licenc egy sofőrnek · ajándék USB kártyaolvasóval</span></div><p class="tsel__price"><span class="tsel__amt">49 €</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 19 € / év</p><p class="tsel__note">Az EU minden országába ingyenes a szállítás.</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/hu/tagra-trucker/" data-product="tagra-trucker">TAGRA TRUCKER megrendelése</a></div></div></div>
+<div class="tsel tsel--driver" data-tsel="driver" id="tagra-trucker-selector" data-fmt="{n} €" data-dec="," data-fee="Az 1. évet tartalmazza · 2. évtől: {fee} / év" data-cta="{name} megrendelése" role="group" aria-label="TAGRA TRUCKER kiválasztása egy vagy két sofőr részére"><p class="tsel__t">Egy sofőr vagy négykezes járat?</p><p class="tsel__q">Hány sofőr használja majd a TAGRA TRUCKER programot?</p><div class="tsel__row tsel__row--2"><a class="tsel__o is-on" href="https://shop.tagra.app/hu/tagra-trucker/" data-k="tr1" data-cap="Egy licenc egy sofőrnek · ajándék USB kártyaolvasóval" data-note="Az EU minden országába ingyenes a szállítás." aria-current="true"><b>1 sofőr</b><small>TAGRA TRUCKER</small></a><a class="tsel__o" href="https://shop.tagra.app/hu/tagra-trucker-2/" data-k="tr2" data-cap="Egy licenc két sofőrnek közös PC-n · 1 db USB kártyaolvasóval" data-note="Az EU minden országába ingyenes a szállítás."><b>2 sofőr (négykezes)</b><small>TAGRA&nbsp;TRUCKER&nbsp;2</small></a></div><div class="tsel__res" aria-live="polite"><div class="tsel__head"><span class="tsel__lbl">Önnek ajánlott</span><strong class="tsel__name">TAGRA TRUCKER</strong><span class="tsel__cap">Egy licenc egy sofőrnek · ajándék USB kártyaolvasóval</span></div><p class="tsel__price"><span class="tsel__amt">49&nbsp;€</span><span class="tsel__vat">ÁFA nélkül</span></p><p class="tsel__fee">Az 1. évet tartalmazza · 2. évtől: 19&nbsp;€&nbsp;/&nbsp;év</p><p class="tsel__note">Az EU minden országába ingyenes a szállítás.</p><div class="tsel__acts"><a class="btn-cta tsel__cta" href="https://shop.tagra.app/hu/tagra-trucker/" data-product="tagra-trucker">TAGRA TRUCKER megrendelése</a></div></div></div>
 <!-- /tsel:driver -->
 </div>
 <div style="background:#fff;border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:24px">
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Próbaidőszak</span><span style="font-weight:600;color:var(--green-brand)">30 nap ingyen</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">A TAGRA Trucker</span><span style="font-weight:600">49&nbsp;€ áfa nélkül</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA TRUCKER 2 (2 sofőr, 1 olvasó)</span><span style="font-weight:600">89&nbsp;€ áfa nélkül</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TAGRA&nbsp;TRUCKER&nbsp;2 (2 sofőr, 1 olvasó)</span><span style="font-weight:600">89&nbsp;€ áfa nélkül</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Éves licenc (2. évtől)</span><span style="font-weight:600">19&nbsp;€/év</span></div>
-<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Éves licenc TAGRA TRUCKER 2 (2. évtől)</span><span style="font-weight:600">29&nbsp;€/év</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Éves licenc TAGRA&nbsp;TRUCKER&nbsp;2 (2. évtől)</span><span style="font-weight:600">29&nbsp;€/év</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Tartalmazza</span><span style="font-weight:600">Frissítések + támogatás</span></div>
 <div style="display:flex;justify-content:space-between;padding:14px 20px"><span style="color:var(--text2)">Fizetés</span><span style="font-weight:600">Online · QR kód</span></div>
 </div>
@@ -546,7 +468,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Milyen gyakran kell letöltenem a kártyámat?</summary>
-<div class="faq-a"><p>Az uniós jog értelmében a tachográfadatok letöltésének jogi kötelezettsége a <strong>fuvarozót</strong> terheli ((EU) 165/2014 rendelet, 33. cikk), nem a sofőrt. A maximális időköz a <strong>sofőrkártya esetében 28 nap</strong>, a <strong>járműegység esetében pedig 90 nap</strong> (581/2010/EU bizottsági rendelet).</p><p style="margin-top:10px"><strong>Alkalmazott sofőrként</strong> a kötelezettség az Ön munkáltatóját terheli, de saját sofőrkártyájának letöltése a TAGRA Truckerrel segít Önnek nyomon követni vezetési idejét és személyes nyilvántartást vezetni.</p><p style="margin-top:10px"><strong>Önálló vállalkozó sofőrként vagy tulajdonos-üzemeltetőként</strong> Ön a fuvarozó, így a kötelezettség ebben a szerepben Önt terheli, és olyan megoldásra van szüksége, amely kezeli a sofőrkártya- és a járműegység-letöltéseket is. Ebben az esetben a <a href="/hu/fuvarozoknak/">TAGRA 1</a> a minimális szint; a TAGRA Trucker önmagában csak a sofőrkártyát fedi le.</p></div>
+<div class="faq-a"><p>Az uniós jog értelmében a tachográfadatok letöltésének jogi kötelezettsége a <strong>fuvarozót</strong> terheli ((EU) 165/2014 rendelet, 33. cikk), nem a sofőrt. A maximális időköz a <strong>sofőrkártya esetében 28 nap</strong>, a <strong>járműegység esetében pedig 90 nap</strong> (581/2010/EU bizottsági rendelet).</p><p style="margin-top:10px"><strong>Alkalmazott sofőrként</strong> a kötelezettség az Ön munkáltatóját terheli, de saját sofőrkártyájának letöltése a TAGRA Truckerrel segít Önnek nyomon követni vezetési idejét és személyes nyilvántartást vezetni.</p><p style="margin-top:10px"><strong>Önálló vállalkozó sofőrként vagy tulajdonos-üzemeltetőként</strong> Ön a fuvarozó, így a kötelezettség ebben a szerepben Önt terheli, és olyan megoldásra van szüksége, amely kezeli a sofőrkártya- és a járműegység-letöltéseket is. Ebben az esetben a <a href="/hu/fuvarozoknak/">TAGRA&nbsp;1</a> a minimális szint; a TAGRA Trucker önmagában csak a sofőrkártyát fedi le.</p></div>
 </details>
 <details>
 <summary>Működik a TAGRA Trucker offline?</summary>
@@ -563,6 +485,8 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
+<!-- ═══ CLOSE CTA (UX audit kolo 3, 10. 12. 2026) -->
+<section class="band ux-close" style="text-align:center;padding:40px 0"><div class="container" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btn-cta" href="/hu/ingyenes-probaverzio/?audience=driver" rel="noopener" target="_blank">Próbálja ki ingyen 30 napig</a></div></section>
 <!-- ═══ ALSO FOR COMPANIES ════════════════════════════════════════════ -->
 <section aria-label="TAGRA fuvarozók részére" class="band">
 <div class="container">
@@ -570,7 +494,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div>
 <div class="eyebrow">Szintén elérhető</div>
 <p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA fuvarozók részére</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">Járműveket kezel egy vállalat számára? A TAGRA 1/2/4/6/MAX 1-től korlátlan számú jármű tachográfját és sofőrkártyáját fedi le.</p>
+<p style="color:var(--text2);margin-top:6px;max-width:480px">Járműveket kezel egy vállalat számára? A TAGRA&nbsp;1/2/4/6/MAX 1-től korlátlan számú jármű tachográfját és sofőrkártyáját fedi le.</p>
 </div>
 <a class="btn-cta btn-cta--sm" href="/hu/fuvarozoknak/" style="flex-shrink:0;background:var(--blue-mid)">Flottakezelői megoldás →</a>
 </div>
@@ -580,7 +504,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Gyártói információk" class="band band--gray">
 <div class="container">
 <div class="eyebrow anim-up">Fejlesztő és gyártó</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Székhely és támogatás:</strong> Csehország<br/>
 <strong>Telefon:</strong> <a href="tel:+36304742540">+36 30 474 2540</a><br/>
@@ -613,6 +537,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/hu/cikkek/">Cikkek</a></li><li><a href="/hu/kezikonyvek/">Kézikönyvek</a></li><li><a href="/hu/letoltesek/">Letöltések</a></li>
 <li><a href="/hu/cikkek/tachograf-szimbolumok/">Tachográf szimbólumok</a></li>
 <li><a href="/hu/integraciok/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/hu/integraciok/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -677,12 +602,15 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
   /* MAC STAGE ZOOM */
   var macImg = document.getElementById('mac-img');
   if (macImg) {
-    var ticking = false;
-    function zoom() { var r = macImg.getBoundingClientRect(); var dist = Math.abs(window.innerHeight / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (window.innerHeight * 0.65)); var eased = Math.sin(prog * Math.PI / 2); var s = 1 + eased * (window.innerWidth < 768 ? 0.2 : 0.38); macImg.style.transform = 'scale(' + s.toFixed(3) + ')'; ticking = false; }
-    function onScroll() { if (!ticking) { requestAnimationFrame(zoom); ticking = true; } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    setTimeout(zoom, 150);
+    /* 10. 12. 2026: plynulé zvětšení i na iPhonu – cíl podle scrollu, vykreslení s dojezdem; na mobilu rozsah od 0,82 */
+    var mCur = -1, mTgt = 1, mRaf = 0;
+    function mTarget() { var r = macImg.getBoundingClientRect(); var vh = window.innerHeight; var dist = Math.abs(vh / 2 - (r.top + r.height / 2)); var prog = Math.max(0, 1 - dist / (vh * 0.7)); var e = Math.sin(prog * Math.PI / 2); var mob = window.innerWidth < 768; var mx = Math.min(mob ? 1.12 : 1.38, (document.documentElement.clientWidth * 0.98) / (macImg.offsetWidth || 1)); var mn = mob ? 0.82 : 1; return mn + e * (Math.max(mn, mx) - mn); }
+    function mFrame() { mTgt = mTarget(); if (mCur < 0) mCur = mTgt; mCur += (mTgt - mCur) * 0.2; if (Math.abs(mTgt - mCur) < 0.0008) mCur = mTgt; macImg.style.transform = 'translate3d(0,0,0) scale(' + mCur.toFixed(4) + ')'; mRaf = (mCur !== mTgt) ? requestAnimationFrame(mFrame) : 0; }
+    function mKick() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
+    window.addEventListener('scroll', mKick, { passive: true });
+    window.addEventListener('touchmove', mKick, { passive: true });
+    window.addEventListener('resize', mKick, { passive: true });
+    setTimeout(mKick, 150);
   }
   /* HERO VIDEO */
   var heroVid = document.getElementById('hero-vid');

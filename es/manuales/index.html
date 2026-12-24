@@ -29,7 +29,7 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -42,7 +42,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <meta content="es_ES" property="og:locale"/>
 <meta content="TAGRA" property="og:site_name"/>
 <meta content="Manuales – Guías de instalación y licencias | TAGRA" property="og:title"/><meta content="Manuales paso a paso para la instalación, activación y gestión de licencias del programa de tacógrafo TAGRA — con capturas de pantalla completas de cada paso." property="og:description"/>
-<meta content="https://cdn.truckmall.cz/data/user-content/TDT_TAGRA_MAX_wh.jpg" property="og:image"/>
+<meta content="https://tagra.app/assets/img/og-tagra-box-en.jpg" property="og:image"/>
 <meta content="https://tagra.app/es/manuales/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <style>
@@ -127,9 +127,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     ]
   }
 }</script>
-<link href="/assets/css/core.bundle.css?v=20261130e" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
-<link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/></head>
+<link href="/assets/css/core.bundle.css?v=20261211a" rel="stylesheet"/>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<link href="https://tagra.app/manuals/" hreflang="en" rel="alternate"/><link href="https://tagra.app/de/anleitungen/" hreflang="de" rel="alternate"/><link href="https://tagra.app/pl/instrukcje/" hreflang="pl" rel="alternate"/><link href="https://tagra.app/it/manuali/" hreflang="it" rel="alternate"/><link href="https://tagra.app/es/manuales/" hreflang="es" rel="alternate"/><link href="https://tagra.app/hu/kezikonyvek/" hreflang="hu" rel="alternate"/><link href="https://tagra.app/el/egcheiridia/" hreflang="el" rel="alternate"/>
+<link href="https://tagra.app/fr/manuels/" hreflang="fr" rel="alternate"/>
+<link href="https://tagra.app/nl/handleidingen/" hreflang="nl" rel="alternate"/>
+<link href="https://tagra.app/ro/manuale/" hreflang="ro" rel="alternate"/><link href="https://tagra.app/manuals/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip-link" href="#main-content">Saltar al contenido</a>
 <div aria-hidden="true" id="scroll-progress"></div>
@@ -208,7 +211,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </details>
 <details>
 <summary>Me he atascado durante la instalación: ¿quién puede ayudarme?</summary>
-<div class="faq-a">Nuestro equipo de soporte técnico te ayuda directamente. Escribe a helpdesk@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas.</div>
+<div class="faq-a">Nuestro equipo de soporte técnico te ayuda directamente. Escribe a support@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas.</div>
 </details>
 </div>
 </div>
@@ -217,7 +220,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <footer class="site-footer" role="contentinfo">
 <div class="footer-inner">
 <div>
-<div class="footer-logo"><img alt="TAGRA" height="20" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
+<div class="footer-logo"><img alt="TAGRA" height="20" loading="lazy" src="/assets/img/logo-dark.svg?v=20260513zh" width="88"/></div>
 <p class="footer-desc">Programa profesional de análisis de tacógrafos. Descarga de datos de tarjetas de conductor, análisis de tacógrafos digitales, tiempos de conducción y descanso de la UE (Reglamento 561/2006 y AETR). Desarrollado por Truck Data Technology, s.r.o.</p>
 </div>
 <div class="footer-col">
@@ -228,17 +231,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/es/autoridades-de-control/">Para autoridades de control</a></li>
 <li><a href="/es/como-funciona/">Cómo funciona</a></li>
 <li><a href="/es/para-quien/">Para quién</a></li>
-<li><a href="/es/preguntas-frecuentes/">Manuales</a></li>
-<li><a href="https://shop.tagra.app/es/" hreflang="en">FAQ</a></li>
+<li><a href="/es/preguntas-frecuentes/">FAQ</a></li>
+<li><a href="/es/precios/">Lista de precios completa</a></li>
+<li><a href="https://shop.tagra.app/es/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
 <div class="footer-col">
 <h2 class="footer-col-title">Recursos</h2>
 <ul>
-<li><a href="/es/articulos/">Artículos</a></li>
-<li><a href="/es/manuales/">Manuales</a></li>
+<li><a href="/es/articulos/">Artículos</a></li><li><a href="/es/manuales/">Manuales</a></li>
 <li><a href="/es/articulos/simbolos-tacografo/">Símbolos del tacógrafo</a></li>
-<li><a href="/es/integraciones/dkv-live/">Símbolos del tacógrafo</a></li>
+<li><a href="/es/integraciones/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/es/integraciones/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -246,12 +250,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <ul>
 <li><a href="/es/contacto/">Contacto</a></li>
 <li><a href="https://www.tdt.cz" rel="noopener" target="_blank">Truck Data Technology</a></li>
-<li><a aria-current="page" class="active" href="/es/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/pl/" hreflang="pl">Polski</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/it/" hreflang="it">Italiano</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/el/" hreflang="el">Ελληνικά</a></li><li><a href="/hu/" hreflang="hu">Magyar</a></li><li><a href="/ro/" hreflang="ro">Română</a></li><li><a href="https://www.tdt.cz/" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/" hreflang="sk" rel="noopener" target="_blank">Čeština</a></li></ul>
+<li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/pl/" hreflang="pl">Polski</a></li><li><a href="/nl/" hreflang="nl">Nederlands</a></li><li><a href="/fr/" hreflang="fr">Français</a></li><li><a href="/it/" hreflang="it">Italiano</a></li><li><a aria-current="page" class="active" href="/es/" hreflang="es">Español</a></li><li><a href="/el/" hreflang="el">Ελληνικά</a></li><li><a href="/hu/" hreflang="hu">Magyar</a></li><li><a href="/ro/" hreflang="ro">Română</a></li><li><a href="https://www.tdt.cz/program-tagra-pro-firmy" hreflang="cs" rel="noopener" target="_blank">Čeština</a></li><li><a href="https://www.tdt.sk/program-tagra-pre-firmy" hreflang="sk" rel="noopener" target="_blank">Slovenčina</a></li></ul>
 </div>
 </div>
 <div class="footer-bottom">
 <span>© 2026 Truck Data Technology, s.r.o. Todos los derechos reservados.</span>
-<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">Aviso legal</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
+<span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
 </div>
 </footer>
 <script>
@@ -312,7 +316,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
       "name": "Me he atascado durante la instalación: ¿quién puede ayudarme?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nuestro equipo de soporte técnico te ayuda directamente. Escribe a helpdesk@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas."
+        "text": "Nuestro equipo de soporte técnico te ayuda directamente. Escribe a support@tagra.app e indica en cuál de los pasos de instalación aparece el problema: una captura de pantalla del error agiliza mucho las cosas."
       }
     }
   ]

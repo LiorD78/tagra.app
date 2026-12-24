@@ -10,6 +10,7 @@
    a single line in _redirects (-> https://shop.tagra.app/tagra-trucker-2/).
    "href" is relative to tagra.app.
    Keep the JSON between the markers valid (the generator parses it). */
+/* 10. 12. 2026: TRUCKER and TRUCKER 2 are now products with variants (Connector USB-A / USB-C). priceId = USB-A variant (TRUCKER 100 / USB-C 103, TRUCKER 2 106 / USB-C 109); product pages keep their URLs. */
 window.TAGRA_PRICES=/*JSON*/{
   "version": "2026-11-07",
   "currency": "EUR",
@@ -21,8 +22,8 @@ window.TAGRA_PRICES=/*JSON*/{
     {"id": "t6",  "key": "tagra-6",   "name": "TAGRA 6",   "band": "5–6", "max": 6,    "price": 549, "fee": 99,  "priceId": 57, "path": "/tagra-6/",   "bundle": {"key": "tagra-6-download-box-ii-s",   "price": 799, "priceId": 84, "path": "/tagra-6-download-box-ii-s/"}},
     {"id": "max", "key": "tagra-max", "name": "TAGRA MAX", "band": "7+",  "max": null, "price": 749, "fee": 149, "priceId": 60, "path": "/tagra-max/", "bundle": {"key": "tagra-max-download-box-ii-s", "price": 999, "priceId": 87, "path": "/tagra-max-download-box-ii-s/"}}
   ],
-  "trucker":  {"id": "tr1", "key": "tagra-trucker",   "name": "TAGRA TRUCKER",   "drivers": 1, "price": 49,    "fee": 19, "priceId": 45,   "path": "/tagra-trucker/"},
-  "trucker2": {"id": "tr2", "key": "tagra-trucker-2", "name": "TAGRA TRUCKER 2", "drivers": 2, "price": 89, "fee": 29, "priceId": 93,   "path": "/tagra-trucker-2/", "href": "/go/tagra-trucker-2/"},
+  "trucker":  {"id": "tr1", "key": "tagra-trucker",   "name": "TAGRA TRUCKER",   "drivers": 1, "price": 49,    "fee": 19, "priceId": 100,   "path": "/tagra-trucker/"},
+  "trucker2": {"id": "tr2", "key": "tagra-trucker-2", "name": "TAGRA TRUCKER 2", "drivers": 2, "price": 89, "fee": 29, "priceId": 106,   "path": "/tagra-trucker-2/", "href": "/go/tagra-trucker-2/"},
   "box": {"name": "DOWNLOAD BOX II S", "price": 299, "path": "/download-box-ii-s/"},
   "shipping": 0
 }/*JSON*/;

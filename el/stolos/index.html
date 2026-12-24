@@ -29,11 +29,11 @@ if(s){if(s.a)u.analytics_storage='granted';if(s.m){u.ad_storage='granted';u.ad_u
 else if(localStorage.getItem('tmx-consent-v1')==='granted')u.analytics_storage='granted';
 for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoadGtag();break;}}catch(e){}})();
 </script>
-<script defer="" src="/assets/js/consent.js?v=20261130a"></script>
+<script defer="" src="/assets/js/consent.js?v=20261212a"></script>
 <!-- TMX-ANALYTICS END -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Λογισμικό ψηφιακών ταχογράφων για στόλους – TAGRA III</title>
+<title>Λογισμικό ψηφιακών ταχογράφων για στόλους – TAGRA&nbsp;III</title>
 <meta content="TAGRA III: λογισμικό ταχογράφων στόλου με δεδομένα καρτών οδηγού και οχημάτων, παραβάσεις, χρόνους οδήγησης και εργασίας της ΕΕ. Δωρεάν δοκιμή 30 ημερών." name="description"/>
 <meta content="#0b2c4a" name="theme-color"/>
 <link href="/manifest.json" rel="manifest"/>
@@ -434,6 +434,12 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
         justify-content: flex-start;
       }
       .price-table td:first-child::before { content: none; }
+      /* tlačítko do košíku přes celou šířku karty – robot chatu vpravo dole ho nepřekryje (crew 3/3, 11. 12. 2026) */
+      .price-table td:last-child::before { content: none; }
+      /* cena a „netto“ u sebe vpravo (dřív je flex rozhodil do tří sloupců) */
+      .price-table td[data-label] { justify-content: flex-end; }
+      .price-table td[data-label]::before { margin-right: auto; }
+      .price-table td:last-child > a { display: block; width: 100%; text-align: center; box-sizing: border-box; }
     }
       /* ─── TAGRA III: HERO WINDOW ───────────────────────────────── */
     .t3-window{margin:44px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:0 30px 70px rgba(11,44,74,.16),0 6px 18px rgba(11,44,74,.08)}
@@ -501,13 +507,13 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 }
 </script>
 <link href="/assets/css/tokens.css" rel="stylesheet"/>
-<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/base.css?v=20261210h" rel="stylesheet"/>
 <link href="/assets/css/components.css" rel="stylesheet"/>
 <link href="/assets/css/nav.css" rel="stylesheet"/>
-<script defer="" src="/assets/js/nav.js?v=20261201a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
+<script defer="" src="/assets/js/nav.js?v=20261211a"></script><script defer="" src="/assets/js/analytics.js?v=20261130f"></script>
 <link href="/assets/css/footer.css" rel="stylesheet"/>
 <link href="/assets/css/t3-promo.css?v=20261103" rel="stylesheet"/>
-<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261130a"></script><style id="tg56-css">
+<link href="/assets/css/tagra-selector.css?v=20261130a" rel="stylesheet"/><link href="/assets/css/t3-ai.css?v=20261125a" rel="stylesheet"/><script defer="" src="/assets/js/tagra-prices.js?v=20261124"></script><script defer="" src="/assets/js/tagra-selector.js?v=20261210a"></script><style id="tg56-css">
 .tg56-band{padding:40px 0 56px}
 .tg56{max-width:980px;margin:0 auto;padding:56px 56px 52px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%);color:#0b2c4a;overflow:hidden}
 .tg56 *{box-sizing:border-box}
@@ -555,7 +561,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <li><a href="/el/arthra/">Άρθρα</a></li><li><a href="/el/egcheiridia/">Εγχειρίδια</a></li>
 <li><a href="/el/faq/">Συχνές ερωτήσεις</a></li>
 <li><a href="/el/epikoinonia/">Επικοινωνία</a></li>
-<li class="nav-shop-li"><a aria-label="TAGRA Shop – αγορά αδειών και συσκευών" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/">Κατάστημα</a></li>
+<li class="nav-shop-li"><a aria-label="TAGRA Shop – αγορά αδειών και συσκευών" class="nav-shop" data-cta="nav" href="https://shop.tagra.app/el/">Κατάστημα</a></li>
 <li class="nav-cta-li"><a class="nav-cta" href="/el/dokimi/?audience=fleet">30 ημέρες δωρεάν</a></li>
 </ul>
 <details class="nav-lang">
@@ -571,84 +577,50 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
 <section aria-label="Επισκόπηση TAGRA" class="band band--hero band--hero--blue tsel-hero" id="main-content">
 <div class="container">
-<div class="eyebrow anim-up"><span class="t3-badge">Νέο</span>TAGRA III · Για διαχειριστές στόλων</div>
+<div class="eyebrow anim-up"><span class="t3-badge">Νέο</span>TAGRA&nbsp;III · Για διαχειριστές στόλων</div>
 <h1 class="anim-up" style="transition-delay:.05s">Ανάλυση ταχογράφου που εντοπίζει<br/>πρώτα τις παραβάσεις</h1>
 <p class="lead anim-up" style="transition-delay:.1s">
-<strong>Το TAGRA III είναι η νεότερη γενιά του δοκιμασμένου προγράμματος TAGRA για στόλους.</strong> Μία επισκόπηση δείχνει τι χρειάζεται την προσοχή σας — παραβάσεις, τηλεφορτώσεις από κάρτες και οχήματα, κάρτες που λήγουν και βαθμονομήσεις — πριν εντοπιστεί σε έλεγχο. Κάθε παράβαση συνοδεύεται από παραπομπή στον κανονισμό και σύσταση. Καλύπτει από 1 έως απεριόριστα οχήματα.
+<strong>Το TAGRA&nbsp;III είναι η νεότερη γενιά του δοκιμασμένου προγράμματος TAGRA για στόλους.</strong> Μία επισκόπηση δείχνει τι χρειάζεται την προσοχή σας — παραβάσεις, τηλεφορτώσεις από κάρτες και οχήματα, κάρτες που λήγουν και βαθμονομήσεις — πριν εντοπιστεί σε έλεγχο. Κάθε παράβαση συνοδεύεται από παραπομπή στον κανονισμό και σύσταση. Καλύπτει από 1 έως απεριόριστα οχήματα.
     </p>
 <!-- tsel:fleet-hero -->
-<div aria-label="Επιλέξτε έκδοση TAGRA βάσει του αριθμού οχημάτων" class="tsel tsel--hero" data-cta="Αγορά {name} στο TAGRA Shop" data-dec="," data-fee="Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: {fee} / έτος" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Πόσα οχήματα διαθέτουν ταχογράφο;</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 όχημα" data-k="t1" href="https://shop.tagra.app/tagra-1/" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 οχήματα" data-k="t2" href="https://shop.tagra.app/tagra-2/" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 οχήματα" data-k="t4" href="https://shop.tagra.app/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 οχήματα" data-k="t6" href="https://shop.tagra.app/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Απεριόριστα οχήματα" data-k="max" href="https://shop.tagra.app/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Προτείνεται για εσάς</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 όχημα</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">χωρίς ΦΠΑ</span></p><p class="tsel__fee">Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: 79 € / έτος</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/tagra-1/" hreflang="en">Αγορά TAGRA 1 στο TAGRA Shop</a></div></div></div>
+<div aria-label="Επιλέξτε έκδοση TAGRA βάσει του αριθμού οχημάτων" class="tsel tsel--hero" data-cta="Αγορά {name} στο TAGRA Shop" data-dec="," data-fee="Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: {fee} / έτος" data-fmt="{n} €" data-tsel="fleet" role="group"><p class="tsel__q">Πόσα οχήματα διαθέτουν ταχογράφο;</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 όχημα" data-k="t1" href="https://shop.tagra.app/el/tagra-1/" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 οχήματα" data-k="t2" href="https://shop.tagra.app/el/tagra-2/" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 οχήματα" data-k="t4" href="https://shop.tagra.app/el/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 οχήματα" data-k="t6" href="https://shop.tagra.app/el/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Απεριόριστα οχήματα" data-k="max" href="https://shop.tagra.app/el/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Προτείνεται για εσάς</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 όχημα</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">χωρίς ΦΠΑ</span></p><p class="tsel__fee">Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: 79&nbsp;€&nbsp;/&nbsp;έτος</p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/el/tagra-1/" hreflang="en">Προσθήκη TAGRA&nbsp;1 στο καλάθι</a></div></div></div>
 <!-- /tsel:fleet-hero -->
 <div class="anim-up tsel-hero__cta" style="margin-bottom:16px;transition-delay:.15s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
 <a class="btn-cta" href="/el/dokimi/?audience=fleet" rel="noopener" target="_blank">Δοκιμάστε δωρεάν για 30 ημέρες</a>
 </div>
 <p class="anim-up" style="font-size:15px;color:var(--text2);transition-delay:.2s">Windows · Δωρεάν δοκιμή 30 ημερών · Για φορτηγά και βαν άνω των 2,5 τ</p>
-<!-- Hero: TAGRA III screenshot -->
-<div class="t3-window anim-up" style="transition-delay:.25s">
-<picture>
-<source height="643" media="(max-width: 620px)" sizes="100vw" srcset="/assets/img/tagra3/tagra3-overview-480.webp 480w, /assets/img/tagra3/tagra3-overview-768.webp 768w, /assets/img/tagra3/tagra3-overview-960.webp 960w" type="image/webp" width="960"/>
-<img alt="TAGRA III – αξιολόγηση οδηγού: διάγραμμα δραστηριοτήτων με ζώνη «Χώρες και βάρδιες», λεπτομέρειες παράβασης με παραπομπή στον κανονισμό (ΕΚ) αριθ. 561/2006 και σύνολα δραστηριοτήτων" decoding="async" fetchpriority="high" height="1140" sizes="(max-width: 1000px) 100vw, 1100px" src="/assets/img/tagra3/tagra3-evaluation.webp" srcset="/assets/img/tagra3/tagra3-evaluation-960.webp 960w, /assets/img/tagra3/tagra3-evaluation.webp 1920w" width="1920"/>
-</picture>
-</div>
+<!-- Hero: dispatcher video (TAGRA III) -->
+<div class="media-frame anim-up" style="margin:44px auto 0;box-shadow:0 20px 40px rgba(0,0,0,.08);transition-delay:.25s;border-radius:20px;overflow:hidden"><video autoplay loop muted playsinline preload="metadata" poster="/assets/video/hero/tagra3-dispecer-en-poster.webp?v=d" aria-label="TAGRA III – αξιολόγηση οδηγού: διάγραμμα δραστηριοτήτων με ζώνη «Χώρες και βάρδιες», λεπτομέρειες παράβασης με παραπομπή στον κανονισμό (ΕΚ) αριθ. 561/2006 και σύνολα δραστηριοτήτων" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover"><source src="/assets/video/hero/tagra3-dispecer-en.mp4?v=20261210d" type="video/mp4"><source src="/assets/video/hero/tagra3-dispecer-en.webm?v=20261210d" type="video/webm"></video><script>(function(v){if(!v||v.tagName!=="VIDEO")return;v.muted=true;v.setAttribute("muted","");v.loop=true;var inV=true,lastT=-1,lastF=Date.now(),k=0;
+function go(){if(!inV||document.hidden)return;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function tick(){lastF=Date.now()}
+if(v.requestVideoFrameCallback){var cb=function(){tick();v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}else v.addEventListener("timeupdate",tick);
+v.addEventListener("playing",function(){tick();k=0});
+v.addEventListener("ended",function(){try{v.currentTime=0}catch(e){}go()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){inV=e[0].isIntersecting;if(inV){tick();go()}},{threshold:.15}).observe(v);
+setInterval(function(){if(!inV||document.hidden)return;if(v.paused){go();return}var t=v.currentTime;
+if(t===lastT||Date.now()-lastF>2500){k++;if(k===2){try{v.currentTime=v.duration?(t+0.05)%v.duration:t+0.05}catch(e){}go()}else if(k>=4){k=0;tick();try{v.load()}catch(e){}go()}}else k=0;lastT=t},1000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();go()}});
+window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].forEach(function(n){window.addEventListener(n,go,{passive:true})})
+})(document.currentScript.previousElementSibling)</script></div>
 </div>
 </section>
 <!-- ═══ KEY PARAMETERS (BENTO) ════════════════════════════════════ -->
-<section aria-label="Βασικά χαρακτηριστικά" class="band">
+<section aria-label="Βασικά χαρακτηριστικά" class="band ux-kf">
 <div class="container">
 <div class="eyebrow anim-up">Βασικά χαρακτηριστικά</div>
 <h2 class="anim-up">Λογισμικό ταχογράφου για επιχειρήσεις —<br/>λήψη, ανάλυση, αρχειοθέτηση</h2>
-<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">Το TAGRA με λίγα λόγια</strong>Το TAGRA είναι ένα πρόγραμμα για Windows 10/11 της Truck Data Technology (Τσεχία), το οποίο μεταφορτώνει, αναλύει και αρχειοθετεί δεδομένα από κάρτες οδηγών και ψηφιακούς ταχογράφους (αρχεία .DDD) και ελέγχει τους χρόνους οδήγησης, τα διαλείμματα και τις περιόδους ανάπαυσης σύμφωνα με τον κανονισμό (ΕΚ) αριθ. 561/2006. Γλώσσες του προγράμματος: αγγλικά, γερμανικά, ιταλικά, γαλλικά, πολωνικά, τσεχικά και σλοβακικά. Για επιχειρήσεις: από TAGRA 1 έως MAX, 149–749 € χωρίς ΦΠΑ με εφάπαξ πληρωμή που περιλαμβάνει το πρώτο έτος και, στη συνέχεια, ετήσιο τέλος άδειας χρήσης. Για οδηγούς: TAGRA TRUCKER στα 49 € χωρίς ΦΠΑ. Δωρεάν δοκιμή 30 ημερών.</div>
-<div class="bento">
-<div class="bc s7 fly-left">
-<div class="eyebrow" style="color:var(--blue-mid)">Οχήματα</div>
-<div class="bc-title">Από 1 έως απεριόριστα οχήματα</div>
-<div class="bc-text">Αξιολόγηση και αρχειοθέτηση για ψηφιακούς ταχογράφους και κάρτες οδηγού. Επιλέξτε την έκδοση που ταιριάζει στον στόλο σας — από αυτοαπασχολούμενους έως μεγάλες επιχειρήσεις.</div>
-<div class="bignum">∞</div>
-</div>
-<div class="bc s5 bluefill fly-right" style="transition-delay:.1s">
-<div class="eyebrow" style="color:var(--blue-mid)">Δοκιμαστική περίοδος</div>
-<div class="bc-title">30 ημέρες δωρεάν</div>
-<div class="bc-text">Κατεβάστε, εγκαταστήστε, δοκιμάστε. Χωρίς πιστωτική κάρτα, χωρίς δέσμευση.</div>
-</div>
-<div class="bc s4 greenfill fly-left" style="transition-delay:.15s">
-<div class="eyebrow">Από το 2ο έτος</div>
-<div class="bc-title" style="color:var(--green-brand)">από 79 € / έτος</div>
-<div class="bc-text">Ετήσιο τέλος άδειας χρήσης χωρίς ΦΠΑ — περιλαμβάνει όλες τις ενημερώσεις λογισμικού και εξειδικευμένη τεχνική υποστήριξη. 19 € (TAGRA Trucker), 29 € (TAGRA TRUCKER 2), 79 € (TAGRA 1–2), 99 € (TAGRA 4–6), 149 € (TAGRA MAX).</div>
-</div>
-<div class="bc s4 anim-up" style="transition-delay:.25s">
-<div class="eyebrow">Έτοιμο για</div>
-<div class="bc-title">Βαν 2026</div>
-<div class="bc-text">Πλήρως συμβατό με την υποχρέωση χρήσης ταχογράφου για ελαφρά επαγγελματικά οχήματα (βαν), σε ισχύ από τον Ιούλιο του 2026.</div>
-</div>
-<div class="bc s4 bluefill fly-right" style="transition-delay:.35s">
-<div class="eyebrow" style="color:var(--blue-mid)">Νομοθεσία</div>
-<div class="bc-title" style="color:var(--blue-mid)">Ωράρια οδηγών ΕΕ<br/>&amp; AETR</div>
-<div class="bc-text">Αξιολογεί τους <strong>χρόνους οδήγησης, τα διαλείμματα και τις περιόδους ανάπαυσης της ΕΕ</strong> (κανονισμός (ΕΚ) αριθ. 561/2006, AETR).</div>
-</div>
-</div>
+<div class="geo-brief" id="tagra-in-brief" style="max-width:900px;margin:8px auto 34px;padding:18px 22px;border-radius:14px;background:#eef5f9;border:1px solid #dcecf6;color:#1d2b3a;font-size:15.5px;line-height:1.6;text-align:left"><strong style="display:block;margin-bottom:4px;color:#0b2c4a">Το TAGRA με λίγα λόγια</strong>Το TAGRA είναι ένα πρόγραμμα για Windows 10/11 της Truck Data Technology (Τσεχία), το οποίο μεταφορτώνει, αναλύει και αρχειοθετεί δεδομένα από κάρτες οδηγών και ψηφιακούς ταχογράφους (αρχεία .DDD) και ελέγχει τους χρόνους οδήγησης, τα διαλείμματα και τις περιόδους ανάπαυσης σύμφωνα με τον κανονισμό (ΕΚ) αριθ. 561/2006. Γλώσσες του προγράμματος: αγγλικά, γερμανικά, ιταλικά, γαλλικά, πολωνικά, τσεχικά και σλοβακικά. Για επιχειρήσεις: από TAGRA&nbsp;1 έως MAX, 149–749&nbsp;€&nbsp;χωρίς&nbsp;ΦΠΑ με εφάπαξ πληρωμή που περιλαμβάνει το πρώτο έτος και, στη συνέχεια, ετήσιο τέλος άδειας χρήσης. Για οδηγούς: TAGRA TRUCKER στα 49&nbsp;€&nbsp;χωρίς&nbsp;ΦΠΑ. Δωρεάν δοκιμή 30 ημερών.</div>
+
 </div>
 </section>
-<!-- ═══ ALSO FOR DRIVERS ═══════════════════════════════════════════ -->
-<section aria-label="TAGRA Trucker για μεμονωμένους οδηγούς" class="band band--gray">
-<div class="container">
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:16px 0">
-<div>
-<div class="eyebrow">Επίσης διαθέσιμο</div>
-<p style="font-size:19px;font-weight:700;color:var(--text-strong);margin-top:4px">TAGRA Trucker — για επαγγελματίες οδηγούς</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px">Είστε απασχολούμενος επαγγελματίας οδηγός που θέλει να διαχειρίζεται τα δικά του δεδομένα κάρτας; Το TAGRA Trucker είναι σχεδιασμένο για λήψη &amp; αρχειοθέτηση κάρτας οδηγού μεμονωμένα — με τυπική συσκευή ανάγνωσης κάρτας USB. Περιλαμβάνει δωρεάν αναγνώστη καρτών USB, με παράδοση στην πόρτα σας.</p>
-<p style="color:var(--text2);margin-top:6px;max-width:480px;font-size:14.5px"><strong>Αυτοαπασχολούμενος ή ιδιοκτήτης-οδηγός;</strong> Είστε επίσης μεταφορική επιχείρηση — χρειάζεστε μια έκδοση που πραγματοποιεί λήψη <strong>τόσο</strong> δεδομένων κάρτας οδηγού όσο και μονάδας οχήματος. Το <a href="#tagra-pricing" style="color:var(--blue-mid);font-weight:600">TAGRA 1</a> είναι το ελάχιστο.</p>
-</div>
-<a class="btn-cta btn-cta--sm" href="/el/odigoi/" style="flex-shrink:0">Μάθετε για το TAGRA Trucker →</a>
-</div>
-</div>
-</section>
+
 <!-- ═══ WHAT TAGRA III DOES ════════════════════════════════════════ -->
 <section aria-label="Δυνατότητες του TAGRA III" class="band" id="tagra-iii">
 <div class="container">
 <div class="anim-up">
-<div class="eyebrow">Τι κάνει το TAGRA III</div>
+<div class="eyebrow">Τι κάνει το TAGRA&nbsp;III</div>
 <h2>Περισσότερα από απλή<br/>τηλεφόρτωση δεδομένων</h2>
-<p style="max-width:760px">Η απλή <strong>τηλεφόρτωση κάρτας οδηγού</strong> δεν αρκεί — η νομοθεσία απαιτεί τακτική <strong>ανάλυση ψηφιακού ταχογράφου</strong> και αρχειοθέτηση. Το TAGRA III αξιολογεί τα δεδομένα της κάρτας οδηγού και της μονάδας επί του οχήματος βάσει των ενωσιακών και εθνικών κανόνων και σας δείχνει τι πρέπει να αντιμετωπίσετε πρώτα.</p>
+<p style="max-width:760px">Η απλή <strong>τηλεφόρτωση κάρτας οδηγού</strong> δεν αρκεί — η νομοθεσία απαιτεί τακτική <strong>ανάλυση ψηφιακού ταχογράφου</strong> και αρχειοθέτηση. Το TAGRA&nbsp;III αξιολογεί τα δεδομένα της κάρτας οδηγού και της μονάδας επί του οχήματος βάσει των ενωσιακών και εθνικών κανόνων και σας δείχνει τι πρέπει να αντιμετωπίσετε πρώτα.</p>
 </div>
 <div class="t3-grid anim-up" style="transition-delay:.05s">
 <div class="t3-card"><span class="t3-card__n">01</span><h3>Δεδομένα κάρτας οδηγού και ταχογράφου</h3><p>Διαβάστε την κάρτα οδηγού με συσκευή ανάγνωσης έξυπνων καρτών και επεξεργαστείτε δεδομένα που έχουν τηλεφορτωθεί από κάρτες οδηγού και μονάδες επί οχήματος.</p></div>
@@ -671,8 +643,8 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="container">
 <div class="anim-up">
 <div class="eyebrow">Δείτε το στην πράξη</div>
-<h2>Το TAGRA III, οθόνη προς οθόνη</h2>
-<p style="max-width:760px">Από την επισκόπηση των σημερινών εργασιών έως την έκθεση που παραδίδετε στον οδηγό — πραγματικές οθόνες από το TAGRA III. Τα προσωπικά δεδομένα στα στιγμιότυπα οθόνης έχουν αντικατασταθεί με ενδεικτικές τιμές.</p>
+<h2>Το TAGRA&nbsp;III, οθόνη προς οθόνη</h2>
+<p style="max-width:760px">Από την επισκόπηση των σημερινών εργασιών έως την έκθεση που παραδίδετε στον οδηγό — πραγματικές οθόνες από το TAGRA&nbsp;III. Τα προσωπικά δεδομένα στα στιγμιότυπα οθόνης έχουν αντικατασταθεί με ενδεικτικές τιμές.</p>
 <p style="max-width:760px;margin-top:10px;font-size:15px;color:var(--text2)">Τα στιγμιότυπα οθόνης παρουσιάζουν την αγγλική έκδοση του προγράμματος.</p>
 </div>
 <div class="anim-up" style="transition-delay:.05s">
@@ -760,32 +732,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ WHY (OBLIGATION) ══════════════════════════════════════════ -->
-<section aria-label="Νομικές υποχρεώσεις" class="band band--blue">
-<div class="container">
-<div class="eyebrow">Γιατί έχει σημασία</div>
-<h2 class="anim-up">Η λήψη μόνη της<br/>δεν αρκεί</h2>
-<p class="anim-up" style="max-width:580px;margin-bottom:32px;transition-delay:.05s">Ο νόμος απαιτεί από τους μεταφορείς να αξιολογούν και να αρχειοθετούν τακτικά τα δεδομένα του ταχογράφου. Χωρίς κατάλληλη <strong>ανάλυση ψηφιακού ταχογράφου</strong> κινδυνεύετε με πρόστιμα — ακόμη κι αν έχετε ήδη κάνει λήψη των δεδομένων.</p>
-<div class="bento anim-up" style="margin-top:0;transition-delay:.1s">
-<div class="bc s6">
-<div class="eyebrow">Κάρτες οδηγού</div>
-<p>Οι κάρτες πρέπει να λαμβάνονται τουλάχιστον κάθε <strong>28 ημέρες.</strong> Το TAGRA σας ειδοποιεί πριν τις προθεσμίες.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Μονάδα ταχογράφου</div>
-<p>Οι μονάδες πρέπει να λαμβάνονται τουλάχιστον κάθε <strong>90 ημέρες.</strong> Η αρχειοθέτηση απαιτείται για τουλάχιστον 1 έτος.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Τι ελέγχουν οι επιθεωρητές</div>
-<p>Όχι μόνο τα ίδια τα δεδομένα, αλλά <strong>ολόκληρη τη διαδικασία αξιολόγησης.</strong> Το TAGRA παράγει αποτελέσματα πλήρως αποδεκτά από τις ελεγκτικές αρχές.</p>
-</div>
-<div class="bc s6">
-<div class="eyebrow">Βαν</div>
-<p>Από τον <strong>Ιούλιο του 2026</strong> αυτό ισχύει και για οχήματα άνω των 2,5 t σε διεθνείς μεταφορές. Είμαστε έτοιμοι.</p>
-</div>
-</div>
-</div>
-</section>
+
 <!-- ═══ TRUSTED BY AUTHORITIES ════════════════════════════════════ -->
 <section class="band">
 <div class="container">
@@ -795,130 +742,107 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </div>
 </div>
 </section>
-<!-- ═══ 56 DAYS (roadside check window) ═══ -->
-<section aria-label="Οι οδικοί έλεγχοι καλύπτουν τη σημερινή ημέρα και τις προηγούμενες 56 ημέρες" class="band tg56-band"><div class="container">
-<div class="tg56" id="tg56">
-<h2 class="tg56-h"><span class="tg56-gt">Οδικοί έλεγχοι: σήμερα +</span></h2>
-<div class="tg56-hero"><div aria-hidden="true" class="tg56-num tg56-gt"><span data-n="">56</span></div><div class="tg56-pill">προηγούμενες<br/>ημέρες</div></div>
-<div aria-hidden="true" class="tg56-days"></div>
-<div aria-hidden="true" class="tg56-axis"><span class="tg56-gt">56 προηγούμενες ημέρες</span><span class="tg56-t">σήμερα</span></div>
-<p class="tg56-claim"><span class="tg56-gt">Το TAGRA εμφανίζει τις παραβάσεις των οδηγών σας πριν τις εντοπίσει ο οδικός έλεγχος –</span></p>
-<div class="tg56-stamp">ελέγξτε πρώτα τα δεδομένα σας.</div>
-<p class="tg56-src">Από τις 31 Δεκεμβρίου 2024 οι οδικοί έλεγχοι καλύπτουν την τρέχουσα ημέρα και τις προηγούμενες 56 ημέρες (Κανονισμός (ΕΕ) αριθ. 165/2014, άρθρο 36).</p>
+
+
+
+<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
+<section aria-label="Τιμές και υπηρεσίες" class="band" id="tagra-pricing">
+<div class="container">
+<div class="anim-up">
+<!-- Pricing -->
+<div class="callout callout--plain">
+<div class="eyebrow">Τιμή &amp; όροι</div>
+<h2 style="text-transform:none">Διαφανείς τιμές.<br/>Καμία κρυφή χρέωση.</h2>
+<p style="margin:16px 0 24px">Ξεκινήστε με τη δωρεάν δοκιμή. Όταν είστε έτοιμοι, επιλέξτε την έκδοσή σας απευθείας μέσα στο λογισμικό και πληρώστε online — η άδεια χρήσης σας εκδίδεται αμέσως. Έτοιμοι να ξεκινήσετε; Παραγγείλτε online τώρα στο νέο <a href="https://shop.tagra.app/el/tagra-software/" hreflang="en">TAGRA Shop</a>.</p>
+<div class="tsel-pricing">
+<!-- tsel:fleet -->
+<div aria-label="Επιλέξτε έκδοση TAGRA βάσει του αριθμού οχημάτων" class="tsel tsel--fleet" data-cta="Αγορά {name} στο TAGRA Shop" data-dec="," data-fee="Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: {fee} / έτος" data-fmt="{n} €" data-note-box="Περιλαμβάνει το κλειδί λήψης DOWNLOAD BOX II S. Η παράδοση σε όλες τις χώρες της ΕΕ είναι δωρεάν." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Ποια έκδοση TAGRA ταιριάζει στον στόλο σας;</p><p class="tsel__q">Πόσα οχήματα διαθέτουν ταχογράφο;</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 όχημα" data-k="t1" href="https://shop.tagra.app/el/tagra-1/" hreflang="en"><b>1</b><small>TAGRA&nbsp;1</small></a><a class="tsel__o" data-cap="2 οχήματα" data-k="t2" href="https://shop.tagra.app/el/tagra-2/" hreflang="en"><b>2</b><small>TAGRA&nbsp;2</small></a><a class="tsel__o" data-cap="3–4 οχήματα" data-k="t4" href="https://shop.tagra.app/el/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA&nbsp;4</small></a><a class="tsel__o" data-cap="5–6 οχήματα" data-k="t6" href="https://shop.tagra.app/el/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA&nbsp;6</small></a><a class="tsel__o" data-cap="Απεριόριστα οχήματα" data-k="max" href="https://shop.tagra.app/el/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA&nbsp;MAX</small></a></div><p class="tsel__q">Συσκευή λήψης δεδομένων</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/el/tagra-1/" hreflang="en"><b>Μόνο πρόγραμμα</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/el/tagra-1-download-box-ii-s/" hreflang="en"><b>Πρόγραμμα + DOWNLOAD BOX II S</b><small data-save="πακέτο · εξοικονομήστε {save}">πακέτο · εξοικονομήστε 49&nbsp;€</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Προτείνεται για εσάς</span><strong class="tsel__name">TAGRA&nbsp;1</strong><span class="tsel__cap">1 όχημα</span></div><p class="tsel__price"><span class="tsel__amt">149&nbsp;€</span><span class="tsel__vat">χωρίς ΦΠΑ</span></p><p class="tsel__fee">Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: 79&nbsp;€&nbsp;/&nbsp;έτος</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/el/tagra-1/" hreflang="en">Προσθήκη TAGRA&nbsp;1 στο καλάθι</a></div><p class="tsel__more">Μόνο για τη δική σας κάρτα οδηγού; <a href="/el/odigoi/">TAGRA TRUCKER για 1 οδηγό ή πλήρωμα δύο οδηγών →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Τι πληρώνετε</p><ul class="tsel__pay-l"><li>Το πρώτο έτος περιλαμβάνεται στην τιμή της άδειας χρήσης.</li><li>Από το δεύτερο έτος, καταβάλλετε ετήσιο τέλος άδειας χρήσης (δείτε την παραπάνω τιμή). Η ανανέωση γίνεται απευθείας μέσα από το πρόγραμμα.</li><li>Το τέλος καλύπτει τις ενημερώσεις του προγράμματος, συμπεριλαμβανομένων των αλλαγών που απαιτούνται από τη νομοθεσία, καθώς και την τεχνική υποστήριξη.</li><li>Αν δεν καταβληθεί το τέλος άδειας χρήσης, το πρόγραμμα παύει να λειτουργεί.</li><li>Κάθε άδεια χρήσης ισχύει για έναν υπολογιστή. Είναι δυνατή η μεταφορά σε άλλον υπολογιστή: η τεχνική μας υποστήριξη (support@tagra.app) απενεργοποιεί την άδεια χρήσης στον τρέχοντα υπολογιστή και την ενεργοποιεί στον νέο.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – στοιχεία για την έγκριση αγοράς" data-url="https://tagra.app/el/stolos/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20%CF%83%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%B7%CE%BD%20%CE%AD%CE%B3%CE%BA%CF%81%CE%B9%CF%83%CE%B7%20%CE%B1%CE%B3%CE%BF%CF%81%CE%AC%CF%82&amp;body=https%3A%2F%2Ftagra.app%2Fel%2Fstolos%2Fapproval%2F%3Fk%3Dtagra1">Αποστολή των στοιχείων αγοράς σε συνάδελφο</a></p></div></div>
+<!-- /tsel:fleet -->
 </div>
-<script>
-(function(){var root=document.getElementById('tg56');if(!root)return;
-var wrap=root.querySelector('.tg56-days'),numEl=root.querySelector('[data-n]'),today=root.querySelector('.tg56-t'),claim=root.querySelector('.tg56-claim'),stamp=root.querySelector('.tg56-stamp');
-var N=56,STEP=26,bars=[];for(var i=0;i<=N;i++){var b=document.createElement('span');b.className='tg56-d'+(i===N?' today':'');wrap.appendChild(b);bars.push(b);}
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;root.classList.add('tg56-js');
-function fin(){bars.forEach(function(b){b.classList.add('on')});numEl.textContent=N;root.classList.add('go');today.classList.add('on');claim.classList.add('on');stamp.classList.add('on');}
-function play(){root.classList.add('go');bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on');if(i<N)numEl.textContent=i+1;if(i===N)today.classList.add('on');},300+i*STEP+(i===N?260:0));});
-var end=300+N*STEP+260;setTimeout(function(){claim.classList.add('on')},end+350);setTimeout(function(){stamp.classList.add('on')},end+1000);}
-if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();io.disconnect();}},{threshold:.35});io.observe(root);}else{fin();}
-})();
-</script>
-</div></section>
-<!-- ═══ COMPARISON TABLE ══════════════════════════════════════════ -->
-<section aria-label="Σύγκριση λύσεων" class="band">
-<div class="container anim-up">
-<div class="eyebrow">Σύγκριση</div>
-<h2>Πώς συγκρίνεται το TAGRA</h2>
-<div class="compare-wrap">
-<table class="compare-table">
+<!-- Version price table -->
+<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
+<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
 <thead>
-<tr>
-<th style="width:34%"></th>
-<th style="width:33%">Τυπικό λογισμικό ταχογράφου</th>
-<th class="col-blue" style="width:33%">
-<span class="winner-badge">Καλύτερη σχέση αξίας</span>
-<span style="font-size:20px;font-weight:900;display:block;margin-top:4px">TAGRA III</span>
-</th>
+<tr style="border-bottom:2px solid var(--border)">
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Έκδοση</th>
+<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Οχήματα</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Τιμή αγοράς</th>
+<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Από το 2ο έτος</th>
+<th style="padding:10px 12px"></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Ετήσιο κόστος</td>
-<td><div class="tc-val no-icon">Ποικίλλει (συχνά ενότητες ή επιπλέον χρεώσεις)</div></td>
-<td class="col-blue"><div class="tc-val no-icon">από 79 € / έτος (από το 2ο έτος) · TAGRA MAX: 149 €/έτος</div></td>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">συμπ. δωρεάν αναγνώστη USB</span></td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">1 οδηγός</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">49&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-trucker/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;TRUCKER&nbsp;2<span class="t3p-rownote">για πλήρωμα δύο οδηγών · 1 αναγνώστης USB</span></td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">2 οδηγοί</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">89&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-trucker-2/" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;1</td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">1</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">149&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-1/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;2</td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">2</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">299&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-2/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;4</td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">4</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">399&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-4/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;6</td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">6</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">549&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-6/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
 </tr>
 <tr>
-<td style="font-weight:700;color:var(--text-strong)">Ωράρια οδηγών ΕΕ (Κανονισμός 561/2006)</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ναι</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ναι</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Συμφωνία AETR</td>
-<td><div class="tc-val no-icon">Εξαρτάται από τη λύση</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ναι — συμπ. βαρδιών, υπερωριών, νυχτερινής εργασίας</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Εντοπισμός παραβάσεων</td>
-<td><div class="tc-val"><span class="tb-icon tb-icon--gray"><svg fill="none" stroke="#8e8e93" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ναι</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Ναι, με σαφείς αναφορές</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Παραπομπή στον κανονισμό και σύσταση για κάθε παράβαση</td>
-<td><div class="tc-val no-icon">Σπάνια</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Ναι — άρθρο, διατύπωση και ενέργειες που απαιτούνται</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Επισκόπηση εργασιών (τηλεφορτώσεις, λήξη καρτών, βαθμονόμηση)</td>
-<td><div class="tc-val no-icon">Εξαρτάται από τη λύση</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Ναι — στην αρχική οθόνη</div></td>
-</tr>
-<tr>
-<td style="font-weight:700;color:var(--text-strong)">Απαιτούμενη χειροκίνητη προσπάθεια</td>
-<td><div class="tc-val no-icon">Συχνά πολλά χειροκίνητα βήματα</div></td>
-<td class="col-blue"><div class="tc-val"><span class="tb-icon tb-icon--blue"><svg fill="none" stroke="white" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span> Σημαντικά μειωμένη</div></td>
+<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA&nbsp;MAX</td>
+<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">Απεριόριστα</td>
+<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">749&nbsp;€ <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
+<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149&nbsp;€&nbsp;/&nbsp;έτος</td>
+<td style="padding:12px;text-align:right"><a aria-label="Προσθήκη στο καλάθι: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/tagra-max/" hreflang="en" style="white-space:nowrap">Προσθήκη στο καλάθι</a></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p style="font-size:13px;color:var(--text2);margin-top:12px;line-height:1.5">* Η σύγκριση βασίζεται στο τυπικό εύρος λειτουργιών κοινών λύσεων της αγοράς. Συγκεκριμένα χαρακτηριστικά ενδέχεται να διαφέρουν ανά έκδοση και διαμόρφωση.</p>
-<div aria-label="Ειδοποίηση νομικής υποχρέωσης" class="note-box anim-up" role="note">
-<span class="note-badge">Νομική υποχρέωση</span>
-<div class="note-title">Η αξιολόγηση και αρχειοθέτηση δεδομένων ταχογράφου είναι υποχρεωτική</div>
-<p>Το άρθρο 10 παράγραφος 2 του κανονισμού (ΕΚ) αριθ. 561/2006 υποχρεώνει τις επιχειρήσεις μεταφορών να οργανώνουν την εργασία των οδηγών, να τους παρέχουν κατάλληλες οδηγίες και να ελέγχουν τακτικά τη συμμόρφωση με τους κανόνες σχετικά με τον χρόνο οδήγησης, τα διαλείμματα και τις περιόδους ανάπαυσης. Το άρθρο 33 του κανονισμού (ΕΕ) αριθ. 165/2014 τις υποχρεώνει να τηλεφορτώνουν τα δεδομένα των ταχογράφων και να τα διατηρούν διαθέσιμα για έλεγχο.</p>
-<p style="margin-bottom:0"><strong>Η τηλεφόρτωση από μόνη της δεν αρκεί.</strong> Χωρίς τακτική ανάλυση, κινδυνεύετε με πρόστιμα – ακόμη και αν τα δεδομένα έχουν ήδη τηλεφορτωθεί. Το ύψος των προστίμων εξαρτάται από τη νομοθεσία κάθε χώρας.</p>
+<p class="pricing-link" style="margin:-8px 0 20px"><a href="/el/times/">Πλήρης τιμοκατάλογος →</a></p>
+<div class="specs" style="margin:0 0 24px">
+<div class="spec"><span class="sk">Δοκιμαστική περίοδος</span><span class="sv" style="color:var(--green-brand)">30 ημέρες δωρεάν</span></div>
+<div class="spec"><span class="sk">Τέλος αδείας 1ου έτους</span><span class="sv" style="color:var(--green-brand)">Περιλαμβάνεται στην τιμή αγοράς</span></div>
+<div class="spec"><span class="sk">Περιλαμβάνει</span><span class="sv">Ενημερώσεις + υποστήριξη</span></div>
+<div class="spec"><span class="sk">Πληρωμή</span><span class="sv">Online · Κωδικός QR</span></div>
+</div>
+<p style="margin-top:12px">Ερωτήσεις; <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
+<div style="margin-top:24px">
+<a class="btn-cta btn-cta--sm" href="/el/dokimi/?audience=fleet" rel="noopener" target="_blank">Λήψη δοκιμαστικής έκδοσης</a>
+</div>
+</div>
 </div>
 </div>
 </section>
-<!-- ═══ TRY IT ════════════════════════════════════════════════════ -->
-<section class="band band--gray">
-<div class="container">
-<div class="anim-up" style="text-align:center;max-width:680px;margin:0 auto 48px">
-<h2>ΔΟΚΙΜΑΣΤΕ ΤΟ TAGRA ΔΩΡΕΑΝ ΓΙΑ 30 ΗΜΕΡΕΣ</h2>
-<p style="font-size:19px;color:var(--text2);margin-top:8px">Κατεβάστε, εγκαταστήστε και χρησιμοποιήστε το πλήρες λογισμικό — χωρίς πιστωτική κάρτα, χωρίς δέσμευση.</p>
-</div>
-<!-- How it works: 3-step flow -->
-<div class="three-col anim-up" style="transition-delay:.05s;max-width:900px;margin:0 auto 40px">
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">1</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Λήψη &amp; εγκατάσταση</div>
-<p style="font-size:16px;color:var(--text2)">Κατεβάστε το πρόγραμμα εγκατάστασης και εκτελέστε το TAGRA σε Windows. Η δοκιμή σάς δίνει το πλήρες λογισμικό — χωρίς περιορισμούς.</p>
-</div>
-<div style="text-align:center;padding:28px 20px;border-left:1px solid var(--border);border-right:1px solid var(--border)">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">2</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Δοκιμάστε έως 30 ημέρες</div>
-<p style="font-size:16px;color:var(--text2)">Χρησιμοποιήστε το TAGRA με τα πραγματικά σας δεδομένα. Επιλέξτε πόσα οχήματα χρειάζεστε — 1, 2, 4, 6 ή απεριόριστα. Το λογισμικό σάς καθοδηγεί.</p>
-</div>
-<div style="text-align:center;padding:28px 20px">
-<div style="font-size:52px;font-weight:900;line-height:1;color:rgba(19,74,142,.12);margin-bottom:8px">3</div>
-<div style="font-size:18px;font-weight:800;color:var(--text-strong);margin-bottom:8px">Ενεργοποιήστε την άδεια χρήσης σας</div>
-<p style="font-size:16px;color:var(--text2)">Όταν είστε έτοιμοι, επιλέξτε την έκδοσή σας μέσα στο λογισμικό και πληρώστε online. Η άδεια χρήσης εκδίδεται αμέσως — συνεχίζετε στο ίδιο περιβάλλον.</p>
-</div>
-</div>
-<div class="anim-up" style="text-align:center;transition-delay:.1s">
-<a class="btn-cta" href="/el/dokimi/?audience=fleet" rel="noopener" target="_blank">
-        Λήψη δοκιμαστικής έκδοσης
-      </a>
-<p style="margin-top:14px;font-size:15px;color:var(--text2)">Windows · Δωρεάν · Χωρίς απαιτούμενη εγγραφή</p>
-</div>
-</div>
-</section>
-<!-- ═══ HOW TO GET DATA ═══════════════════════════════════════════ -->
 <!--  DKV LIVE INTEGRATION CALLOUT (added 2026-05-11)  -->
-<section aria-label="Ενσωμάτωση τηλεματικής DKV LIVE" class="band band--gray" style="padding-bottom:80px">
+<section aria-label="Ενσωμάτωση τηλεματικής DKV LIVE" class="band band--gray ux-dkv" style="padding-bottom:80px">
 <div class="container">
 <div class="g2 top">
 <div class="anim-up">
@@ -927,6 +851,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <p style="margin-bottom:16px">Αν χρησιμοποιείτε ήδη το <strong>DKV LIVE®</strong> για <strong>απομακρυσμένη λήψη ταχογράφου</strong>, το TAGRA αντλεί τα δεδομένα απευθείας από τον ασφαλή διακομιστή SFTP της DKV — χωρίς χειροκίνητες μεταφορές αρχείων, χωρίς περιφορά γύρω από τα οχήματα.</p>
 <p style="margin-bottom:24px">Ορίστε το πρόγραμμα μία φορά (καθημερινά, ωριαία, όπως σας βολεύει) και κάθε αρχείο δεδομένων κάρτας οδηγού και οχήματος καταλήγει στο TAGRA, έτοιμο για αξιολόγηση και αρχειοθέτηση.</p>
 <a class="btn-cta btn-cta--sm" href="/el/ensomatoseis/dkv-live/">Δείτε τον οδηγό ρύθμισης DKV LIVE</a>
+<p data-tachosync style="margin-top:20px">Έχετε συσκευές εντοπισμού Teltonika στα οχήματά σας; <a href="/el/ensomatoseis/teltonika-tachosync/">Το TAGRA εισάγει δεδομένα και από το Teltonika TachoSync</a></p>
 </div>
 <div class="anim-up" style="transition-delay:.1s">
 <div class="note-box">
@@ -962,7 +887,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Συμπαγής, φορητή — λειτουργεί στο όχημα ή στο γραφείο</span></div>
 <div class="fi"><div class="fck"><svg fill="none" height="8" viewbox="0 0 10 8" width="10"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></div><span>Συμβατή με όλους τους ψηφιακούς ταχογράφους, συμπ. G2V2</span></div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/download-box-ii-s/" hreflang="en">Αγορά από το e-shop (EN)</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/software-device-bundles/" hreflang="en">Πακέτα TAGRA + DOWNLOAD BOX II S (EN)</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn-cta btn-cta--sm" href="https://shop.tagra.app/el/download-box-ii-s/" hreflang="en">Προσθήκη στο καλάθι</a><a class="btn-outline btn-cta--sm" href="https://shop.tagra.app/el/software-device-bundles/" hreflang="en">Πακέτα TAGRA + DOWNLOAD BOX II S</a></div>
 <a href="mailto:sales@tagra.app" style="display:inline-block;margin-top:24px">Ρωτήστε για διαθεσιμότητα →</a>
 </div>
 </div>
@@ -974,153 +899,25 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </div>
 </div>
 </section>
-<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
-<section aria-label="Τιμές και υπηρεσίες" class="band" id="tagra-pricing">
-<div class="container">
-<div class="anim-up">
-<!-- Pricing -->
-<div class="callout callout--plain">
-<div class="eyebrow">Τιμή &amp; όροι</div>
-<h2 style="text-transform:none">Διαφανείς τιμές.<br/>Καμία κρυφή χρέωση.</h2>
-<p style="margin:16px 0 24px">Ξεκινήστε με τη δωρεάν δοκιμή. Όταν είστε έτοιμοι, επιλέξτε την έκδοσή σας απευθείας μέσα στο λογισμικό και πληρώστε online — η άδεια χρήσης σας εκδίδεται αμέσως. Έτοιμοι να ξεκινήσετε; Παραγγείλτε online τώρα στο νέο <a href="https://shop.tagra.app/tagra-software/" hreflang="en">TAGRA Shop (EN)</a>.</p>
-<div class="tsel-pricing">
-<!-- tsel:fleet -->
-<div aria-label="Επιλέξτε έκδοση TAGRA βάσει του αριθμού οχημάτων" class="tsel tsel--fleet" data-cta="Αγορά {name} στο TAGRA Shop" data-dec="," data-fee="Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: {fee} / έτος" data-fmt="{n} €" data-note-box="Περιλαμβάνει το κλειδί λήψης DOWNLOAD BOX II S. Η παράδοση σε όλες τις χώρες της ΕΕ είναι δωρεάν." data-tsel="fleet" id="tagra-selector" role="group"><p class="tsel__t">Ποια έκδοση TAGRA ταιριάζει στον στόλο σας;</p><p class="tsel__q">Πόσα οχήματα διαθέτουν ταχογράφο;</p><div class="tsel__row tsel__row--5"><a aria-current="true" class="tsel__o is-on" data-cap="1 όχημα" data-k="t1" href="https://shop.tagra.app/tagra-1/" hreflang="en"><b>1</b><small>TAGRA 1</small></a><a class="tsel__o" data-cap="2 οχήματα" data-k="t2" href="https://shop.tagra.app/tagra-2/" hreflang="en"><b>2</b><small>TAGRA 2</small></a><a class="tsel__o" data-cap="3–4 οχήματα" data-k="t4" href="https://shop.tagra.app/tagra-4/" hreflang="en"><b>3–4</b><small>TAGRA 4</small></a><a class="tsel__o" data-cap="5–6 οχήματα" data-k="t6" href="https://shop.tagra.app/tagra-6/" hreflang="en"><b>5–6</b><small>TAGRA 6</small></a><a class="tsel__o" data-cap="Απεριόριστα οχήματα" data-k="max" href="https://shop.tagra.app/tagra-max/" hreflang="en"><b>7+</b><small>TAGRA MAX</small></a></div><p class="tsel__q">Συσκευή λήψης δεδομένων</p><div class="tsel__row tsel__row--2"><a aria-current="true" class="tsel__o is-on" data-dev="none" href="https://shop.tagra.app/tagra-1/" hreflang="en"><b>Μόνο πρόγραμμα</b></a><a class="tsel__o" data-dev="box" href="https://shop.tagra.app/tagra-1-download-box-ii-s/" hreflang="en"><b>Πρόγραμμα + DOWNLOAD BOX II S</b><small data-save="πακέτο · εξοικονομήστε {save}">πακέτο · εξοικονομήστε 49 €</small></a></div><div aria-live="polite" class="tsel__res"><div class="tsel__head"><span class="tsel__lbl">Προτείνεται για εσάς</span><strong class="tsel__name">TAGRA 1</strong><span class="tsel__cap">1 όχημα</span></div><p class="tsel__price"><span class="tsel__amt">149 €</span><span class="tsel__vat">χωρίς ΦΠΑ</span></p><p class="tsel__fee">Περιλαμβάνεται το 1ο έτος · από το 2ο έτος: 79 € / έτος</p><p class="tsel__note" hidden=""></p><div class="tsel__acts"><a class="btn-cta tsel__cta" data-product="tagra-1" href="https://shop.tagra.app/tagra-1/" hreflang="en">Αγορά TAGRA 1 στο TAGRA Shop</a></div><p class="tsel__more">Μόνο για τη δική σας κάρτα οδηγού; <a href="/el/odigoi/">TAGRA TRUCKER για 1 οδηγό ή πλήρωμα δύο οδηγών →</a></p></div><div class="tsel__pay"><p class="tsel__pay-t">Τι πληρώνετε</p><ul class="tsel__pay-l"><li>Το πρώτο έτος περιλαμβάνεται στην τιμή της άδειας χρήσης.</li><li>Από το δεύτερο έτος, καταβάλλετε ετήσιο τέλος άδειας χρήσης (δείτε την παραπάνω τιμή). Η ανανέωση γίνεται απευθείας μέσα από το πρόγραμμα.</li><li>Το τέλος καλύπτει τις ενημερώσεις του προγράμματος, συμπεριλαμβανομένων των αλλαγών που απαιτούνται από τη νομοθεσία, καθώς και την τεχνική υποστήριξη.</li><li>Αν δεν καταβληθεί το τέλος άδειας χρήσης, το πρόγραμμα παύει να λειτουργεί.</li><li>Κάθε άδεια χρήσης ισχύει για έναν υπολογιστή. Είναι δυνατή η μεταφορά σε άλλον υπολογιστή: η τεχνική μας υποστήριξη (support@tagra.app) απενεργοποιεί την άδεια χρήσης στον τρέχοντα υπολογιστή και την ενεργοποιεί στον νέο.</li></ul><p class="tsel__col"><a class="tsel__col-a" data-title="TAGRA – στοιχεία για την έγκριση αγοράς" data-url="https://tagra.app/el/stolos/approval/" href="mailto:?subject=TAGRA%20%E2%80%93%20%CF%83%CF%84%CE%BF%CE%B9%CF%87%CE%B5%CE%AF%CE%B1%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%B7%CE%BD%20%CE%AD%CE%B3%CE%BA%CF%81%CE%B9%CF%83%CE%B7%20%CE%B1%CE%B3%CE%BF%CF%81%CE%AC%CF%82&amp;body=https%3A%2F%2Ftagra.app%2Fel%2Fstolos%2Fapproval%2F%3Fk%3Dtagra1">Αποστολή των στοιχείων αγοράς σε συνάδελφο</a></p></div></div>
-<!-- /tsel:fleet -->
-</div>
-<!-- Version price table -->
-<div class="price-table-wrap" style="width:100%;overflow-x:auto;margin-bottom:24px">
-<table class="price-table" style="width:100%;border-collapse:collapse;font-size:16px">
-<thead>
-<tr style="border-bottom:2px solid var(--border)">
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Έκδοση</th>
-<th style="text-align:left;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Οχήματα</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Τιμή αγοράς</th>
-<th style="text-align:right;padding:10px 12px;color:var(--text2);font-weight:600;font-size:14px">Από το 2ο έτος</th>
-<th style="padding:10px 12px"></th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA Trucker<span class="t3p-rownote">συμπ. δωρεάν αναγνώστη USB</span></td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">1 οδηγός</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">49 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">19 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA Trucker" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-trucker/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA TRUCKER 2<span class="t3p-rownote">για πλήρωμα δύο οδηγών · 1 αναγνώστης USB</span></td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">2 οδηγοί</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">89 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">29 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA TRUCKER 2" class="btn-outline btn-cta--sm" href="/go/tagra-trucker-2/" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 1</td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">1</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">149 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA 1" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-1/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 2</td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">2</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">299 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">79 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA 2" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-2/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 4</td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">4</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">399 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA 4" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-4/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr style="border-bottom:1px solid var(--border)">
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA 6</td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">6</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">549 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">99 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA 6" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-6/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-<tr>
-<td style="padding:12px;font-weight:700;color:var(--text-strong)">TAGRA MAX</td>
-<td data-label="Οχήματα" style="padding:12px;color:var(--text2)">Απεριόριστα</td>
-<td data-label="Τιμή αγοράς" style="padding:12px;text-align:right;font-weight:600">749 € <span style="font-size:13px;color:var(--text2)">χωρίς ΦΠΑ</span></td>
-<td data-label="Από το 2ο έτος" style="padding:12px;text-align:right;color:var(--green-brand);font-weight:700">149 € / έτος</td>
-<td style="padding:12px;text-align:right"><a aria-label="Αγορά από το e-shop: TAGRA MAX" class="btn-outline btn-cta--sm" href="https://shop.tagra.app/tagra-max/" hreflang="en" style="white-space:nowrap">Αγορά από το e-shop (EN)</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="pricing-link" style="margin:-8px 0 20px"><a href="/el/times/">Πλήρης τιμοκατάλογος →</a></p>
-<div class="specs" style="margin:0 0 24px">
-<div class="spec"><span class="sk">Δοκιμαστική περίοδος</span><span class="sv" style="color:var(--green-brand)">30 ημέρες δωρεάν</span></div>
-<div class="spec"><span class="sk">Τέλος αδείας 1ου έτους</span><span class="sv" style="color:var(--green-brand)">Περιλαμβάνεται στην τιμή αγοράς</span></div>
-<div class="spec"><span class="sk">Περιλαμβάνει</span><span class="sv">Ενημερώσεις + υποστήριξη</span></div>
-<div class="spec"><span class="sk">Πληρωμή</span><span class="sv">Online · Κωδικός QR</span></div>
-</div>
-<p style="margin-top:12px">Ερωτήσεις; <a href="tel:+420739005345">+420 739 005 345</a> · <a href="mailto:sales@tagra.app">sales@tagra.app</a></p>
-<div style="margin-top:24px">
-<a class="btn-cta btn-cta--sm" href="/el/dokimi/?audience=fleet" rel="noopener" target="_blank">Λήψη δοκιμαστικής έκδοσης</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ═══ TAGRA SHOP (order online) ═══ -->
-<section aria-label="TAGRA Shop" class="t3p-shop" id="tagra-shop">
-<div class="t3p-wrap">
-<div class="t3p-head">
-<div class="eyebrow t3p-eyebrow"><span class="t3-badge">Νέο</span>TAGRA Shop</div>
-<h2 class="t3p-h2">Τώρα διαθέσιμο online: παραγγείλτε το TAGRA με λίγα κλικ</h2>
-<p class="t3p-lead">Παραγγείλτε άδειες TAGRA III, οικονομικά πακέτα και συσκευές λήψης στο ολοκαίνουργιο TAGRA Shop. Τιμές σε EUR χωρίς ΦΠΑ· αντίστροφη χρέωση ΦΠΑ για επιχειρήσεις με ενδοκοινοτικό ΑΦΜ. Οι άδειες αποστέλλονται με e-mail. Η παράδοση σε όλες τις χώρες της ΕΕ είναι δωρεάν.</p>
-</div>
-<div class="t3p-grid">
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/tagra-software/" hreflang="en"><strong class="t3p-tile__t">Άδειες TAGRA III</strong><span class="t3p-tile__d">TAGRA 1, 2, 4, 6 και MAX: από 1 έως απεριόριστα οχήματα. Περιλαμβάνεται το πρώτο έτος.</span><span class="t3p-tile__p">από 149 € χωρίς ΦΠΑ</span></a>
-<a class="t3p-tile t3p-tile--key" href="https://shop.tagra.app/software-device-bundles/" hreflang="en"><span class="t3p-tile__badge">Όφελος 49 €</span><strong class="t3p-tile__t">TAGRA III + DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Αποκτήστε το πρόγραμμα και το κλειδί λήψης μαζί. Εξοικονομήστε 49 € σε σχέση με τη μεμονωμένη αγορά.</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/download-box-ii-s/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD BOX II S</strong><span class="t3p-tile__d">Κλειδί λήψης για όλους τους ψηφιακούς ταχογράφους, συμπεριλαμβανομένων των G2V2. Ενσωματωμένος αναγνώστης κάρτας οδηγού, χωρίς ετήσιες χρεώσεις, 24 μήνες εγγύηση.</span><span class="t3p-tile__p">299 € χωρίς ΦΠΑ</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/download-station/" hreflang="en"><strong class="t3p-tile__t">DOWNLOAD STATION</strong><span class="t3p-tile__d">Επίτοιχος σταθμός με κλειδαριά για αυτόνομη λήψη καρτών οδηγού στις εγκαταστάσεις σας. Διατίθεται και ως DOWNLOAD STATION Wi-Fi.</span><span class="t3p-tile__p">από 366 € χωρίς ΦΠΑ</span></a>
-<a class="t3p-tile" href="https://shop.tagra.app/smart-card-reader/" hreflang="en"><strong class="t3p-tile__t">Αναγνώστης έξυπνων καρτών</strong><span class="t3p-tile__d">Αναγνώστης USB για κάρτες οδηγού και επιχείρησης.</span><span class="t3p-tile__p">33 € χωρίς ΦΠΑ</span></a>
-<div class="t3p-tile t3p-tile--duo"><strong class="t3p-tile__t">TAGRA Trucker</strong><span class="t3p-tile__d">Για επαγγελματίες οδηγούς. Περιλαμβάνεται δωρεάν αναγνώστης κάρτας οδηγού USB, με αποστολή στην πόρτα σας.</span><span class="t3p-duo"><a class="t3p-duo__o" href="https://shop.tagra.app/tagra-trucker/" hreflang="en"><span><b>1 οδηγός</b> TAGRA TRUCKER</span><strong>49 €</strong></a><a class="t3p-duo__o" href="/go/tagra-trucker-2/"><span><b>2 οδηγοί σε κοινό πλήρωμα</b> TAGRA TRUCKER 2</span><strong>89 €</strong></a></span><span class="t3p-duo__vat">χωρίς ΦΠΑ</span></div>
-</div>
-<div class="t3p-cta"><a class="btn-cta" href="https://shop.tagra.app/" hreflang="en">Παραγγείλτε στο TAGRA Shop (EN)</a><a class="btn-outline" href="https://shop.tagra.app/download-devices/" hreflang="en">Δείτε τις συσκευές λήψης (EN)</a></div>
-<p class="t3p-note">Το TAGRA Shop είναι προς το παρόν στα Αγγλικά. Ερωτήσεις; Στείλτε e-mail στο <a href="mailto:sales@tagra.app">sales@tagra.app</a>.</p>
-</div>
-</section>
+
 <!-- ═══ FAQ ════════════════════════════════════════════════════════ -->
-<!-- tp160:start (bal. 160, dvě cesty + náklady 3 roky) -->
-<style>.tp160{padding:56px 0;background:linear-gradient(180deg,#f5f9fc 0%,#eaf3f8 35%,#dcecf6 70%,#eef5f9 100%)}.tp160 .tp160-w{max-width:1080px;margin:0 auto;padding:0 16px}.tp160-ey{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#134a8e;text-align:center;margin:0 0 6px}.tp160 h2{font-size:36px;font-weight:800;line-height:1.15;color:#0b2c4a;text-align:center;margin:0 0 28px}.tp160-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tp160-c{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(11,44,74,.08);display:flex;flex-direction:column}.tp160-c h3{font-size:20px;font-weight:800;color:#0b2c4a;margin:0 0 8px}.tp160-c p{margin:0 0 12px;color:#3a3a3c;line-height:1.5}.tp160-pr{font-weight:700;color:#0b2c4a}.tp160-b{margin-top:auto;display:inline-block;text-align:center;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none}.tp160-b--a{background:#fff;color:#134a8e;border:2px solid #134a8e}.tp160-b--b{background:#5C820F;color:#fff}.tp160-t{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;margin:0 0 12px}.tp160-t th,.tp160-t td{padding:12px 16px;text-align:left;border-bottom:1px solid #eaf3f8}.tp160-t th{color:#0b2c4a;font-size:14px}.tp160-t td small{display:block;color:#6e6e73;font-size:13px}.tp160-t td:last-child{font-weight:800;color:#0b2c4a;white-space:nowrap}.tp160-lead,.tp160-sub,.tp160-note{text-align:center;max-width:720px;margin:0 auto 16px;color:#3a3a3c}.tp160-note{font-size:13px;color:#6e6e73}.tp160-cost{margin-top:48px}@media(max-width:720px){.tp160-g{grid-template-columns:1fr}.tp160 h2{font-size:28px}}</style>
-<section aria-label="Επιλέξτε τη διαδρομή που σας ταιριάζει" class="tp160"><div class="tp160-w">
-<p class="tp160-ey">Από πού ξεκινάτε;</p><h2>Επιλέξτε τη διαδρομή που σας ταιριάζει</h2>
-<div class="tp160-g">
-<div class="tp160-c"><h3>Έχω ήδη αρχεία .DDD ή συσκευή λήψης δεδομένων</h3><p>Ξεκινήστε τη δωρεάν δοκιμή 30 ημερών και φορτώστε τα αρχεία σας. Θα σας βοηθήσουμε με την πρώτη ανάλυση – τηλεφωνικά στα αγγλικά ή μέσω e-mail στη γλώσσα σας.</p><a class="tp160-b tp160-b--a" href="/el/dokimi/#trialForm" onclick="window.gtag&amp;&amp;gtag('event','path_choice',{choice:'have_files',page_type:'fleet'})">Ξεκινήστε τη δωρεάν δοκιμή</a></div>
-<div class="tp160-c"><h3>Δεν έχω ακόμη συσκευή</h3><p>Χωρίς δεδομένα, η δοκιμαστική έκδοση παραμένει κενή. Αποκτήστε το πρόγραμμα TAGRA μαζί με το DOWNLOAD BOX II S, το οποίο κατεβάζει τα δεδομένα από τον ταχογράφο και τις κάρτες οδηγού.</p><p class="tp160-pr">Πακέτα από 399 € χωρίς ΦΠΑ, δωρεάν αποστολή εντός ΕΕ.</p><a class="tp160-b tp160-b--b" data-cta="two-paths-b" href="https://shop.tagra.app/software-device-bundles/" onclick="window.gtag&amp;&amp;gtag('event','path_choice',{choice:'no_device',page_type:'fleet'})">Δείτε πακέτα προγράμματος + συσκευής</a></div>
-</div>
-<div class="tp160-cost"><p class="tp160-ey">Κόστος σε βάθος 3 ετών</p><h2>Άδεια χρήσης με εφάπαξ αγορά αντί για μηνιαία συνδρομή</h2><p class="tp160-lead">Πληρώνετε την άδεια χρήσης TAGRA μία φορά και στη συνέχεια ένα ετήσιο τέλος άδειας χρήσης. Χωρίς μηνιαία πληρωμή ανά οδηγό ή όχημα.</p>
-<table class="tp160-t"><thead><tr><th>Άδεια χρήσης</th><th>Σύνολο για 3 έτη</th></tr></thead><tbody>
-<tr><td>TRUCKER – 1 οδηγός<small>49 € + 2 × 19 € (άδεια χρήσης + 2 × ετήσιο τέλος άδειας χρήσης)</small></td><td>87 €</td></tr>
-<tr><td>TAGRA 6 – έως 6 οχήματα<small>549 € + 2 × 99 € (άδεια χρήσης + 2 × ετήσιο τέλος άδειας χρήσης)</small></td><td>747 €</td></tr>
-<tr><td>TAGRA MAX – χωρίς όριο οχημάτων<small>749 € + 2 × 149 € (άδεια χρήσης + 2 × ετήσιο τέλος άδειας χρήσης)</small></td><td>1.047 €</td></tr>
-</tbody></table><p class="tp160-sub">Μια τυπική συνδρομή κοστίζει 4–15 € ανά οδηγό ή όχημα τον μήνα – για 6 οχήματα, αυτό αντιστοιχεί σε 864–3.240 € σε 3 έτη.</p><p class="tp160-note">Τιμές χωρίς ΦΠΑ.</p></div>
-</div></section>
-<!-- tp160:end -->
+
 <section aria-label="Συχνές ερωτήσεις" class="band band--blue">
 <div class="container">
 <div class="eyebrow anim-up">Συχνές ερωτήσεις</div>
 <h2 class="anim-up">Συχνές ερωτήσεις</h2>
 <div class="faq anim-up" style="transition-delay:.05s">
 <details>
-<summary>Τι είναι το TAGRA III;</summary>
-<div class="faq-a">Το TAGRA III είναι η νέα γενιά του λογισμικού ταχογράφων TAGRA για στόλους οχημάτων. Φορτώνει δεδομένα από κάρτες οδηγού και μονάδες επί οχήματος, τα αξιολογεί βάσει του κανονισμού (ΕΚ) αριθ. 561/2006 και της συμφωνίας AETR, ενώ παρουσιάζει σε μία επισκόπηση όσα χρειάζονται προσοχή — παραβάσεις, μη τεκμηριωμένο χρόνο, τηλεφορτώσεις δεδομένων καρτών και οχημάτων, ισχύ καρτών και βαθμονόμηση ταχογράφων.</div>
+<summary>Τι είναι το TAGRA&nbsp;III;</summary>
+<div class="faq-a">Το TAGRA&nbsp;III είναι η νέα γενιά του λογισμικού ταχογράφων TAGRA για στόλους οχημάτων. Φορτώνει δεδομένα από κάρτες οδηγού και μονάδες επί οχήματος, τα αξιολογεί βάσει του κανονισμού (ΕΚ) αριθ. 561/2006 και της συμφωνίας AETR, ενώ παρουσιάζει σε μία επισκόπηση όσα χρειάζονται προσοχή — παραβάσεις, μη τεκμηριωμένο χρόνο, τηλεφορτώσεις δεδομένων καρτών και οχημάτων, ισχύ καρτών και βαθμονόμηση ταχογράφων.</div>
 </details>
 <details>
-<summary>Ποιους κανόνες αξιολογεί το TAGRA III;</summary>
+<summary>Ποιους κανόνες αξιολογεί το TAGRA&nbsp;III;</summary>
 <div class="faq-a">Χρόνοι οδήγησης, διαλείμματα και περίοδοι ανάπαυσης βάσει του <strong>κανονισμού (ΕΚ) αριθ. 561/2006</strong> και της συμφωνίας <strong>AETR</strong>, καταγραφές βάσει του κανονισμού (ΕΕ) αριθ. 165/2014. Για κάθε παράβαση εμφανίζονται το σχετικό άρθρο, το κείμενο της νομοθεσίας και μια σύσταση.</div>
 </details>
 <details>
 <summary>Πού αποθηκεύονται τα δεδομένα μου;</summary>
-<div class="faq-a">Το TAGRA III είναι μια εφαρμογή Windows που εκτελείται στον δικό σας υπολογιστή. Τα δεδομένα οδηγών και οχημάτων αποθηκεύονται τοπικά — όχι σε υπολογιστικό νέφος που διαχειριζόμαστε εμείς.</div>
+<div class="faq-a">Το TAGRA&nbsp;III είναι μια εφαρμογή Windows που εκτελείται στον δικό σας υπολογιστή. Τα δεδομένα οδηγών και οχημάτων αποθηκεύονται τοπικά — όχι σε υπολογιστικό νέφος που διαχειριζόμαστε εμείς.</div>
 </details>
 <details>
 <summary>Ποιες γλώσσες είναι διαθέσιμες;</summary>
@@ -1128,11 +925,11 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Πώς αγοράζω το TAGRA μετά τη δοκιμή;</summary>
-<div class="faq-a">Όλα γίνονται απευθείας μέσα στο λογισμικό. Στο τέλος της δοκιμής — ή όποτε είστε έτοιμοι — ανοίξτε το μενού άδειας χρήσης, επιλέξτε την έκδοση που ταιριάζει στον αριθμό των οχημάτων σας (TAGRA 1, 2, 4, 6 ή MAX) και πληρώστε online. Η πληρωμή γίνεται με κωδικό QR ή online μεταφορά. Η άδεια χρήσης σας εκδίδεται και ενεργοποιείται αμέσως — συνεχίζετε να εργάζεστε στο ίδιο περιβάλλον με όλα τα δεδομένα σας ανέπαφα. Νέο: τώρα μπορείτε να παραγγείλετε άδειες, συσκευές λήψης και οικονομικά πακέτα απευθείας online στο <a href="https://shop.tagra.app/" hreflang="en">TAGRA Shop (EN)</a>.</div>
+<div class="faq-a">Όλα γίνονται απευθείας μέσα στο λογισμικό. Στο τέλος της δοκιμής — ή όποτε είστε έτοιμοι — ανοίξτε το μενού άδειας χρήσης, επιλέξτε την έκδοση που ταιριάζει στον αριθμό των οχημάτων σας (TAGRA&nbsp;1, 2, 4, 6 ή MAX) και πληρώστε online. Η πληρωμή γίνεται με κωδικό QR ή online μεταφορά. Η άδεια χρήσης σας εκδίδεται και ενεργοποιείται αμέσως — συνεχίζετε να εργάζεστε στο ίδιο περιβάλλον με όλα τα δεδομένα σας ανέπαφα. Νέο: τώρα μπορείτε να παραγγείλετε άδειες, συσκευές λήψης και οικονομικά πακέτα απευθείας online στο <a href="https://shop.tagra.app/el/" hreflang="en">TAGRA Shop</a>.</div>
 </details>
 <details>
 <summary>Για ποιον είναι σχεδιασμένο το TAGRA;</summary>
-<div class="faq-a">Το TAGRA είναι <strong>λογισμικό ανάλυσης ταχογράφου</strong> σχεδιασμένο για κάθε μεταφορέα που υποχρεούται να εκτελεί <strong>λήψη δεδομένων κάρτας οδηγού</strong>, αξιολόγηση και αρχειοθέτηση — από αυτοαπασχολούμενους με ένα όχημα έως μεγάλους στόλους με εκατοντάδες οχήματα. Επιλέξτε την έκδοση που ταιριάζει στον αριθμό των οχημάτων σας: TAGRA 1, 2, 4, 6 ή MAX (απεριόριστα).</div>
+<div class="faq-a">Το TAGRA είναι <strong>λογισμικό ανάλυσης ταχογράφου</strong> σχεδιασμένο για κάθε μεταφορέα που υποχρεούται να εκτελεί <strong>λήψη δεδομένων κάρτας οδηγού</strong>, αξιολόγηση και αρχειοθέτηση — από αυτοαπασχολούμενους με ένα όχημα έως μεγάλους στόλους με εκατοντάδες οχήματα. Επιλέξτε την έκδοση που ταιριάζει στον αριθμό των οχημάτων σας: TAGRA&nbsp;1, 2, 4, 6 ή MAX (απεριόριστα).</div>
 </details>
 <details>
 <summary>Πώς εισάγω δεδομένα στο λογισμικό;</summary>
@@ -1148,7 +945,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Τι καλύπτει το ετήσιο τέλος αδείας χρήσης;</summary>
-<div class="faq-a">Το ετήσιο τέλος καλύπτει τη συνέχιση της άδειας χρήσης, τις ενημερώσεις λογισμικού και την τεχνική υποστήριξη. Το πρώτο έτος περιλαμβάνεται στην τιμή αγοράς· από το 2ο έτος το τέλος είναι <strong>19 €/έτος</strong> (TAGRA Trucker), <strong>29 €/έτος</strong> (TAGRA TRUCKER 2), <strong>79 €/έτος</strong> (TAGRA 1–2), <strong>99 €/έτος</strong> (TAGRA 4–6) ή <strong>149 €/έτος</strong> (TAGRA MAX), όλα χωρίς ΦΠΑ.</div>
+<div class="faq-a">Το ετήσιο τέλος καλύπτει τη συνέχιση της άδειας χρήσης, τις ενημερώσεις λογισμικού και την τεχνική υποστήριξη. Το πρώτο έτος περιλαμβάνεται στην τιμή αγοράς· από το 2ο έτος το τέλος είναι <strong>19&nbsp;€/έτος</strong> (TAGRA Trucker), <strong>29&nbsp;€/έτος</strong> (TAGRA&nbsp;TRUCKER&nbsp;2), <strong>79&nbsp;€/έτος</strong> (TAGRA&nbsp;1–2), <strong>99&nbsp;€/έτος</strong> (TAGRA&nbsp;4–6) ή <strong>149&nbsp;€/έτος</strong> (TAGRA&nbsp;MAX), όλα χωρίς ΦΠΑ.</div>
 </details>
 <details>
 <summary>Είναι το TAGRA έτοιμο για την υποχρέωση για βαν που ισχύει από τον Ιούλιο του 2026;</summary>
@@ -1160,13 +957,13 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 </details>
 <details>
 <summary>Μπορεί το TAGRA να εγκατασταθεί σε πολλούς υπολογιστές;</summary>
-<div class="faq-a">Κάθε άδεια χρήσης συνδέεται με έναν συγκεκριμένο υπολογιστή. Αν χρειαστεί να μεταφέρετε το λογισμικό σε άλλο μηχάνημα, επικοινωνήστε με τον κατασκευαστή Truck Data Technology για να κανονίσετε μεταφορά άδειας χρήσης. Οι εκδόσεις δικτύου (TAGRA 4, 6, MAX) υποστηρίζουν πολλούς σταθμούς εργασίας που μοιράζονται κεντρική βάση δεδομένων — επικοινωνήστε μαζί μας για λεπτομέρειες.</div>
+<div class="faq-a">Κάθε άδεια χρήσης συνδέεται με έναν συγκεκριμένο υπολογιστή. Αν χρειαστεί να μεταφέρετε το λογισμικό σε άλλο μηχάνημα, επικοινωνήστε με τον κατασκευαστή Truck Data Technology για να κανονίσετε μεταφορά άδειας χρήσης. Οι εκδόσεις δικτύου (TAGRA&nbsp;4, 6, MAX) υποστηρίζουν πολλούς σταθμούς εργασίας που μοιράζονται κεντρική βάση δεδομένων — επικοινωνήστε μαζί μας για λεπτομέρειες.</div>
 </details>
 </div>
 </div>
 </section>
 <!-- ═══ FURTHER READING ═══════════════════════════════════════════ -->
-<section aria-label="Σχετικοί οδηγοί και άρθρα" class="band band--gray">
+<section aria-label="Σχετικοί οδηγοί και άρθρα" class="band band--gray ux-read">
 <div class="container anim-up">
 <div class="eyebrow">Μάθετε περισσότερα</div>
 <h2>Περαιτέρω ανάγνωση</h2>
@@ -1208,7 +1005,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <section aria-label="Πληροφορίες κατασκευαστή" class="band">
 <div class="container">
 <div class="eyebrow anim-up">Ανάπτυξη &amp; κατασκευαστής</div>
-<h2 class="anim-up">Truck Data Technology, s.r.o.</h2>
+<h2 class="anim-up co-name">Truck Data Technology, s.r.o.</h2>
 <address class="anim-up" style="font-style:normal;margin-top:10px;line-height:1.8;transition-delay:.05s">
 <strong>Έδρα &amp; υποστήριξη:</strong> Τσεχική Δημοκρατία<br/>
 <strong>Τηλέφωνο:</strong> <a href="tel:+420739005345">+420 739 005 345</a><br/>
@@ -1233,7 +1030,8 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/el/pos-leitourgei/">Πώς λειτουργεί</a></li>
 <li><a href="/el/gia-poion/">Σε ποιους απευθύνεται</a></li>
 <li><a href="/el/faq/">Συχνές ερωτήσεις</a></li>
-<li><a href="https://shop.tagra.app/" hreflang="en">TAGRA Shop</a></li>
+<li><a href="/el/times/">Πλήρης τιμοκατάλογος</a></li>
+<li><a href="https://shop.tagra.app/el/" hreflang="en">TAGRA Shop</a></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -1242,6 +1040,7 @@ if('IntersectionObserver' in window&&!reduce){numEl.textContent='0';var io=new I
 <li><a href="/el/arthra/">Άρθρα</a></li><li><a href="/el/egcheiridia/">Εγχειρίδια</a></li>
 <li><a href="/el/arthra/symvola-tachografou/">Σύμβολα ταχογράφου</a></li>
 <li><a href="/el/ensomatoseis/dkv-live/">DKV LIVE®</a></li>
+<li><a href="/el/ensomatoseis/teltonika-tachosync/">Teltonika TachoSync</a></li>
 </ul>
 </div>
 <div class="footer-col">
