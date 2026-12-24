@@ -113,6 +113,9 @@ function leadTokenParam() {
     + '@media (hover:hover){#tgs-chat:hover .av{transform:translateY(-3px)}}'
     + '#tgs-chat:focus-visible{outline:3px solid #7cc242;outline-offset:4px;border-radius:40px}'
     + '.woot--bubble-holder{display:none!important}'
+    /* 24. 12. 2026: klikatelný je jen obrázek robota. Dřív bylo klikatelné celé tlačítko včetně neviditelného popisku
+       (na počítači pruh asi 290 × 82 px vlevo od robota), takže klik do obsahu v tom místě otevíral chat. */
+    + '#tgs-chat{pointer-events:none}#tgs-chat .av{pointer-events:auto}'
     + '@media (max-width:600px){#tgs-chat{right:14px;bottom:14px}#tgs-chat .lbl{display:none}#tgs-chat .av{transform:scale(.86);transform-origin:bottom right}}'
     + '@media (prefers-reduced-motion:reduce){#tgs-chat,#tgs-chat .av,#tgs-chat .lbl{transition:none}#tgs-chat .av .h,#tgs-chat .av .g{animation:none}#tgs-chat .av .e{animation:tgsBlink 6s linear infinite}}';
   function robot() {
@@ -696,8 +699,10 @@ function leadTokenParam() {
   var top = document.querySelector('.br-top');
   var mq = window.matchMedia ? window.matchMedia('(max-width:720px)') : null;
   function chatOpen() {
+    /* 24. 12. 2026: zavřené okno Jarabotu má třídu woot--hide, ale dál plnou výšku (jen visibility:hidden).
+       Samotný test výšky proto hlásil „otevřeno“ pořád a lišta se od 21. 11. neukázala nikomu. */
     var c = document.querySelector('.woot-widget-holder');
-    return !!(c && c.offsetHeight > 120);
+    return !!(c && !c.classList.contains('woot--hide') && c.offsetHeight > 120);
   }
   function update() {
     var show = !closed && mq && mq.matches && top && top.getBoundingClientRect().bottom < 0 &&

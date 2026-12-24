@@ -3,6 +3,8 @@
    <script src="https://tagra.app/assets/js/shop-tracking.js?v=1" defer></script>  (v1.1 8. 11. 2026: chat až po volbě cookies)
    v1.2 (21. 11. 2026): místo výchozí zelené bubliny Jarabotu mávající robot (stejný jako truckmall.cz / tdt.cz,
    obrázky z tdt.cz) s textem v jazyce stránky; klik otevře Jarabot ($chatwoot.toggle).
+   v1.3 (24. 12. 2026): robot už na telefonu nezakrývá tlačítko „Do košíku“ ve spodní liště (skryje se, když je lišta vidět,
+   a v objednávce); na počítači se zvedne nad lištu.
    (HTML kódy v Shoptetu mají limit 8 192 znaků, proto externí soubor.)
    GA4 se NEvkládá sem – běží přes nativní propojení Shoptetu (G-92253QFBNX, cross-domain tagra.app).
    1) Microsoft Clarity – od 11. 12. 2026 STEJNÝ projekt jako tagra.app (wt18054m0r), aby byla vidět celá cesta
@@ -207,7 +209,16 @@
     + '@media (hover:hover){#tgs-chat:hover .av{transform:translateY(-3px)}}'
     + '#tgs-chat:focus-visible{outline:3px solid #7cc242;outline-offset:4px;border-radius:40px}'
     + '.woot--bubble-holder{display:none!important}'
+    /* 24. 12. 2026: klikatelný je jen obrázek robota. Dřív bylo klikatelné celé tlačítko včetně neviditelného popisku
+       (na počítači pruh asi 290 × 82 px vlevo od robota), takže klik do obsahu v tom místě otevíral chat. */
+    + '#tgs-chat{pointer-events:none}#tgs-chat .av{pointer-events:auto}'
     + '@media (max-width:600px){#tgs-chat{right:14px;bottom:14px}#tgs-chat .lbl{display:none}#tgs-chat .av{transform:scale(.86);transform-origin:bottom right}}'
+    /* v1.3 (24. 12. 2026): robot ležel na telefonu na tlačítku „Do košíku“ ve spodní liště produktu (zakrýval 52–73 %
+       tlačítka, klepnutí otevřelo chat místo košíku). Pravidla, která v shop.css platila pro výchozí bublinu, teď platí
+       i pro robota: na telefonu se při spodní liště a v objednávce skryje (lišta má vlastní ikonu chatu),
+       na počítači se zvedne nad lištu. */
+    + '@media (max-width:767px){html.tgs-sb-on #tgs-chat,body.ordering-process #tgs-chat{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}'
+    + '@media (min-width:768px){html.tgs-sb-on #tgs-chat{bottom:calc(var(--tgs-sb-h,72px) + 14px)!important}}'
     + '@media (prefers-reduced-motion:reduce){#tgs-chat,#tgs-chat .av,#tgs-chat .lbl{transition:none}#tgs-chat .av .h,#tgs-chat .av .g{animation:none}#tgs-chat .av .e{animation:tgsBlink 6s linear infinite}}';
   function robot() {
     if (d.getElementById('tgs-chat') || !d.body) return;
