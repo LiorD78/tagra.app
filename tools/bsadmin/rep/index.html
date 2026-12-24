@@ -489,6 +489,7 @@ t.addEventListener('paste',function(e){e.preventDefault();var s=(e.clipboardData
  try{var pv=JSON.parse(localStorage.getItem('rep_last')||'null');if(pv&&pv.s===s&&pv.k!==L+ID)r.err.push('STEJNY VSTUP jako '+pv.k)}catch(e){}
  try{localStorage.setItem('rep_last',JSON.stringify({k:L+ID,s:s}))}catch(e){}
  try{var q=indexedDB.open('rep_zaloha',1);q.onupgradeneeded=function(){q.result.createObjectStore('z',{autoIncrement:true})};q.onsuccess=function(){q.result.transaction('z','readwrite').objectStore('z').add({k:L+ID,t:new Date().toISOString(),s:s})}}catch(e){}
+ var nc=(s.match(/www\.truckmall\.cz\//g)||[]).length,ns=(s.match(/www\.truckmall\.sk\//g)||[]).length;if(L==='sk'?nc>ns:ns>nc)r.err.push('JINY JAZYK cz '+nc+' sk '+ns);
  var bad=r.err.length||!r.n;
  var dom=(L==='sk'?/truckmall\.cz\//g:/truckmall\.sk\//g);var w=(s.match(dom)||[]).length;
  var msg=(bad?'STOP - NEKOPIROVANO':'OK')+'\nvstup '+s.length+' vystup '+r.out.length+' zmen '+r.n+'\n'+(r.err.length?'CHYBY: '+r.err.join(', ')+'\n':'')+r.log.join('\n')+'\ncizi domena '+w+'x\nzacatek: '+s.slice(0,110).replace(/\n/g,' ')+'\nkonec: '+s.slice(-60).replace(/\n/g,' ');
