@@ -397,6 +397,31 @@ var RU={
 "X": {
 "cz": [
 {
+"k": "REL ny-potah-palubni-desky",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?pro\\-ridice/kozeny\\-potah\\-palubni\\-desky(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.cz/kozeny-potah-palubni-desky-c5840/\""
+},
+{
+"k": "REL ice/autokoberce-kozene",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?pro\\-ridice/autokoberce\\-kozene(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.cz/kozene-prosivane-klasik-c5802/\""
+},
+{
+"k": "REL nakladu/kotevni-retezy",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?ulozeni\\-a\\-upevneni\\-nakladu/kotevni\\-retezy(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.cz/kotevni-retezy-c6415/\""
+},
+{
+"k": "REL doprava.html",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?doprava\\.html(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.cz/doprava/\""
+},
+{
+"k": "REL kontakt.html",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?kontakt\\.html(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.cz/kontakt/\""
+},
+{
 "k": "CMR a152 veta",
 "p": "(-p185458/\">5listou sadu CMR<\/a>), (<a[^>]*-p211247/\"[^>]*>7listou sadu<\/a>), <a[^>]*-p211248/\"[^>]*>anglickou verzi<\/a> nebo <a[^>]*-p211246/\"[^>]*>tabelační CMR pro jehličkové tiskárny<\/a>\\.",
 "r": "$1 nebo $2."
@@ -428,6 +453,31 @@ var RU={
 }
 ],
 "sk": [
+{
+"k": "REL ny-potah-palubni-desky",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?pro\\-ridice/kozeny\\-potah\\-palubni\\-desky(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.sk/kozeny-potah-palubnej-dosky-c5840/\""
+},
+{
+"k": "REL ice/autokoberce-kozene",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?pro\\-ridice/autokoberce\\-kozene(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.sk/kozene-presivane-klasik-c5802/\""
+},
+{
+"k": "REL nakladu/kotevni-retezy",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?ulozeni\\-a\\-upevneni\\-nakladu/kotevni\\-retezy(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.sk/kotevne-retaze-c6415/\""
+},
+{
+"k": "REL doprava.html",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?doprava\\.html(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.sk/doprava-ceny-a-terminy-dorucenia-m32/\""
+},
+{
+"k": "REL kontakt.html",
+"p": "href=\"(?:(?:https?:)?//www\\.truckmall\\.(?:cz|sk))?(?:\\.\\./)*/?kontakt\\.html(?:\\.html)?/?\"",
+"r": "href=\"https://www.truckmall.sk/kontakt-a-pobocka-slovensko-nitra-m2/\""
+},
 {
 "k": "CMR a152 veta",
 "p": "<a[^>]*-p185458/\"[^>]*>5-listovú súpravu CMR<\/a>, (<a[^>]*-p211247/\"[^>]*>7-listovú súpravu<\/a>), <a[^>]*-p211248/\"[^>]*>anglickú verziu<\/a> alebo <a[^>]*-p211246/\"[^>]*>tabelačné tlačivo CMR pre ihličkové tlačiarne<\/a>\\.",
@@ -485,7 +535,7 @@ function apply(src,lang,id,RU){var out=src,log=[],n=0;
 var N=0,P=new URLSearchParams(location.search),AU=!P.get('l'),L=P.get('l')||'cz',ID=P.get('id')||'',t=document.getElementById('t'),o=document.getElementById('o');
 document.getElementById('h').textContent='jazyk '+L.toUpperCase()+' '+ID;
 t.addEventListener('paste',function(e){e.preventDefault();var s=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r\n/g,'\n');
- var q1=(s.match(/www\.truckmall\.cz\//g)||[]).length,q2=(s.match(/www\.truckmall\.sk\//g)||[]).length;if(AU){L=q2>q1?'sk':'cz';document.getElementById('h').textContent='AUTO -> '+L.toUpperCase()+' '+(++N)+'. vlozeni';}
+ var q1=(s.match(/www\.truckmall\.cz\//g)||[]).length,q2=(s.match(/www\.truckmall\.sk\//g)||[]).length;if(AU){L=q2>q1?'sk':q1>q2?'cz':/[řěůŘĚŮ]/.test(s.replace(/<!--[\s\S]*?-->/g,''))?'cz':'sk';document.getElementById('h').textContent='AUTO -> '+L.toUpperCase()+' '+(++N)+'. vlozeni';}
  var r=apply(s,L,ID,RU);var h2=(s.replace(/<style[\s\S]*?<\/style>/gi,'').match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i)||['',''])[1].replace(/<[^>]*>/g,'').trim();
  try{var pv=JSON.parse(localStorage.getItem('rep_last')||'null');if(pv&&pv.s===s&&(AU||pv.k!==L+ID))r.err.push('STEJNY VSTUP jako '+pv.k)}catch(e){}
  try{localStorage.setItem('rep_last',JSON.stringify({k:L+ID+(AU?' '+N:''),s:s}))}catch(e){}
