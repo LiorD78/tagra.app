@@ -494,7 +494,7 @@ t.addEventListener('paste',function(e){e.preventDefault();var s=(e.clipboardData
  var bad=r.err.length||!r.n;
  var dom=(L==='sk'?/truckmall\.cz\//g:/truckmall\.sk\//g);var w=(s.match(dom)||[]).length;
  var msg=(bad?'STOP - NEKOPIROVANO':'OK')+'\nNADPIS: '+h2.slice(0,90)+'\nvstup '+s.length+' vystup '+r.out.length+' zmen '+r.n+'\n'+(r.err.length?'CHYBY: '+r.err.join(', ')+'\n':'')+r.log.join('\n')+'\ncizi domena '+w+'x\nzacatek: '+s.slice(0,110).replace(/\n/g,' ')+'\nkonec: '+s.slice(-60).replace(/\n/g,' ');
- if(bad){o.style.color='#b00020';o.textContent=msg;return}
+ if(bad){o.style.color='#b00020';o.textContent=msg;navigator.clipboard.writeText('').then(function(){o.textContent=msg+'\nSCHRANKA VYPRAZDNENA'},function(e){o.textContent=msg+'\nschranka NEvyprazdnena '+e});return}
  t.value=r.out;t.select();var ok=document.execCommand('copy');
  function done(x){o.style.color=x?'#1b6e1b':'#b00020';o.textContent=(x?'ZKOPIROVANO ':'NEZKOPIROVANO ')+msg}
  if(ok)done(true);else navigator.clipboard.writeText(r.out).then(function(){done(true)},function(){done(false)});
