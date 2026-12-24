@@ -1,0 +1,271 @@
+<!--EXPERTMODE-->
+<style>/* BSSHOP FORCE OVERFLOW – CSS pojistka (v3 :has) */ dc-con, dc-con.dcContent, .dcContent, #ProductsMaster, #CategoryUserContent, .ProductsMasterView, .UserContentView, .p-detail-inner-content, .p-detail-inner, .p-detail-body, .p-detail, .p-tabs-content, .tab-content, .p-detail-description, #content .content-inner, #content { overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; } :not(html):not(body):has(#tmx-prod-wrap-schranka) { overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; } html:has(#tmx-prod-wrap-schranka), body:has(#tmx-prod-wrap-schranka) { overflow-x: hidden !important; } /* ===== SCOPE ROOT ===== */ #tmx-prod-wrap-schranka.tmx-cat-wrap { position: relative; width: 100%; background: #fff; padding: 0; overflow: hidden; } /* ===== THEME VARS (scoped) ===== */ #tmx-prod-schranka { --tmx-accent: #6E9B12; --tmx-accent-d: #5C820F; --tmx-text: #1d1d1f; --tmx-strong: #0b0b0c; --tmx-muted: #515154; --tmx-line: rgba(0,0,0,.08); --bg-page: #ffffff; --bg-band: #f5f5f7; --bg-band-2: #fbfbfd; --bg-blueband: #f2f7ff; --tmx-blue-l: #0b2c4a; --tmx-blue-m: #134a8e; --tmx-blue-r: #1f5fa6; --tmx-green-l: #4A7009; --tmx-green-r: #6E9B12; --tmx-radius: 24px; --tmx-media-radius: 20px; --tmx-maxw: 1180px; --space-md: 24px; --space-xl: 38px; --tmx-pad-l: 18px; --tmx-pad-r: 18px; --tmx-bs-h1: 36px; --tmx-bs-h1-ls: 0px; --tmx-green-callout-bg: linear-gradient(90deg, #74A81A 0%, #6E9B12 55%, #638719 100%); } /* ===== BASE ===== */ #tmx-prod-schranka { width: 100%; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--tmx-text); background: var(--bg-page); scroll-behavior: smooth; } #tmx-prod-schranka, #tmx-prod-schranka * { box-sizing: border-box; } #tmx-prod-schranka .container { width: 100%; max-width: var(--tmx-maxw); margin: 0 auto; padding-left: 18px; padding-right: 18px; } #tmx-prod-schranka .glass { background: transparent; border: none; box-shadow: none; padding: 0; } /* ===== TYPO ===== */ #tmx-prod-schranka p, #tmx-prod-schranka li, #tmx-prod-schranka label { font-size: 17px; line-height: 1.5; margin: 0; color: var(--tmx-text); } @media (max-width: 480px) { #tmx-prod-schranka p, #tmx-prod-schranka li, #tmx-prod-schranka label { font-size: 16px; } } #tmx-prod-schranka p + p { margin-top: 10px; } #tmx-prod-schranka ul, #tmx-prod-schranka ol { padding-left: 22px; margin: 0; } #tmx-prod-schranka li { margin: 6px 0; } #tmx-prod-schranka li::marker { color: var(--tmx-blue-m); font-size: 1.1em; } #tmx-prod-schranka strong { font-weight: 900; color: var(--tmx-strong); } #tmx-prod-schranka .tmx-muted { color: var(--tmx-muted); } #tmx-prod-schranka .tmx-lead { font-size: 19px; line-height: 1.5; } @media (max-width: 480px) { #tmx-prod-schranka .tmx-lead { font-size: 18px; } } /* ===== H2 ===== */ #tmx-prod-schranka h2 { font-size: 36px; line-height: 1.06; letter-spacing: var(--tmx-bs-h1-ls); margin: 0 0 12px; font-weight: 950; text-transform: uppercase; color: var(--tmx-blue-m); display: inline-block; max-width: 100%; } #tmx-prod-schranka h2::after { content: none !important; } @supports ((-webkit-background-clip: text) or (background-clip: text)) { #tmx-prod-schranka h2 { background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; } } /* ===== LINKS ===== */ #tmx-prod-schranka .underlink-fix a { color: var(--tmx-accent-d); font-weight: 400; text-decoration: none; text-decoration-skip-ink: auto; text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color .18s ease, text-decoration-color .18s ease; } #tmx-prod-schranka .underlink-fix a:hover { color: var(--tmx-accent); text-decoration: underline; text-decoration-color: rgba(110,155,18,.55); } /* ===== BANDS ===== */ #tmx-prod-schranka .tmx-band { position: relative; width: 100vw !important; left: 50% !important; right: 50% !important; margin-left: -50vw !important; margin-right: -50vw !important; display: block; padding: 46px 0; background: var(--tmx-band-bg, var(--bg-band)); } @media (max-width: 720px) { #tmx-prod-schranka .tmx-band { padding: 34px 0; } } #tmx-prod-schranka .tmx-band > .container { position: relative; z-index: 1; } #tmx-prod-schranka .tmx-band--hero { --tmx-band-bg: linear-gradient(180deg, rgba(31,95,166,.08) 0%, rgba(31,95,166,0) 60%), #f5f5f7; } #tmx-prod-schranka .tmx-band--alt { --tmx-band-bg: var(--bg-band-2); } #tmx-prod-schranka .tmx-band--white { --tmx-band-bg: #ffffff; } #tmx-prod-schranka .tmx-band--blue { --tmx-band-bg: var(--bg-blueband); } #tmx-prod-schranka .tmx-divider { height: 1px; background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 20%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 80%, rgba(0,0,0,0) 100%); margin-top: 22px; } /* ===== GRID ===== */ #tmx-prod-schranka .tmx-two-col { display: grid; grid-template-columns: 1fr; gap: var(--space-md); align-items: start; } @media (min-width: 992px) { #tmx-prod-schranka .tmx-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); } #tmx-prod-schranka .tmx-two-col.tmx-two-col--stretch { gap: 64px; align-items: stretch; } #tmx-prod-schranka .tmx-two-col.tmx-two-col--stretch > .tmx-callout, #tmx-prod-schranka .tmx-two-col.tmx-two-col--stretch > .tmx-panel { height: 100%; } } @media (max-width: 991px) { #tmx-prod-schranka .tmx-two-col--swap .tmx-col-txt { order: 1; } #tmx-prod-schranka .tmx-two-col--swap .tmx-col-img { order: 2; } } /* ===== PANELS ===== */ #tmx-prod-schranka .tmx-panel, #tmx-prod-schranka .tmx-callout { border-radius: var(--tmx-radius); background: #ffffff; padding: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.03); position: relative; } #tmx-prod-schranka .tmx-panel.tmx-panel--plain, #tmx-prod-schranka .tmx-callout.tmx-callout--plain { border: none; background: transparent; padding: 0; box-shadow: none; } @media (min-width: 992px) { #tmx-prod-schranka .tmx-features { margin-top: 0; } #tmx-prod-schranka .tmx-two-col:not(.tmx-two-col--stretch):not(.tmx-two-col--swap) > .tmx-panel--plain + .tmx-panel--plain { margin-top: -40px; } #tmx-prod-schranka .tmx-two-col--stretch > .tmx-callout--plain { padding-top: 22px; } } /* ===== MEDIA ===== */ #tmx-prod-schranka .tmx-media-frame { width: 100%; border-radius: var(--tmx-media-radius); overflow: hidden; background: transparent; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); mask-image: radial-gradient(#fff, #000); } #tmx-prod-schranka .tmx-media-frame img, #tmx-prod-schranka .tmx-media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; } #tmx-prod-schranka .tmx-media-frame--16x7 { height: auto; aspect-ratio: 16/7; background: transparent; } @media (max-width: 600px) { #tmx-prod-schranka .tmx-media-frame--16x7 { aspect-ratio: 16/9; } } #tmx-prod-schranka img.tmx-transparent { background: transparent !important; border: none !important; box-shadow: none !important; display: block; width: 100%; height: auto; } #tmx-prod-schranka .tmx-panel--plain img.tmx-transparent { border-radius: var(--tmx-media-radius); overflow: hidden; } /* ===== REVIEWS ===== */ #tmx-prod-schranka .tmx-rev-rail-wrap { position: relative; margin-top: 12px; width: 100vw; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); } #tmx-prod-schranka .tmx-rev-rail { display: flex; align-items: stretch; gap: 0; padding: 20px 0 34px 0; width: 100%; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; -webkit-overflow-scrolling: touch; } #tmx-prod-schranka .tmx-rev-rail::-webkit-scrollbar { display: none; } #tmx-prod-schranka .tmx-rev-rail:active, #tmx-prod-schranka .tmx-rev-rail.is-dragging { cursor: grabbing; } #tmx-prod-schranka .tmx-rev-card { flex: 0 0 clamp(300px, 31vw, 420px); background: #ffffff; border-radius: 18px; box-shadow: 0 10px 28px rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.03); padding: 20px; display: flex; flex-direction: column; min-height: 220px; margin-right: 20px; user-select: none; white-space: normal; position: relative; } #tmx-prod-schranka .tmx-rev-stars { font-size: 18px; letter-spacing: 2px; line-height: 1; color: #f5b400; } #tmx-prod-schranka .tmx-rev-txt { font-size: 16px; line-height: 1.5; margin: 10px 0 12px; } #tmx-prod-schranka .tmx-rev-meta { font-size: 13.5px; color: var(--tmx-muted); margin-top: auto; } /* ===== GREEN CALLOUT ===== */ #tmx-prod-schranka .tmx-callout--green { background: var(--tmx-green-callout-bg); border: none; color: var(--tmx-strong); box-shadow: 0 12px 32px rgba(0,0,0,.06); } #tmx-prod-schranka .tmx-callout--green :where(p,li,strong,b) { color: var(--tmx-strong); } #tmx-prod-schranka .tmx-callout--green li::marker { color: var(--tmx-strong); } #tmx-prod-schranka .tmx-callout--green h2 { color: #0b2c4a; } @supports ((-webkit-background-clip: text) or (background-clip: text)) { #tmx-prod-schranka .tmx-callout--green h2 { background: linear-gradient(90deg, #052037 0%, #07345c 55%, #0b2c4a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; } } #tmx-prod-schranka .tmx-callout--green a { color: #052037; font-weight: 400; text-decoration: none; text-underline-offset: .18em; text-decoration-thickness: 1px; } #tmx-prod-schranka .tmx-callout--green a:hover { color: #052037; text-decoration: underline; text-decoration-color: rgba(0,0,0,.35); } @media (min-width: 992px) { #tmx-prod-schranka .tmx-callout--green { position: relative; background: transparent; border-top-right-radius: 0; border-bottom-right-radius: 0; overflow: visible; box-shadow: none; } #tmx-prod-schranka .tmx-callout--green::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100vw; background: var(--tmx-green-callout-bg); border-top-left-radius: var(--tmx-radius); border-bottom-left-radius: var(--tmx-radius); border-top-right-radius: 0; border-bottom-right-radius: 0; pointer-events: none; z-index: 0; } #tmx-prod-schranka .tmx-callout--green > * { position: relative; z-index: 1; } } /* ===== YOUTUBE ===== */ #tmx-prod-schranka .video-shorts { display: block; } #tmx-prod-schranka .video-landscape { display: none; } @media (min-width: 600px) { #tmx-prod-schranka .video-shorts { display: none; } #tmx-prod-schranka .video-landscape { display: block; } } #tmx-prod-schranka .tmx-video-frame { position: relative; width: 100%; border-radius: var(--tmx-media-radius); overflow: hidden; border: 0 !important; box-shadow: 0 18px 46px rgba(0,0,0,.10); background: #000 !important; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); mask-image: radial-gradient(#fff, #000); } #tmx-prod-schranka .tmx-video-frame--shorts { aspect-ratio: 9/16; max-width: 480px; margin: 0; } @media (max-width: 720px) { #tmx-prod-schranka .tmx-video-frame--shorts { margin: 0 auto; box-shadow: none; background: transparent !important; } #tmx-prod-schranka .tmx-video-frame--shorts iframe { top: 0; left: 0; width: 100%; height: 100%; } } #tmx-prod-schranka .tmx-video-frame--landscape { aspect-ratio: 16/9; } #tmx-prod-schranka .tmx-video-frame iframe { position: absolute; top: -1px; left: -1px; width: calc(100% + 2px); height: calc(100% + 2px); display: block; border: 0 !important; } #tmx-prod-schranka .tmx-ytbox .tmx-yt-cover { position: absolute; inset: 0; display: block; cursor: pointer; background: transparent !important; z-index: 2; } #tmx-prod-schranka .tmx-ytbox .tmx-yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; } #tmx-prod-schranka .tmx-playbtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 118px; height: 84px; border-radius: 18px; background: #ff0000; box-shadow: 0 18px 40px rgba(0,0,0,.22); pointer-events: none; z-index: 3; } #tmx-prod-schranka .tmx-playbtn::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%,-50%); width: 0; height: 0; border-left: 30px solid #fff; border-top: 18px solid transparent; border-bottom: 18px solid transparent; } @media (max-width: 820px) { #tmx-prod-schranka .tmx-playbtn { width: 104px; height: 74px; border-radius: 16px; } #tmx-prod-schranka .tmx-playbtn::before { border-left-width: 26px; border-top-width: 16px; border-bottom-width: 16px; } } #tmx-prod-schranka .tmx-ytbox.is-playing .tmx-yt-cover, #tmx-prod-schranka .tmx-ytbox.is-playing .tmx-playbtn { display: none; } /* ===== FAQ ===== */ #tmx-prod-schranka .tmx-faq details { border-top: 1px solid var(--tmx-line); padding: 14px 0; } #tmx-prod-schranka .tmx-faq details:last-child { border-bottom: 1px solid var(--tmx-line); } #tmx-prod-schranka .tmx-faq summary { list-style: none !important; cursor: pointer !important; position: relative !important; font-weight: 950 !important; color: var(--tmx-strong) !important; text-transform: none; font-size: 18px; line-height: 1.45; padding-right: 34px; } #tmx-prod-schranka .tmx-faq summary::-webkit-details-marker { display: none !important; } #tmx-prod-schranka .tmx-faq summary::after { content: "+" !important; position: absolute !important; right: 0 !important; top: 50% !important; transform: translateY(-50%) !important; font-size: 28px !important; font-weight: 300 !important; line-height: 1 !important; color: var(--tmx-accent-d) !important; border: none !important; width: auto !important; height: auto !important; } #tmx-prod-schranka .tmx-faq details[open] summary::after { content: "\2212" !important; transform: translateY(-50%) !important; } #tmx-prod-schranka .tmx-faq .tmx-faq-a { padding-top: 10px; color: var(--tmx-text); } #tmx-prod-schranka .tmx-faq .tmx-faq-a p + p { margin-top: 10px; } /* ===== Reduced motion ===== */ @media (prefers-reduced-motion: reduce) { #tmx-prod-schranka * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }</style>
+
+<!-- SCHEMA: Product + AggregateRating -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Kovová uzamykateľná schránka pre DOWNLOAD BOX II S (DOWNLOAD STATION)","sku":"tdt0048","image":"https://cdn.truckmall.sk/images/0/6cfad92c347f8c36/100/kovova-schranka-pre-download-box-ii-s.jpg","description":"Pevná kovová uzamykateľná schránka na stenu pre sťahovací kľúč DOWNLOAD BOX II S. Centralizované a samoobslužné vyčítanie kariet vodičov, ochrana zariadenia, skryté vedenie kabeláže. Kompatibilná so všetkými variantmi DBII S. Pripravená aj pre dodávky s tachografom (povinnosť od júla 2026).","brand":{"@type":"Organization","name":"Truck Data Technology, s.r.o.","url":"https://www.tdt.cz"},"offers":{"@type":"Offer","priceCurrency":"EUR","price":"134.07","availability":"https://schema.org/InStock","url":"https://www.truckmall.sk/kovova-schranka-pre-download-box-ii-s-p185439/"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","bestRating":"5","ratingCount":"4","reviewCount":"4"}}</script>
+
+<!-- SCHEMA: FAQPage -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Je schránka vhodná aj pre verziu GSM?","acceptedAnswer":{"@type":"Answer","text":"Áno. Schránka je plne kompatibilná so všetkými variantmi sťahovacieho kľúča DOWNLOAD BOX II S."}},{"@type":"Question","name":"Je DOWNLOAD BOX II S súčasťou balenia?","acceptedAnswer":{"@type":"Answer","text":"Nie je. V balení je kovová schránka s polepom DOWNLOAD STATION a napájací zdroj. Vložíte do nej svoj existujúci DOWNLOAD BOX II S."}},{"@type":"Question","name":"Potrebujem k schránke zvláštne napájanie?","acceptedAnswer":{"@type":"Answer","text":"Nie. Napájací zdroj je súčasťou balenia."}},{"@type":"Question","name":"Podporuje riešenie nové smart tachografy (G2v2)?","acceptedAnswer":{"@type":"Answer","text":"Podporu zabezpečuje DOWNLOAD BOX II S (schránka je pasívne príslušenstvo)."}},{"@type":"Question","name":"Je schránka vhodná aj pre dodávky s tachografom?","acceptedAnswer":{"@type":"Answer","text":"Áno. Od júla 2026 musia aj prevádzkovatelia ľahkých úžitkových vozidiel (nad 2,5 t do 3,5 t, medzinárodná nákladná doprava) sťahovať dáta z tachografov. Schránka s DOWNLOAD BOX II S je na to plne pripravená."}}]}</script>
+
+<div id="tmx-prod-wrap-schranka" class="tmx-prod-wrap tmx-cat-wrap">
+  <div id="tmx-prod-schranka" class="tmx-prod">
+
+    <!-- HERO -->
+    <section class="tmx-band tmx-band--hero" aria-label="Prehľad produktu">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <h2>KOVOVÁ UZAMYKATEĽNÁ SCHRÁNKA PRE DOWNLOAD BOX II S</h2>
+          <p class="tmx-lead" style="max-width: 920px;">
+            Máte vo firme <strong>DOWNLOAD BOX II S</strong> (alebo jeho <strong>GSM</strong> verziu) a chcete z neho urobiť pevné, dohľadateľné a bezpečné miesto na vyčítanie kariet? Kovová schránka na stenu zjednodušuje vyčítanie kariet vodičov, chráni zariadenie a zrýchli obsluhu bez nutnosti asistencie. Plne pripravené aj pre dodávky – od júla 2026 sú tachografy povinné aj pre ľahké úžitkové vozidlá (nad 2,5&nbsp;t do 3,5&nbsp;t) v&nbsp;medzinárodnej nákladnej doprave.
+          </p>
+          <p style="margin-top: 12px; max-width: 920px;">
+            Potrebujete stiahnuť aj dáta z tachografov? DBII S kedykoľvek <strong>vyberiete zo schránky</strong> a prenesiete k vozidlu, prípadne <strong>pripojíte k PC cez USB</strong> a stiahnete dáta priamo do počítača. Jednoducho, bezpečne a pod kontrolou.
+          </p>
+          <p class="tmx-muted" style="margin-top: 12px;">
+            <strong>V balení:</strong> kovová uzamykateľná schránka s polepom DOWNLOAD STATION a napájací zdroj. Vizuálne vyzerá úplne rovnako ako DOWNLOAD STATION – len bez sťahovacieho kľúča: DOWNLOAD BOX II S nie je súčasťou balenia, vložíte do nej svoj.
+          </p>
+          <div class="tmx-media-frame tmx-media-frame--16x7" style="margin-top: 24px;">
+            <video id="tmx-schranka-hero" preload="metadata" muted="" width="1920" height="840">
+              <source src="//cdn.truckmall.sk/data/user-content/Download Station.webm" type="video/webm">
+              Váš prehliadač nepodporuje prehrávanie videa.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENZIE -->
+    <section class="tmx-band tmx-band--alt" aria-label="Čo hovoria zákazníci">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <h2>ČO HOVORIA ZÁKAZNÍCI</h2>
+          <div class="tmx-rev-rail-wrap" aria-label="Recenzie zákazníkov">
+            <div id="tmx-rev-rail-schranka" class="tmx-rev-rail" tabindex="0" role="region" aria-label="Recenzie zákazníkov" aria-live="off">
+              <article class="tmx-rev-card">
+                <div class="tmx-rev-stars" aria-hidden="true">★★★★★</div>
+                <p class="tmx-rev-txt">„Rýchle dodanie, bezproblémová komunikácia. Tovar funguje presne podľa popisu."</p>
+                <p class="tmx-rev-meta">Zákazník e-shopu · Zboží.cz · 2.&nbsp;3.&nbsp;2025</p>
+              </article>
+              <article class="tmx-rev-card">
+                <div class="tmx-rev-stars" aria-hidden="true">★★★★★</div>
+                <p class="tmx-rev-txt">„Všetko dorazilo v poriadku a veľmi rýchlo. Spolupráca a nákup prebehli bez akýchkoľvek problémov."</p>
+                <p class="tmx-rev-meta">Zákazník e-shopu · Zboží.cz · 14.&nbsp;2.&nbsp;2025</p>
+              </article>
+              <article class="tmx-rev-card">
+                <div class="tmx-rev-stars" aria-hidden="true">★★★★★</div>
+                <p class="tmx-rev-txt">„Spoľahlivý obchod, nakupujem tu opakovane. Zariadenie je kvalitné a ihneď použiteľné."</p>
+                <p class="tmx-rev-meta">Zákazník e-shopu · Zboží.cz · 21.&nbsp;1.&nbsp;2025</p>
+              </article>
+              <article class="tmx-rev-card">
+                <div class="tmx-rev-stars" aria-hidden="true">★★★★★</div>
+                <p class="tmx-rev-txt">„Všetko funguje, ako má. Kvalitné spracovanie a naozaj jednoduché použitie aj pre laika."</p>
+                <p class="tmx-rev-meta">Zákazník e-shopu · Zboží.cz · 5.&nbsp;11.&nbsp;2024</p>
+              </article>
+            </div>
+          </div>
+          <p style="font-size: 14px; color: var(--tmx-muted); margin-top: 12px;">
+            <strong>Recenzie sú prevzaté z portálu Zboží.cz.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÝHODY + INŠTALÁCIA -->
+    <section class="tmx-band tmx-band--white" aria-label="Hlavné výhody a inštalácia">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <div class="tmx-two-col">
+            <div class="tmx-panel tmx-panel--plain">
+              <h2>HLAVNÉ VÝHODY</h2>
+              <ul>
+                <li><strong>Centralizované vyčítanie</strong> – jasne určené miesto vo firme, menší chaos a lepší prehľad nad termínmi.</li>
+                <li><strong>Ochrana investície</strong> – pevná kovová skriňa s uzamykaním, skryté vedenie kabeláže, menšie riziko poškodenia alebo straty.</li>
+                <li><strong>Úspora času personálu</strong> – samoobslužná prevádzka, bez nutnosti dohľadu administratívy.</li>
+                <li><strong>Flexibilita v prevádzke</strong> – DBII S je možné kedykoľvek vybrať a použiť priamo pri vozidle.</li>
+                <li><strong>Plynulá nadväznosť na program TAGRA</strong> – dáta okamžite spracujete v <a href="https://www.truckmall.sk/program-tagra-na-vyhodnocovanie-tachografov-c5720/">programe na vyhodnocovanie dát z tachografov TAGRA</a>.</li>
+                <li><strong>Pripravené aj pre dodávky</strong> – od júla 2026 musia aj prevádzkovatelia ľahkých úžitkových vozidiel (nad 2,5&nbsp;t do 3,5&nbsp;t) v&nbsp;medzinárodnej nákladnej doprave sťahovať a archivovať dáta z tachografov.</li>
+              </ul>
+            </div>
+            <div class="tmx-panel tmx-panel--plain">
+              <h2>INŠTALÁCIA A POUŽITIE</h2>
+              <ul>
+                <li><strong>Montáž na stenu</strong> v zázemí depa, šatniach alebo kancelárii (v dosahu napájania).</li>
+                <li><strong>Napájanie</strong> cez napájací zdroj, ktorý je súčasťou balenia.</li>
+                <li><strong>Prevádzka</strong> – vodič vloží kartu, vyčítanie prebehne automaticky (indikáciu zabezpečuje DBII S).</li>
+                <li><strong>Stiahnutie z vozidla</strong> – zariadenie zo schránky vyberiete a pripojíte v kabíne k tachografu.</li>
+              </ul>
+              <p style="margin-top: 12px;">
+                <strong>Tip na prevádzku:</strong> Na stiahnutie dát z vozidla musí byť v tachografe vložená karta podniku – vybavíte ju na <a rel="noopener" target="_blank" href="https://www.digitalnytachograf.sk/sluzby/karta-podnikova">zbernom mieste (digitalnytachograf.sk)</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT + GREEN CALLOUT -->
+    <section class="tmx-band tmx-band--alt" aria-label="Kontakt a odporúčanie">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <div class="tmx-two-col tmx-two-col--stretch">
+            <div class="tmx-callout tmx-callout--plain">
+              <h2>PRACUJTE S DÁTAMI POHODLNE</h2>
+              <p>
+                Vyhodnotenie dát z tachografov zvládnete jednoducho v <a href="https://www.truckmall.sk/program-tagra-na-vyhodnocovanie-tachografov-c5720/">programe na vyhodnocovanie dát z tachografov TAGRA</a>.
+              </p>
+              <p style="margin-top: 12px;">
+                Potrebujete poradiť? Zavolajte na <a href="tel:+421905190653">+421&nbsp;905&nbsp;190&nbsp;653</a> alebo <a class="tmx-eml-tdt" href="#">napíšte nám</a>
+              </p>
+            </div>
+            <div class="tmx-callout tmx-callout--green">
+              <h2>NEMÁTE DOWNLOAD BOX?</h2>
+              <p>Schránka je príslušenstvo – potrebujete k nej <strong>sťahovací kľúč DOWNLOAD BOX II S.</strong></p>
+              <ul style="margin-top: 10px;">
+                <li><a href="https://www.truckmall.sk/download-box-ii-s-stahovaci-kluc-pre-tachografy-p230206/"><strong>DOWNLOAD BOX II S</strong></a> – manuálne sťahovanie cez USB kábel.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ĎALŠIE ČÍTANIE -->
+    <section class="tmx-band tmx-band--white" aria-label="Ďalšie čítanie">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <h2>ĎALŠIE ČÍTANIE</h2>
+          <ul>
+            <li>
+              <a href="https://www.truckmall.sk/dialkove-stahovanie-dat-tagra-download-box-remote-a143/">Diaľkové sťahovanie dát: TAGRA + Download Box Remote</a>
+              – ako sťahovať dáta automaticky na diaľku.
+            </li>
+            <li>
+              <a rel="noopener" target="_blank" href="https://www.truckmall.sk/digitalny-tachograf-ako-spravne-stahovat-vyhodnocovat-a-archivovat-data-a139/">Digitálny tachograf: ako správne sťahovať, vyhodnocovať a archivovať dáta</a>
+              – kompletný sprievodca povinnosťami dopravcu.
+            </li>
+            <li>
+              <a rel="noopener" target="_blank" href="https://www.truckmall.sk/tachografy-pre-dodavky-nova-povinnost-od-jula-2026-a136/">Tachografy pre dodávky: nová povinnosť od júla 2026</a>
+              – koho sa týka a čo musíte pripraviť.
+            </li>
+            <li>
+              <a rel="noopener" target="_blank" href="https://www.truckmall.sk/kto-musi-vyhodnocovat-data-z-tachografu-od-roku-2026-a140/">Kto musí vyhodnocovať dáta z tachografu od roku 2026</a>
+              – prehľad všetkých typov dopravy, ktorých sa povinnosť týka.
+            </li>
+            <li>
+              <a rel="noopener" target="_blank" href="https://www.linkedin.com/posts/ministerstvo-dopravy-sr_inform%C3%A1cia-pre-prev%C3%A1dzkovate%C4%BEov-dod%C3%A1vok-activity-7428132102983794688/">Informácia MD SR pre prevádzkovateľov dodávok</a>
+              – oficiálne informácie o tachografoch v dodávkach nad 2,5&nbsp;t.
+            </li>
+            <li>
+              <a rel="noopener" target="_blank" href="https://www.tvnoviny.sk/slovensko/clanok/1014425">TV Noviny: Dodávky a tachografy od roku 2026</a>
+              – čo nová povinnosť znamená pre dopravcov s dodávkami.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="tmx-band tmx-band--blue" aria-label="Video ukážka">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <h2>KRÁTKA UKÁŽKA RIEŠENIA NA SŤAHOVANIE</h2>
+          <p class="tmx-muted">Pozrite si krátke video k diaľkovému sťahovaniu dát (DOWNLOAD BOX REMOTE).</p>
+          <div class="video-shorts" style="margin-top: 14px;">
+            <div class="tmx-video-frame tmx-video-frame--shorts">
+              <iframe src="https://www.youtube-nocookie.com/embed/uLNcSyTdMUA?modestbranding=1&amp;rel=0&amp;playsinline=1" title="Ukážka riešenia na sťahovanie dát – krátke video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe>
+            </div>
+          </div>
+          <div class="video-landscape" style="margin-top: 14px;">
+            <div id="tmxYtSchrankaWrap" class="tmx-video-frame tmx-video-frame--landscape tmx-ytbox">
+              <iframe id="tmxYtSchrankaFrame" src="about:blank" title="Ukážka riešenia na sťahovanie dát – širokouhlé video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="allowfullscreen"></iframe>
+              <a class="tmx-yt-cover" href="#" aria-label="Prehrať video">
+                <img src="https://i.ytimg.com/vi/uLNcSyTdMUA/maxresdefault.jpg" alt="Náhľad videa: Ukážka sťahovania dát z tachografov" loading="lazy" decoding="async" width="1280" height="720">
+              </a>
+              <div class="tmx-playbtn" aria-hidden="true">&nbsp;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tmx-band tmx-band--alt" aria-label="Časté otázky">
+      <div class="container">
+        <div class="glass underlink-fix tmx-faq">
+          <h2>ČASTÉ OTÁZKY (FAQ)</h2>
+          <details>
+            <summary>Je schránka vhodná aj pre verziu GSM?</summary>
+            <div class="tmx-faq-a">
+              <p><strong>Áno.</strong> Schránka je plne kompatibilná so všetkými variantmi sťahovacieho kľúča – od základnej verzie až po <strong>GSM.</strong></p>
+            </div>
+          </details>
+          <details>
+            <summary>Je DOWNLOAD BOX II S súčasťou balenia?</summary>
+            <div class="tmx-faq-a">
+              <p><strong>Nie je.</strong> V balení je kovová schránka s polepom DOWNLOAD STATION a napájací zdroj. Vložíte do nej svoj existujúci <a href="https://www.truckmall.sk/download-box-ii-s-stahovaci-kluc-pre-tachografy-p230206/">DOWNLOAD BOX II S</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Potrebujem k schránke zvláštne napájanie?</summary>
+            <div class="tmx-faq-a">
+              <p><strong>Nie.</strong> Napájací zdroj je <strong>súčasťou balenia</strong>. Kabeláž je vedená schránkou tak, aby nič neprekážalo.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Podporuje riešenie nové smart tachografy (G2v2)?</summary>
+            <div class="tmx-faq-a">
+              <p>Podporu zabezpečuje <strong>DOWNLOAD BOX II S</strong> (schránka je pasívne príslušenstvo). Ak váš DBII S smart tachografy podporuje, funguje aj v schránke.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Aké je odporúčané umiestnenie?</summary>
+            <div class="tmx-faq-a">
+              <p>Ideálne zázemie depa, šatne alebo recepcie, v dosahu zásuvky a s jednoduchým prístupom pre vodiča.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Je schránka vhodná aj pre dodávky s tachografom?</summary>
+            <div class="tmx-faq-a">
+              <p>Áno. Od júla 2026 musia aj prevádzkovatelia ľahkých úžitkových vozidiel (nad 2,5&nbsp;t do 3,5&nbsp;t, medzinárodná nákladná doprava) sťahovať dáta z tachografov. Schránka s <a href="https://www.truckmall.sk/download-box-ii-s-stahovaci-kluc-pre-tachografy-p230206/">DOWNLOAD BOX II S</a> je na to plne pripravená.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÝROBCA -->
+    <section class="tmx-band tmx-band--white">
+      <div class="container">
+        <div class="glass underlink-fix">
+          <h2>VÝROBCA</h2>
+          <p style="font-size: 16px; line-height: 1.55;">
+            <strong>Truck Data Technology, s.r.o., Slovensko</strong>
+            |
+            <a rel="noopener" target="_blank" href="https://www.tdt.cz/">www.tdt.cz</a>
+            |
+            <a class="tmx-eml-tdt" href="#">napíšte nám</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- 1. SYNC LAYOUT -->
+<script type="text/javascript">(function(){ function isVisible(el){ if(!el||!el.getBoundingClientRect)return false; var r=el.getBoundingClientRect(); if(!r||r.width<40||r.height<12)return false; var cs=window.getComputedStyle?window.getComputedStyle(el):null; if(cs&&(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity||'1')===0))return false; return true; } function clamp(n,min,max){return Math.max(min,Math.min(max,n));} function pickBestH1(root){ var h1s=document.querySelectorAll('h1'); var best=null,bestScore=-1; for(var i=0;i<h1s.length;i++){ var el=h1s[i]; if(root&&root.contains(el))continue; if(!isVisible(el))continue; var cs=window.getComputedStyle(el); var fs=parseFloat(cs.fontSize)||0; var r=el.getBoundingClientRect(); var score=(fs*1000)+(r.width||0); if(score>bestScore){bestScore=score;best=el;} } return best; } function sync(){ var root=document.getElementById('tmx-prod-schranka'); if(!root)return; var h1=pickBestH1(root); if(!h1){return;} var cs=window.getComputedStyle(h1); var fs=cs.fontSize||'36px'; var ls=cs.letterSpacing||'0px'; if(ls==='normal')ls='0px'; root.style.setProperty('--tmx-bs-h1',fs); root.style.setProperty('--tmx-bs-h1-ls',ls); var r=h1.getBoundingClientRect(); var padL=clamp(Math.round(r.left),18,560); var padR=clamp(Math.round(window.innerWidth-r.right),18,560); root.style.setProperty('--tmx-pad-l',padL+'px'); root.style.setProperty('--tmx-pad-r',padR+'px'); } var t=0; if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();} window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(sync,120);},{passive:true}); })();</script>
+
+<!-- 3. VIDEO AUTOPLAY + INTERSECTION -->
+<script type="text/javascript">(function(){ var v=document.getElementById('tmx-schranka-hero'); if(!v)return; function safePlay(video){ try{video.muted=true;video.setAttribute('muted','muted');video.setAttribute('playsinline','playsinline');}catch(e){} try{var p=video.play&&video.play();if(p&&p.catch)p.catch(function(){});}catch(e){} } function safePause(video){try{video.pause&&video.pause();}catch(e){}} try{ v.addEventListener('timeupdate',function(){ try{if(v.duration&&v.currentTime>(v.duration-0.18)){v.currentTime=0.001;}}catch(e){} },{passive:true}); v.addEventListener('ended',function(){ try{v.currentTime=0.001;safePlay(v);}catch(e){} },{passive:true}); }catch(e){} if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(entries){ for(var i=0;i<entries.length;i++){ var en=entries[i]; if(en.isIntersecting&&(en.intersectionRatio||0)>=0.25)safePlay(en.target); else safePause(en.target); } },{threshold:[0,0.25,0.5,1]}); io.observe(v); }else{safePlay(v);} window.addEventListener('touchstart',function(){safePlay(v);},{passive:true,once:true}); })();</script>
+
+<!-- 4. REVIEW RAIL CAROUSEL -->
+<script type="text/javascript">(function(){ var rail=document.querySelector('#tmx-rev-rail-schranka'); if(!rail)return; var content=rail.innerHTML; rail.innerHTML=content+content+content; var speed=1.5,isInteracting=false,resumeTimeout,scrollPos=0,isDown=false,startX,scrollLeft; function step(){ if(!isInteracting){ scrollPos+=speed; if(scrollPos>=1){rail.scrollLeft+=Math.floor(scrollPos);scrollPos-=Math.floor(scrollPos);} if(rail.scrollLeft>=(rail.scrollWidth/3)){rail.scrollLeft=0;} } requestAnimationFrame(step); } function stop(){isInteracting=true;clearTimeout(resumeTimeout);} function resume(){resumeTimeout=setTimeout(function(){isInteracting=false;},2000);} rail.addEventListener('mousedown',function(e){ isDown=true;isInteracting=true;rail.classList.add('is-dragging'); startX=e.pageX-rail.offsetLeft;scrollLeft=rail.scrollLeft;clearTimeout(resumeTimeout); }); rail.addEventListener('mouseleave',function(){isDown=false;rail.classList.remove('is-dragging');resume();}); rail.addEventListener('mouseup',function(){isDown=false;rail.classList.remove('is-dragging');resume();}); rail.addEventListener('mousemove',function(e){ if(!isDown)return;e.preventDefault();var x=e.pageX-rail.offsetLeft;var walk=(x-startX)*1.5;rail.scrollLeft=scrollLeft-walk; }); rail.addEventListener('touchstart',stop,{passive:true}); rail.addEventListener('touchend',resume,{passive:true}); step(); })();</script>
+
+<!-- 5. YOUTUBE LAZY LOAD -->
+<script type="text/javascript">(function(){ var wrap=document.getElementById('tmxYtSchrankaWrap'); var frame=document.getElementById('tmxYtSchrankaFrame'); if(!wrap||!frame)return; var cover=wrap.querySelector('.tmx-yt-cover'); if(!cover)return; var started=false; var url='https://www.youtube-nocookie.com/embed/uLNcSyTdMUA?modestbranding=1&rel=0&playsinline=1&autoplay=1'; frame.addEventListener('load',function(){if(!started)return;wrap.classList.add('is-playing');},false); cover.addEventListener('click',function(e){e.preventDefault();if(started)return;started=true;frame.setAttribute('src',url);},false); })();</script>
+
+<!-- 6. FULL-WIDTH + FIX SPACES (v6e) -->
+<script type="text/javascript">(function(){ var WID='tmx-prod-wrap-schranka',RID='tmx-prod-schranka'; function layout(){ try{ var w=document.getElementById(WID); if(!w)return; var vw=document.documentElement.clientWidth||window.innerWidth; var el=w.parentElement; while(el&&el!==document.documentElement){ el.style.setProperty('overflow','visible','important'); el.style.setProperty('overflow-x','visible','important'); el.style.setProperty('overflow-y','visible','important'); el.style.setProperty('clip-path','none','important'); el.style.setProperty('contain','none','important'); el.style.setProperty('transform','none','important'); el.style.setProperty('max-width','none','important'); el=el.parentElement; } document.documentElement.style.setProperty('overflow-x','hidden','important'); document.body.style.setProperty('overflow-x','hidden','important'); w.style.setProperty('position','relative','important'); w.style.setProperty('left','0','important'); w.style.setProperty('width','auto','important'); w.style.setProperty('margin-left','0','important'); w.style.setProperty('margin-right','0','important'); void w.offsetHeight; var wr=w.getBoundingClientRect(); w.style.setProperty('left',Math.round(-wr.left)+'px','important'); w.style.setProperty('width',vw+'px','important'); var root=document.getElementById(RID); if(!root)return; var items=root.querySelectorAll('.tmx-band,.tmx-rev-rail-wrap'); for(var i=0;i<items.length;i++){ var b=items[i]; b.style.setProperty('position','relative','important'); b.style.setProperty('left','0','important'); b.style.setProperty('width','auto','important'); b.style.setProperty('margin-left','0','important'); b.style.setProperty('margin-right','0','important'); } void root.offsetHeight; for(var i=0;i<items.length;i++){ var b=items[i]; var br=b.getBoundingClientRect(); b.style.setProperty('left',Math.round(-br.left)+'px','important'); b.style.setProperty('width',vw+'px','important'); } }catch(e){} } function fixSpaces(){ var root=document.getElementById(RID); if(!root)return; var SK={SCRIPT:1,STYLE:1,NOSCRIPT:1,CODE:1,PRE:1,TEXTAREA:1}; var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n; while((n=tw.nextNode())){ var p=n.parentNode,bl=false; while(p&&p.nodeType===1){if(SK[p.tagName]){bl=true;break;}p=p.parentNode;} if(bl)continue; var o=n.nodeValue,v=o.replace(/[\s\u00A0\u2000-\u200B\u202F]+([.,;:!?])/g,'$1').replace(/[\s\u00A0\u2000-\u200B\u202F]+([\)\]\}])/g,'$1'); if(o!==v)n.nodeValue=v; } } function init(){layout();fixSpaces();} if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init(); window.addEventListener('load',layout); var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,100);}); var fixing=false; if(window.MutationObserver){ new MutationObserver(function(){ if(fixing)return; fixing=true; layout(); setTimeout(function(){fixing=false;},150); }).observe(document.body,{childList:true,subtree:true}); } var c=0,iv=setInterval(function(){layout();c++;if(c>=20)clearInterval(iv);},500); })();</script>
+
+<!-- 7. EMAIL ANTI-OBFUSCATION (tmx-eml-tdt) -->
+<script type="text/javascript">(function(){ function run(){ var u='obchod',d='tdt.sk',m=u+'@'+d; var links=document.querySelectorAll('#tmx-prod-schranka .tmx-eml-tdt'); for(var i=0;i<links.length;i++){ links[i].href='mai'+'lto:'+m; links[i].textContent=m; if(links[i].closest&&links[i].closest('.tmx-callout--plain')){ links[i].textContent=m+'.'; } } } if(document.readyState==='complete'){run();}else{window.addEventListener('load',run);} setTimeout(run,1500); })();</script>

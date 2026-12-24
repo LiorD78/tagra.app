@@ -1,0 +1,230 @@
+<!--EXPERTMODE-->
+<style>/* SHOPTET FORCE OVERFLOW – CSS pojistka (v3 :has) */ dc-con, dc-con.dcContent, .dcContent, #ProductsMaster, #CategoryUserContent, .ProductsMasterView, .UserContentView, .p-detail-inner-content, .p-detail-inner, .p-detail-body, .p-detail, .p-tabs-content, .tab-content, .p-detail-description, #content .content-inner, #content { overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; } :not(html):not(body):has(#tmx-prod-wrap-kabel-pc) { overflow: visible !important; overflow-x: visible !important; overflow-y: visible !important; clip-path: none !important; contain: none !important; } html:has(#tmx-prod-wrap-kabel-pc), body:has(#tmx-prod-wrap-kabel-pc) { overflow-x: hidden !important; } /* ===== SCOPE ROOT ===== */ #tmx-prod-wrap-kabel-pc.tmx-cat-wrap { position: relative; width: 100%; background: #fff; padding: 0; overflow: hidden; } /* ===== THEME VARS (scoped) ===== */ #tmx-prod-kabel-pc { --tmx-accent: #6E9B12; --tmx-accent-d: #5C820F; --tmx-text: #1d1d1f; --tmx-strong: #0b0b0c; --tmx-muted: #515154; --tmx-line: rgba(0,0,0,.08); --bg-page: #ffffff; --bg-band: #f5f5f7; --bg-band-2: #fbfbfd; --bg-blueband: #f2f7ff; --tmx-blue-l: #0b2c4a; --tmx-blue-m: #134a8e; --tmx-blue-r: #1f5fa6; --tmx-green-l: #4A7009; --tmx-green-r: #6E9B12; --tmx-radius: 24px; --tmx-media-radius: 20px; --tmx-maxw: 1180px; --space-md: 24px; --space-xl: 38px; --tmx-pad-l: 18px; --tmx-pad-r: 18px; --tmx-bs-h1: 36px; --tmx-bs-h1-ls: 0px; --tmx-green-callout-bg: linear-gradient(90deg, #74A81A 0%, #6E9B12 55%, #638719 100%); } /* ===== BASE ===== */ #tmx-prod-kabel-pc { width: 100%; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--tmx-text); background: var(--bg-page); scroll-behavior: smooth; } #tmx-prod-kabel-pc, #tmx-prod-kabel-pc * { box-sizing: border-box; } #tmx-prod-kabel-pc .container { width: 100%; max-width: var(--tmx-maxw); margin: 0 auto; padding-left: 18px; padding-right: 18px; } #tmx-prod-kabel-pc .glass { background: transparent; border: none; box-shadow: none; padding: 0; } /* ===== TYPO ===== */ #tmx-prod-kabel-pc p, #tmx-prod-kabel-pc li, #tmx-prod-kabel-pc label { font-size: 17px; line-height: 1.5; margin: 0; color: var(--tmx-text); } @media (max-width: 480px) { #tmx-prod-kabel-pc p, #tmx-prod-kabel-pc li, #tmx-prod-kabel-pc label { font-size: 16px; } } #tmx-prod-kabel-pc p + p { margin-top: 10px; } #tmx-prod-kabel-pc ul, #tmx-prod-kabel-pc ol { padding-left: 22px; margin: 0; } #tmx-prod-kabel-pc li { margin: 6px 0; } #tmx-prod-kabel-pc li::marker { color: var(--tmx-blue-m); font-size: 1.1em; } #tmx-prod-kabel-pc strong { font-weight: 900; color: var(--tmx-strong); } #tmx-prod-kabel-pc .tmx-muted { color: var(--tmx-muted); } #tmx-prod-kabel-pc .tmx-lead { font-size: 19px; line-height: 1.5; } @media (max-width: 480px) { #tmx-prod-kabel-pc .tmx-lead { font-size: 18px; } } /* ===== H2 – FIXED: 36px not var ===== */ #tmx-prod-kabel-pc h2 { font-size: 36px; line-height: 1.06; letter-spacing: var(--tmx-bs-h1-ls); margin: 0 0 12px; font-weight: 950; text-transform: uppercase; color: var(--tmx-blue-m); display: inline-block; max-width: 100%; } #tmx-prod-kabel-pc h2::after { content: none !important; } @supports ((-webkit-background-clip: text) or (background-clip: text)) { #tmx-prod-kabel-pc h2 { background: linear-gradient(90deg, var(--tmx-blue-l) 0%, var(--tmx-blue-m) 55%, var(--tmx-blue-r) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; } } /* ===== LINKS ===== */ #tmx-prod-kabel-pc .underlink-fix a { color: var(--tmx-accent-d); font-weight: 400; text-decoration: none; text-decoration-skip-ink: auto; text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color .18s ease, text-decoration-color .18s ease; } #tmx-prod-kabel-pc .underlink-fix a:hover { color: var(--tmx-accent); text-decoration: underline; text-decoration-color: rgba(110,155,18,.55); } /* ===== BANDS ===== */ #tmx-prod-kabel-pc .tmx-band { position: relative; width: 100vw !important; left: 50% !important; right: 50% !important; margin-left: -50vw !important; margin-right: -50vw !important; display: block; padding: 46px 0; background: var(--tmx-band-bg, var(--bg-band)); } @media (max-width: 720px) { #tmx-prod-kabel-pc .tmx-band { padding: 34px 0; } } #tmx-prod-kabel-pc .tmx-band > .container { position: relative; z-index: 1; } #tmx-prod-kabel-pc .tmx-band--hero { --tmx-band-bg: linear-gradient(180deg, rgba(31,95,166,.08) 0%, rgba(31,95,166,0) 60%), #f5f5f7; } #tmx-prod-kabel-pc .tmx-band--alt { --tmx-band-bg: var(--bg-band-2); } #tmx-prod-kabel-pc .tmx-band--white { --tmx-band-bg: #ffffff; } #tmx-prod-kabel-pc .tmx-band--blue { --tmx-band-bg: var(--bg-blueband); } /* ===== GRID ===== */ #tmx-prod-kabel-pc .tmx-two-col { display: grid; grid-template-columns: 1fr; gap: var(--space-md); align-items: start; } @media (min-width: 992px) { #tmx-prod-kabel-pc .tmx-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); } #tmx-prod-kabel-pc .tmx-two-col.tmx-two-col--stretch { gap: 64px; align-items: stretch; } #tmx-prod-kabel-pc .tmx-two-col.tmx-two-col--stretch > .tmx-callout, #tmx-prod-kabel-pc .tmx-two-col.tmx-two-col--stretch > .tmx-panel { height: 100%; } } @media (max-width: 991px) { #tmx-prod-kabel-pc .tmx-two-col--swap .tmx-col-txt { order: 1; } #tmx-prod-kabel-pc .tmx-two-col--swap .tmx-col-img { order: 2; } } /* ===== PANELS ===== */ #tmx-prod-kabel-pc .tmx-panel, #tmx-prod-kabel-pc .tmx-callout { border-radius: var(--tmx-radius); background: #ffffff; padding: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.03); position: relative; } #tmx-prod-kabel-pc .tmx-panel.tmx-panel--plain, #tmx-prod-kabel-pc .tmx-callout.tmx-callout--plain { border: none; background: transparent; padding: 0; box-shadow: none; } @media (min-width: 992px) { #tmx-prod-kabel-pc .tmx-two-col:not(.tmx-two-col--stretch):not(.tmx-two-col--swap) > .tmx-panel--plain + .tmx-panel--plain { margin-top: -40px; } #tmx-prod-kabel-pc .tmx-two-col--stretch > .tmx-callout--plain { padding-top: 22px; } } /* ===== MEDIA ===== */ #tmx-prod-kabel-pc .tmx-media-frame { width: 100%; border-radius: var(--tmx-media-radius); overflow: hidden; background: transparent; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); mask-image: radial-gradient(#fff, #000); } #tmx-prod-kabel-pc .tmx-media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; } #tmx-prod-kabel-pc img.tmx-transparent { background: transparent !important; border: none !important; box-shadow: none !important; display: block; width: 100%; height: auto; } #tmx-prod-kabel-pc .tmx-panel--plain img.tmx-transparent { border-radius: var(--tmx-media-radius); overflow: hidden; } /* ===== GREEN CALLOUT ===== */ #tmx-prod-kabel-pc .tmx-callout--green { background: var(--tmx-green-callout-bg); border: none; color: var(--tmx-strong); box-shadow: 0 12px 32px rgba(0,0,0,.06); } #tmx-prod-kabel-pc .tmx-callout--green :where(p,li,strong,b) { color: var(--tmx-strong); } #tmx-prod-kabel-pc .tmx-callout--green li::marker { color: var(--tmx-strong); } #tmx-prod-kabel-pc .tmx-callout--green h2 { color: #0b2c4a; } @supports ((-webkit-background-clip: text) or (background-clip: text)) { #tmx-prod-kabel-pc .tmx-callout--green h2 { background: linear-gradient(90deg, #052037 0%, #07345c 55%, #0b2c4a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; } } #tmx-prod-kabel-pc .tmx-callout--green a { color: #052037; font-weight: 400; text-decoration: none; text-underline-offset: .18em; text-decoration-thickness: 1px; } #tmx-prod-kabel-pc .tmx-callout--green a:hover { color: #052037; text-decoration: underline; text-decoration-color: rgba(0,0,0,.35); } @media (min-width: 992px) { #tmx-prod-kabel-pc .tmx-callout--green { position: relative; background: transparent; border-top-right-radius: 0; border-bottom-right-radius: 0; overflow: visible; box-shadow: none; } #tmx-prod-kabel-pc .tmx-callout--green::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100vw; background: var(--tmx-green-callout-bg); border-top-left-radius: var(--tmx-radius); border-bottom-left-radius: var(--tmx-radius); border-top-right-radius: 0; border-bottom-right-radius: 0; pointer-events: none; z-index: 0; } #tmx-prod-kabel-pc .tmx-callout--green > * { position: relative; z-index: 1; } } /* ===== FAQ ===== */ #tmx-prod-kabel-pc .tmx-faq details { border-top: 1px solid var(--tmx-line); padding: 14px 0; } #tmx-prod-kabel-pc .tmx-faq details:last-child { border-bottom: 1px solid var(--tmx-line); } #tmx-prod-kabel-pc .tmx-faq summary { list-style: none !important; cursor: pointer !important; position: relative !important; font-weight: 950 !important; color: var(--tmx-strong) !important; text-transform: none; font-size: 18px; line-height: 1.45; padding-right: 34px; } #tmx-prod-kabel-pc .tmx-faq summary::-webkit-details-marker { display: none !important; } #tmx-prod-kabel-pc .tmx-faq summary::after { content: "+" !important; position: absolute !important; right: 0 !important; top: 50% !important; transform: translateY(-50%) !important; font-size: 28px !important; font-weight: 300 !important; line-height: 1 !important; color: var(--tmx-accent-d) !important; border: none !important; width: auto !important; height: auto !important; } #tmx-prod-kabel-pc .tmx-faq details[open] summary::after { content: "\2212" !important; transform: translateY(-50%) !important; } #tmx-prod-kabel-pc .tmx-faq .tmx-faq-a { padding-top: 10px; color: var(--tmx-text); } /* ===== Reduced motion ===== */ @media (prefers-reduced-motion: reduce) { #tmx-prod-kabel-pc * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Prepojovací kábel USB micro pre DOWNLOAD BOX II S", "sku": "tdt0057", "description": "Originálny prepojovací kábel USB micro pre sťahovací kľúč DOWNLOAD BOX II S – prenos dát do PC a nabíjanie. Konektor USB-A (PC) a micro USB (kľúč). Kompatibilný so všetkými verziami DOWNLOAD BOX II S.", "image": "https://cdn.truckmall.sk/images/0/923428d85078c4a3/100/usb-micro-kabel-pre-download-box-ii-s.jpg", "brand": {"@type": "Organization", "name": "Truck Data Technology, s.r.o.", "url": "https://www.tdt.sk"}, "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": "7.26", "availability": "https://schema.org/InStock", "url": "https://www.truckmall.sk/usb-micro-kabel-pre-download-box-ii-s-p185449/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "S akými modelmi sťahovacích kľúčov je kábel kompatibilný?", "acceptedAnswer": {"@type": "Answer", "text": "Kábel je určený výhradne pre kľúč DOWNLOAD BOX II S vrátane jeho verzií Wi-Fi a GSM."}}, {"@type": "Question", "name": "Aký konektor sa zapája do kľúča?", "acceptedAnswer": {"@type": "Answer", "text": "Do kľúča sa zapája micro USB, na druhom konci je USB-A na pripojenie k počítaču."}}, {"@type": "Question", "name": "Slúži tento kábel aj na nabíjanie?", "acceptedAnswer": {"@type": "Answer", "text": "Áno. Kábel slúži na prenos dát aj na nabíjanie sťahovacieho kľúča."}}]}</script>
+<div id="tmx-prod-wrap-kabel-pc" class="tmx-prod-wrap tmx-cat-wrap">
+<div id="tmx-prod-kabel-pc" class="tmx-prod">
+<section class="tmx-band tmx-band--hero" aria-label="Prehľad produktu">
+<div class="container">
+<div class="glass underlink-fix">
+<h2>Prepojovací kábel USB micro pre DOWNLOAD BOX II S</h2>
+<p class="tmx-lead" style="max-width: 920px;">
+<strong>Originálny prepojovací kábel USB micro</strong>
+pre
+<a href="https://www.truckmall.sk/stahovaci-kluc-pre-tachografy-download-box-ii-s-p230206/">sťahovací kľúč pre tachografy DOWNLOAD BOX II S.</a>
+Slúži na
+<strong>prenos stiahnutých dát z tachografov a kariet vodičov do počítača</strong>
+a zároveň na
+<strong>nabíjanie zariadenia.</strong>
+Je plne kompatibilný so všetkými verziami DOWNLOAD BOX II S (štandard, GSM, Wi-Fi).
+</p>
+<p style="margin-top: 12px; max-width: 920px;">
+Kábel je
+<strong>súčasťou štandardného balenia</strong>
+každého sťahovacieho kľúča DOWNLOAD BOX II S – tu je k dispozícii ako
+<strong>náhradný diel.</strong>
+</p>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--white" aria-label="Technické informácie">
+<div class="container">
+<div class="glass underlink-fix">
+<div class="tmx-two-col tmx-two-col--swap">
+<div class="tmx-panel tmx-panel--plain tmx-col-img">
+<img src="/data/user-content/Kabel_DBIIS_PC1.webp" class="tmx-transparent" alt="Prepojovací kábel USB micro pre DOWNLOAD BOX II S – detail konektora" loading="lazy" decoding="async" width="800" height="800">
+</div>
+<div class="tmx-panel tmx-panel--plain tmx-col-txt">
+<h2>Technické informácie</h2>
+<ul>
+<li>
+Určené pre:
+<strong>
+<a href="https://www.truckmall.sk/stahovaci-kluc-pre-tachografy-download-box-ii-s-p230206/">sťahovací kľúč pre tachografy DOWNLOAD BOX II S</a>
+</strong>
+(aj pre verzie Wi-Fi a GSM).
+</li>
+<li>
+Funkcia:
+<strong>prenos dát do PC</strong>
+a
+<strong>nabíjanie zariadenia.</strong>
+</li>
+<li>
+Konektory:
+<strong>USB-A</strong>
+(do počítača) →
+<strong>micro USB</strong>
+(do sťahovacieho kľúča).
+</li>
+<li>
+Farba:
+<strong>čierna.</strong>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--alt" aria-label="Vhodné pre">
+<div class="container">
+<div class="glass underlink-fix">
+<div class="tmx-two-col">
+<div class="tmx-panel tmx-panel--plain">
+<h2>Vhodné pre</h2>
+<ul>
+<li>
+Dopravcov, ktorí používajú
+<a href="https://www.truckmall.sk/stahovaci-kluc-pre-tachografy-download-box-ii-s-p230206/">sťahovací kľúč DOWNLOAD BOX II S</a>
+(prípadne verziu Wi-Fi alebo GSM).
+</li>
+<li>Technikov a servisy tachografov.</li>
+<li>
+Používateľov, ktorí potrebujú
+<strong>náhradný kábel</strong>
+do kancelárie alebo pre prípad poškodenia pôvodného kábla.
+</li>
+</ul>
+</div>
+<div class="tmx-panel tmx-panel--plain">
+<img src="/data/user-content/Kabel_DBIIS_PC2.webp" class="tmx-transparent" alt="Prepojovací kábel USB micro pre DOWNLOAD BOX II S – celkový pohľad" loading="lazy" decoding="async" width="800" height="800">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--white" style="padding-bottom: 0;" aria-label="Ukážka zapojenia">
+<div class="container">
+<div class="glass underlink-fix">
+<div class="tmx-media-frame">
+<img src="/data/user-content/DBIIS%20kabel%20PC%20kolaz.webp" alt="Koláž – zapojenie USB kábla medzi DOWNLOAD BOX II S a počítačom s programom TAGRA" loading="lazy" decoding="async" width="1920" height="960">
+</div>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--blue" aria-label="Tipy a odporúčania">
+<div class="container">
+<div class="glass underlink-fix">
+<div class="tmx-two-col tmx-two-col--stretch">
+<div class="tmx-callout tmx-callout--plain">
+<h2>Tip</h2>
+<p>
+Potrebujete aj
+<strong>kábel na prepojenie kľúča s tachografom?</strong>
+Pozrite si
+<a href="https://www.truckmall.sk/kabel-do-tachografu-pre-db-ii-s-p185451/">náhradný kábel pre DOWNLOAD BOX II S do tachografu.</a>
+</p>
+<p style="margin-top: 12px;">
+Odporúčame doplniť o
+<a href="https://www.truckmall.sk/kozenkove-puzdro-na-stahovacie-zariadenie-p221799/">koženkové puzdro na sťahovacie zariadenie,</a>
+ktoré chráni váš kľúč aj káble pri preprave.
+</p>
+<p style="margin-top: 12px;">
+Potrebujete poradiť? Zavolajte na
+<a href="tel:+421905190653">+421 905 190 653</a>
+alebo
+<a class="tmx-eml-tdt" href="#">napíšte nám</a>
+</p>
+</div>
+<div class="tmx-callout tmx-callout--green">
+<h2>Chcete sťahovať bez káblov?</h2>
+<p>
+Viete, že dáta z tachografov môžete sťahovať
+<strong>plne automaticky, bez obchádzania vozidiel?</strong>
+</p>
+<p style="margin-top: 10px;">
+Pozrite si ponuku diaľkového sťahovania:
+<a href="https://www.truckmall.sk/dialkovy-stahovaci-kluc-pre-tachografy-download-box-remote-p280923/">
+<strong>DOWNLOAD BOX REMOTE</strong>
+</a>
+– automatické sťahovanie na diaľku cez GSM.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--white" aria-label="Ďalšie čítanie">
+<div class="container">
+<div class="glass underlink-fix">
+<h2>Ďalšie čítanie</h2>
+<ul>
+<li>
+<a href="https://www.truckmall.sk/dialkove-stahovanie-dat-tagra-download-box-remote-a143/">Diaľkové sťahovanie dát: TAGRA + Download Box Remote</a>
+– ako si zjednodušiť prácu s tachografmi.
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://www.truckmall.sk/digitalny-tachograf-ako-spravne-stahovat-vyhodnocovat-a-archivovat-data-a139/">Digitálny tachograf: ako správne sťahovať, vyhodnocovať a archivovať dáta</a>
+– kompletný sprievodca povinnosťami.
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://www.truckmall.sk/sluzba-vyhodnotenia-dat-z-tachografov-ako-na-to-jednoducho-a-bez-chyb-a137/">Vyhodnotenie dát z tachografu ako služba</a>
+– ak nechcete dáta riešiť vy, radi ich spracujeme za vás.
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--alt" aria-label="Výrobca">
+<div class="container">
+<div class="glass underlink-fix">
+<h2>Výrobca</h2>
+<p style="font-size: 16px; line-height: 1.55;">
+<strong>Truck Data Technology, s.r.o., Česká republika</strong>
+|
+<a rel="noopener" target="_blank" href="https://www.tdt.sk/">www.tdt.sk</a>
+|
+<a class="tmx-eml-tdt" href="#">napíšte nám</a>
+</p>
+</div>
+</div>
+</section>
+<section class="tmx-band tmx-band--white" aria-label="Časté otázky">
+<div class="container">
+<div class="glass underlink-fix tmx-faq">
+<h2>Časté otázky (FAQ)</h2>
+<details>
+<summary>S akými modelmi sťahovacích kľúčov je kábel kompatibilný?</summary>
+<div class="tmx-faq-a">
+<p>
+Kábel je určený výhradne pre kľúč
+<strong>
+<a href="https://www.truckmall.sk/stahovaci-kluc-pre-tachografy-download-box-ii-s-p230206/">DOWNLOAD BOX II S</a>
+</strong>
+vrátane jeho verzií
+<strong>Wi-Fi</strong>
+a
+<strong>GSM.</strong>
+</p>
+</div>
+</details>
+<details>
+<summary>Aký konektor sa zapája do kľúča?</summary>
+<div class="tmx-faq-a">
+<p>
+Do kľúča DOWNLOAD BOX II S sa zapája konektor typu
+<strong>micro USB.</strong>
+Na druhom konci je štandardný konektor
+<strong>USB-A</strong>
+na pripojenie k počítaču.
+</p>
+</div>
+</details>
+<details>
+<summary>Slúži tento kábel aj na nabíjanie?</summary>
+<div class="tmx-faq-a">
+<p>
+<strong>Áno.</strong>
+Kábel slúži na prenos dát aj na nabíjanie sťahovacieho kľúča pri pripojení k počítaču.
+</p>
+</div>
+</details>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script type="text/javascript">(function(){ function isVisible(el){ if(!el||!el.getBoundingClientRect)return false; var r=el.getBoundingClientRect(); if(!r||r.width<40||r.height<12)return false; var cs=window.getComputedStyle?window.getComputedStyle(el):null; if(cs&&(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity||'1')===0))return false; return true; } function clamp(n,min,max){return Math.max(min,Math.min(max,n));} function pickBestH1(root){ var h1s=document.querySelectorAll('h1'); var best=null,bestScore=-1; for(var i=0;i<h1s.length;i++){ var el=h1s[i]; if(root&&root.contains(el))continue; if(!isVisible(el))continue; var cs=window.getComputedStyle(el); var fs=parseFloat(cs.fontSize)||0; var r=el.getBoundingClientRect(); var score=(fs*1000)+(r.width||0); if(score>bestScore){bestScore=score;best=el;} } return best; } function sync(){ var root=document.getElementById('tmx-prod-kabel-pc'); if(!root)return; var h1=pickBestH1(root); if(!h1){return;} var cs=window.getComputedStyle(h1); var fs=cs.fontSize||'36px'; var ls=cs.letterSpacing||'0px'; if(ls==='normal')ls='0px'; root.style.setProperty('--tmx-bs-h1',fs); root.style.setProperty('--tmx-bs-h1-ls',ls); var r=h1.getBoundingClientRect(); var padL=clamp(Math.round(r.left),18,560); var padR=clamp(Math.round(window.innerWidth-r.right),18,560); root.style.setProperty('--tmx-pad-l',padL+'px'); root.style.setProperty('--tmx-pad-r',padR+'px'); root.classList.add('tmx-synced'); } var t=0; function onResize(){clearTimeout(t);t=setTimeout(sync,120);} if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',sync);}else{sync();} window.addEventListener('resize',onResize,{passive:true}); })();</script>
+<script type="text/javascript">(function(){ var WID='tmx-prod-wrap-kabel-pc',RID='tmx-prod-kabel-pc'; function layout(){ try{ var w=document.getElementById(WID); if(!w)return; var vw=document.documentElement.clientWidth||window.innerWidth; var el=w.parentElement; while(el&&el!==document.documentElement){ el.style.setProperty('overflow','visible','important'); el.style.setProperty('overflow-x','visible','important'); el.style.setProperty('overflow-y','visible','important'); el.style.setProperty('clip-path','none','important'); el.style.setProperty('contain','none','important'); el.style.setProperty('transform','none','important'); el.style.setProperty('max-width','none','important'); el=el.parentElement; } document.documentElement.style.setProperty('overflow-x','hidden','important'); document.body.style.setProperty('overflow-x','hidden','important'); w.style.setProperty('position','relative','important'); w.style.setProperty('left','0','important'); w.style.setProperty('width','auto','important'); w.style.setProperty('margin-left','0','important'); w.style.setProperty('margin-right','0','important'); void w.offsetHeight; var wr=w.getBoundingClientRect(); w.style.setProperty('left',Math.round(-wr.left)+'px','important'); w.style.setProperty('width',vw+'px','important'); var root=document.getElementById(RID); if(!root)return; var items=root.querySelectorAll('.tmx-band'); for(var i=0;i<items.length;i++){ var b=items[i]; b.style.setProperty('position','relative','important'); b.style.setProperty('left','0','important'); b.style.setProperty('width','auto','important'); b.style.setProperty('margin-left','0','important'); b.style.setProperty('margin-right','0','important'); } void root.offsetHeight; for(var i=0;i<items.length;i++){ var b=items[i]; var br=b.getBoundingClientRect(); b.style.setProperty('left',Math.round(-br.left)+'px','important'); b.style.setProperty('width',vw+'px','important'); } }catch(e){} } function fixSpaces(){ var root=document.getElementById(RID); if(!root)return; var SK={SCRIPT:1,STYLE:1,NOSCRIPT:1,CODE:1,PRE:1,TEXTAREA:1}; var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n; while((n=tw.nextNode())){ var p=n.parentNode,bl=false; while(p&&p.nodeType===1){if(SK[p.tagName]){bl=true;break;}p=p.parentNode;} if(bl)continue; var o=n.nodeValue,v=o.replace(/[\s\u00A0\u2000-\u200B\u202F]+([.,;:!?])/g,'$1').replace(/[\s\u00A0\u2000-\u200B\u202F]+([\)\]\}])/g,'$1'); if(o!==v)n.nodeValue=v; } } function init(){layout();fixSpaces();} if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init(); window.addEventListener('load',layout); var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,100);}); var fixing=false; if(window.MutationObserver){ new MutationObserver(function(){ if(fixing)return; fixing=true; layout(); setTimeout(function(){fixing=false;},150); }).observe(document.body,{childList:true,subtree:true}); } var c=0,iv=setInterval(function(){layout();c++;if(c>=20)clearInterval(iv);},500); })();</script>
+<script type="text/javascript">(function(){function setEml(){var u='obchod',d='tdt.sk',m=u+'@'+d;var links=document.querySelectorAll('.tmx-eml-tdt');for(var i=0;i<links.length;i++){links[i].href='mai'+'lto:'+m;links[i].textContent=m;if(links[i].closest&&links[i].closest('.tmx-callout--plain')){links[i].textContent=m+'.';}}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',setEml);}else{setEml();}window.addEventListener('load',setEml);})();</script>
