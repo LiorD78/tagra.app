@@ -1,4 +1,4 @@
-/* TAGRA Shop layer 2 v3.6 (10. 12. 2026: přepínač jazyků + Ελληνικά (chyběla) + Čeština/Slovenčina → truckmall.cz/.sk na stejný produkt) | v3.5 (26. 11. 2026: hlavička jen e-mail + telefon bez popisků, b_help pryč; přepínač jazyků z hreflang, desktop i mobil; shop2.css ?v=3) | v3.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral; PL login z hlavičky Shoptetu, USP odkazy tagra.app/pl/ a /pl/how-to-buy/) | v3.3 (9. 11. 2026: HU dictionary – crew GPT + Gemini, USP texts = shop.hu.js; on HU the login link comes from the Shoptet header, USP links go to tagra.app/hu/ and /hu/how-to-buy/) | v3.2 (8. 11. 2026: texts by <html lang> – EN default with unchanged output, DE dictionary: crew GPT + Gemini, USP texts = shop.de.js) | v3.1 (8. 11. 2026: carousel titles follow the licence-first slide order in shop.js v6.1) | v3.0 – formoline header, star reviews (TRUCKMALL loop), 3D USP, compact detail (2. 11. 2026) */
+/* TAGRA Shop layer 2 v3.8 (24. 12. 2026: volba konektoru USB-A / USB-C jako otázka se dvěma kartami a nápovědou, 10 jazyků, bez předvolby) | v3.6 (10. 12. 2026: přepínač jazyků + Ελληνικά (chyběla) + Čeština/Slovenčina → truckmall.cz/.sk na stejný produkt) | v3.5 (26. 11. 2026: hlavička jen e-mail + telefon bez popisků, b_help pryč; přepínač jazyků z hreflang, desktop i mobil; shop2.css ?v=3) | v3.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral; PL login z hlavičky Shoptetu, USP odkazy tagra.app/pl/ a /pl/how-to-buy/) | v3.3 (9. 11. 2026: HU dictionary – crew GPT + Gemini, USP texts = shop.hu.js; on HU the login link comes from the Shoptet header, USP links go to tagra.app/hu/ and /hu/how-to-buy/) | v3.2 (8. 11. 2026: texts by <html lang> – EN default with unchanged output, DE dictionary: crew GPT + Gemini, USP texts = shop.de.js) | v3.1 (8. 11. 2026: carousel titles follow the licence-first slide order in shop.js v6.1) | v3.0 – formoline header, star reviews (TRUCKMALL loop), 3D USP, compact detail (2. 11. 2026) */
 (function(){
   var PHONE='+420 739 005 345';
   /* i18n: EN strings stay inline (EN = default, byte-identical output); other shop languages override by key */
@@ -166,24 +166,65 @@
     [].forEach.call(document.querySelectorAll('a[href="#description"]'),function(a){a.addEventListener('click',open);});
     if(location.hash&&location.hash.length>1){var tg=document.getElementById(location.hash.slice(1));if(tg&&box.contains(tg))open();}
   }
-  /* v3.7 (10. 12. 2026): variant swatches USB-A / USB-C – our connector icon + visible caption instead of two identical product photos */
+  /* v3.7 (10. 12. 2026): variant swatches USB-A / USB-C – our connector icon + visible caption instead of two identical product photos
+     v3.8 (24. 12. 2026): volba konektoru srozumitelně – místo slova „Varianta“ otázka na port počítače, pod každou volbou popis,
+     pod volbami nápověda; dvě velké karty vedle sebe. Nic se nepředvoluje (crew 3 : 0: špatná čtečka = vratka).
+     Texty: nav.js TX z 10. 12., pro PL/IT/RO/NL převedené do vykání; kontrola crew GPT + Gemini + Grok 24. 12. 2026. */
+  var USB={
+    en:['Which USB port does your computer have?','Classic rectangular port','Small oval port (newer laptops)','Not sure? Most Windows computers have USB-A.'],
+    de:['Welchen USB-Anschluss hat Ihr Computer?','Klassischer, rechteckiger Anschluss','Kleiner, ovaler Anschluss (neuere Laptops)','Nicht sicher? Die meisten Windows-Computer haben USB-A.'],
+    pl:['Jakie gniazdo USB ma Państwa komputer?','Klasyczne, prostokątne gniazdo','Małe, owalne gniazdo (nowsze laptopy)','Nie mają Państwo pewności? Większość komputerów z Windows ma USB-A.'],
+    hu:['Milyen USB-csatlakozó van a számítógépén?','Hagyományos, téglalap alakú csatlakozó','Kicsi, ovális csatlakozó (újabb laptopok)','Nem biztos benne? A legtöbb Windows számítógépen USB-A van.'],
+    es:['¿Qué puerto USB tiene tu ordenador?','Puerto rectangular clásico','Puerto ovalado pequeño (portátiles más nuevos)','¿No estás seguro? La mayoría de los ordenadores Windows tienen USB-A.'],
+    it:['Che porta USB ha il Suo computer?','Porta rettangolare classica','Porta ovale piccola (portatili più recenti)','In dubbio? La maggior parte dei computer Windows ha una porta USB-A.'],
+    fr:['Quel port USB a votre ordinateur ?','Port rectangulaire classique','Petit port ovale (PC portables récents)','Un doute ? La plupart des ordinateurs Windows ont un port USB-A.'],
+    nl:['Welke USB-poort heeft uw computer?','Klassieke rechthoekige poort','Kleine ovale poort (nieuwere laptops)','Twijfelt u? De meeste Windows-computers hebben USB-A.'],
+    ro:['Ce port USB are calculatorul dumneavoastră?','Port dreptunghiular clasic','Port oval mic (laptopuri mai noi)','Nu sunteți sigur? Majoritatea calculatoarelor cu Windows au USB-A.'],
+    el:['Τι θύρα USB έχει ο υπολογιστής σας;','Κλασική ορθογώνια θύρα','Μικρή οβάλ θύρα (νεότερα λάπτοπ)','Δεν είστε σίγουροι; Οι περισσότεροι υπολογιστές Windows έχουν USB-A.']
+  };
   function usb(){
-    var ls=document.querySelectorAll('#simple-variants label.advanced-parameter');if(!ls.length)return;
-    var n=0;
+    var box=document.getElementById('simple-variants');if(!box)return;
+    var ls=box.querySelectorAll('label.advanced-parameter');if(!ls.length)return;
+    var u=USB[LG]||USB.en,n=0,all=0;
     [].forEach.call(ls,function(l){
-      if(l.getAttribute('data-tgs-usb'))return;
+      if(l.getAttribute('data-tgs-usb')){all++;return;}
       var v=l.querySelector('.parameter-value'),m=v&&/USB-?([AC])(?![A-Za-z])/i.exec(v.textContent);if(!m)return;
       var k=m[1].toLowerCase(),t='USB-'+m[1].toUpperCase(),img=l.querySelector('img');
       if(img){img.removeAttribute('data-src');img.removeAttribute('srcset');img.src='https://tagra.app/assets/truckmall/ico/ico-usb-'+k+'-v1-200.png';img.alt=t;}
       var c=document.createElement('span');c.className='tgs-usb-cap';c.textContent=t;l.appendChild(c);
-      l.setAttribute('data-tgs-usb',k);n++;
+      var sb=document.createElement('span');sb.className='tgs-usb-sub';sb.textContent=u[k==='a'?1:2];l.appendChild(sb);
+      l.setAttribute('data-tgs-usb',k);n++;all++;
     });
-    if(n&&!document.getElementById('tgs-usb-css')){
+    if(!n)return;
+    /* otázka a nápověda jen tam, kde jsou všechny varianty konektor USB-A / USB-C (TRUCKER, TRUCKER 2, čtečka) */
+    if(all===ls.length){
+      var row=box.closest?box.closest('tr'):null,nm=document.getElementById('simple-variants-name');
+      if(row){row.classList.add('tgs-usb-row');var tb=row.closest('table');if(tb)tb.classList.add('tgs-usb-table');}
+      if(nm)nm.textContent=u[0];
+      if(box.parentNode&&!box.parentNode.querySelector('.tgs-usb-hint')){var h=document.createElement('p');h.className='tgs-usb-hint';h.textContent=u[3];box.parentNode.appendChild(h);}
+    }
+    if(!document.getElementById('tgs-usb-css')){
       var st=document.createElement('style');st.id='tgs-usb-css';
       st.textContent='#simple-variants label[data-tgs-usb]{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:76px;margin:0 10px 6px 0;vertical-align:top;cursor:pointer}'+
         '#simple-variants label[data-tgs-usb] img{object-fit:contain;background:#eaf3f8}'+
         '#simple-variants .tgs-usb-cap{display:block;white-space:nowrap;font-size:15px;font-weight:800;line-height:1.1;color:#1d3f73;letter-spacing:.02em}'+
-        '#simple-variants label[data-tgs-usb]:has(input:checked) .tgs-usb-cap{color:#5a8a1f}';
+        '#simple-variants label[data-tgs-usb]:has(input:checked) .tgs-usb-cap,#simple-variants label[data-tgs-usb].is-on .tgs-usb-cap{color:#5a8a1f}'+
+        '#simple-variants .tgs-usb-sub{display:none}'+
+        'table.tgs-usb-table,table.tgs-usb-table>tbody,tr.tgs-usb-row,tr.tgs-usb-row>th,tr.tgs-usb-row>td{display:block;width:100%;box-sizing:border-box}'+
+        'tr.tgs-usb-row>th,tr.tgs-usb-row>td{padding:0;border:0;text-align:left}'+
+        'tr.tgs-usb-row>th{margin:0 0 10px}'+
+        'tr.tgs-usb-row>th,tr.tgs-usb-row>th span{font-size:16px!important;line-height:1.3!important;font-weight:800!important;color:#0b2c4a!important}'+
+        'tr.tgs-usb-row #simple-variants{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}'+
+        'tr.tgs-usb-row #simple-variants::before,tr.tgs-usb-row #simple-variants::after{display:none}'+
+        'tr.tgs-usb-row #simple-variants>span:not([class]){display:none}'+
+        'tr.tgs-usb-row #simple-variants label[data-tgs-usb]{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:auto;height:auto;min-width:0;margin:0;padding:12px 8px 11px;box-sizing:border-box;text-align:center;background:#fff;border:1.5px solid #c9d8e6;border-radius:14px;transition:border-color .15s,box-shadow .15s,background .15s}'+
+        'tr.tgs-usb-row #simple-variants label[data-tgs-usb]:has(input:checked),tr.tgs-usb-row #simple-variants label[data-tgs-usb].is-on{border-color:#6E9B12;background:#f6faef;box-shadow:0 0 0 3px rgba(110,155,18,.18)}'+
+        'tr.tgs-usb-row #simple-variants .tgs-usb-sub{display:block;font-size:13px;line-height:1.3;font-weight:400;color:#4a5a6a}'+
+        'tr.tgs-usb-row .tgs-usb-hint{margin:8px 2px 4px;font-size:13px;line-height:1.35;color:#4a5a6a}'+
+        'tr.tgs-usb-row.tgs-usb-ask>th,tr.tgs-usb-row.tgs-usb-ask>th span{color:#b45309!important}'+
+        'tr.tgs-usb-row.tgs-usb-ask #simple-variants label[data-tgs-usb]:not(.is-on){border-color:#d97706;animation:tgsUsbAsk .9s ease 2}'+
+        '@keyframes tgsUsbAsk{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}50%{box-shadow:0 0 0 5px rgba(217,119,6,.28)}}'+
+        '@media (prefers-reduced-motion:reduce){tr.tgs-usb-row.tgs-usb-ask #simple-variants label[data-tgs-usb]{animation:none}}';
       document.head.appendChild(st);
     }
   }

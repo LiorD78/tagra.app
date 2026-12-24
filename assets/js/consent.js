@@ -124,7 +124,12 @@
       '.tmx-cc__b:hover{filter:brightness(1.08)}.tmx-cc__b:focus-visible,.tmx-cs__sw:focus-visible,.tmx-cs__x:focus-visible{outline:3px solid #9ed0f5;outline-offset:2px}' +
       '.tmx-cc__b--no{background:rgba(255,255,255,.16)}.tmx-cc__b--set{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65)}' +
       '.tmx-cc__b--yes{background:var(--green-cta,#5C820F)}' +
-      '@media(max-width:640px){.tmx-cc{padding:14px}.tmx-cc__btns{width:100%}.tmx-cc__b{flex:1 1 100%}}' +
+      /* 24. 12. 2026 (Libor, varianta A): na telefonu lišta zakrývala asi 44 % první obrazovky. Text se nemění; „jen nezbytné“ a „přijmout“
+         jsou vedle sebe stejně velké, „nastavení“ je odkaz pod nimi, písmo textu 13 px. */
+      '@media(max-width:640px){.tmx-cc{padding:12px 14px calc(6px + env(safe-area-inset-bottom,0px));gap:10px;font-size:13px;line-height:1.4}' +
+      '.tmx-cc__txt{flex:1 1 100%}.tmx-cc__btns{width:100%;gap:8px}' +
+      '.tmx-cc__b--no,.tmx-cc__b--yes{flex:1 1 0;min-width:0;min-height:44px;padding:8px 8px;font-size:14px;line-height:1.2}' +
+      '.tmx-cc__b--set{order:3;flex:1 1 100%;min-height:32px;padding:4px 8px;background:none;box-shadow:none;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}}' +
       '.tmx-cs{position:fixed;inset:0;z-index:2147483001;background:rgba(11,44,74,.55);display:flex;align-items:center;justify-content:center;padding:16px;' +
       'font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}' +
       '.tmx-cs__p{position:relative;background:#fff;color:#16283b;border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px 24px 20px;box-shadow:0 12px 48px rgba(0,0,0,.35)}' +

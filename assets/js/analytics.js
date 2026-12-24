@@ -212,6 +212,28 @@
     }, { threshold: 0.5 });
     doc.querySelectorAll('[data-br-box]').forEach(function (b) { io.observe(b); });
   });
+
+  /* Spodní lišta v článcích (pokus P4, 24. 12. 2026): vlastní názvy událostí, protože parametr position není v GA4
+     zapsaný jako vlastní dimenze a lišta by nešla oddělit od boxů.
+     bar_view = lišta se v tomto zobrazení stránky poprvé ukázala; bar_click = klepnutí na tlačítko; bar_close = křížek. */
+  onReady(function () {
+    var bar = doc.getElementById('brBar');
+    if (!bar) return;
+    var seen = false, src = bar.getAttribute('data-src') || '';
+    function chk() {
+      if (seen || !bar.classList.contains('is-visible')) return;
+      seen = true;
+      track('bar_view', { src: src });
+    }
+    if ('MutationObserver' in W) new MutationObserver(chk).observe(bar, { attributes: true, attributeFilter: ['class'] });
+    chk();
+    bar.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest('.br-bar-btn')) track('bar_click', { src: src }, true);
+      else if (t.closest('.br-bar-x')) track('bar_close', { src: src });
+    }, true);
+  });
   /* Chat: robot #tgs-chat (nav.js, Jarabot) – první klik = contact_click (dataLayer chat_open posílá robot sám) */
   doc.addEventListener('click', function (e) {
     var t = e.target;

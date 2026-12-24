@@ -687,7 +687,7 @@ function leadTokenParam() {
 })();
 
 /* ─── Mobilní lišta „TRUCKER + čtečka zdarma“ (79-1, 21. 11. 2026) ───
- * Jen ≤ 720 px. Ukáže se po odscrollování horního boxu (.br-top), skrytá je, dokud
+ * Jen ≤ 720 px. Od 24. 12. 2026 (pokus P4) se ukáže po první obrazovce (dřív až po odscrollování horního boxu), skrytá je, dokud
  * je vidět cookie lišta (.tmx-cc) nebo otevřené chat okno Jarabotu. Zavření
  * se pamatuje v sessionStorage. Žádné atributy v MutationObserveru. */
 (function () {
@@ -704,8 +704,21 @@ function leadTokenParam() {
     var c = document.querySelector('.woot-widget-holder');
     return !!(c && !c.classList.contains('woot--hide') && c.offsetHeight > 120);
   }
+  /* Pokus P4 (24. 12. 2026, Libor „udělej všechno“): lišta se ukáže už po první obrazovce, ne až za horním boxem.
+     Box je 3,5–4,3 obrazovky pod začátkem a nabídku tak vidělo jen 22 % mobilních čtenářů. Když je na obrazovce
+     nabídkový box (.br-top / .br-end) se stejnou nabídkou, lišta se schová. Návrat: podmínka far → top.bottom < 0. */
+  function boxInView() {
+    var bs = document.querySelectorAll('.br-top, .br-end'), vh = window.innerHeight;
+    for (var i = 0; i < bs.length; i++) {
+      var r = bs[i].getBoundingClientRect();
+      if (r.height > 0 && r.top < vh - 80 && r.bottom > 80) return true;
+    }
+    return false;
+  }
   function update() {
-    var show = !closed && mq && mq.matches && top && top.getBoundingClientRect().bottom < 0 &&
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var far = y > Math.max(480, window.innerHeight * 0.6);
+    var show = !closed && mq && mq.matches && far && !boxInView() &&
       !document.querySelector('.tmx-cc') && !chatOpen();
     bar.classList.toggle('is-visible', !!show);
   }
