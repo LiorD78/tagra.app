@@ -50,6 +50,10 @@ function leadTokenParam() {
       /* Čeština a slovenština míří na tdt.cz / tdt.sk (target=_blank) — ty
          nechat být, alternate pro ně neexistuje. */
       if (a.hasAttribute('target')) return;
+      /* 24. 12. 2026: odkaz „TAGRA Shop“ v patičce má hreflang="en" z doby, kdy byl shop jen anglicky.
+         Tento kód ho proto přepisoval na anglickou verzi právě čtené stránky (7 jazyků, ~350 stránek)
+         a do shopu nevedl. Přepisujeme jen odkazy na tento web, cizí domény necháváme být. */
+      if (a.hostname && a.hostname !== location.hostname) return;
       var target = alts[a.getAttribute('hreflang')];
       if (target) a.setAttribute('href', target);
     });
