@@ -1,0 +1,28 @@
+<div style="margin-top: 3px; padding:10px; text-align: left;font-size: 11px;">
+	<table style="border-collapse: collapse;" cellspacing="0" cellpadding="0">
+		<tr style="">
+			<th style="text-align: left;width: 400px;border-bottom: 1px solid #000000;">položka</th>
+			<th style="text-align: left;width: 80px;border-bottom: 1px solid #000000;">množství</th>
+			<th style="text-align: left;width: 30px;border-bottom: 1px solid #000000;">mj</th>
+			<th style="text-align: left;width: 100px;border-bottom: 1px solid #000000;">j. cena $this.CurrencyCode</th>
+			<th style="text-align: left;width: 100px;border-bottom: 1px solid #000000;">cena $this.CurrencyCode</th>
+			<th style="text-align: left;width: 60px;border-bottom: 1px solid #000000;">% DPH</th>
+			<th style="text-align: left;width: 100px;border-bottom: 1px solid #000000;">$this.CurrencyCode DPH</th>
+			<th style="text-align: left;width: 100px;border-bottom: 1px solid #000000;">$this.CurrencyCode celkem</th>
+		</tr>
+#foreach($entry in $items)
+		<tr>
+			<td style="text-align:left;#if($entry.IsSubitem==true) padding-left: 10px;#else padding-top: 2px;#end"#if($this.CanShowPrice($entry)==false) colspan="8"#end>#if($this.IsHidden($entry)==false)<a href="$this.GetProductUrl($entry)" >#end$this.GetProductName($entry)#if($this.IsHidden($entry)==false)</a>#end</td>
+#if($this.CanShowPrice($entry)==true)
+			<td>$entry.Quantity</td>
+			<td>$this.GetUnit($entry)</td>
+			<td>$this.GetEntrySinglePrice($entry)</td>
+			<td>$this.GetEntryTotalPrice($entry)</td>
+			<td>$this.VatToString($entry)</td>
+			<td>$this.GetEntryTotalVat($entry)</td>
+			<td>$this.GetEntryTotalPriceVat($entry)</td>
+#end
+		</tr>
+#end
+	</table>
+</div>

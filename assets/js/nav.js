@@ -482,7 +482,8 @@ function leadTokenParam() {
       + '.site-nav .nav-links>li>a:not(.nav-cta):hover{background:rgba(255,255,255,.1)!important;color:#fff!important}'
       + '.site-nav .nav-links>li.nav-cta-li{margin-left:auto}'
       + '}'
-      + '@media (max-width:1280px){.nav-contact{margin-left:auto}.nav-contact__t{display:none}.nav-contact__ph{width:42px;height:42px;flex-basis:42px}}';
+      + '@media (max-width:1280px){.nav-contact{margin-left:auto}.nav-contact__t{display:none}.nav-contact__ph{width:42px;height:42px;flex-basis:42px}}'
+      + '.nav-contact .nav-contact__ph{position:relative;background:#fff;overflow:visible}.nav-contact .nav-contact__ph::after{content:\"\";position:absolute;left:-2px;right:-2px;bottom:-2px;height:calc((100% + 4px) * 1.0906);background:url(/assets/img/team/ivan-szabo-vyrez.webp) center bottom/100% auto no-repeat;-webkit-mask:radial-gradient(circle 26px at 50% calc(100% - 26px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat;mask:radial-gradient(circle 26px at 50% calc(100% - 26px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat;pointer-events:none}@media (max-width:1280px){.nav-contact .nav-contact__ph::after{-webkit-mask:radial-gradient(circle 21px at 50% calc(100% - 21px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 21px) no-repeat;mask:radial-gradient(circle 21px at 50% calc(100% - 21px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% calc(100% - 21px) no-repeat}}';
     var hasCss = false;
     try { hasCss = !!getComputedStyle(document.documentElement).getPropertyValue('--nav-contact-css').trim(); } catch (e) { /* bez getComputedStyle */ }
     if (!hasCss) { var st = document.createElement('style'); st.id = 'nav-contact-css'; st.textContent = css; document.head.appendChild(st); }

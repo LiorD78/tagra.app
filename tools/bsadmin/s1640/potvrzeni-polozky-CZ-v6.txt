@@ -1,0 +1,36 @@
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1d1d1f;">
+<thead><tr><th colspan="2" align="left" style="padding:8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#515154;background:#eaf3f8;text-align:left;">Položka</th><th align="center" style="padding:8px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#515154;background:#eaf3f8;text-align:center;">Množství</th><th class="mob-hide" align="right" style="padding:8px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#515154;background:#eaf3f8;text-align:right;">Cena/ks</th><th align="right" style="padding:8px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;color:#515154;background:#eaf3f8;text-align:right;">Celkem</th></tr></thead>
+<tbody>
+#set($poradit = false)
+#foreach($entry in $items)
+#if($this.IsHidden($entry)==false)
+#set($n = $this.GetProductName($entry))#set($i = $n.IndexOf(" - "))#if($i > 0)#set($i = $i + 3)#set($n = $n.Substring($i))#end#if($n.Contains("TAGRA") || $n.Contains("DOWNLOAD"))#set($poradit = true)#end
+<tr>
+<td style="width:56px;padding:10px 0 10px 10px;border-bottom:1px solid #e6eef4;vertical-align:middle;"><img src="$PRODUCT-IMAGE($entry.itemId,3)" alt="" width="48" height="48" style="display:block;width:48px;height:48px;border:1px solid #e6eef4;border-radius:8px;"></td>
+<td style="padding:10px 6px;border-bottom:1px solid #e6eef4;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:19px;"#if($this.CanShowPrice($entry)==false) colspan="4"#end><a href="$this.GetProductUrl($entry)" style="color:#0b2c4a;text-decoration:none;font-weight:bold;">$n</a></td>
+#if($this.CanShowPrice($entry)==true)
+<td style="padding:10px 6px;border-bottom:1px solid #e6eef4;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;text-align:center;white-space:nowrap;">$entry.Quantity $this.GetUnit($entry)</td>
+<td class="mob-hide" style="padding:10px 6px;border-bottom:1px solid #e6eef4;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;text-align:right;white-space:nowrap;color:#515154;">#if($this.CurrencyCode=="EUR")$this.Round($this.GetEntrySinglePriceValue($entry,true),2)#else#if($this.round($this.GetEntrySinglePriceValue($entry,true),2)<$this.round(10,0))$this.round($this.GetEntrySinglePriceValue($entry,true),2)#else$this.round($this.GetEntrySinglePriceValue($entry,true),0),00#end#end&nbsp;$this.CurrencyCode</td>
+<td style="padding:10px 6px;border-bottom:1px solid #e6eef4;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:14px;text-align:right;white-space:nowrap;font-weight:bold;">#if($this.CurrencyCode=="EUR")$this.Round($this.GetEntryTotalPriceValue($entry,true),2)#else#if($this.round($this.GetEntryTotalPriceValue($entry,true),2)<$this.round(10,0))$this.round($this.GetEntryTotalPriceValue($entry,true),2)#else$this.round($this.GetEntryTotalPriceValue($entry,true),0),00#end#end&nbsp;$this.CurrencyCode</td>
+#end
+</tr>
+#end
+#end
+#foreach($entry in $items)
+#if($this.IsHidden($entry)==true)
+#set($n = $this.GetProductName($entry))#set($i = $n.IndexOf(" - "))#if($i > 0)#set($i = $i + 3)#set($n = $n.Substring($i))#end
+<tr>
+<td colspan="3" style="padding:8px 6px 8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#515154;">$n</td><td class="mob-hide"></td>
+<td style="padding:8px 6px;text-align:right;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#515154;">#if($this.CanShowPrice($entry)==true)#if($this.CurrencyCode=="EUR")$this.Round($this.GetEntryTotalPriceValue($entry,true),2)#else#if($this.round($this.GetEntryTotalPriceValue($entry,true),2)<$this.round(10,0))$this.round($this.GetEntryTotalPriceValue($entry,true),2)#else$this.round($this.GetEntryTotalPriceValue($entry,true),0),00#end#end&nbsp;$this.CurrencyCode#end</td>
+</tr>
+#end
+#end
+</tbody>
+</table>
+#if($poradit)
+<div style="height:12px;line-height:12px;font-size:0;">&nbsp;</div>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background:#f0f6e4;border-left:4px solid #6E9B12;border-radius:10px;border-collapse:separate;"><tbody><tr><td align="left" style="padding:14px 18px;text-align:left;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d1d1f;">
+<strong>Potřebujete pomoct se zprovozněním?</strong> S programem TAGRA i se stahováním dat z tachografu Vám poradíme po telefonu.
+</td></tr></tbody></table>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+#end
