@@ -87,6 +87,7 @@
 
 const { buildPersonalFollowup } = require("../lib/tagra-email/personal-followup.js");
 const { applyLead } = require("../lib/tagra-email/conversion.js");
+const { addKey: addStepKey } = require("../lib/tagra-email/step.js");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const { safeFirstName } = require("../lib/tagra-email/safe-name.js");
@@ -302,7 +303,7 @@ function dlKeyFor(email) {
 const DL_LINK_RE = /https:\/\/www\.tdt\.cz\/download\/TAGRA_(III|eu)\.zip(?:#(driver|fleet))?/g;   // #driver/#fleet = volba v mailu {lang}-both
 function trackDownloadLinks(html, { key, mail, lang, aud }) {
   const m = String(mail || "x").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "x";
-  return String(html).replace(DL_LINK_RE, (all, which, choice) =>
+  return addStepKey(html, key).replace(DL_LINK_RE, (all, which, choice) =>
     `https://tagra.app/dl/?k=${key}&amp;m=${m}&amp;l=${lang}&amp;a=${choice || aud}&amp;p=${which === "III" ? "iii" : "eu"}`);
 }
 
