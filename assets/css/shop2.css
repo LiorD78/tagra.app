@@ -126,6 +126,8 @@ html.tgs-hd body #header .navigation-buttons>.tgs-lang{width:auto!important;min-
 html.tgs-hd body #header .navigation-buttons>.tgs-lang::before,html.tgs-hd body #header .navigation-buttons>.tgs-lang::after{display:none!important}
 html.tgs-hd body #header .navigation-buttons>.tgs-lang:hover{background:none!important}
 @media (max-width:767px){#header .navigation-buttons>.tgs-lang{position:absolute;top:-43px;right:112px;margin:0;z-index:5}#header .tgs-lang__btn{height:36px;padding:0 8px}}
+/* 24. 12. 2026: při posunu dolů Shoptet schová logo, košík i menu, ale přepínač jazyků zůstával viset přes obsah – schovat ho s hlavičkou */
+@media (max-width:767px){html.scrolled-down #header .navigation-buttons>.tgs-lang{opacity:0;visibility:hidden;pointer-events:none}}
 /* 2026-11-26: přepínač jazyků nad obsahem, bílé pozadí fotky produktu */
 html.tgs-hd body #header{position:relative;z-index:1000}
 html body .p-detail .p-image{background:#fff}

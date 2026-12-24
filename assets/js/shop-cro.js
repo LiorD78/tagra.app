@@ -1,4 +1,4 @@
-/* TAGRA Shop – conversion layer v1.5.2 (24. 12. 2026: věta o svátcích 24. 12.–3. 1. v košíku (10 jazyků, kontrola crew), sama zmizí 4. 1.; poznámka v košíku i pro IT/FR/RO/EL) | v1.5.1 (21. 11. 2026: košík ve všech jazycích (class in-warenkorb/in-kosar/in-koszyk…), NBSP) | v1.5 (2026-11-21: DOPRAVA ZDARMA po celé EU – horní lišta, odznak u produktu s hardwarem, poznámka v košíku a ve sticky liště; texty crew GPT+Gemini, 10 jazyků) | v1.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral, PFX /pl, PL košík z hlavičky, PL zkušební verze tagra.app/pl/wyprobuj/, PL elektronické doručení v kontrole telefonu; poštovné ve všech jazycích 9,90 € brutto) | v1.1 (8. 11. 2026; v1.1 = DE texts, see below), loaded by shop3.js on every page. v1.2: phone required on checkout step 2 only for parcel orders (Shoptet field is optional since 8. 11.). v1.3 (9. 11. 2026): HU dictionary (crew GPT + Gemini), HU price parsing, /hu/ category paths, HU cart link from the Shoptet header, HU trial page, HU licence delivery name in the phone check. Styles: shop.css v6.3 (head, so nothing jumps).
+/* TAGRA Shop – conversion layer v1.6 (24. 12. 2026: konektor čtečky – spodní tlačítko bez volby USB-A / USB-C sjede k otázce, měření variant_prompt / variant_missing / variant_select) | v1.5.2 (24. 12. 2026: věta o svátcích 24. 12.–3. 1. v košíku (10 jazyků, kontrola crew), sama zmizí 4. 1.; poznámka v košíku i pro IT/FR/RO/EL) | v1.5.1 (21. 11. 2026: košík ve všech jazycích (class in-warenkorb/in-kosar/in-koszyk…), NBSP) | v1.5 (2026-11-21: DOPRAVA ZDARMA po celé EU – horní lišta, odznak u produktu s hardwarem, poznámka v košíku a ve sticky liště; texty crew GPT+Gemini, 10 jazyků) | v1.4 (2026-11-15: PL slovník – crew GPT + kontrola GPT/Gemini/Mistral, PFX /pl, PL košík z hlavičky, PL zkušební verze tagra.app/pl/wyprobuj/, PL elektronické doručení v kontrole telefonu; poštovné ve všech jazycích 9,90 € brutto) | v1.1 (8. 11. 2026; v1.1 = DE texts, see below), loaded by shop3.js on every page. v1.2: phone required on checkout step 2 only for parcel orders (Shoptet field is optional since 8. 11.). v1.3 (9. 11. 2026): HU dictionary (crew GPT + Gemini), HU price parsing, /hu/ category paths, HU cart link from the Shoptet header, HU trial page, HU licence delivery name in the phone check. Styles: shop.css v6.3 (head, so nothing jumps).
    1) sticky buy bar on product pages (name, price excl. VAT, Add to cart = the native Shoptet button, so GA4 add_to_cart stays single)
    2) "Get a quote" next to Add to cart on TAGRA MAX and TAGRA MAX + DOWNLOAD BOX II S
    3) after add to cart: panel "Go to cart / Continue shopping" (Shoptet only showed a thin bar over the header)
@@ -6,7 +6,7 @@
    5) 404 and /search/: the four categories instead of a dead end (Shoptet search returns no products)
    6) cookie bar height -> --tgs-cb (checkout gets room to scroll past the bar on phones)
    GA4 events go through gtag with send_to 'GA4' (Shoptet config uses groups:'GA4'; plain dataLayer objects never reach GA4):
-   sticky_atc_click, atc_panel_click, quote_click, phone_click.
+   sticky_atc_click, atc_panel_click, quote_click, phone_click, variant_prompt, variant_missing, variant_select.
    v1.1 (8. 11. 2026): texts by <html lang> – EN default (output unchanged), DE dictionary (crew GPT + Gemini); DE price parsing "1.234,56 €". */
 (function(){
   'use strict';
@@ -72,6 +72,31 @@
       btn.parentNode.insertBefore(q,btn.nextSibling);
     }
 
+    /* 7) konektor čtečky (v1.6, 24. 12. 2026): TRUCKER, TRUCKER 2 a čtečka nejdou vložit do košíku bez volby USB-A / USB-C.
+       V záznamu Clarity z 20. 12. trvalo zákazníkovi 3 min 11 s a pět klepnutí, než produkt do košíku dostal.
+       Spodní tlačítko proto bez volby sjede k otázce a zvýrazní ji; hlavní tlačítko necháváme Shoptetu (jen měříme).
+       Události: variant_prompt (spodní tlačítko), variant_missing (hlavní tlačítko), variant_select (zvolený konektor). */
+    function usbBox(){var b=d.getElementById('simple-variants');return b&&b.querySelector('label[data-tgs-usb]')?b:null;}
+    function usbMissing(){var b=usbBox();return !!b&&!b.querySelector('input[name="priceId"]:checked:not(.variant-default)');}
+    function usbRow(){var b=usbBox();return b?((b.closest&&b.closest('tr'))||b):null;}
+    function usbAsk(from){
+      var r=usbRow();if(!r)return;
+      r.classList.remove('tgs-usb-ask');void r.offsetWidth;r.classList.add('tgs-usb-ask');
+      try{r.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){try{r.scrollIntoView();}catch(e2){}}
+      ga('variant_prompt',{item_name:name,tgs_from:from,tgs_device:isMob()?'mobile':'desktop'});
+    }
+    btn.addEventListener('click',function(){
+      if(!usbMissing())return;
+      var r=usbRow();if(r){r.classList.remove('tgs-usb-ask');void r.offsetWidth;r.classList.add('tgs-usb-ask');}
+      ga('variant_missing',{item_name:name,tgs_device:isMob()?'mobile':'desktop'});
+    },true);
+    d.addEventListener('change',function(e){
+      var l=e.target&&e.target.closest?e.target.closest('#simple-variants label[data-tgs-usb]'):null;if(!l)return;
+      [].forEach.call(d.querySelectorAll('#simple-variants label[data-tgs-usb]'),function(x){x.classList.toggle('is-on',x===l);});
+      var r=usbRow();if(r)r.classList.remove('tgs-usb-ask');
+      ga('variant_select',{item_name:name,tgs_usb:l.getAttribute('data-tgs-usb'),tgs_device:isMob()?'mobile':'desktop'});
+    },true);
+
     /* 1) sticky bar */
     var sb=el('div','tgs-sb');sb.setAttribute('role','region');sb.setAttribute('aria-label',NL?t('buy_aria','').replace('{name}',name):'Buy '+name);
     sb.innerHTML='<div class="tgs-sb__in"><div class="tgs-sb__info"><span class="tgs-sb__name"></span><span class="tgs-sb__price"><b></b>'+t('excl','excl. VAT')+'</span><span class="tgs-sb__note"></span></div>'+
@@ -85,6 +110,7 @@
     atc.addEventListener('click',function(){
       if(added){ga('sticky_atc_click',{item_name:name,tgs_action:'go_to_cart'});location.href=cartUrl();return;}
       ga('sticky_atc_click',{item_name:name,value:num(),currency:'EUR',tgs_device:isMob()?'mobile':'desktop'});
+      if(usbMissing()){usbAsk('sticky');return;} /* v1.6: bez zvoleného konektoru místo červené chyby sjet k otázce */
       window.tgsStickyAddTs=Date.now();
       btn.click(); /* native Shoptet add to cart of the product on this page (its own GA4/Meta add_to_cart) */
     });

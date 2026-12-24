@@ -5,6 +5,7 @@
    obrázky z tdt.cz) s textem v jazyce stránky; klik otevře Jarabot ($chatwoot.toggle).
    v1.3 (24. 12. 2026): robot už na telefonu nezakrývá tlačítko „Do košíku“ ve spodní liště (skryje se, když je lišta vidět,
    a v objednávce); na počítači se zvedne nad lištu.
+   v1.4 (24. 12. 2026): na telefonu je robot na stránce produktu skrytý celý (chat je pod ikonou ve spodní liště).
    (HTML kódy v Shoptetu mají limit 8 192 znaků, proto externí soubor.)
    GA4 se NEvkládá sem – běží přes nativní propojení Shoptetu (G-92253QFBNX, cross-domain tagra.app).
    1) Microsoft Clarity – od 11. 12. 2026 STEJNÝ projekt jako tagra.app (wt18054m0r), aby byla vidět celá cesta
@@ -217,7 +218,9 @@
        tlačítka, klepnutí otevřelo chat místo košíku). Pravidla, která v shop.css platila pro výchozí bublinu, teď platí
        i pro robota: na telefonu se při spodní liště a v objednávce skryje (lišta má vlastní ikonu chatu),
        na počítači se zvedne nad lištu. */
-    + '@media (max-width:767px){html.tgs-sb-on #tgs-chat,body.ordering-process #tgs-chat{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}'
+    /* v1.4 (24. 12. 2026, crew 3 : 0): na telefonu je robot na stránce produktu skrytý celý – u hlavního tlačítka „Do košíku“
+       ležel přes jeho pravý konec, kdykoli bylo tlačítko u spodního okraje. Chat zůstává pod ikonou ve spodní liště. */
+    + '@media (max-width:767px){html.tgs-sb-on #tgs-chat,body.ordering-process #tgs-chat,body.type-detail #tgs-chat{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}'
     + '@media (min-width:768px){html.tgs-sb-on #tgs-chat{bottom:calc(var(--tgs-sb-h,72px) + 14px)!important}}'
     + '@media (prefers-reduced-motion:reduce){#tgs-chat,#tgs-chat .av,#tgs-chat .lbl{transition:none}#tgs-chat .av .h,#tgs-chat .av .g{animation:none}#tgs-chat .av .e{animation:tgsBlink 6s linear infinite}}';
   function robot() {
