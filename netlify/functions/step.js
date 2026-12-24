@@ -44,6 +44,7 @@ async function summary(event, days) {
   const out = { ok: true, days, answers: 0, by_answer: {}, by_audience: {}, by_lang: {} };
   const list = await store.list({ prefix: "k/" });
   for (const { key } of list.blobs || []) {
+    if (/^k\/0{12}/.test(key)) continue;   // zkušební kliky při ověřování nasazení (klíč 000000000000…)
     const r = await store.get(key, { type: "json" }).catch(() => null);
     if (!r || !(Date.parse(r.last) >= since)) continue;
     out.answers += 1;
