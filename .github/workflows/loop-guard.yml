@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: read    # stav Netlify deploy preview
 
 concurrency:
   group: loop-guard-${{ github.event.pull_request.number }}
@@ -57,17 +58,36 @@ jobs:
           { echo "🛑 **Smyčka: automerge zablokován** — PR sahá na chráněnou oblast:"; echo; sed 's/^/    /' /tmp/guard.txt; } > /tmp/c.md
           gh pr comment "$PR" --body-file /tmp/c.md
 
+      # Čeká se JEN na stav z Netlify. Dřívější `gh pr checks --watch` hlídal všechny kontroly
+      # včetně téhle úlohy, takže čekal sám na sebe a po 30 minutách byl zrušen
+      # (23. 11. – 21. 12. 2026 se proto nesloučil ani jeden PR).
       - name: Počkat na Netlify deploy preview
         if: steps.guard.outputs.code == '0'
+        timeout-minutes: 15
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          sleep 60
-          gh pr checks "$PR" --watch --interval 30 --fail-fast || { gh pr comment "$PR" --body "🛑 Smyčka: deploy preview / checky neprošly — automerge zrušen."; exit 1; }
+          for i in $(seq 1 40); do
+            STATE=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/status" \
+              --jq '[.statuses[] | select(.context | test("^netlify/.*/deploy-preview$"))][0].state // "missing"' || echo "api-error")
+            echo "$(date -u +%H:%M:%S) deploy preview: $STATE"
+            case "$STATE" in
+              success) exit 0 ;;
+              failure|error) echo "::error::Netlify deploy preview selhal"; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Netlify deploy preview nedoběhl včas"
+          exit 1
 
       - name: Merge (squash)
+        id: merge
         if: steps.guard.outputs.code == '0'
+        env:
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          gh pr merge "$PR" --squash --delete-branch
-          gh pr comment "$PR" --body "✅ Smyčka: guard prošel, checky zelené — mergnuto automaticky. $(cat /tmp/guard.txt)"
+          gh pr merge "$PR" --squash --delete-branch --match-head-commit "$SHA"
+          gh pr comment "$PR" --body "✅ Smyčka: guard prošel, deploy preview v pořádku, sloučeno automaticky. $(cat /tmp/guard.txt)"
 
       - name: Reindexace změněných stránek
         if: steps.guard.outputs.code == '0'
@@ -77,3 +97,11 @@ jobs:
           sleep 120   # počkat na produkční deploy po merge
           curl -sS -X POST "https://hook.eu1.make.com/0ubzg99wpirfa6gu8050ktt3mzrbumb6" \
             -H "Content-Type: application/json" -d "{\"host\":\"tagra.app\",\"urls\":$URLS}"
+
+      # Tichá porucha je nejhorší: když cokoli výš selže, musí to být u PR vidět.
+      - name: Ohlásit selhání
+        if: failure()
+        run: |
+          gh label create needs-libor --color D93F0B 2>/dev/null || true
+          gh pr edit "$PR" --add-label needs-libor || true
+          gh pr comment "$PR" --body "🛑 Smyčka: automatické sloučení nedoběhlo (konflikt s main, chyba preview nebo jiná porucha). Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
