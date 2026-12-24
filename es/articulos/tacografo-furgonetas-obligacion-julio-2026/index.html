@@ -667,121 +667,121 @@ if ('IntersectionObserver' in window) {
 
   const NODES = {
     'start': {
-      step: 1, label: 'Vehicle weight',
-      question: 'What is the gross weight of your vehicle or combination?',
-      hint: 'Check the permissible maximum mass on your registration document — include any trailer.',
+      step: 1, label: 'Peso del vehículo',
+      question: '¿Cuál es la masa máxima autorizada de tu vehículo o conjunto de vehículos?',
+      hint: 'Consulta la masa máxima autorizada (MMA) en el permiso de circulación — incluye cualquier remolque.',
       options: [
-        { id: 'r-light', label: 'Up to 2.5 t' },
-        { id: 'q-trans-25', label: '2.5 – 3.5 t' },
-        { id: 'r-over-35', label: 'Above 3.5 t' }
+        { id: 'r-light', label: 'Hasta 2,5 t' },
+        { id: 'q-trans-25', label: '2,5 – 3,5 t' },
+        { id: 'r-over-35', label: 'Más de 3,5 t' }
       ],
       threeCol: true
     },
     'q-trans-25': {
-      step: 2, label: 'Type of transport',
-      question: 'Do you operate international goods transport with the vehicle?',
-      hint: 'This covers cross-border carriage between EU/EEA/UK and cabotage (domestic operations performed in another country).',
+      step: 2, label: 'Tipo de transporte',
+      question: '¿Realizas transporte internacional de mercancías con el vehículo?',
+      hint: 'Esto incluye el transporte transfronterizo entre países de la UE/el EEE/el Reino Unido y el cabotaje (operaciones de transporte nacional realizadas en otro país).',
       options: [
-        { id: 'r-domestic-25', label: 'No, domestic only' },
-        { id: 'q-purpose-25', label: 'Yes, cross-border or cabotage' }
+        { id: 'r-domestic-25', label: 'No, solo transporte nacional' },
+        { id: 'q-purpose-25', label: 'Sí, transporte transfronterizo o cabotaje' }
       ]
     },
     'q-purpose-25': {
-      step: 3, label: 'Purpose of transport',
-      question: 'What is the purpose of the cross-border transport?',
-      hint: 'Hire or reward = carrying goods for a customer for payment. Own account = transporting your own goods for your own business.',
+      step: 3, label: 'Finalidad del transporte',
+      question: '¿Cuál es la finalidad del transporte transfronterizo?',
+      hint: 'Transporte por cuenta ajena = transportar mercancías de un cliente a cambio de una remuneración. Transporte por cuenta propia = transportar tus propias mercancías para tu propia empresa.',
       options: [
-        { id: 'r-yes-25', label: "Hire or reward (carrying others' goods)" },
-        { id: 'q-driver-main-25', label: 'Own account (own goods, own company)' }
+        { id: 'r-yes-25', label: 'Por cuenta ajena (transporte de mercancías de terceros)' },
+        { id: 'q-driver-main-25', label: 'Por cuenta propia (mercancías propias, empresa propia)' }
       ]
     },
     'q-driver-main-25': {
-      step: 4, label: "Driver's profession",
-      question: "Is driving the driver's main profession?",
-      hint: 'If the driver works primarily as a professional driver, the own-account exemption does NOT apply. If driving is secondary (e.g. tradesperson, technician, business owner), the exemption may apply.',
+      step: 4, label: 'Profesión del conductor',
+      question: '¿Es la conducción la actividad profesional principal del conductor?',
+      hint: 'Si el conductor trabaja principalmente como conductor profesional, la exención para el transporte por cuenta propia NO se aplica. Si la conducción es una actividad secundaria (p. ej., artesano, técnico, empresario), puede aplicarse la exención.',
       options: [
-        { id: 'r-yes-25', label: 'Yes, professional driver' },
-        { id: 'r-own-account-25', label: 'No, driving is secondary' }
+        { id: 'r-yes-25', label: 'Sí, es conductor profesional' },
+        { id: 'r-own-account-25', label: 'No, la conducción es una actividad secundaria' }
       ]
     },
     'r-light': {
       kind: 'no',
-      title: 'Tachograph generally not required',
-      desc: 'Vehicles and combinations <strong>up to 2.5 t</strong> permissible mass generally fall outside the scope of Regulation (EC) No 561/2006 — even after July 2026.',
+      title: 'Por lo general, no es obligatorio el tacógrafo',
+      desc: 'Los vehículos y conjuntos de vehículos con una masa máxima autorizada de <strong>hasta 2,5 t</strong> quedan, por lo general, fuera del ámbito de aplicación del Reglamento (CE) n.º 561/2006 — incluso después de julio de 2026.',
       bullets: [
-        'Watch the <strong>combination mass</strong> — if you attach a trailer and exceed 2.5 t, you enter the 2.5–3.5 t bracket.',
-        'For absolute certainty, verify your specific situation in official sources or with a specialist.'
+        'Vigila la <strong>masa del conjunto</strong> — si enganchas un remolque y superas las 2,5 t, pasas a la categoría de 2,5–3,5 t.',
+        'Para tener plena certeza, verifica tu situación concreta en fuentes oficiales o con un especialista.'
       ],
       ctas: [
-        { href: 'https://www.ela.europa.eu/assets/lcv2026/index.html', label: 'Read ELA guidance', ext: true, outline: true }
+        { href: 'https://www.ela.europa.eu/assets/lcv2026/index.html', label: 'Consulta las orientaciones de la ELA', ext: true, outline: true }
       ]
     },
     'r-domestic-25': {
       kind: 'no',
-      title: 'Tachograph generally not required',
-      desc: 'If you operate a 2.5–3.5 t van <strong>strictly domestically</strong> (no cross-border leg and no cabotage), the obligation in force since July 2026 does not apply. The change targets international commercial transport and cabotage within the EU.',
+      title: 'Por lo general, no es obligatorio el tacógrafo',
+      desc: 'Si utilizas una furgoneta de 2,5–3,5 t <strong>exclusivamente para transporte nacional</strong> (sin tramos transfronterizos ni cabotaje), no se aplica la obligación vigente desde julio de 2026. El cambio afecta al transporte comercial internacional y al cabotaje dentro de la UE.',
       bullets: [
-        'If you start cross-border operations, the obligation kicks in automatically.',
-        'Other operator duties (working time, goods documentation) still apply under national rules.'
+        'Si empiezas a realizar operaciones transfronterizas, la obligación se aplica automáticamente.',
+        'Las demás obligaciones del transportista (tiempo de trabajo, documentación de las mercancías) siguen siendo aplicables conforme a la normativa nacional.'
       ],
       ctas: [
-        { href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=legissum%3A4382208', label: 'Read EUR-Lex summary', ext: true, outline: true }
+        { href: 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=legissum%3A4382208', label: 'Consulta el resumen de EUR-Lex', ext: true, outline: true }
       ]
     },
     'q-purpose-25': null, // safety; will be redefined above
     'r-own-account-25': {
       kind: 'maybe',
-      title: 'Own-account exemption likely applies',
-      desc: 'If the transport is <strong>not for hire or reward</strong> and <strong>driving is not the main profession</strong> of the driver, the exemption in <strong>Article 3(ha) of Regulation 561/2006</strong> usually applies and a tachograph is generally not required. <strong>However:</strong> the specific situation and documentation matter.',
+      title: 'Probablemente se aplica la exención para el transporte por cuenta propia',
+      desc: 'Si el transporte <strong>no se realiza por cuenta ajena</strong> y <strong>la conducción no es la actividad profesional principal</strong> del conductor, suele aplicarse la exención prevista en el <strong>artículo 3, letra h bis), del Reglamento (CE) n.º 561/2006</strong> y, por lo general, no es obligatorio el tacógrafo. <strong>Sin embargo:</strong> la situación concreta y la documentación son importantes.',
       bullets: [
-        'Carry in the vehicle: <strong>document for the goods</strong> (invoice, delivery note), a <strong>brief journey-purpose note</strong>, and proof of the <strong>driver–company–vehicle</strong> link.',
-        'Be prepared for the control authority to ask you to demonstrate that it is not transport for hire or reward.',
-        'In doubt, assess individually with a specialist.'
+        'Lleva en el vehículo: un <strong>documento relativo a las mercancías</strong> (factura, albarán), una <strong>breve nota sobre la finalidad del viaje</strong> y un justificante de la relación <strong>conductor–empresa–vehículo</strong>.',
+        'Prepárate para que la autoridad de control te pida que demuestres que no se trata de transporte por cuenta ajena.',
+        'En caso de duda, evalúa tu caso concreto con un especialista.'
       ],
       ctas: [
-        { href: '/contact/', label: 'Talk to a TAGRA expert', primary: true },
-        { href: 'https://www.ela.europa.eu/assets/lcv2026/index.html', label: 'Read ELA guidance', ext: true, outline: true }
+        { href: '/es/contacto/', label: 'Habla con un experto de TAGRA', primary: true },
+        { href: 'https://www.ela.europa.eu/assets/lcv2026/index.html', label: 'Consulta las orientaciones de la ELA', ext: true, outline: true }
       ]
     },
     'r-yes-25': {
       kind: 'yes',
-      title: 'Tachograph is required (since 1 July 2026)',
-      desc: 'You operate a 2.5–3.5 t van for <strong>international goods transport for hire or reward</strong> or <strong>cabotage</strong> within the EU. Since <strong>1 July 2026</strong> you have been required to have a smart tachograph version 2 (G2v2).',
+      title: 'El tacógrafo es obligatorio (desde el 1 de julio de 2026)',
+      desc: 'Utilizas una furgoneta de 2,5–3,5 t para el <strong>transporte internacional de mercancías por cuenta ajena</strong> o el <strong>cabotaje</strong> dentro de la UE. Desde el <strong>1 de julio de 2026</strong> tienes la obligación de disponer de un tacógrafo inteligente de segunda versión (G2v2).',
       bullets: [
-        '<strong>Installation:</strong> G2v2 tachograph at an approved tachograph workshop.',
-        '<strong>Cards:</strong> driver card for every driver + company card for the operator.',
-        '<strong>Data downloads:</strong> driver cards at least every 28 days, vehicle units at least every 90 days.',
-        '<strong>Evaluation and archiving:</strong> by software (e.g. TAGRA) or service. Archive at least 1 year.'
+        '<strong>Instalación:</strong> tacógrafo G2v2 en un taller autorizado de tacógrafos.',
+        '<strong>Tarjetas:</strong> tarjeta de conductor para cada conductor + tarjeta de empresa para el transportista.',
+        '<strong>Descarga de datos:</strong> tarjetas de conductor al menos cada 28 días, unidades intravehiculares al menos cada 90 días.',
+        '<strong>Análisis y archivo:</strong> mediante un programa (p. ej., TAGRA) o un servicio. Conserva los datos durante al menos 1 año.'
       ],
       ctas: [
-        { href: '/try/', label: 'Try TAGRA free for 30 days', primary: true },
-        { href: '/integrations/dkv-live/', label: 'See DKV LIVE integration', outline: true }
+        { href: '/es/prueba-gratis/?audience=fleet&src=vans', label: 'Prueba TAGRA gratis durante 30 días', primary: true },
+        { href: '/es/integraciones/dkv-live/', label: 'Consulta la integración con DKV LIVE', outline: true }
       ]
     },
     'r-over-35': {
       kind: 'yes',
-      title: 'Tachograph already required today',
-      desc: 'For vehicles <strong>above 3.5 t</strong> in goods transport, the tachograph obligation under Regulation (EC) No 561/2006 applies <strong>today</strong> — not just from July 2026. New vehicles must be fitted with the smart tachograph version 2 (G2v2).',
+      title: 'El tacógrafo ya es obligatorio hoy',
+      desc: 'Para los vehículos de <strong>más de 3,5 t</strong> destinados al transporte de mercancías, la obligación de llevar tacógrafo conforme al Reglamento (CE) n.º 561/2006 ya se aplica <strong>hoy</strong> — no solo a partir de julio de 2026. Los vehículos nuevos deben estar equipados con un tacógrafo inteligente de segunda versión (G2v2).',
       bullets: [
-        '<strong>Cards:</strong> driver card for every driver + company card for the operator.',
-        '<strong>Data downloads:</strong> driver cards every 28 days, vehicle units every 90 days.',
-        '<strong>Evaluation and archiving:</strong> by software (e.g. TAGRA) or service. Archive at least 1 year.',
-        'There are <strong>taxative exemptions</strong> under Articles 3 and 13 of Reg 561/2006 (agricultural, forestry, fire/rescue vehicles, tractors up to 40 km/h, etc.) — verify any applicable exemption with national authorities.'
+        '<strong>Tarjetas:</strong> tarjeta de conductor para cada conductor + tarjeta de empresa para el transportista.',
+        '<strong>Descarga de datos:</strong> tarjetas de conductor cada 28 días, unidades intravehiculares cada 90 días.',
+        '<strong>Análisis y archivo:</strong> mediante un programa (p. ej., TAGRA) o un servicio. Conserva los datos durante al menos 1 año.',
+        'Los artículos 3 y 13 del Reglamento (CE) n.º 561/2006 establecen <strong>exenciones taxativas</strong> (vehículos agrícolas, forestales, de bomberos y salvamento, tractores de hasta 40 km/h, etc.) — verifica con las autoridades nacionales cualquier exención aplicable.'
       ],
       ctas: [
-        { href: '/try/', label: 'Try TAGRA free for 30 days', primary: true },
-        { href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006R0561-20240522', label: 'List of exemptions (EUR-Lex)', ext: true, outline: true }
+        { href: '/es/prueba-gratis/?audience=fleet&src=vans', label: 'Prueba TAGRA gratis durante 30 días', primary: true },
+        { href: 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A02006R0561-20240522', label: 'Lista de exenciones (EUR-Lex)', ext: true, outline: true }
       ]
     }
   };
   // Re-add q-purpose-25 properly
   NODES['q-purpose-25'] = {
-    step: 3, label: 'Purpose of transport',
-    question: 'What is the purpose of the cross-border transport?',
-    hint: 'Hire or reward = carrying goods for a customer for payment. Own account = transporting your own goods for your own business.',
+    step: 3, label: 'Finalidad del transporte',
+    question: '¿Cuál es la finalidad del transporte transfronterizo?',
+    hint: 'Transporte por cuenta ajena = transportar mercancías de un cliente a cambio de una remuneración. Transporte por cuenta propia = transportar tus propias mercancías para tu propia empresa.',
     options: [
-      { id: 'r-yes-25', label: "Hire or reward (carrying others' goods)" },
-      { id: 'q-driver-main-25', label: 'Own account (own goods, own company)' }
+      { id: 'r-yes-25', label: 'Por cuenta ajena (transporte de mercancías de terceros)' },
+      { id: 'q-driver-main-25', label: 'Por cuenta propia (mercancías propias, empresa propia)' }
     ]
   };
 
@@ -804,7 +804,7 @@ if ('IntersectionObserver' in window) {
     let html = '<div class="vq-stage">';
     html += '<div class="vq-header">';
     html += progressDots(node.step);
-    html += '<div class="vq-step">Step '+node.step+' · '+escapeHtml(node.label)+'</div>';
+    html += '<div class="vq-step">Paso '+node.step+' · '+escapeHtml(node.label)+'</div>';
     html += '</div>';
     html += '<h3 class="vq-question">'+escapeHtml(node.question)+'</h3>';
     if(node.hint) html += '<div class="vq-hint">'+escapeHtml(node.hint)+'</div>';
@@ -814,8 +814,8 @@ if ('IntersectionObserver' in window) {
     });
     html += '</div>';
     html += '<div class="vq-controls">';
-    html += '<button class="vq-btn-ctrl" data-act="back"'+(state.path.length===0?' disabled':'')+'>← Back</button>';
-    html += '<button class="vq-btn-ctrl" data-act="reset"'+(state.path.length===0?' disabled':'')+'>↻ Start over</button>';
+    html += '<button class="vq-btn-ctrl" data-act="back"'+(state.path.length===0?' disabled':'')+'>← Atrás</button>';
+    html += '<button class="vq-btn-ctrl" data-act="reset"'+(state.path.length===0?' disabled':'')+'>↻ Empezar de nuevo</button>';
     html += '</div>';
     html += '</div>';
     root.innerHTML = html;
@@ -826,9 +826,9 @@ if ('IntersectionObserver' in window) {
     const res = NODES[nodeId];
     const kindClass = 'vq-result vq-result--'+res.kind;
     let badge;
-    if(res.kind === 'no') badge = '✓ Tachograph not required';
-    else if(res.kind === 'yes') badge = '⚠ Tachograph needed';
-    else badge = 'ⓘ Depends on situation';
+    if(res.kind === 'no') badge = '✓ Tacógrafo no obligatorio';
+    else if(res.kind === 'yes') badge = '⚠ Tacógrafo obligatorio';
+    else badge = 'ⓘ Depende de la situación';
     
     let html = '<div class="vq-stage">';
     html += '<div class="'+kindClass+'">';
@@ -851,11 +851,11 @@ if ('IntersectionObserver' in window) {
     }
     html += '</div>';
     if(state.path.length){
-      html += '<div class="vq-path"><strong>Your path:</strong> '+state.path.map(p => escapeHtml(p.choice)).join(' → ')+'</div>';
+      html += '<div class="vq-path"><strong>Tu recorrido:</strong> '+state.path.map(p => escapeHtml(p.choice)).join(' → ')+'</div>';
     }
     html += '<div class="vq-controls">';
-    html += '<button class="vq-btn-ctrl" data-act="back">← Back</button>';
-    html += '<button class="vq-btn-ctrl" data-act="reset">↻ Start over</button>';
+    html += '<button class="vq-btn-ctrl" data-act="back">← Atrás</button>';
+    html += '<button class="vq-btn-ctrl" data-act="reset">↻ Empezar de nuevo</button>';
     html += '</div>';
     html += '</div>';
     root.innerHTML = html;
