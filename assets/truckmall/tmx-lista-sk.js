@@ -318,3 +318,14 @@ try{
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 }catch(e){}
+
+/* 26. 12. 2026 (Libor 15. 12. a 26. 12.): obě čtečky mají v názvu konektor – USB-A i USB-C (výpisy, související, košík, H1). Slug ani titulek se nemění. */
+try{(function(){
+  var N={"185402":"Čítačka čipových kariet TAGRA USB-A","393354":"Čítačka čipových kariet TAGRA USB-C"},R=/^(Čtečka čipových karet|Čítačka čipových kariet)( TAGRA)?( USB-[ac])?$/i,tm=0;
+  function set(e,n){while(e&&e.children.length===1&&e.children[0].textContent.trim()===e.textContent.trim())e=e.children[0];
+    if(!e||e.children.length)return;var s=e.textContent.replace(/\s+/g," ").trim();if(s!==n&&R.test(s))e.textContent=n}
+  function run(){for(var id in N){var a=document.querySelectorAll('a[href*="-p'+id+'"]'),i;for(i=0;i<a.length;i++)set(a[i],N[id]);
+    if(new RegExp("-p"+id+"(/|$)").test(location.pathname))set(document.querySelector("h1"),N[id])}}
+  function start(){run();if(window.MutationObserver)new MutationObserver(function(){if(!tm)tm=setTimeout(function(){tm=0;run()},300)}).observe(document.body,{childList:true,subtree:true})}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})()}catch(e){window.console&&console.warn&&console.warn("tmx-lista ctecky USB",e)}

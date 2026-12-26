@@ -100,3 +100,8 @@ html body img[src*="cfg-ico-vy-rolicky"]{content:url(https://tagra.app/assets/tr
 
 /* 17. 12. 2026: přilepená hlavička (headerFixed) od 1400 px – menší fotka Lukáše, ať nezakrývá text menu */
 @media (min-width:1400px){#Contacts.headerFixed{padding-left:84px}#Contacts.headerFixed::before{width:76px;height:81px;top:calc(50% + 3px)}}
+
+/* 26. 12. 2026 (Libor): Související produkty – popis vždy nad tlačítkem, „Přidat do košíku“ ve stejné výšce (karty bez štítku měly jiné pořadí) */
+.ProductView.PDOtherProduct>.description.short{order:60!important}
+.ProductView.PDOtherProduct>.spacer{order:70!important}
+.ProductView.PDOtherProduct>.AddToCartView{order:80!important}

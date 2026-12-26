@@ -60,7 +60,9 @@ var lift=top<H?Math.round(H-top+10-base):0;if(lift>H*.6)lift=Math.round(H*.6);
 if(order){b.classList.toggle("tuck",top<H);return}
 b.style.bottom=lift>0?(base+lift)+"px":""}
 function q(){if(!raf)raf=(w.requestAnimationFrame||setTimeout)(place)}
-w.addEventListener("scroll",q,{passive:true});w.addEventListener("resize",q);w.addEventListener("load",q);
+/* 26. 12. 2026: pri posunu nejvys 5x za sekundu, vypocet brzdil animace na produktech */
+var th=0;function qs(){if(!th)th=setTimeout(function(){th=0;q()},200)}
+w.addEventListener("scroll",qs,{passive:true});w.addEventListener("resize",q);w.addEventListener("load",q);
 try{new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!b.contains(m[i].target)){clearTimeout(tm);tm=setTimeout(function(){q();setTimeout(q,450)},120);return}}}).observe(d.body,{childList:true,subtree:true})}catch(e){}
 q();setTimeout(q,800)}
 function ready(){if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",mk);else mk()}
