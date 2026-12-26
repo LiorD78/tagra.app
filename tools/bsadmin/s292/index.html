@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>s292</title></head><body style="font:18px Arial;margin:16px">
+<div id="h" style="font-weight:700">nacitam</div><textarea id="t" style="width:700px;height:70px" autofocus spellcheck="false"></textarea><pre id="o" style="font-size:19px;white-space:pre-wrap;line-height:1.35"></pre>
+<script type="text/javascript">
+var J={p230206:{z:'af6ec8007e2855a5e423afca89556ee2555780688cbb49ea50aff68b9448536e',zl:115654,n:'60fa57a642a7b5ba652d29555dc1e7c52e2f35e9cb87f999773a1e166412f87c',nl:116625},p212499:{z:'2310d5152300e3ca840ad4c511a626faf84dd1c267c9ec7e66d9544f7b85a520',zl:108823,n:'1cf2633ea045825f7191f28f310cf76399d7c4ce1bfa259f4c31dab3347938a4',nl:109785}};
+var t=document.getElementById('t'),o=document.getElementById('o'),H=document.getElementById('h'),T={},N=0;
+function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+Promise.all(Object.keys(J).map(function(k){return fetch(k+'.txt?v='+J[k].nl).then(function(r){return r.text()}).then(function(s){return sha(s).then(function(x){if(x!==J[k].n)throw 'sha '+k;T[k]=s})})})).then(function(){H.textContent='PRIPRAVENO '+Object.keys(T).join(' ')},function(e){H.textContent='CHYBA '+e});
+function out(ok,m){o.style.color=ok?'#1b6e1b':'#b00020';o.textContent=N+'. '+m}
+t.addEventListener('paste',function(e){e.preventDefault();N++;var s=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r\n/g,'\n'),s2=s.replace(/\s+$/,'');
+ try{var q=indexedDB.open('s292_zaloha',1);q.onupgradeneeded=function(){q.result.createObjectStore('z',{autoIncrement:true})};q.onsuccess=function(){q.result.transaction('z','readwrite').objectStore('z').add({t:new Date().toISOString(),s:s})}}catch(x){}
+ Promise.all([sha(s),sha(s2)]).then(function(a){var tail=s.length-s2.length,hit=null;Object.keys(J).forEach(function(k){if(a[0]===J[k].z||a[1]===J[k].z)hit=[k,'z'];if(a[0]===J[k].n||a[1]===J[k].n)hit=[k,'n']});
+  if(!hit){out(false,'STOP - SHA NESEDI, nic nekopirovano\nsha '+a[1].slice(0,16)+' delka '+s2.length+' (+'+tail+' prazdnych)\n'+s.slice(0,160));return}
+  if(hit[1]==='n'){out(true,'NOVA VERZE SEDI '+hit[0]+' sha '+a[1].slice(0,16)+' delka '+s2.length+' (+'+tail+')');return}
+  t.value=T[hit[0]];t.select();var ok=document.execCommand('copy');out(ok,(ok?'ZALOHA SEDI, NOVA ZKOPIROVANA ':'KOPIE SELHALA ')+hit[0]+'\nvstup '+s2.length+' (+'+tail+') vystup '+T[hit[0]].length)})});
+</script></body></html>
