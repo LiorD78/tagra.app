@@ -329,3 +329,4 @@ try{(function(){
   function start(){run();if(window.MutationObserver)new MutationObserver(function(){if(!tm)tm=setTimeout(function(){tm=0;run()},300)}).observe(document.body,{childList:true,subtree:true})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })()}catch(e){window.console&&console.warn&&console.warn("tmx-lista ctecky USB",e)}
+try{[].forEach.call(document.querySelectorAll('img[src$="/Tagra_screen_2xb.webp"]'),function(e){e.src+="?v=20261210"})}catch(e){}
