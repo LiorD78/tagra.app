@@ -7,10 +7,11 @@ function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s
 function hd(){H.textContent='PRIPRAVENO '+Object.keys(T).length+' textu, hotovo '+Object.keys(D).length}
 Promise.all(Object.keys(J).map(function(k){return fetch(k+'.txt?v='+J[k].n.slice(0,8)).then(function(r){return r.text()}).then(function(s){return sha(s).then(function(x){if(x!==J[k].n)throw 'sha '+k;T[k]=s})})})).then(hd,function(e){H.textContent='CHYBA '+e});
 function out(ok,m){var d=document.createElement('div');d.style.color=ok?'#1b6e1b':'#b00020';d.textContent=N+'. '+m;o.insertBefore(d,o.firstChild)}
+function df(s){Promise.all(Object.keys(J).filter(function(k){return Math.abs(J[k].zl-s.length)<400}).map(function(k){return fetch(k+'.z.txt').then(function(r){return r.text()}).then(function(z){z=z.replace(/\s+$/,'');var A=z.split('\n'),B=s.split('\n'),c=0,f=[];for(var i=0;i<Math.max(A.length,B.length);i++)if(A[i]!==B[i]){c++;if(f.length<4){var x=A[i]||'',y=B[i]||'',p=0;while(p<x.length&&x[p]===y[p])p++;f.push('r'+(i+1)+' z'+p+' ZALOHA: '+JSON.stringify(x.slice(Math.max(0,p-40),p+60)).replace(/[^\x20-\x7e]/g,function(q){return q.charCodeAt(0)>0x17f||q.charCodeAt(0)==0xa0?'\\u'+q.charCodeAt(0).toString(16):q})+'\n EDITOR: '+JSON.stringify(y.slice(Math.max(0,p-40),p+60)).replace(/[^\x20-\x7e]/g,function(q){return q.charCodeAt(0)>0x17f||q.charCodeAt(0)==0xa0?'\\u'+q.charCodeAt(0).toString(16):q}))}}return {k:k,c:c,f:f}})})).then(function(L){L.sort(function(a,b){return a.c-b.c});if(L[0])out(false,'nejblizsi '+L[0].k+' rozdilnych radku '+L[0].c+'\n'+L[0].f.join('\n'))})}
 function cp(s){t.value=s;t.select();return document.execCommand('copy')}
 t.addEventListener('paste',function(e){e.preventDefault();N++;var s=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\r\n/g,'\n').replace(/\s+$/,'');
  sha(s).then(function(a){var k=null,w='';Object.keys(J).forEach(function(x){if(a===J[x].z||a===J[x].z2){k=x;w='z'}if(a===J[x].m){k=x;w='n'}});
-  if(!k){out(false,'STOP SHA NESEDI delka '+s.length+' sha '+a.slice(0,16)+' | '+s.slice(0,160));return}
+  if(!k){out(false,'STOP SHA NESEDI delka '+s.length+' sha '+a.slice(0,16));df(s);return}
   if(w==='n'){D[k]=1;hd();cp('KONEC '+k+' - nevkladat');out(true,'NOVA VERZE SEDI '+k+' delka '+s.length);return}
   var ok=cp(T[k]);out(ok,(ok?'ZALOHA SEDI, KOPIRUJI ':'KOPIE SELHALA ')+k+' '+s.length+' -> '+T[k].length)})});
 </script></body></html>
