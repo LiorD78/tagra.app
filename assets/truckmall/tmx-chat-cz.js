@@ -1,4 +1,5 @@
 try{!function(w,d){
+/* 27. 12. 2026: robot mava i pri zapnutem "Omezit pohyb" (drive jen mrkal, vypadal jako porouchany). */
 /* v20261130a (30. 11. 2026): bublina nechyta mys, na objednavce bez bubliny a robot se nad souhrnem schova, jinde uhyba tlacitkum. */
 /* tmx-chat-cz.js – chat Jarabot (robot Trucky, náhrada Smartsuppu), 20. 11. 2026.
    Kontaktní centrum chat.jarabot.com, účet 118, schránka 775 truckmall.cz → robot TRUCKMALL CZ (Jarabot 6541).
@@ -27,7 +28,7 @@ var css="#tdt-chat{position:fixed;right:22px;bottom:22px;z-index:2147482000;disp
 +"#tdt-chat:focus-visible{outline:3px solid #7cc242;outline-offset:4px;border-radius:40px}"
 +".woot--bubble-holder{display:none!important}#smartsupp-widget-container,#chat-application,#chat-application-iframe{display:none!important;visibility:hidden!important}"
 +"@media (max-width:600px){#tdt-chat{right:14px;bottom:14px}#tdt-chat .lbl{display:none}#tdt-chat .av{transform:scale(.86);transform-origin:bottom right}}"
-+"@media (prefers-reduced-motion:reduce){#tdt-chat,#tdt-chat .av,#tdt-chat .lbl{transition:none}#tdt-chat .av .h,#tdt-chat .av .g{animation:none}#tdt-chat .av .e{animation:tdtBlink 6s linear infinite}}";
++"@media (prefers-reduced-motion:reduce){#tdt-chat,#tdt-chat .av,#tdt-chat .lbl{transition:none}}";
 var st=d.createElement("style");st.id="tmx-chat-css";st.textContent=css;(d.head||d.documentElement).appendChild(st);
 w.chatwootSettings=w.jarabotSettings={hideMessageBubble:true,position:"right",locale:"cs"};
 function mk(){
