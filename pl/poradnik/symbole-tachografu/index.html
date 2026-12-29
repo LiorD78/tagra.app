@@ -940,16 +940,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Komunikat</th><th style="width:30%;">Przyczyna</th><th style="width:21%;">Co zrobić</th><th style="width:12%;">Ważność</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Drukowanie zatrzymane, brak papieru</td><td>Drukarka nie ma papieru.</td><td>Włóż nową rolkę papieru.</td><td><span class="sev sev-low">Niski</span></td></tr>
+<tr><td>000660</td><td>Drukowanie zatrzymane, brak papieru</td><td>Drukarka nie ma papieru.</td><td>Włóż nową rolkę papieru.</td><td><span class="sev sev-low">Niski</span></td></tr>
 <tr><td>000900</td><td>Brak zapłonu, ale obecne impulsy prędkości</td><td>Zapłon jest wyłączony, a mimo to czujnik wykrywa impulsy prędkości.</td><td>Należy sprawdzić pod kątem wibracji / zakłóceń; jeśli sytuacja się powtarza, warsztat musi sprawdzić czujnik i pin B7.</td><td><span class="sev sev-high">Wysoki</span></td></tr>
-<tr><td>000D40</td><td>Ostrzeżenie wstępne o przekroczeniu prędkości</td><td>Przekroczenie prędkości, ale na mniej niż 60 sekund.</td><td>Zwolnij. Związane z kierowcą — warsztat nie jest potrzebny.</td><td><span class="sev sev-med">Średni</span></td></tr>
-<tr><td>000B78</td><td>tryb kalibracyjny błąd</td><td>Uplynęły dwa lata od ostatniej kalibracji.</td><td>Ponownie skalibruj w autoryzowanym warsztacie.</td><td><span class="sev sev-high">Wysoki</span></td></tr>
-<tr><td>000C31</td><td>x błąd wewn. GNSS</td><td>Wewnętrzny odbiornik GNSS przestał dostarczać danych o pozycji.</td><td>Należy wyłączyć i ponownie włączyć tachograf oraz przeprowadzić jazdę próbną; jeśli problem się powtórzy, należy wymienić.</td><td><span class="sev sev-med">Średni</span></td></tr>
+<tr><td>0001C0</td><td>Ostrzeżenie wstępne o przekroczeniu prędkości</td><td>Przekroczenie prędkości, ale na mniej niż 60 sekund.</td><td>Zwolnij. Związane z kierowcą — warsztat nie jest potrzebny.</td><td><span class="sev sev-med">Średni</span></td></tr>
+<tr><td>000D40</td><td>tryb kalibracyjny błąd</td><td>Uplynęły dwa lata od ostatniej kalibracji.</td><td>Ponownie skalibruj w autoryzowanym warsztacie.</td><td><span class="sev sev-high">Wysoki</span></td></tr>
+<tr><td>X36</td><td>błąd wewn. GNSS</td><td>Wewnętrzny odbiornik GNSS przestał dostarczać danych o pozycji.</td><td>Należy wyłączyć i ponownie włączyć tachograf oraz przeprowadzić jazdę próbną; jeśli problem się powtórzy, należy wymienić.</td><td><span class="sev sev-med">Średni</span></td></tr>
+<tr><td>000C31</td><td>Usterka wewnętrzna tachografu</td><td>Tachograf wykrył usterkę wewnętrzną.</td><td>Jeżeli usterka pozostaje aktywna, należy wymienić tachograf w autoryzowanym warsztacie.</td><td><span class="sev sev-crit">Krytyczny</span></td></tr>
 <tr><td>002B80</td><td>Konflikt czasu (GNSS vs tachograf)</td><td>Zegary wewnętrzny i GNSS różnią się o więcej niż 1 minutę po 12 godzinach.</td><td>Sprawdzenie zegara wewnętrznego i czasu GNSS. Warsztat.</td><td><span class="sev sev-med">Średni</span></td></tr>
 <tr><td>002C80</td><td>Brak informacji o pozycji z odbiornika GNSS</td><td>Brak ważnego sygnału GNSS przez 3 godziny łącznego czasu prowadzenia pojazdu.</td><td>Prosimy sprawdzić odbiór sygnału GNSS i wszelkie przeszkody wokół anteny.</td><td><span class="sev sev-med">Średni</span></td></tr>
 <tr><td>002D80</td><td>Błąd połączenia z urządzeniem do łączności na odległość</td><td>Tachograf nie może prawidłowo komunikować się z modułem DSRC-VU.</td><td>Prosimy sprawdzić moduł DSRC-VU, okablowanie i parametry CAN.</td><td><span class="sev sev-med">Średni</span></td></tr>
 <tr><td>002E80</td><td>Anomalia GNSS</td><td>GNSS wykrył atak lub uwierzytelnienie wiadomości nie powiodło się (OSNMA).</td><td>Sprawdzenie, czy nie doszło do manipulacji. Restart i weryfikacja; wymiana, jeśli problem się powtórzy.</td><td><span class="sev sev-crit">Krytyczny</span></td></tr>
-<tr><td>00FD0B</td><td>CAN bus off, TCO</td><td>Złącze A (TCO-CAN) znajduje się w stanie „Bus Off”.</td><td>Sprawdzenie złącza A i okablowania, ustawień CAN oraz terminacji (60 Ω).</td><td><span class="sev sev-high">Wysoki</span></td></tr>
+<tr><td>000B78</td><td>CAN bus off, TCO</td><td>Złącze A (TCO-CAN) znajduje się w stanie „Bus Off”.</td><td>Sprawdzenie złącza A i okablowania, ustawień CAN oraz terminacji (60 Ω).</td><td><span class="sev sev-high">Wysoki</span></td></tr>
+<tr><td>00FD0B</td><td>CAN bus off, FMS</td><td>Złącze C (FMS-CAN) znajduje się w stanie „Bus Off”.</td><td>Sprawdzenie złącza C i okablowania, ustawień CAN oraz terminacji (60 Ω).</td><td><span class="sev sev-high">Wysoki</span></td></tr>
 </tbody>
 </table>
 </div>
