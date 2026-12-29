@@ -930,16 +930,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Messaggio</th><th style="width:30%;">Causa</th><th style="width:21%;">Cosa fare</th><th style="width:12%;">Gravità</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Stampa interrotta, carta esaurita</td><td>La stampante non ha carta.</td><td>Inserire un nuovo rotolo di carta.</td><td><span class="sev sev-low">Basso</span></td></tr>
+<tr><td>000660</td><td>Stampa interrotta, carta esaurita</td><td>La stampante non ha carta.</td><td>Inserire un nuovo rotolo di carta.</td><td><span class="sev sev-low">Basso</span></td></tr>
 <tr><td>000900</td><td>Accensione spenta ma impulsi di velocità presenti</td><td>L'accensione è spenta, eppure il sensore rileva impulsi di velocità.</td><td>Controllare vibrazioni/interferenze; se ricorrente, l'officina deve controllare il sensore e il pin B7.</td><td><span class="sev sev-high">Alto</span></td></tr>
-<tr><td>000D40</td><td>Preavviso eccesso di velocità</td><td>Limite di velocità superato, ma per meno di 60 secondi.</td><td>Rallentare. Riguarda l'autista — non serve l'officina.</td><td><span class="sev sev-med">Medio</span></td></tr>
-<tr><td>000B78</td><td>Errore di taratura</td><td>Sono trascorsi due anni dall'ultima taratura.</td><td>Ritarare presso un'officina autorizzata.</td><td><span class="sev sev-high">Alto</span></td></tr>
-<tr><td>000C31</td><td>Anomalia GNSS interna</td><td>Il ricevitore GNSS interno ha smesso di fornire dati di posizione.</td><td>Spegnere e riaccendere il tachigrafo ed effettuare un giro di prova; se ricorrente, sostituirlo.</td><td><span class="sev sev-med">Medio</span></td></tr>
+<tr><td>0001C0</td><td>Preavviso eccesso di velocità</td><td>Limite di velocità superato, ma per meno di 60 secondi.</td><td>Rallentare. Riguarda l'autista — non serve l'officina.</td><td><span class="sev sev-med">Medio</span></td></tr>
+<tr><td>000D40</td><td>Errore di taratura</td><td>Sono trascorsi due anni dall'ultima taratura.</td><td>Ritarare presso un'officina autorizzata.</td><td><span class="sev sev-high">Alto</span></td></tr>
+<tr><td>X36</td><td>Anomalia GNSS interna</td><td>Il ricevitore GNSS interno ha smesso di fornire dati di posizione.</td><td>Spegnere e riaccendere il tachigrafo ed effettuare un giro di prova; se ricorrente, sostituirlo.</td><td><span class="sev sev-med">Medio</span></td></tr>
+<tr><td>000C31</td><td>Anomalia interna del tachigrafo</td><td>Il tachigrafo ha rilevato un'anomalia interna.</td><td>Se l'anomalia rimane attiva, il tachigrafo deve essere sostituito presso un'officina autorizzata.</td><td><span class="sev sev-crit">Critico</span></td></tr>
 <tr><td>002B80</td><td>Conflitto orario (GNSS vs VU)</td><td>L'orologio interno e l'ora GNSS differiscono di oltre 1 minuto dopo 12 ore.</td><td>Controllare l'orologio interno e l'ora GNSS. Officina.</td><td><span class="sev sev-med">Medio</span></td></tr>
 <tr><td>002C80</td><td>Assenza di posizione GNSS</td><td>Nessun segnale GNSS valido durante 3 ore di guida cumulata.</td><td>Controllare la ricezione GNSS ed eventuali ostruzioni intorno all'antenna.</td><td><span class="sev sev-med">Medio</span></td></tr>
 <tr><td>002D80</td><td>Errore di comunicazione DSRC</td><td>L'unità di bordo non riesce a comunicare correttamente con il modulo DSRC-VU.</td><td>Controllare l'unità DSRC-VU, il cablaggio e i parametri CAN.</td><td><span class="sev sev-med">Medio</span></td></tr>
 <tr><td>002E80</td><td>Anomalia GNSS</td><td>Il GNSS ha rilevato un attacco oppure l'autenticazione del messaggio è fallita (OSNMA).</td><td>Verificare eventuali manomissioni. Riavviare e verificare; sostituire se ricorrente.</td><td><span class="sev sev-crit">Critico</span></td></tr>
-<tr><td>00FD0B</td><td>Bus CAN off, TCO</td><td>Il connettore A (TCO-CAN) è in stato "Bus Off".</td><td>Controllare il connettore A e il cablaggio, le impostazioni CAN e la terminazione (60 Ω).</td><td><span class="sev sev-high">Alto</span></td></tr>
+<tr><td>000B78</td><td>Bus CAN off, TCO</td><td>Il connettore A (TCO-CAN) è in stato "Bus Off".</td><td>Controllare il connettore A e il cablaggio, le impostazioni CAN e la terminazione (60 Ω).</td><td><span class="sev sev-high">Alto</span></td></tr>
+<tr><td>00FD0B</td><td>Bus CAN off, FMS</td><td>Il connettore C (FMS-CAN) è in stato "Bus Off".</td><td>Controllare il connettore C e il cablaggio, le impostazioni CAN e la terminazione (60 Ω).</td><td><span class="sev sev-high">Alto</span></td></tr>
 </tbody>
 </table>
 </div>

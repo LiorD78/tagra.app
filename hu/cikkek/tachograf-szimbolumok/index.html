@@ -929,16 +929,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Üzenet</th><th style="width:30%;">Ok</th><th style="width:21%;">Mit kell tenni</th><th style="width:12%;">Súlyosság</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Nyomtatás leállt, kifogyott a papír</td><td>A nyomtatóban nincs papír.</td><td>Helyezzen be új papírtekercset.</td><td><span class="sev sev-low">Alacsony</span></td></tr>
+<tr><td>000660</td><td>Nyomtatás leállt, kifogyott a papír</td><td>A nyomtatóban nincs papír.</td><td>Helyezzen be új papírtekercset.</td><td><span class="sev sev-low">Alacsony</span></td></tr>
 <tr><td>000900</td><td>Nincs gyújtás, de sebességimpulzusok vannak</td><td>A gyújtás ki van kapcsolva, de az érzékelő sebességimpulzusokat érzékel.</td><td>Ellenőrizze a rezgést / interferenciát; ismétlődés esetén a műhelynek ellenőriznie kell az érzékelőt és a B7-es csatlakozót.</td><td><span class="sev sev-high">Magas</span></td></tr>
-<tr><td>000D40</td><td>Gyorshajtás előzetes figyelmeztetés</td><td>Sebességkorlát túllépve, de kevesebb mint 60 másodpercig.</td><td>Lassítson. Járművezetőhöz kapcsolódó hiba – nincs szükség műhelyre.</td><td><span class="sev sev-med">Közepes</span></td></tr>
-<tr><td>000B78</td><td>Illesztési hiba</td><td>Két év telt el az utolsó illesztés óta.</td><td>Illesztesse újra egy hivatalos műhelyben.</td><td><span class="sev sev-high">Magas</span></td></tr>
-<tr><td>000C31</td><td>x Belső GNSS zavar xx</td><td>A belső GNSS-vevő leállította a helyzetmeghatározási adatok szolgáltatását.</td><td>Kapcsolja ki, majd be a tachográfot, és végezzen próbavezetést; ismétlődés esetén cseréltesse ki.</td><td><span class="sev sev-med">Közepes</span></td></tr>
+<tr><td>0001C0</td><td>Gyorshajtás előzetes figyelmeztetés</td><td>Sebességkorlát túllépve, de kevesebb mint 60 másodpercig.</td><td>Lassítson. Járművezetőhöz kapcsolódó hiba – nincs szükség műhelyre.</td><td><span class="sev sev-med">Közepes</span></td></tr>
+<tr><td>000D40</td><td>Illesztési hiba</td><td>Két év telt el az utolsó illesztés óta.</td><td>Illesztesse újra egy hivatalos műhelyben.</td><td><span class="sev sev-high">Magas</span></td></tr>
+<tr><td>X36</td><td>Belső GNSS zavar</td><td>A belső GNSS-vevő leállította a helyzetmeghatározási adatok szolgáltatását.</td><td>Kapcsolja ki, majd be a tachográfot, és végezzen próbavezetést; ismétlődés esetén cseréltesse ki.</td><td><span class="sev sev-med">Közepes</span></td></tr>
+<tr><td>000C31</td><td>A tachográf belső hibája</td><td>A tachográf belső hibát észlelt.</td><td>Ha a hiba aktív marad, a tachográfot hivatalos műhelyben ki kell cserélni.</td><td><span class="sev sev-crit">Kritikus</span></td></tr>
 <tr><td>002B80</td><td>Időütközés (GNSS vs járműegység)</td><td>A belső és a GNSS óra több mint 1 perccel eltér 12 óra elteltével.</td><td>Ellenőrizze a belső órát és a GNSS időt. Műhely.</td><td><span class="sev sev-med">Közepes</span></td></tr>
 <tr><td>002C80</td><td>GNSS-helyzet hiánya</td><td>Nincs érvényes GNSS jel 3 óra kumulált vezetés alatt.</td><td>Ellenőrizze a GNSS vételt és az antenna körüli esetleges akadályokat.</td><td><span class="sev sev-med">Közepes</span></td></tr>
 <tr><td>002D80</td><td>! DSRC komm. hiba xx</td><td>A járműegység nem tud megfelelően kommunikálni a DSRC-VU modullal.</td><td>Ellenőrizze a DSRC-VU egységet, a kábelezést és a CAN paramétereket.</td><td><span class="sev sev-med">Közepes</span></td></tr>
 <tr><td>002E80</td><td>!? GNSS anomália</td><td>A GNSS támadást észlelt, vagy az üzenet hitelesítése sikertelen volt (OSNMA).</td><td>Ellenőrizze, nincs-e manipuláció. Indítsa újra, majd ellenőrizze; ismétlődés esetén cseréltesse ki.</td><td><span class="sev sev-crit">Kritikus</span></td></tr>
-<tr><td>00FD0B</td><td>CAN busz kikapcsolva, TCO</td><td>Az A-csatlakozó (TCO-CAN) "Bus Off" állapotban van.</td><td>Ellenőrizze az A-csatlakozót és a kábelezést, a CAN-beállításokat és a lezárást (60 Ω).</td><td><span class="sev sev-high">Magas</span></td></tr>
+<tr><td>000B78</td><td>CAN busz kikapcsolva, TCO</td><td>Az A-csatlakozó (TCO-CAN) "Bus Off" állapotban van.</td><td>Ellenőrizze az A-csatlakozót és a kábelezést, a CAN-beállításokat és a lezárást (60 Ω).</td><td><span class="sev sev-high">Magas</span></td></tr>
+<tr><td>00FD0B</td><td>CAN busz kikapcsolva, FMS</td><td>A C-csatlakozó (FMS-CAN) "Bus Off" állapotban van.</td><td>Ellenőrizze a C-csatlakozót és a kábelezést, a CAN-beállításokat és a lezárást (60 Ω).</td><td><span class="sev sev-high">Magas</span></td></tr>
 </tbody>
 </table>
 </div>

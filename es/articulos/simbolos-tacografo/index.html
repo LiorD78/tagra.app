@@ -954,16 +954,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Mensaje</th><th style="width:30%;">Causa</th><th style="width:21%;">Qué hacer</th><th style="width:12%;">Gravedad</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Impresión detenida, sin papel</td><td>La impresora no tiene papel.</td><td>Inserta un rollo de papel nuevo.</td><td><span class="sev sev-low">Baja</span></td></tr>
+<tr><td>000660</td><td>Impresión detenida, sin papel</td><td>La impresora no tiene papel.</td><td>Inserta un rollo de papel nuevo.</td><td><span class="sev sev-low">Baja</span></td></tr>
 <tr><td>000900</td><td>Encendido desconectado, pero hay impulsos de velocidad</td><td>El encendido está desconectado, pero el sensor detecta impulsos de velocidad.</td><td>Comprueba si hay vibraciones / interferencias; si se repite, el taller debe comprobar el sensor y el pin B7.</td><td><span class="sev sev-high">Alta</span></td></tr>
-<tr><td>000D40</td><td>Preaviso exceso velocidad</td><td>Se ha superado el límite de velocidad, pero durante menos de 60 segundos.</td><td>Reduce la velocidad. Relacionado con el conductor: no es necesario acudir a un taller.</td><td><span class="sev sev-med">Media</span></td></tr>
-<tr><td>000B78</td><td>Error de calibración</td><td>Han transcurrido dos años desde la última calibración.</td><td>Acude a un taller autorizado para volver a calibrar el tacógrafo.</td><td><span class="sev sev-high">Alta</span></td></tr>
-<tr><td>000C31</td><td>Fallo GNSS interno</td><td>El receptor GNSS interno ha dejado de proporcionar datos de posición.</td><td>Apaga y enciende el tacógrafo y realiza una prueba de conducción; si se repite, sustitúyelo.</td><td><span class="sev sev-med">Media</span></td></tr>
+<tr><td>0001C0</td><td>Preaviso exceso velocidad</td><td>Se ha superado el límite de velocidad, pero durante menos de 60 segundos.</td><td>Reduce la velocidad. Relacionado con el conductor: no es necesario acudir a un taller.</td><td><span class="sev sev-med">Media</span></td></tr>
+<tr><td>000D40</td><td>Error de calibración</td><td>Han transcurrido dos años desde la última calibración.</td><td>Acude a un taller autorizado para volver a calibrar el tacógrafo.</td><td><span class="sev sev-high">Alta</span></td></tr>
+<tr><td>X36</td><td>Fallo GNSS interno</td><td>El receptor GNSS interno ha dejado de proporcionar datos de posición.</td><td>Apaga y enciende el tacógrafo y realiza una prueba de conducción; si se repite, sustitúyelo.</td><td><span class="sev sev-med">Media</span></td></tr>
+<tr><td>000C31</td><td>Fallo interno del tacógrafo</td><td>El tacógrafo ha detectado un fallo interno.</td><td>Si el fallo sigue activo, hay que sustituir el tacógrafo en un taller autorizado.</td><td><span class="sev sev-crit">Crítico</span></td></tr>
 <tr><td>002B80</td><td>Conflicto de hora (GNSS frente a VU)</td><td>Los relojes interno y GNSS difieren en más de 1 minuto después de 12 horas.</td><td>Comprueba el reloj interno y la hora GNSS. Acude a un taller.</td><td><span class="sev sev-med">Media</span></td></tr>
 <tr><td>002C80</td><td>Ausencia de posición GNSS</td><td>Sin señal GNSS válida durante 3 horas de conducción acumulada.</td><td>Comprueba la recepción GNSS y si hay obstáculos alrededor de la antena.</td><td><span class="sev sev-med">Media</span></td></tr>
 <tr><td>002D80</td><td>Error de comunicación DSRC</td><td>La unidad intravehicular no puede comunicarse correctamente con el módulo DSRC-VU.</td><td>Comprueba el módulo DSRC-VU, el cableado y los parámetros CAN.</td><td><span class="sev sev-med">Media</span></td></tr>
 <tr><td>002E80</td><td>Anomalía GNSS</td><td>El GNSS ha detectado un ataque o ha fallado la autenticación de mensajes (OSNMA).</td><td>Comprueba si hay manipulación. Reinicia y verifica; sustituye si se repite.</td><td><span class="sev sev-crit">Crítico</span></td></tr>
-<tr><td>00FD0B</td><td>Bus CAN desconectado, TCO</td><td>El conector A (TCO-CAN) está en estado "Bus Off".</td><td>Comprueba el conector A y el cableado, los parámetros CAN y la terminación (60 Ω).</td><td><span class="sev sev-high">Alta</span></td></tr>
+<tr><td>000B78</td><td>Bus CAN desconectado, TCO</td><td>El conector A (TCO-CAN) está en estado "Bus Off".</td><td>Comprueba el conector A y el cableado, los parámetros CAN y la terminación (60 Ω).</td><td><span class="sev sev-high">Alta</span></td></tr>
+<tr><td>00FD0B</td><td>Bus CAN desconectado, FMS</td><td>El conector C (FMS-CAN) está en estado "Bus Off".</td><td>Comprueba el conector C y el cableado, los parámetros CAN y la terminación (60 Ω).</td><td><span class="sev sev-high">Alta</span></td></tr>
 </tbody>
 </table>
 </div>

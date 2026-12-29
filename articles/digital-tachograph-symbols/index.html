@@ -933,16 +933,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Message</th><th style="width:30%;">Cause</th><th style="width:21%;">What to do</th><th style="width:12%;">Severity</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Printing stopped, out of paper</td><td>The printer has no paper.</td><td>Insert a new paper roll.</td><td><span class="sev sev-low">Low</span></td></tr>
+<tr><td>000660</td><td>Printing stopped, out of paper</td><td>The printer has no paper.</td><td>Insert a new paper roll.</td><td><span class="sev sev-low">Low</span></td></tr>
 <tr><td>000900</td><td>No ignition but speed pulses present</td><td>Ignition is off, yet the sensor detects speed pulses.</td><td>Check for vibration / interference; if recurring, workshop must check the sensor and pin B7.</td><td><span class="sev sev-high">High</span></td></tr>
-<tr><td>000D40</td><td>Overspeeding pre-warning</td><td>Speed limit exceeded, but for less than 60 seconds.</td><td>Slow down. Driver-related — no workshop needed.</td><td><span class="sev sev-med">Medium</span></td></tr>
-<tr><td>000B78</td><td>Calibration error</td><td>Two years have elapsed since the last calibration.</td><td>Recalibrate at an authorised workshop.</td><td><span class="sev sev-high">High</span></td></tr>
-<tr><td>000C31</td><td>Internal GNSS fault</td><td>The internal GNSS receiver has stopped providing position data.</td><td>Power-cycle the tachograph and test-drive; if recurring, replace.</td><td><span class="sev sev-med">Medium</span></td></tr>
+<tr><td>0001C0</td><td>Overspeeding pre-warning</td><td>Speed limit exceeded, but for less than 60 seconds.</td><td>Slow down. Driver-related — no workshop needed.</td><td><span class="sev sev-med">Medium</span></td></tr>
+<tr><td>000D40</td><td>Calibration error</td><td>Two years have elapsed since the last calibration.</td><td>Recalibrate at an authorised workshop.</td><td><span class="sev sev-high">High</span></td></tr>
+<tr><td>X36</td><td>Internal GNSS fault</td><td>The internal GNSS receiver has stopped providing position data.</td><td>Power-cycle the tachograph and test-drive; if recurring, replace.</td><td><span class="sev sev-med">Medium</span></td></tr>
+<tr><td>000C31</td><td>VU internal fault</td><td>The tachograph has detected an internal fault.</td><td>If the fault stays active, the unit must be replaced. Authorised workshop.</td><td><span class="sev sev-crit">Critical</span></td></tr>
 <tr><td>002B80</td><td>Time conflict (GNSS vs VU)</td><td>Internal and GNSS clocks differ by more than 1 minute after 12 hours.</td><td>Check the internal clock and GNSS time. Workshop.</td><td><span class="sev sev-med">Medium</span></td></tr>
 <tr><td>002C80</td><td>Absence of GNSS position</td><td>No valid GNSS signal during 3 hours of cumulative driving.</td><td>Check GNSS reception and any obstructions around the antenna.</td><td><span class="sev sev-med">Medium</span></td></tr>
 <tr><td>002D80</td><td>DSRC communication error</td><td>The vehicle unit cannot communicate correctly with the DSRC-VU module.</td><td>Check the DSRC-VU unit, cabling and CAN parameters.</td><td><span class="sev sev-med">Medium</span></td></tr>
 <tr><td>002E80</td><td>GNSS Anomaly</td><td>GNSS detected an attack or message authentication failed (OSNMA).</td><td>Check for tampering. Restart and verify; replace if recurring.</td><td><span class="sev sev-crit">Critical</span></td></tr>
-<tr><td>00FD0B</td><td>CAN bus off, TCO</td><td>The A-connector (TCO-CAN) is in "Bus Off" state.</td><td>Check the A-connector and cabling, CAN settings and termination (60 Ω).</td><td><span class="sev sev-high">High</span></td></tr>
+<tr><td>000B78</td><td>CAN bus off, TCO</td><td>The A-connector (TCO-CAN) is in "Bus Off" state.</td><td>Check the A-connector and cabling, CAN settings and termination (60 Ω).</td><td><span class="sev sev-high">High</span></td></tr>
+<tr><td>00FD0B</td><td>CAN bus off, FMS</td><td>The C-connector (FMS-CAN) is in "Bus Off" state.</td><td>Check the C-connector and cabling, CAN settings and termination (60 Ω).</td><td><span class="sev sev-high">High</span></td></tr>
 </tbody>
 </table>
 </div>

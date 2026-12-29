@@ -934,16 +934,18 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <table class="code-table">
 <thead><tr><th style="width:13%;">DTC</th><th style="width:24%;">Melding</th><th style="width:30%;">Oorzaak</th><th style="width:21%;">Wat u moet doen</th><th style="width:12%;">Ernst</th></tr></thead>
 <tbody>
-<tr><td>0001C0</td><td>Afdrukken gestopt, papier op</td><td>De printer heeft geen papier.</td><td>Plaats een nieuwe papierrol.</td><td><span class="sev sev-low">Laag</span></td></tr>
+<tr><td>000660</td><td>Afdrukken gestopt, papier op</td><td>De printer heeft geen papier.</td><td>Plaats een nieuwe papierrol.</td><td><span class="sev sev-low">Laag</span></td></tr>
 <tr><td>000900</td><td>Geen contact maar wel snelheidspulsen</td><td>Het contact is uitgeschakeld, maar de sensor detecteert snelheidspulsen.</td><td>Controleer op trillingen/interferentie; bij herhaling moet de werkplaats de sensor en pin B7 controleren.</td><td><span class="sev sev-high">Hoog</span></td></tr>
-<tr><td>000D40</td><td>Voorwaarschuwing te hoge snelheid</td><td>Snelheidslimiet overschreden, maar minder dan 60 seconden.</td><td>Verlaag uw snelheid. Bestuurdersgerelateerd — geen werkplaats nodig.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
-<tr><td>000B78</td><td>Kalibratiefout</td><td>Er zijn twee jaar verstreken sinds de laatste kalibratie.</td><td>Laat de tachograaf opnieuw kalibreren bij een erkende werkplaats.</td><td><span class="sev sev-high">Hoog</span></td></tr>
-<tr><td>000C31</td><td>Interne GNSS-storing</td><td>De interne GNSS-ontvanger levert geen posit gegevens meer.</td><td>Schakel de tachograaf uit en weer in en maak een testrit; bij herhaling vervangen.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
+<tr><td>0001C0</td><td>Voorwaarschuwing te hoge snelheid</td><td>Snelheidslimiet overschreden, maar minder dan 60 seconden.</td><td>Verlaag uw snelheid. Bestuurdersgerelateerd — geen werkplaats nodig.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
+<tr><td>000D40</td><td>Kalibratiefout</td><td>Er zijn twee jaar verstreken sinds de laatste kalibratie.</td><td>Laat de tachograaf opnieuw kalibreren bij een erkende werkplaats.</td><td><span class="sev sev-high">Hoog</span></td></tr>
+<tr><td>X36</td><td>Interne GNSS-storing</td><td>De interne GNSS-ontvanger levert geen positiegegevens meer.</td><td>Schakel de tachograaf uit en weer in en maak een testrit; bij herhaling vervangen.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
+<tr><td>000C31</td><td>Interne storing van de tachograaf</td><td>De tachograaf heeft een interne storing vastgesteld.</td><td>Als de storing actief blijft, moet de tachograaf in een erkende werkplaats worden vervangen.</td><td><span class="sev sev-crit">Kritiek</span></td></tr>
 <tr><td>002B80</td><td>Tijdconflict (GNSS versus VU)</td><td>De interne klok en de GNSS-klok verschillen na 12 uur meer dan 1 minuut.</td><td>Controleer de interne klok en de GNSS-tijd. Werkplaats.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
 <tr><td>002C80</td><td>Ontbreken van GNSS-positie</td><td>Gedurende 3 uur cumulatieve rijtijd is geen geldig GNSS-signaal ontvangen.</td><td>Controleer de GNSS-ontvangst en eventuele obstakels rond de antenne.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
 <tr><td>002D80</td><td>DSRC-communicatiefout</td><td>De voertuigeenheid kan niet correct communiceren met de DSRC-VU-module.</td><td>Controleer de DSRC-VU-eenheid, bekabeling en CAN-parameters.</td><td><span class="sev sev-med">Gemiddeld</span></td></tr>
 <tr><td>002E80</td><td>GNSS-anomalie</td><td>GNSS heeft een aanval gedetecteerd of de authenticatie van het bericht is mislukt (OSNMA).</td><td>Controleer op manipulatie. Start opnieuw op en controleer; bij herhaling vervangen.</td><td><span class="sev sev-crit">Kritiek</span></td></tr>
-<tr><td>00FD0B</td><td>CAN-bus uitgeschakeld, TCO</td><td>De A-connector (TCO-CAN) bevindt zich in de toestand "Bus Off".</td><td>Controleer de A-connector en bekabeling, de CAN-instellingen en de afsluiting (60 Ω).</td><td><span class="sev sev-high">Hoog</span></td></tr>
+<tr><td>000B78</td><td>CAN-bus uitgeschakeld, TCO</td><td>De A-connector (TCO-CAN) bevindt zich in de toestand "Bus Off".</td><td>Controleer de A-connector en bekabeling, de CAN-instellingen en de afsluiting (60 Ω).</td><td><span class="sev sev-high">Hoog</span></td></tr>
+<tr><td>00FD0B</td><td>CAN-bus uitgeschakeld, FMS</td><td>De C-connector (FMS-CAN) bevindt zich in de toestand "Bus Off".</td><td>Controleer de C-connector en bekabeling, de CAN-instellingen en de afsluiting (60 Ω).</td><td><span class="sev sev-high">Hoog</span></td></tr>
 </tbody>
 </table>
 </div>
