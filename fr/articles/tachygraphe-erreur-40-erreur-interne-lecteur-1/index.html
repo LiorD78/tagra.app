@@ -52,7 +52,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -160,7 +160,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </header>
 <main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Signification</div><h2 class="h2-grad anim-up">Ce que signifie ce code</h2>
 <p>Un tachygraphe numérique (ou chronotachygraphe) possède deux lecteurs de carte : le <strong>lecteur 1</strong> pour le conducteur et le lecteur 2 pour le second conducteur. Dans la liste des codes d'erreur du <strong>VDO DTCO 1381</strong>, le code 40 (répertorié sous <strong>040</strong>) est décrit comme <strong>« erreur interne (lecteur 1) »</strong> — un défaut dans le lecteur du conducteur 1.</p>
-<p><a href="/fr/articles/symboles-tachygraphe/#error-codes">Tous les pictogrammes et codes d'erreur du tachygraphe</a></p>
+<p><a href="/fr/articles/symboles-tachygraphe/#vendor-codes">Tous les pictogrammes et codes d'erreur du tachygraphe</a></p>
 <p>La liste indique deux causes possibles : la <strong>carte n'est pas correctement verrouillée</strong>, ou il y a un <strong>défaut général du mécanisme du lecteur de carte</strong>. La carte peut être éjectée. Le défaut s'efface dès que la carte est à nouveau insérée correctement ; tant que la cause persiste, le message est répété toutes les heures.</p>
 <div class="callout callout--blue anim-up">
 <div class="callout-title">Ne pas confondre avec le code 001 ou le code 41</div>
@@ -310,7 +310,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <button aria-label="Fermer" class="br-bar-x" type="button">×</button>
 </div>
 </div>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {

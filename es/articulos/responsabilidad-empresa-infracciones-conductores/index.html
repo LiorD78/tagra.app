@@ -50,7 +50,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -256,7 +256,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="art-meta"><span>Truck Data Technology</span><span>Actualizado en agosto de 2026</span><span>9 min de lectura</span></div><p class="hero-lede anim-up">Un conductor supera su tiempo de conducción en Francia. Semanas después llega la notificación — dirigida a la empresa. Según las normas de la UE, la empresa de transporte responde por sus conductores, dondequiera que se haya cometido la infracción. Pero esas mismas normas te permiten demostrar que no se te puede considerar responsable razonablemente. Estas son las pruebas que necesitas.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">Responsabilidad</div><div class="big">Tuya</div><p>El artículo 10, apartado 3 hace responsable a la empresa de transporte de las infracciones del conductor — incluidas las cometidas en el extranjero.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Pero</div><div class="big">Las pruebas cuentan</div><p>Los Estados miembros pueden tener en cuenta las pruebas de que no se puede considerar responsable razonablemente a la empresa de transporte.</p></div><div class="hero-card"><div class="eyebrow">Descarga cada</div><div class="big">28 / 90</div><p>Tarjetas de conductor al menos cada 28 días, unidades intravehiculares cada 90. Descargar no es lo mismo que comprobar.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">En juego</div><div class="big">Honorabilidad</div><p>Las infracciones graves o reiteradas se inscriben en el registro nacional y pueden costarte la propia autorización de transporte.</p></div></div>
 </div>
 </header>
-<main><section class="band"><div class="container art-body"><div class="eyebrow anim-up">La situación</div><h2 class="h2-grad anim-up">El problema no termina en el conductor</h2>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">La situación</div><h2 class="h2-grad anim-up">El problema no termina en el conductor</h2>
 <p>La mayoría de los transportistas lo aprenden por las malas. Un conductor supera su tiempo de conducción diario, se salta una pausa o retira su tarjeta y sigue conduciendo. Recibe una sanción en carretera — y parece que todo acaba ahí. Entonces la autoridad pone el foco en la empresa.</p>
 <p>La pregunta que hace un inspector no es <em>“¿tu conductor incumplió las normas?”</em>. Es <strong>“¿le diste instrucciones, lo comprobaste, te diste cuenta y qué hiciste al respecto?”</strong>. Esas cuatro preguntas determinan si la infracción se queda en el conductor o se convierte en un problema de la empresa.</p>
 </div></section>
@@ -373,7 +373,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/es/contacto/">Contacto</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/es/privacidad/">Privacidad y cookies</a> · <a href="/es/aviso-legal/">Aviso legal</a></span>
 </div>
 </footer>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {

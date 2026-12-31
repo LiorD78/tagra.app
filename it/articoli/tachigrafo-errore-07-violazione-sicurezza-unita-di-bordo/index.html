@@ -52,7 +52,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -160,7 +160,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 </header>
 <main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Significato</div><h2 class="h2-grad anim-up">Cosa significa questo codice</h2>
 <p>Nel riepilogo dei messaggi VDO per il <strong>DTCO 4.1</strong>, il codice 07 (elencato come <strong>007</strong>) indica una <strong>Violazione della sicurezza</strong>, mostrata sul display come <strong>!1 security breach xx07</strong>. Si tratta di un messaggio di avviso relativo a malfunzionamenti: <strong>si è verificato un guasto generico ma grave nel dispositivo</strong>. Il riepilogo dei messaggi VDO non riporta alcuna causa specifica.</p>
-<p><a href="/it/articoli/simboli-cronotachigrafo/#error-codes">Tutti i simboli e i codici di errore del tachigrafo</a></p>
+<p><a href="/it/articoli/simboli-cronotachigrafo/#vendor-codes">Tutti i simboli e i codici di errore del tachigrafo</a></p>
 <p>Il messaggio viene visualizzato ogni ora finché la causa non viene eliminata. La violazione della sicurezza viene registrata sulle stampe, con o senza carta inserita; non viene invece salvata nella memoria di massa mentre l'unità si trova in modalità calibrazione.</p>
 <div class="callout callout--blue anim-up">
 <div class="callout-title">Modelli precedenti DTCO 1381: il codice 007 indica un guasto al display</div>
@@ -309,7 +309,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <button aria-label="Chiudi" class="br-bar-x" type="button">×</button>
 </div>
 </div>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {

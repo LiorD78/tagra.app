@@ -65,7 +65,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     p:empty { display: none; }
 
     /* ─── SCROLL PROGRESS ───────────────────────────────────────────── */
-    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--green-brand), var(--blue-light)); width: 0%; z-index: 9999; pointer-events: none; transition: width .1s ease-out; }
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--green-brand), var(--blue-light)); width:100%;transform:scaleX(0);transform-origin:0 50%; z-index: 9999; pointer-events: none; }
 
     /* ─── NAV ───────────────────────────────────────────────────────── */
 .nav-inner { margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -568,7 +568,7 @@ window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].for
     window.addEventListener('scroll', function() {
       var top = document.documentElement.scrollTop || document.body.scrollTop;
       var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      bar.style.width = (top / h * 100) + '%';
+      bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,top/h)):0)+')';
     }, { passive: true });
   }
   /* MOBILE NAV */

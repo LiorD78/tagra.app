@@ -54,7 +54,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -174,7 +174,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="art-meta"><span>Truck Data Technology</span><span>Bijgewerkt in augustus 2026</span><span>9 min leestijd</span></div><p class="hero-lede anim-up">Een bestuurder overschrijdt zijn rijtijd in Frankrijk. Weken later komt de kennisgeving — gericht aan de onderneming. Volgens de EU-regels staat de exploitant in voor zijn bestuurders, waar de overtreding ook heeft plaatsgevonden. Maar volgens diezelfde regels kunt u aantonen dat u redelijkerwijs niet verantwoordelijk kon worden gehouden. Zo ziet dat bewijs eruit.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">Aansprakelijkheid</div><div class="big">De uwe</div><p>Artikel 10, lid 3, maakt de exploitant aansprakelijk voor overtredingen van bestuurders — ook voor overtredingen die in het buitenland zijn begaan.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Maar</div><div class="big">Bewijs telt</div><p>Lidstaten mogen rekening houden met bewijs dat de exploitant redelijkerwijs niet verantwoordelijk kan worden gehouden.</p></div><div class="hero-card"><div class="eyebrow">Elke</div><div class="big">28 / 90</div><p>Bestuurderskaarten ten minste elke 28 dagen, voertuigeenheden elke 90 dagen. Uitlezen is niet hetzelfde als controleren.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Op het spel</div><div class="big">Goede reputatie</div><p>Ernstige of herhaalde overtredingen komen in het nationale register terecht en kunnen u zelfs uw vergunning kosten.</p></div></div>
 </div>
 </header>
-<main><section class="band"><div class="container art-body"><div class="eyebrow anim-up">De situatie</div><h2 class="h2-grad anim-up">Het probleem stopt niet bij de chauffeur</h2>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">De situatie</div><h2 class="h2-grad anim-up">Het probleem stopt niet bij de chauffeur</h2>
 <p>De meeste exploitanten leren dit op de harde manier. Een bestuurder overschrijdt zijn dagelijkse rijtijd, slaat een onderbreking over of trekt zijn kaart eruit en rijdt door. Hij krijgt een boete bij de wegcontrole — en dat voelt als het einde ervan. Daarna kijkt de autoriteit naar de onderneming.</p>
 <p>De vraag die een inspecteur stelt is niet <em>&#8220;heeft uw chauffeur de regels overtreden&#8221;</em>. Het is <strong>&#8220;Heeft u hem geïnstrueerd, heeft u gecontroleerd, heeft u het opgemerkt en wat heeft u eraan gedaan&#8221;</strong>. Die vier vragen bepalen of de overtreding bij de bestuurder blijft of het probleem van de onderneming wordt.</p>
 </div></section>
@@ -300,7 +300,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/nl/contact/">Contact</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/nl/privacy/">Privacy &amp; cookies</a> · <a href="/nl/juridische-informatie/">Juridische informatie</a></span>
 </div>
 </footer>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {

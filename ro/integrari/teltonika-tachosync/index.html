@@ -62,8 +62,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     #scroll-progress {
       position: fixed; top: 0; left: 0; height: 3px;
       background: linear-gradient(90deg, var(--green-brand), var(--blue-light));
-      width: 0%; z-index: 9999; pointer-events: none;
-      transition: width .1s ease-out;
+      width:100%;transform:scaleX(0);transform-origin:0 50%; z-index: 9999; pointer-events: none;
     }
 
     /* ─── NAVIGATION ───────────────────────────────────────────── */
@@ -401,7 +400,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <link href="https://www.tdt.sk/integracia-teltonika" hreflang="sk-SK" rel="alternate"/>
 <link href="https://tagra.app/integrations/teltonika-tachosync/" hreflang="x-default" rel="alternate"/></head>
 <body>
-<a class="skip-link" href="#content">Salt la conținut</a>
+<a class="skip-link" href="#main-content">Salt la conținut</a>
 <!-- ═══ NAVIGATION ═══════════════════════════════════════════════ -->
 <nav aria-label="Navigare principală" class="site-nav" role="navigation">
 <div class="nav-inner">
@@ -678,7 +677,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     window.addEventListener('scroll', function() {
       var top = document.documentElement.scrollTop || document.body.scrollTop;
       var h   = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      bar.style.width = (top / h * 100) + '%';
+      bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,top/h)):0)+')';
     }, { passive: true });
   }
 
