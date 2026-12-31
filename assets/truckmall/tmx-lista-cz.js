@@ -310,18 +310,44 @@ try{(function(){
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })()}catch(e){window.console&&console.warn&&console.warn("tmx-lista ctecky USB",e)}
 try{(function(){
-  /* Pojistka odkryti (31. 12. 2026): bloky .rev-anim / .anim-up / .fly-* zacinaji na opacity 0 a odkryva je skript stranky
-     az pri 10 % viditelnosti. Blok vyssi nez 10 obrazovek (a147 kody VDO na mobilu) tak zustal neviditelny navzdy.
-     Tady staci, ze je videt jakakoli cast bloku. Nic jineho se nemeni. */
-  var S=".rev-anim,.anim-up,.fly-left,.fly-right"; /* rootMargin nahoru 100000px: odkryje i bloky, ktere se pri rychlem scrollu preskocily */
-  function hid(e){return parseFloat(getComputedStyle(e).opacity)<.05}
-  function show(e){e.classList.add("on");setTimeout(function(){if(hid(e)){e.style.setProperty("opacity","1","important");e.style.setProperty("transform","none","important")}},1300)}
-  function run(){
-    var l=document.querySelectorAll(S),i,io;if(!l.length)return;
-    if(!("IntersectionObserver" in window)){for(i=0;i<l.length;i++)show(l[i]);return}
-    io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);show(x.target)}})},{threshold:0,rootMargin:"100000px 0px -60px 0px"});
-    for(i=0;i<l.length;i++)if(!l[i].classList.contains("on"))io.observe(l[i])}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  /* Pojistka odkryti v2 (31. 12. 2026): najezd karet ridi skript stranky. Pojistka zasahne az 0,7 s po tom, co je blok videt a porad je skryty
+     (a147: blok vyssi nez 10 obrazovek), nebo kdyz ho rychly scroll preskocil. v1 karty odkryla hned pri prvnich pixelech a najezd nebyl videt.
+     Karty v jedne rade najizdeji postupne zleva. */
+  var SEL = '.anim-up,.fly-left,.fly-right,.fly-up,.rev-anim';
+  var WAIT = 700, STEP = 120, BASE = 160;
+  function off(el) { return !el.classList.contains('on'); }
+  function show(el) { el.classList.add('on'); setTimeout(function () { if (parseFloat(getComputedStyle(el).opacity) < .05) { el.style.setProperty('opacity', '1', 'important'); el.style.setProperty('transform', 'none', 'important'); } }, 2000); }
+  /* cards of one row start one after another (left to right); the delay is removed once the card has arrived, so hover stays instant */
+  function stagger(el) {
+    if (!off(el) || !el.parentElement) return;
+    var me = el.offsetTop, i = 0;
+    [].forEach.call(el.parentElement.children, function (s) {
+      if (s !== el && s.matches(SEL) && off(s) && Math.abs(s.offsetTop - me) < 12 && s.offsetLeft < el.offsetLeft) i++;
+    });
+    el.style.setProperty('transition-delay', BASE + Math.min(i, 4) * STEP + 'ms', 'important');
+    el.addEventListener('transitionend', function done(e) {
+      if (e.target !== el || e.propertyName !== 'transform') return;
+      el.style.removeProperty('transition-delay'); el.classList.add('tmx-vjel'); el.removeEventListener('transitionend', done);
+    });
+  }
+  function run() {
+    var els = [].filter.call(document.querySelectorAll(SEL), off);
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); stagger(e.target); } });
+    }, { rootMargin: '0px 0px 45% 0px' });
+    var late = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; late.unobserve(el);
+        if (e.boundingClientRect.bottom < 0) { show(el); return; }          /* skipped by a fast scroll */
+        setTimeout(function () { if (off(el)) show(el); }, WAIT);            /* the page script did not manage it */
+      });
+    }, { threshold: 0, rootMargin: '100000px 0px -60px 0px' });
+    els.forEach(function (el) { near.observe(el); late.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })()}catch(e){window.console&&console.warn&&console.warn("tmx-lista pojistka odkryti",e)}
 try{(function(){
   /* Diskuze (31. 12. 2026): odpovedi obsluhy jsou spolecne pro CZ i SK, takze na .sk vedly odkazy na cesky e-shop (koruny).
