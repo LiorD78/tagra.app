@@ -307,3 +307,17 @@ try{(function(){
   function start(){run();if(window.MutationObserver)new MutationObserver(function(){if(!tm)tm=setTimeout(function(){tm=0;run()},300)}).observe(document.body,{childList:true,subtree:true})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })()}catch(e){window.console&&console.warn&&console.warn("tmx-lista ctecky USB",e)}
+try{(function(){
+  /* Pojistka odkryti (31. 12. 2026): bloky .rev-anim / .anim-up / .fly-* zacinaji na opacity 0 a odkryva je skript stranky
+     az pri 10 % viditelnosti. Blok vyssi nez 10 obrazovek (a147 kody VDO na mobilu) tak zustal neviditelny navzdy.
+     Tady staci, ze je videt jakakoli cast bloku. Nic jineho se nemeni. */
+  var S=".rev-anim,.anim-up,.fly-left,.fly-right";
+  function hid(e){return parseFloat(getComputedStyle(e).opacity)<.05}
+  function show(e){e.classList.add("on");setTimeout(function(){if(hid(e)){e.style.setProperty("opacity","1","important");e.style.setProperty("transform","none","important")}},1300)}
+  function run(){
+    var l=document.querySelectorAll(S),i,io;if(!l.length)return;
+    if(!("IntersectionObserver" in window)){for(i=0;i<l.length;i++)show(l[i]);return}
+    io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);show(x.target)}})},{threshold:0,rootMargin:"0px 0px -60px 0px"});
+    for(i=0;i<l.length;i++)if(!l[i].classList.contains("on"))io.observe(l[i])}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})()}catch(e){window.console&&console.warn&&console.warn("tmx-lista pojistka odkryti",e)}
