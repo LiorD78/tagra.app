@@ -878,3 +878,9 @@ html[lang|="el"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito
 html[lang|="el"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito,.in-cesta,.in-cos-de-cumparaturi,.in-kalathi) .cart-table td.p-name:has(a[href$="/tagra-trucker/"])::after{content:"Περιλαμβάνεται το πρώτο έτος · μετά 19 €/έτος · χωρίς δέσμευση · περιλαμβάνεται συσκευή ανάγνωσης καρτών USB"}
 html[lang|="el"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito,.in-cesta,.in-cos-de-cumparaturi,.in-kalathi) .cart-table td.p-name:has(a[href$="/tagra-trucker-2/"])::after{content:"Περιλαμβάνεται το πρώτο έτος · μετά 29 €/έτος · χωρίς δέσμευση · περιλαμβάνεται μία συσκευή ανάγνωσης καρτών USB"}
 html[lang|="el"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito,.in-cesta,.in-cos-de-cumparaturi,.in-kalathi) .cart-table td.p-name:has(a[href$="/download-box-ii-s/"])::after{content:"Χωρίς ετήσιο τέλος άδειας χρήσης · δωρεάν αποστολή στην ΕΕ · αποστολή εντός 3 εργάσιμων ημερών"}
+
+/* Free-delivery bar is added by shop-cro.js about 2 s after the first paint; without reserved room it pushed the whole page down
+   (CLS up to 0.5, "Add to cart" moved under the finger). The placeholder has the same height and colour and disappears with the real bar. */
+.overall-wrapper:not(:has(>.tgs-fsbar))::before{content:"";display:block;height:35px;background:linear-gradient(90deg,#3f6f12,#5d9619)}
+@media (max-width:767px){.overall-wrapper:not(:has(>.tgs-fsbar))::before{height:32px}}
+@media print{.overall-wrapper::before{display:none!important}}
