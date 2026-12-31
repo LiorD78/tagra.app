@@ -246,6 +246,10 @@ html body img[src*="cfg-ico-vy-rolicky"]{content:url(https://tagra.app/assets/tr
 .ProductsView .productHolder .top>a.image{width:100%}
 /* siroke okno: BSSHOP posle nejdriv mobilni rozlozeni (trida small) a preskladal ho az skript. Obsah se ukaze rovnou v konecne podobe, bez skriptu nejpozdeji za 2,5 s */
 @keyframes tmxHotovo{to{visibility:visible}}
-@media (min-width:820px){#Master>.wrap:has(#Header.small),#Master>dc-con>.wrap:has(#Header.small){visibility:hidden;animation:tmxHotovo 0s linear 2.5s forwards}
-#CookiesConfirmation.extraSmall{visibility:hidden;animation:tmxHotovo 0s linear 2.5s forwards}}
+@media (min-width:820px){#Master>.wrap:has(#Header.small),#Master>dc-con>.wrap:has(#Header.small){visibility:hidden;animation:tmxHotovo 0s linear 4s forwards}
+#CookiesConfirmation.extraSmall{visibility:hidden;animation:tmxHotovo 0s linear 4s forwards}}
 /* == konec plynulost == */
+/* mobil: hvezdicky hodnoceni maji vzdy vlastni radek pod nazvem, clanky a kategorie maji okraj od zacatku stejny, obrazek clanku ma svoje misto */
+@media (max-width:819px){#PDMaster #PDProductReviewSummarySimple{display:block;width:max-content}
+.NewsDetail .tmx-cat:not(.tmx-synced) .container{padding-left:12px;padding-right:12px}}
+.newsBody img[src$="/user-content/novinky/42.jpg"]{width:343px;aspect-ratio:343/270}
