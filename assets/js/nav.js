@@ -895,24 +895,45 @@ function leadTokenParam() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
-/* Reveal guard (31. 12. 2026): blocks with .anim-up / .fly-* start at opacity 0 and only page scripts revealed them.
-   Where that script ran too early (in <head>) or was missing, the text stayed invisible for good. This covers every page:
-   anything still hidden is revealed as soon as any part of it is in the viewport; also after Back (bfcache). */
+/* Reveal guard v2 (31. 12. 2026): blocks with .anim-up / .fly-* start at opacity 0 and the page script reveals them.
+   v1 revealed them at the first visible pixels, before the page script, so the fly-in was over before anyone saw it.
+   v2 only steps in 0.7 s after a block came into view and is still hidden (script missing, too early, block taller than the threshold allows),
+   or when a fast scroll skipped it. It also starts cards of one row one after another. */
 (function () {
   'use strict';
-  var SEL = '.anim-up:not(.on),.fly-left:not(.on),.fly-right:not(.on),.rev-anim:not(.on)';
-  var io = null;
+  var SEL = '.anim-up,.fly-left,.fly-right,.fly-up,.rev-anim';
+  var WAIT = 700, STEP = 120, BASE = 0;
+  function off(el) { return !el.classList.contains('on'); }
   function show(el) { el.classList.add('on'); }
+  /* cards of one row start one after another (left to right); the delay is removed once the card has arrived, so hover stays instant */
+  function stagger(el) {
+    if (!off(el) || !el.parentElement) return;
+    var me = el.offsetTop, i = 0;
+    [].forEach.call(el.parentElement.children, function (s) {
+      if (s !== el && s.matches(SEL) && off(s) && Math.abs(s.offsetTop - me) < 12 && s.offsetLeft < el.offsetLeft) i++;
+    });
+    el.style.setProperty('transition-delay', BASE + Math.min(i, 4) * STEP + 'ms', 'important');
+    el.addEventListener('transitionend', function done(e) {
+      if (e.target !== el || e.propertyName !== 'transform') return;
+      el.style.removeProperty('transition-delay'); el.classList.add('tmx-vjel'); el.removeEventListener('transitionend', done);
+    });
+  }
   function run() {
-    var els = document.querySelectorAll(SEL);
+    var els = [].filter.call(document.querySelectorAll(SEL), off);
     if (!els.length) return;
     if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
-    if (!io) {
-      io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-    }
-    els.forEach(function (el) { io.observe(el); });
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { near.unobserve(e.target); stagger(e.target); } });
+    }, { rootMargin: '0px 0px 45% 0px' });
+    var late = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; late.unobserve(el);
+        if (e.boundingClientRect.bottom < 0) { show(el); return; }          /* skipped by a fast scroll */
+        setTimeout(function () { if (off(el)) show(el); }, WAIT);            /* the page script did not manage it */
+      });
+    }, { threshold: 0, rootMargin: '100000px 0px -60px 0px' });
+    els.forEach(function (el) { near.observe(el); late.observe(el); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('pageshow', function (e) { if (e.persisted) run(); });
