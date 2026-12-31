@@ -344,3 +344,16 @@ try{(function(){
     for(i=0;i<l.length;i++)if(!l[i].classList.contains("on"))io.observe(l[i])}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })()}catch(e){window.console&&console.warn&&console.warn("tmx-lista pojistka odkryti",e)}
+try{(function(){
+  /* Diskuze (31. 12. 2026): odpovedi obsluhy jsou spolecne pro CZ i SK, takze na .sk vedly odkazy na cesky e-shop (koruny).
+     Produkt ma na obou e-shopech stejne cislo -pID a slug se dopresmeruje. Stazene karty -> nastupce nebo kategorie. Meni se jen odkazy v diskuzi. */
+  var H="https://www.truckmall.sk",M={"350080":"/x-p365974/","221235":"/x-c5841/","221405":"/x-c5841/","340447":"/x-c5339/"};
+  function run(){
+    var a=document.querySelectorAll('.topicItemBody a[href*="www.truckmall."]'),i,e,u,m,n,same;
+    for(i=0;i<a.length;i++){e=a[i];u=(e.getAttribute("href")||"").replace(/\s+/g,"");
+      m=u.match(/^(?:https?:)?\/\/www\.truckmall\.(?:cz|sk)(\/[^?#+]*-p(\d+)\/)/);if(!m)continue;
+      n=H+(M[m[2]]||m[1]);if(n===u)continue;
+      same=/^\s*(https?:)?\/\/www\.truckmall\./.test(e.textContent);
+      e.setAttribute("href",n);if(same&&!M[m[2]])e.textContent=n}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();window.addEventListener("load",run);
+})()}catch(e){window.console&&console.warn&&console.warn("tmx-lista diskuze",e)}
