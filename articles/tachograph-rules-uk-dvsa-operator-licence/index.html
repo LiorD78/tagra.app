@@ -51,7 +51,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -70,7 +70,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     .breadcrumb{font-size:14px;color:var(--text2);margin-bottom:18px;}
     .breadcrumb a{color:var(--text2);text-decoration:none;}
     .breadcrumb a:hover{color:var(--blue-mid);}
-    .breadcrumb span{margin:0 5px;color:var(--border);}
+    .breadcrumb span{margin:0 5px;color:var(--border);}.breadcrumb span:last-child{color:var(--text2);}
     .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-brand);margin-bottom:10px;}
     .art-title{font-size:38px;line-height:1.15;font-weight:800;margin-bottom:16px;letter-spacing:-.02em;padding-bottom:0.08em;color:var(--blue-dark);}
     .art-title .grad{background:var(--heading-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
@@ -171,7 +171,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="art-meta"><span>Truck Data Technology</span><span>Updated August 2026</span><span>8 min read</span></div><p class="hero-lede anim-up">The fault codes on a tachograph are the same in Sheffield as in Stuttgart. What differs after Brexit is who inspects your records, how far back they look and what a gap costs you. This is what applies to a Great Britain operator in 2026 — and where the real exposure sits.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">Roadside window</div><div class="big">56 days</div><p>On international UK–EU journeys, not 28. Double the period a driver must be able to produce on demand.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Fixed penalties</div><div class="big">£50–£300+</div><p>Graduated fixed penalties per offence. The DVSA issues over 20,000 tachograph FPNs a year.</p></div><div class="hero-card"><div class="eyebrow">Real exposure</div><div class="big">O-Licence</div><p>Repeated gaps end up before the Traffic Commissioner, who can curtail, suspend or revoke.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Vans from</div><div class="big">1 Jul 2026</div><p>Over 2.5 t on international hire-and-reward work need a smart tachograph version 2.</p></div></div>
 </div>
 </header>
-<main><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Which rules apply</div><h2 class="h2-grad anim-up">Three regimes, and you are probably in two of them</h2>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">Which rules apply</div><h2 class="h2-grad anim-up">Three regimes, and you are probably in two of them</h2>
 <p>The first question is never “what are the limits” but “which rules am I under”. In Great Britain there are three answers and most operators touch more than one.</p>
 <div class="doc-bento">
 <div class="doc-card anim-up"><div class="num">01</div><h3>Assimilated EU rules</h3><p>Retained Regulation (EC) 561/2006 covers most goods vehicles over 3.5 t and passenger vehicles built for more than nine people. These are the rules people mean when they say “tachograph rules”: 4.5 hours of driving, then a 45-minute break.</p></div>
@@ -284,7 +284,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/contact/">Contact</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/legal-notice/">Legal notice</a></span>
 </div>
 </footer>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {

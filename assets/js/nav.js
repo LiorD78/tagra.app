@@ -116,6 +116,7 @@ function leadTokenParam() {
     /* 24. 12. 2026: klikatelný je jen obrázek robota. Dřív bylo klikatelné celé tlačítko včetně neviditelného popisku
        (na počítači pruh asi 290 × 82 px vlevo od robota), takže klik do obsahu v tom místě otevíral chat. */
     + '#tgs-chat{pointer-events:none}#tgs-chat .av{pointer-events:auto}'
+    + '@media (max-width:600px){body:has(>.tmx-cc) #tgs-chat{display:none!important}}'
     + '@media (max-width:600px){#tgs-chat{right:14px;bottom:14px}#tgs-chat .lbl{display:none}#tgs-chat .av{transform:scale(.86);transform-origin:bottom right}}'
     + '@media (prefers-reduced-motion:reduce){#tgs-chat,#tgs-chat .av,#tgs-chat .lbl{transition:none}#tgs-chat .av .h,#tgs-chat .av .g{animation:none}#tgs-chat .av .e{animation:tgsBlink 6s linear infinite}}';
   function robot() {
@@ -892,4 +893,27 @@ function leadTokenParam() {
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* Reveal guard (31. 12. 2026): blocks with .anim-up / .fly-* start at opacity 0 and only page scripts revealed them.
+   Where that script ran too early (in <head>) or was missing, the text stayed invisible for good. This covers every page:
+   anything still hidden is revealed as soon as any part of it is in the viewport; also after Back (bfcache). */
+(function () {
+  'use strict';
+  var SEL = '.anim-up:not(.on),.fly-left:not(.on),.fly-right:not(.on),.rev-anim:not(.on)';
+  var io = null;
+  function show(el) { el.classList.add('on'); }
+  function run() {
+    var els = document.querySelectorAll(SEL);
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+    if (!io) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+    }
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) run(); });
 })();

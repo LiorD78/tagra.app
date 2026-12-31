@@ -55,7 +55,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     a{color:var(--blue-mid);text-decoration:none;}
     a:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:.18em;}
     img{max-width:100%;height:auto;display:block;}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
     .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -72,7 +72,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     .breadcrumb{font-size:14px;color:var(--text2);max-width:1180px;margin:18px auto 0;padding:0 16px;}
     .breadcrumb a{color:var(--text2);text-decoration:none;}
     .breadcrumb a:hover{color:var(--blue-mid);}
-    .breadcrumb span{margin:0 5px;color:var(--border);}
+    .breadcrumb span{margin:0 5px;color:var(--border);}.breadcrumb span:last-child{color:var(--text2);}
   #tmx-navod-tagra .tmx-faq{margin:48px auto 0;max-width:800px;text-align:left;}#tmx-navod-tagra .tmx-faq-item{border-top:1px solid var(--nv-line);padding:16px 0;}#tmx-navod-tagra .tmx-faq-item:last-child{border-bottom:1px solid var(--nv-line);}#tmx-navod-tagra .tmx-faq-item summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;line-height:1.4;padding-right:30px;position:relative;color:#1a3553;}#tmx-navod-tagra .tmx-faq-item summary::-webkit-details-marker{display:none;}#tmx-navod-tagra .tmx-faq-item summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--nv-green);}#tmx-navod-tagra .tmx-faq-item[open] summary::after{content:"\2212";}#tmx-navod-tagra .tmx-faq-a{font-size:16px;line-height:1.6;color:#33475b;margin-top:10px;}
   #tmx-navod-tagra .tmx-byline{font-size:14px;color:#5b6b7c;margin:-10px 0 26px;}#tmx-navod-tagra .tmx-tldr{background:#fff;border:1px solid var(--nv-line);border-left:4px solid var(--nv-green);border-radius:14px;padding:22px 26px;margin:0 0 30px;text-align:left;}#tmx-navod-tagra .tmx-tldr-label{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--nv-green);margin:0 0 8px;}#tmx-navod-tagra .tmx-tldr p:last-child{margin:0;font-size:16.5px;line-height:1.6;color:#243447;}#tmx-navod-tagra .tmx-next{margin:48px auto 0;max-width:800px;text-align:left;}#tmx-navod-tagra .tmx-next p{font-size:17px;color:#33475b;margin:8px 0 18px;}#tmx-navod-tagra .tmx-next-links{display:flex;flex-wrap:wrap;gap:14px 28px;}#tmx-navod-tagra .tmx-next-links a{font-weight:700;color:var(--nv-blue-m);}
   </style>
@@ -416,6 +416,6 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/contact/">Contact</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/privacy/">Privacy &amp; cookies</a> · <a href="/legal-notice/">Legal notice</a></span>
 </div>
 </footer>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script>
 </body>
 </html>

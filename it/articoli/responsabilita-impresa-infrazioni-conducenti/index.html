@@ -52,7 +52,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     li{margin:6px 0;line-height:1.65;}
     li::marker{color:var(--blue-mid);}
     strong{font-weight:700;color:var(--text-strong);}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:0%;z-index:9999;pointer-events:none;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green-brand),var(--blue-light));width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:9999;pointer-events:none;}
 .nav-inner{margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
     .nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
     .nav-links a{font-size:15px;font-weight:500;color:var(--text);padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s;}
@@ -71,7 +71,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     .breadcrumb{font-size:14px;color:var(--text2);margin-bottom:18px;}
     .breadcrumb a{color:var(--text2);text-decoration:none;}
     .breadcrumb a:hover{color:var(--blue-mid);}
-    .breadcrumb span{margin:0 5px;color:var(--border);}
+    .breadcrumb span{margin:0 5px;color:var(--border);}.breadcrumb span:last-child{color:var(--text2);}
     .eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-brand);margin-bottom:10px;}
     .art-title{font-size:38px;line-height:1.15;font-weight:800;margin-bottom:16px;letter-spacing:-.02em;padding-bottom:0.08em;color:var(--blue-dark);}
     .art-title .grad{background:var(--heading-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
@@ -172,7 +172,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <div class="art-meta"><span>Truck Data Technology</span><span>Aggiornato ad agosto 2026</span><span>9 min di lettura</span></div><p class="hero-lede anim-up">Un autista supera il proprio tempo di guida in Francia. Settimane dopo arriva la notifica, indirizzata all'azienda. Secondo le norme UE, l'operatore risponde per i propri autisti, ovunque sia avvenuta l'infrazione. Ma le stesse norme permettono di dimostrare che non poteva essere ragionevolmente ritenuto responsabile. Ecco come presentare questa prova.</p><div class="bento--hero"><div class="hero-card"><div class="eyebrow">Responsabilità</div><div class="big">Sua</div><p>L'articolo 10, paragrafo 3, rende l'operatore responsabile delle infrazioni degli autisti — comprese quelle commesse all'estero.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">Ma</div><div class="big">Le prove contano</div><p>Gli Stati membri possono considerare prove che dimostrino che l'operatore non poteva essere ragionevolmente ritenuto responsabile.</p></div><div class="hero-card"><div class="eyebrow">Download ogni</div><div class="big">28 / 90</div><p>Le carte tachigrafiche almeno ogni 28 giorni, le unità di bordo ogni 90. Scaricare non equivale a controllare.</p></div><div class="hero-card hero-card--blue"><div class="eyebrow">In gioco</div><div class="big">L'onorabilità</div><p>Le infrazioni gravi o ripetute finiscono nel registro nazionale e possono costarti la licenza stessa.</p></div></div>
 </div>
 </header>
-<main><section class="band"><div class="container art-body"><div class="eyebrow anim-up">La situazione</div><h2 class="h2-grad anim-up">Il problema non si ferma all'autista</h2>
+<main id="main-content"><section class="band"><div class="container art-body"><div class="eyebrow anim-up">La situazione</div><h2 class="h2-grad anim-up">Il problema non si ferma all'autista</h2>
 <p>La maggior parte degli operatori lo impara a proprie spese. Un autista supera il proprio tempo di guida giornaliero, salta una pausa oppure estrae la carta e continua a guidare. Riceve una sanzione durante un controllo su strada — e sembra finita lì. Poi l'autorità si rivolge all'azienda.</p>
 <p>La domanda che si pone un ispettore non è <em>«il Suo autista ha violato le regole»</em>. È <strong>«Lo ha istruito, ha controllato, se ne è accorto e cosa ha fatto al riguardo?»</strong>Queste quattro domande decidono se l'infrazione resta a carico dell'autista o diventa un problema dell'azienda.</p>
 </div></section>
@@ -289,7 +289,7 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
 <span><a href="/it/contatti/">Contatti</a> · <a href="https://www.tdt.cz" rel="noopener" target="_blank">tdt.cz</a> · <a href="/it/privacy/">Privacy e cookie</a> · <a href="/it/note-legali/">Note legali</a></span>
 </div>
 </footer>
-<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(t/h*100)+'%';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
+<script>(function(){var bar=document.getElementById('scroll-progress');if(bar)window.addEventListener('scroll',function(){var t=document.documentElement.scrollTop||document.body.scrollTop;var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,t/h)):0)+')';},{passive:true});var toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(toggle&&links)toggle.addEventListener('click',function(){var o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',o);});})();</script><script>
 /* INTERSECTION OBSERVER – ANIMATIONS */
 if ('IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries) {
