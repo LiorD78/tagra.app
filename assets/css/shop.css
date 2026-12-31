@@ -638,6 +638,9 @@ body.tgs-home2 .homepage-group-title,body.tgs-home2 [id^="products-"],body.tgs-h
 @media (max-width:767px){.tgs-hero2{margin:12px 0 26px;padding:22px 16px 24px;border-radius:20px}.tgs-hero2__h{font-size:30px}.tgs-hero2__p{font-size:16px;margin-bottom:18px}.tgs-hero2__cta .tgs-pill{flex:1 1 100%}.tgs-hero2__f{grid-template-columns:1fr}.tgs-hero2__img{order:1;max-width:340px}}
 /* --- 9. 11. 2026: Download devices (id-708) – hide catalogue chrome before shop-dev.js runs (no flash / layout shift) --- */
 body.id-708.type-category .products-top-wrapper,body.id-708.type-category #category-header,body.id-708.type-category #filters-wrapper,body.id-708.type-category .filters-wrapper,body.id-708.type-category .listingControls{display:none!important}
+/* 31. 12. 2026: the cards are rebuilt by shop-dev.js – show them once, in their final form, instead of reshuffling on screen (fail-safe: visible after 1.8 s without JS) */
+@keyframes tgsDevShow{to{visibility:visible}}
+body.id-708.type-category #products:not(:has(~.tgs-dev-cmp)){visibility:hidden;animation:tgsDevShow 0s linear 1.8s forwards}
 /* ===== v6.4 (21. 11. 2026): DOPRAVA ZDARMA po celé EU (EN/DE/HU texty), košík ve všech jazycích (body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk…)), PL texty (crew GPT + Gemini), HU doplněné řádky | v6.5 (21. 11. 2026): ES blok (79-2d) | v6.6 (21. 11. 2026): IT blok (79-3) | v6.7 (22. 11. 2026): FR blok (82) | v6.8 (24. 11. 2026): NL blok (89) | v6.9 (25. 11. 2026): RO blok (90) ===== */
 html[lang|="pl"] body .products-block .p .price-final strong::after{content:"netto"}
 html[lang|="pl"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito,.in-cesta,.in-panier,.in-carrello,.in-winkelwagen,.in-cos-de-cumparaturi,.in-kalathi) .sidebar-in-cart .summary-wrapper>.box::before{content:"Podsumowanie zamówienia"}
