@@ -1,3 +1,6 @@
+@import url("https://tagra.app/assets/css/shop2.css?v=7");
+@import url("https://tagra.app/assets/css/shop2b.css?v=2");
+@import url("https://tagra.app/assets/css/shop3.css?v=3");
 /* ===== TAGRA Shop v7.0 (9. 11. 2026: homepage one-page buying flow) | v6.3 – tagra.app look, crew + competitor review (2. 11. 2026) | v6.3 conversion pass A+B (8. 11. 2026) ===== */
 /* --- product detail: hide Shoptet noise --- */
 body .p-detail-inner-header .p-code,body .p-detail .stars-wrapper,body .p-detail .link-icons,body .p-detail .social-buttons-wrapper{display:none!important}
@@ -887,3 +890,10 @@ html[lang|="el"] body:is(.in-cart,.in-warenkorb,.in-kosar,.in-koszyk,.in-carrito
 .overall-wrapper:not(:has(>.tgs-fsbar))::before{content:"";display:block;height:35px;background:linear-gradient(90deg,#3f6f12,#5d9619)}
 @media (max-width:767px){.overall-wrapper:not(:has(>.tgs-fsbar))::before{height:32px}}
 @media print{.overall-wrapper::before{display:none!important}}
+
+/* --- 31. 12. 2026: nothing moves while the page loads. The imports at the top load layers 2 and 3 with the page (the scripts used to add them after the first paint);
+   header buttons and the cookie bar appear once, in their final form (failsafe 3 s) --- */
+html:not(.tgs-l2) body #header .navigation-buttons,html:not(.tgs-l2) body.type-detail .p-detail .p-info-wrapper,.siteCookies:not(.tgs-ck){visibility:hidden;animation:tgs-show 0s linear 3s forwards}
+.siteCookies{transition:none!important}
+@media (min-width:768px){.siteCookies--bottom.siteCookies--scrolled{left:50%!important;margin-left:-335px!important;width:670px!important;background-color:transparent!important;box-shadow:none!important}
+.siteCookies--bottom.siteCookies--scrolled .siteCookies__form{box-shadow:0 0 30px rgba(27,25,57,.5)!important}}

@@ -155,6 +155,7 @@
       var sp = d.createTextNode(BOTH[ccl] + ' ');
       if (lk) cp.insertBefore(sp, lk); else cp.appendChild(d.createTextNode(' ' + BOTH[ccl]));
     }
+    if (cbar) cbar.classList.add('tgs-ck'); /* text is final – shop.css shows the bar */
     if (!sync()) {
       var br = (getCk('tmx_cc') || '').match(/^a([01])m([01])t\d+/);
       if (br && cbar && br[1] === br[2]) {
