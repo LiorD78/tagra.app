@@ -601,10 +601,10 @@ for(var k in u){gtag('consent','update',u);if(u.analytics_storage)window.tmxLoad
     .name-marquee-wrap::before{left:0;background:linear-gradient(to right,#eaf3f8,rgba(234,243,248,0));}
     .name-marquee-wrap::after{right:0;background:linear-gradient(to left,#eaf3f8,rgba(234,243,248,0));}
     .name-marquee-label{text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-mid,#134a8e);margin-bottom:14px;}
-    .name-marquee{display:flex;width:max-content;animation:tmx-marquee 38s linear infinite;will-change:transform;}
-    @media (prefers-reduced-motion:reduce){.name-marquee{animation:none;}}
+    /* Moved by script (scrollLeft, same as the reviews): Safari freezes an endless CSS transform animation while the page scrolls and then jumps. */
+    .name-marquee{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+    .name-marquee::-webkit-scrollbar{display:none;}
     .name-marquee span{flex:0 0 auto;padding:0 28px;font-size:16px;font-weight:600;color:var(--blue-dark,#0b2c4a);white-space:nowrap;border-right:1px solid rgba(19,74,142,.22);}
-    @keyframes tmx-marquee{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1350,6 +1350,33 @@ window.addEventListener("pageshow",go);["touchstart","pointerdown","scroll"].for
     rail.addEventListener('touchstart', pause,  { passive: true });
     rail.addEventListener('touchend',   resume, { passive: true });
     tick();
+  }
+
+  /* Customer names: endless strip, 60 px/s on any display; the list is in the page twice, so the wrap is invisible. */
+  var names = document.querySelector('.name-marquee');
+  if (names) {
+    var last = 0, rest = 0, held = false, holdTimer = null;
+    var half = function() { var s = names.children; return s[s.length / 2].offsetLeft - s[0].offsetLeft; };
+    var hold = function(ms) { held = true; clearTimeout(holdTimer); if (ms) holdTimer = setTimeout(function() { held = false; }, ms); };
+    names.addEventListener('touchstart', function() { hold(0); }, { passive: true });
+    names.addEventListener('touchend', function() { hold(1500); }, { passive: true });
+    names.addEventListener('touchcancel', function() { hold(1500); }, { passive: true });
+    var run = function(now) {
+      /* whole 120ths of a second keep the steps even; a hidden tab or a stall adds at most 4 frames */
+      var steps = Math.min(Math.round((now - last) * 0.12), 8);
+      last = now;
+      if (!held) {
+        rest += steps * 0.5;
+        var px = Math.floor(rest);
+        if (px) {
+          rest -= px;
+          var x = names.scrollLeft + px, h = half();
+          names.scrollLeft = x >= h ? x - h : x;
+        }
+      }
+      requestAnimationFrame(run);
+    };
+    requestAnimationFrame(function(now) { last = now; run(now); });
   }
 })();
 </script>
